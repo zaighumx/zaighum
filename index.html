@@ -506,96 +506,157 @@ footer a{color:var(--muted);text-decoration:underline}
     draw();
     requestAnimationFrame(step);
   }
-  // Karachi landmarks: 0 Habib Bank Plaza, 1 UBL Tower, 2 State Bank, 3 Icon Tower
+  // Karachi landmarks, modelled on the real buildings — no name labels
   var LANDMARKS = [
-    {name: 'HBL',  body: '#e9e2d2', dark: '#d3c7ac', accent: '#0e6b5e', ink: '#0f2236'},
-    {name: 'UBL',  body: '#2563eb', dark: '#1d4ed8', accent: '#93c5fd', ink: '#ffffff'},
-    {name: 'SBP',  body: '#f5efe0', dark: '#e0d5b4', accent: '#b9975b', ink: '#0f2236'},
-    {name: 'ICON', body: '#7c3aed', dark: '#5b21b6', accent: '#c4b5fd', ink: '#ffffff'}
+    {body: '#ddd2bd', dark: '#c4b294', accent: '#a89a7c'}, // HBL Plaza — beige concrete cylinder
+    {body: '#1e5aa8', dark: '#174a8c', accent: '#7fb3e8'}, // UBL Tower — blue reflective glass
+    {body: '#d9c49a', dark: '#bfa67e', accent: '#8f7a52'}, // State Bank — tan stone classical
+    {body: '#22384e', dark: '#16283c', accent: '#5b7fa6'}  // Icon Tower — dark glass, tapering
   ];
-  function landmarkLabel(x, ly, t){
-    ctx.fillStyle = t.ink;
-    ctx.font = '700 9px system-ui, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText(t.name, x + PIPE_W / 2, ly);
-  }
-  // Habib Bank Plaza — cylindrical tower, vertical fins, stepped crown
+  // Habib Bank Plaza — beige cylinder, honeycomb 3D-module facade, side service shaft
   function drawHBL(x, y, h, isTop, t){
     ctx.fillStyle = t.body;
     ctx.fillRect(x, y, PIPE_W, h);
-    ctx.fillStyle = t.dark;
-    for(var fx = x + 9; fx < x + PIPE_W - 4; fx += 14){ ctx.fillRect(fx, y, 4, h); }
-    ctx.fillStyle = 'rgba(20,60,80,.55)';
-    for(var wy = y + 8; wy < y + h - 6; wy += 20){
-      for(var wx = x + 4; wx < x + PIPE_W - 4; wx += 14){ ctx.fillRect(wx, wy, 5, 10); }
+    // cylinder shading: light centre, darker edges
+    ctx.fillStyle = 'rgba(255,255,255,.28)';
+    ctx.fillRect(x + 14, y, 22, h);
+    ctx.fillStyle = 'rgba(60,45,25,.18)';
+    ctx.fillRect(x, y, 6, h);
+    ctx.fillRect(x + PIPE_W - 6, y, 6, h);
+    // honeycomb: staggered rows of small concrete modules with deep-set windows
+    for(var ry = y + 6; ry < y + h - 8; ry += 13){
+      var row = Math.floor((ry - y) / 13);
+      var off = (row % 2) ? 6 : 0;
+      for(var cx = x + 2 + off; cx < x + PIPE_W - 10; cx += 12){
+        ctx.fillStyle = 'rgba(90,72,48,.35)';
+        ctx.fillRect(cx, ry, 9, 9);
+        ctx.fillStyle = 'rgba(30,45,60,.55)';
+        ctx.fillRect(cx + 2, ry + 2, 5, 5);
+      }
     }
+    // a few warm lit windows
+    ctx.fillStyle = 'rgba(245,200,107,.9)';
+    for(var wy = y + 9; wy < y + h - 8; wy += 26){
+      for(var wx = x + 5; wx < x + PIPE_W - 8; wx += 24){
+        var c = Math.floor((wx - x) / 24), r = Math.floor((wy - y) / 26);
+        if((c * 2 + r * 3 + 1) % 5 === 0){ ctx.fillRect(wx, wy, 4, 5); }
+      }
+    }
+    // vertical service shaft with glass elevator strip, right side
+    ctx.fillStyle = t.dark;
+    ctx.fillRect(x + PIPE_W - 11, y, 8, h);
+    ctx.fillStyle = 'rgba(255,255,255,.45)';
+    ctx.fillRect(x + PIPE_W - 9, y, 2, h);
+    // rooftop cap and mast at the gap edge
     ctx.fillStyle = t.accent;
-    if(isTop){ ctx.fillRect(x - 3, y + h - 14, PIPE_W + 6, 8); ctx.fillRect(x + 7, y + h - 20, PIPE_W - 14, 6); }
-    else { ctx.fillRect(x - 3, y + 6, PIPE_W + 6, 8); ctx.fillRect(x + 7, y, PIPE_W - 14, 6); }
-    landmarkLabel(x, isTop ? y + h - 30 : y + 26, t);
+    if(isTop){ ctx.fillRect(x - 2, y + h - 8, PIPE_W + 4, 8); ctx.fillRect(x + PIPE_W / 2 - 1, y + h - 16, 2, 8); }
+    else { ctx.fillRect(x - 2, y, PIPE_W + 4, 8); ctx.fillRect(x + PIPE_W / 2 - 1, y + 8, 2, 8); }
   }
-  // UBL Tower — blue glass slab, floor bands, lit windows, flat cap
+  // UBL Tower — blue reflective glass, twin tapering peaks, blue LED edge strips
   function drawUBL(x, y, h, isTop, t){
     ctx.fillStyle = t.body;
     ctx.fillRect(x, y, PIPE_W, h);
-    ctx.fillStyle = 'rgba(255,255,255,.18)';
-    for(var by = y + 12; by < y + h - 4; by += 16){ ctx.fillRect(x, by, PIPE_W, 2); }
+    // glass panel grid
+    ctx.fillStyle = 'rgba(255,255,255,.16)';
+    for(var vx = x + 8; vx < x + PIPE_W - 2; vx += 10){ ctx.fillRect(vx, y, 1, h); }
+    for(var hy = y + 10; hy < y + h - 4; hy += 14){ ctx.fillRect(x, hy, PIPE_W, 1); }
+    // diagonal sun reflection
+    ctx.fillStyle = 'rgba(255,255,255,.10)';
+    ctx.beginPath();
+    ctx.moveTo(x + 8, y + h); ctx.lineTo(x + 30, y); ctx.lineTo(x + 44, y); ctx.lineTo(x + 22, y + h);
+    ctx.closePath(); ctx.fill();
+    // warm lit windows
     ctx.fillStyle = 'rgba(245,200,107,.9)';
     for(var wy = y + 8; wy < y + h - 8; wy += 18){
       for(var wx = x + 8; wx < x + PIPE_W - 8; wx += 16){
         var c = Math.floor((wx - x) / 16), r = Math.floor((wy - y) / 18);
-        if((c * 3 + r * 5 + 1) % 4 < 2){ ctx.fillRect(wx, wy, 8, 10); }
+        if((c * 3 + r * 5 + 1) % 4 < 2){ ctx.fillRect(wx, wy, 7, 9); }
       }
     }
-    ctx.fillStyle = t.dark;
-    if(isTop){ ctx.fillRect(x - 2, y + h - 10, PIPE_W + 4, 10); }
-    else { ctx.fillRect(x - 2, y, PIPE_W + 4, 10); }
-    landmarkLabel(x, isTop ? y + h - 26 : y + 26, t);
+    // blue LED strips along both outer edges
+    ctx.fillStyle = '#60a5fa';
+    ctx.fillRect(x, y, 2, h);
+    ctx.fillRect(x + PIPE_W - 2, y, 2, h);
+    // twin tapering peaks at the gap edge
+    ctx.fillStyle = t.body;
+    ctx.beginPath();
+    if(isTop){
+      ctx.moveTo(x + 4, y + h); ctx.lineTo(x + 10, y + h + 10); ctx.lineTo(x + 16, y + h);
+      ctx.moveTo(x + 46, y + h); ctx.lineTo(x + 52, y + h + 10); ctx.lineTo(x + 58, y + h);
+    } else {
+      ctx.moveTo(x + 4, y); ctx.lineTo(x + 10, y - 10); ctx.lineTo(x + 16, y);
+      ctx.moveTo(x + 46, y); ctx.lineTo(x + 52, y - 10); ctx.lineTo(x + 58, y);
+    }
+    ctx.closePath(); ctx.fill();
   }
-  // State Bank building — white classical bank, columns, pediment
+  // State Bank building — tan stone, tall columns, arched windows, pediment
   function drawSBP(x, y, h, isTop, t){
     ctx.fillStyle = t.body;
     ctx.fillRect(x, y, PIPE_W, h);
-    ctx.fillStyle = t.dark;
-    for(var cx = x + 6; cx < x + PIPE_W - 6; cx += 14){ ctx.fillRect(cx, y, 6, h); }
-    ctx.fillStyle = 'rgba(20,60,80,.5)';
-    for(var wy = y + 10; wy < y + h - 8; wy += 26){
-      for(var wx = x + 15; wx < x + PIPE_W - 8; wx += 14){ ctx.fillRect(wx, wy, 5, 14); }
+    // stone shading
+    ctx.fillStyle = 'rgba(255,255,255,.20)';
+    ctx.fillRect(x + 10, y, 16, h);
+    ctx.fillStyle = 'rgba(90,70,40,.15)';
+    ctx.fillRect(x, y, 5, h);
+    ctx.fillRect(x + PIPE_W - 5, y, 5, h);
+    // tall arched windows between the columns
+    ctx.fillStyle = 'rgba(40,55,70,.75)';
+    for(var wy = y + 12; wy < y + h - 10; wy += 30){
+      for(var wx = x + 13; wx < x + PIPE_W - 10; wx += 15){
+        ctx.fillRect(wx, wy + 4, 6, 14);
+        ctx.beginPath(); ctx.arc(wx + 3, wy + 4, 3, Math.PI, 0); ctx.fill();
+      }
     }
+    // columns
+    ctx.fillStyle = '#e8d9b8';
+    for(var cx = x + 5; cx < x + PIPE_W - 5; cx += 15){ ctx.fillRect(cx, y, 7, h); }
+    ctx.fillStyle = 'rgba(90,70,40,.25)';
+    for(var cx2 = x + 5; cx2 < x + PIPE_W - 5; cx2 += 15){ ctx.fillRect(cx2 + 5, y, 2, h); }
+    // pediment at the gap edge
     ctx.fillStyle = t.accent;
     ctx.beginPath();
     if(isTop){ ctx.moveTo(x - 3, y + h); ctx.lineTo(x + PIPE_W / 2, y + h - 16); ctx.lineTo(x + PIPE_W + 3, y + h); }
     else { ctx.moveTo(x - 3, y + 16); ctx.lineTo(x + PIPE_W / 2, y); ctx.lineTo(x + PIPE_W + 3, y + 16); }
     ctx.closePath(); ctx.fill();
-    landmarkLabel(x, isTop ? y + h - 32 : y + 34, t);
   }
-  // Icon Tower — tapering glass tower with a spire tip
+  // Icon Tower — dark glass, gently curving taper, tall spire
   function drawIcon(x, y, h, isTop, t){
+    // tapering body with slightly curved sides
     ctx.fillStyle = t.body;
     ctx.beginPath();
     if(isTop){
       ctx.moveTo(x, y); ctx.lineTo(x + PIPE_W, y);
-      ctx.lineTo(x + PIPE_W - 10, y + h); ctx.lineTo(x + 10, y + h);
+      ctx.quadraticCurveTo(x + PIPE_W - 4, y + h * 0.6, x + PIPE_W - 11, y + h);
+      ctx.lineTo(x + 11, y + h);
+      ctx.quadraticCurveTo(x + 4, y + h * 0.6, x, y);
     } else {
-      ctx.moveTo(x + 10, y); ctx.lineTo(x + PIPE_W - 10, y);
-      ctx.lineTo(x + PIPE_W, y + h); ctx.lineTo(x, y + h);
+      ctx.moveTo(x + 11, y); ctx.lineTo(x + PIPE_W - 11, y);
+      ctx.quadraticCurveTo(x + PIPE_W - 4, y + h * 0.4, x + PIPE_W, y + h);
+      ctx.lineTo(x, y + h);
+      ctx.quadraticCurveTo(x + 4, y + h * 0.4, x + 11, y);
     }
     ctx.closePath(); ctx.fill();
-    ctx.fillStyle = 'rgba(255,255,255,.20)';
-    for(var gy = y + 14; gy < y + h - 6; gy += 18){ ctx.fillRect(x + 8, gy, PIPE_W - 16, 2); }
-    ctx.fillStyle = 'rgba(245,200,107,.9)';
-    for(var wy = y + 8; wy < y + h - 8; wy += 18){
-      for(var wx = x + 10; wx < x + PIPE_W - 10; wx += 16){
-        var c2 = Math.floor((wx - x) / 16), r2 = Math.floor((wy - y) / 18);
-        if((c2 * 2 + r2 * 3 + 3) % 4 < 2){ ctx.fillRect(wx, wy, 7, 9); }
+    // glass sheen
+    ctx.fillStyle = 'rgba(255,255,255,.10)';
+    ctx.fillRect(x + 20, y, 8, h);
+    // horizontal glass bands (kept clear of the narrow tip)
+    ctx.fillStyle = 'rgba(255,255,255,.18)';
+    for(var gy = y + (isTop ? 14 : 24); gy < y + h - (isTop ? 24 : 6); gy += 18){ ctx.fillRect(x + 10, gy, PIPE_W - 20, 2); }
+    // sparse warm lit windows (kept clear of the narrow tip)
+    ctx.fillStyle = 'rgba(245,200,107,.85)';
+    for(var wy = y + (isTop ? 8 : 24); wy < y + h - (isTop ? 24 : 8); wy += 22){
+      for(var wx = x + 12; wx < x + PIPE_W - 12; wx += 18){
+        var c2 = Math.floor((wx - x) / 18), r2 = Math.floor((wy - y) / 22);
+        if((c2 + r2 * 2 + 1) % 5 === 0){ ctx.fillRect(wx, wy, 6, 8); }
       }
     }
+    // tall thin spire at the gap edge, with a lit beacon tip
     ctx.fillStyle = t.accent;
-    ctx.beginPath();
-    if(isTop){ ctx.moveTo(x + PIPE_W / 2 - 3, y + h); ctx.lineTo(x + PIPE_W / 2 + 3, y + h); ctx.lineTo(x + PIPE_W / 2, y + h - 14); }
-    else { ctx.moveTo(x + PIPE_W / 2 - 3, y + 14); ctx.lineTo(x + PIPE_W / 2 + 3, y + 14); ctx.lineTo(x + PIPE_W / 2, y); }
-    ctx.closePath(); ctx.fill();
-    landmarkLabel(x, isTop ? y + h - 32 : y + 32, t);
+    if(isTop){ ctx.fillRect(x + PIPE_W / 2 - 1, y + h - 2, 3, 12); }
+    else { ctx.fillRect(x + PIPE_W / 2 - 1, y - 10, 3, 12); }
+    ctx.fillStyle = '#fde68a';
+    if(isTop){ ctx.fillRect(x + PIPE_W / 2 - 2, y + h + 8, 5, 4); }
+    else { ctx.fillRect(x + PIPE_W / 2 - 2, y - 12, 5, 4); }
   }
   function drawLandmark(p, isTop){
     var t = LANDMARKS[p.type || 0];
