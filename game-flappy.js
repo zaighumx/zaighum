@@ -104,15 +104,25 @@ window.ZGAMES.push(
       ctx.save();
       ctx.translate(BX, y);
       ctx.rotate(tilt);
-      // flapping white wing, behind the face
-      var wa = Math.sin(wingPhase) * 0.7 - 0.2;
+      // flapping wing on the head's lower side — a bird's wing, not a tail:
+      // attached at the cheek, leaf-shaped with a pointed tip and feather
+      // lines, sweeping up and down with each flap
+      var wa = Math.sin(wingPhase) * 0.9 - 0.5;
       ctx.save();
-      ctx.translate(-13, 5);
+      ctx.translate(-6, 10);
       ctx.rotate(wa);
       ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
-      ctx.beginPath(); ctx.ellipse(0, 0, 13, 6, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.quadraticCurveTo(-10, -10, -24, -8);
+      ctx.quadraticCurveTo(-18, -2, -22, 2);
+      ctx.quadraticCurveTo(-10, 6, 0, 0);
+      ctx.closePath(); ctx.fill();
       ctx.strokeStyle = '#0f2236'; ctx.lineWidth = 1.5;
       ctx.stroke();
+      ctx.strokeStyle = 'rgba(15, 34, 54, 0.45)'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(-5, -4); ctx.quadraticCurveTo(-13, -7, -20, -6); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-4, 0); ctx.quadraticCurveTo(-12, -2, -19, 0); ctx.stroke();
       ctx.restore();
       if (hasFace) window.drawZaighum(ctx, 0, 0, 17);
       else {
