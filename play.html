@@ -92,6 +92,38 @@ footer{max-width:1080px;width:100%;margin:0 auto;padding:0 20px 32px;color:var(-
 footer a{color:var(--ink);font-weight:500}
 @media (prefers-reduced-motion: reduce){*{transition:none !important;animation:none !important}}
 </style>
+<style>
+/* Cinematic hub polish — Vice City nights */
+body{background:linear-gradient(180deg,#0a0e1f 0%,#141031 55%,#1d1038 100%);background-attachment:fixed}
+h1{background:linear-gradient(90deg,#ffd682,#ff2e88 55%,#b78cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:#c6cee8}
+.lead b{color:#fff}
+.topbar .badge{border-color:rgba(255,46,136,.5);color:#ff7ab8;background:rgba(255,46,136,.08)}
+.back{color:#e8eef4}
+.card{background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.09);transition:transform .18s,border-color .18s,box-shadow .18s}
+.card:hover{border-color:#ff2e88;box-shadow:0 8px 30px rgba(255,46,136,.25);transform:translateY(-2px)}
+.card h3{color:#f2f5ff}
+.card p{color:#9aa5c4}
+.tile{box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.chip{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12);color:#e8eef4}
+.chip.active{background:linear-gradient(90deg,#ff2e88,#7c3aed);border-color:transparent;color:#fff}
+.search{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12);color:#f2f5ff}
+.search::placeholder{color:#8b96b8}
+.player{background:rgba(255,255,255,.045);border-color:rgba(255,46,136,.35);box-shadow:0 0 0 1px rgba(255,46,136,.12),0 18px 50px rgba(0,0,0,.5)}
+.player-head h2{color:#f2f5ff}
+.score-box{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.09)}
+.score-box b{color:#f2f5ff}
+.score-box span{color:#8b96b8}
+canvas{box-shadow:0 0 0 1px rgba(255,46,136,.25),0 10px 40px rgba(0,0,0,.5)}
+.btn-primary{background:linear-gradient(90deg,#ff2e88,#7c3aed);border-color:transparent}
+.btn-secondary{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:#f2f5ff !important}
+.exit-btn{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:#f2f5ff}
+footer{color:#8b96b8}
+footer a{color:#e8eef4}
+.tag{background:rgba(255,255,255,.08);color:#ffb347}
+.count{color:#8b96b8}
+.hint{color:#8b96b8}
+</style>
 </head>
 <body>
 <header class="topbar">
@@ -141,6 +173,8 @@ footer a{color:var(--ink);font-weight:500}
   Syed Zaighum Abbas Shah · Karachi, Pakistan · <a href="mailto:zaighumx@gmail.com">zaighumx@gmail.com</a> · <a href="index.html">zaighum.co</a>
 </footer>
 
+<script src="zaighum-sprite.js"></script>
+<script src="zaighum-visuals.js"></script>
 <script src="games-a.js"></script>
 <script src="games-b.js"></script>
 <script src="games-c1.js"></script>
@@ -150,7 +184,14 @@ footer a{color:var(--ink);font-weight:500}
 (function(){
   "use strict";
   var TAGS = ['All', 'Arcade', 'Puzzle', 'Reflex', 'Board & Cards', 'Quiz', 'Word & Creative'];
-  var PALETTE = ['#0e6b5e', '#0f2236', '#b9975b', '#d64545', '#2563eb', '#7c3aed', '#db2777', '#0891b2'];
+  var TILE_GRADIENTS = {
+    'Arcade': 'linear-gradient(135deg,#ff2e88,#7c3aed)',
+    'Puzzle': 'linear-gradient(135deg,#0891b2,#2563eb)',
+    'Reflex': 'linear-gradient(135deg,#f97316,#d64545)',
+    'Board & Cards': 'linear-gradient(135deg,#d4a017,#b45309)',
+    'Quiz': 'linear-gradient(135deg,#7c3aed,#db2777)',
+    'Word & Creative': 'linear-gradient(135deg,#059669,#0e6b5e)'
+  };
   var games = (window.ZGAMES || []).slice();
   var seen = {};
   games = games.filter(function(g){
@@ -167,10 +208,8 @@ footer a{color:var(--ink);font-weight:500}
 
   totalBadge.textContent = games.length + ' games';
 
-  function colorFor(id){
-    var h = 0;
-    for(var i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0;
-    return PALETTE[h % PALETTE.length];
+  function colorFor(g){
+    return TILE_GRADIENTS[g.tag] || 'linear-gradient(135deg,#0e6b5e,#0f2236)';
   }
   function initials(name){
     var w = name.replace(/[^A-Za-z0-9 ]/g, '').split(' ').filter(Boolean);
@@ -192,7 +231,7 @@ footer a{color:var(--ink);font-weight:500}
     }
     grid.innerHTML = list.map(function(g){
       return '<button class="card" data-id="' + esc(g.id) + '">' +
-        '<span class="tile" style="background:' + colorFor(g.id) + '">' + esc(initials(g.name)) + '</span>' +
+        '<span class="tile" style="background:' + colorFor(g) + '">' + esc(initials(g.name)) + '</span>' +
         '<h3>' + esc(g.name) + '</h3>' +
         '<p>' + esc(g.desc || '') + '</p>' +
         '<span class="tag">' + esc(g.tag || '') + '</span>' +
