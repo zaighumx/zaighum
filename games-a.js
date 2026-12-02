@@ -1,4 +1,69 @@
 window.ZGAMES = window.ZGAMES || [];
+
+function face(ctx, x, y, r){
+  if (typeof window !== 'undefined' && window.drawZaighum){ window.drawZaighum(ctx, x, y, r); return; }
+  ctx.fillStyle = '#0e6b5e';
+  ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#ffffff'; ctx.font = 'bold ' + Math.max(10, Math.round(r)) + 'px sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('Z', x, y + r * 0.35);
+}
+function card(ctx, x, y, w, h, label, bg, fg, size){
+  ctx.fillStyle = bg; ctx.fillRect(x - w / 2, y - h / 2, w, h);
+  ctx.strokeStyle = '#b9975b'; ctx.lineWidth = 1.5; ctx.strokeRect(x - w / 2, y - h / 2, w, h);
+  ctx.fillStyle = fg; ctx.font = 'bold ' + size + 'px sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText(label, x, y + size * 0.35);
+}
+var ZV = (typeof window !== 'undefined' && window.ZV) ? window.ZV : null;
+function heroFace(ctx, x, y, r){
+  if (ZV) ZV.glowDisc(ctx, x, y, r * 2.4, 'rgba(45, 212, 191, 0.55)');
+  face(ctx, x, y, r);
+  ctx.save();
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.92)'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.stroke();
+  ctx.restore();
+}
+function hud(ctx, str, x, y, size, color, align){
+  ctx.save();
+  ctx.font = '700 ' + size + 'px "IBM Plex Sans", system-ui, sans-serif';
+  ctx.textAlign = align || 'center'; ctx.textBaseline = 'middle';
+  ctx.shadowColor = 'rgba(0, 0, 0, 0.7)'; ctx.shadowBlur = 6;
+  ctx.fillStyle = color || '#ffffff';
+  ctx.fillText(str, x, y);
+  ctx.restore();
+}
+function vig(ctx){ if (ZV) ZV.vignette(ctx, 480, 480); }
+function sunsetSky(ctx, seed, baseY){
+  if (!ZV) return;
+  ZV.sunset(ctx, 480, 480);
+  ZV.skyline(ctx, 480, baseY || 440, seed || 11);
+}
+function outdoor(ctx, seed, baseY){
+  sunsetSky(ctx, seed, baseY);
+  if (!ZV) return;
+  ZV.palm(ctx, 26, 440, 1, '#0d1526');
+  ZV.palm(ctx, 458, 440, 0.8, '#0d1526');
+}
+function nightScene(ctx){
+  if (!ZV) return;
+  ZV.night(ctx, 480, 480);
+  ZV.skyline(ctx, 480, 440, 23);
+}
+function daySky(ctx){
+  var g = ctx.createLinearGradient(0, 0, 0, 480);
+  g.addColorStop(0, '#ffe3b3'); g.addColorStop(0.6, '#ffd9a0'); g.addColorStop(1, '#f7c489');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, 480, 480);
+  if (ZV){ ZV.skyline(ctx, 480, 440, 17, '#3a2a5e'); ZV.palm(ctx, 24, 440, 1, '#0d1526'); ZV.palm(ctx, 456, 440, 0.8, '#0d1526'); }
+}
+function interior(ctx){
+  var g = ctx.createLinearGradient(0, 0, 0, 480);
+  g.addColorStop(0, '#3a2a12'); g.addColorStop(0.5, '#6b4a1f'); g.addColorStop(1, '#2a1c0c');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, 480, 480);
+  ctx.fillStyle = 'rgba(255, 214, 130, 0.10)';
+  for (var i = 0; i < 5; i++) ctx.fillRect(46 + i * 90, 0, 3, 480);
+}
+function fx(){ return {t: 0, x: 240, y: 240}; }
+function fxFire(b, x, y){ b.t = 14; b.x = x; b.y = y; }
+function fxDraw(ctx, b){ if (b.t > 0){ if (ZV) ZV.burst(ctx, b.x, b.y, '#ffb347', 14, 3); b.t--; } }
 window.ZGAMES.push(
 {
   id: 'flappy-zaighum', name: 'Flappy Zaighum', tag: 'Arcade',
@@ -6,14 +71,12 @@ window.ZGAMES.push(
   play: function(api){
     var y = 220, vy = 0, started = false, dead = false, score = 0;
     var pipes = [], names = ['HBL Plaza', 'UBL Tower', 'State Bank', 'Icon Tower'];
-    var ni = 0, spawnT = 0;
+    var ni = 0, spawnT = 0, burstFx = fx();
     function flap(){ if (dead) return; if (!started) started = true; vy = -7.5; api.beep(500, 0.06); }
     api.key(function(e){ if (e.key === ' ' || e.key === 'ArrowUp') flap(); });
     api.click(function(){ flap(); });
     function draw(){
-      api.clear('#fdeeda');
-      api.ctx.fillStyle = '#b9975b';
-      api.ctx.beginPath(); api.ctx.arc(400, 70, 34, 0, Math.PI * 2); api.ctx.fill();
+      if (ZV) sunsetSky(api.ctx, 11, 440); else api.clear('#fdeeda');
       for (var i = 0; i < pipes.length; i++){
         var p = pipes[i], w = 66;
         api.ctx.fillStyle = '#0f2236';
@@ -30,14 +93,11 @@ window.ZGAMES.push(
       }
       api.ctx.fillStyle = '#0e6b5e';
       api.ctx.fillRect(0, 440, 480, 40);
-      api.ctx.fillStyle = '#b9975b';
-      api.ctx.beginPath(); api.ctx.arc(100, y, 16, 0, Math.PI * 2); api.ctx.fill();
-      api.ctx.fillStyle = '#0f2236';
-      api.ctx.beginPath(); api.ctx.arc(106, y - 4, 3, 0, Math.PI * 2); api.ctx.fill();
-      api.ctx.fillStyle = '#d64545';
-      api.ctx.beginPath(); api.ctx.moveTo(114, y); api.ctx.lineTo(124, y + 3); api.ctx.lineTo(114, y + 6); api.ctx.fill();
-      if (!started) api.text('Tap or press Space — Zaighum flies!', 240, 200, 20, '#0f2236');
-      api.text('Score: ' + score, 240, 30, 20, '#0f2236');
+      heroFace(api.ctx, 100, y, 17);
+      if (!started) { if (ZV) ZV.neonText(api.ctx, 'Tap or press Space — Zaighum flies!', 240, 200, 20, '#ffd682'); else api.text('Tap or press Space — Zaighum flies!', 240, 200, 20, '#0f2236'); }
+      hud(api.ctx, 'Score: ' + score, 240, 30, 20, '#ffffff');
+      fxDraw(api.ctx, burstFx);
+      vig(api.ctx);
     }
     draw();
     api.loop(function(dt){
@@ -49,7 +109,7 @@ window.ZGAMES.push(
       if (spawnT > 1400){ spawnT = 0; pipes.push({x: 480, gapY: 70 + Math.random() * 200, gap: 135, name: names[ni % 4]}); ni++; }
       for (var i = pipes.length - 1; i >= 0; i--){
         var p = pipes[i]; p.x -= speed;
-        if (!p.passed && p.x + 66 < 84){ p.passed = true; score++; api.score(score); api.beep(760, 0.08); }
+        if (!p.passed && p.x + 66 < 84){ p.passed = true; score++; api.score(score); api.beep(760, 0.08); fxFire(burstFx, 100, y); }
         if (p.x < -80) pipes.splice(i, 1);
       }
       if (y < 8 || y > 424){ end(); return; }
@@ -70,7 +130,7 @@ window.ZGAMES.push(
   id: 'snake-classic', name: 'Zaighum\'s Job Hunt Snake', tag: 'Arcade',
   desc: 'Zaighum the snake collects job offer letters across Karachi — every letter grows his CV. Walls and his own tail end the run.',
   play: function(api){
-    var N = 20, C = 24, dead = false, score = 0, acc = 0, step = 140;
+    var N = 20, C = 24, dead = false, score = 0, acc = 0, step = 140, burstFx = fx();
     var snake = [{x: 10, y: 10}, {x: 9, y: 10}, {x: 8, y: 10}], dir = {x: 1, y: 0}, q = [];
     var food = {x: 15, y: 10};
     function place(){ do { food = {x: Math.floor(Math.random() * N), y: Math.floor(Math.random() * N)}; } while (snake.some(function(p){ return p.x === food.x && p.y === food.y; })); }
@@ -78,19 +138,26 @@ window.ZGAMES.push(
     api.key(function(e){ var k = e.key; if (k === 'ArrowUp' || k === 'w' || k === 'W') setDir(0, -1); else if (k === 'ArrowDown' || k === 's' || k === 'S') setDir(0, 1); else if (k === 'ArrowLeft' || k === 'a' || k === 'A') setDir(-1, 0); else if (k === 'ArrowRight' || k === 'd' || k === 'D') setDir(1, 0); });
     api.touch(function(dx, dy){ if (Math.abs(dx) > Math.abs(dy)) setDir(dx > 0 ? 1 : -1, 0); else setDir(0, dy > 0 ? 1 : -1); });
     function draw(){
-      api.clear();
+      if (ZV){ sunsetSky(api.ctx, 13, 440); api.ctx.fillStyle = 'rgba(8, 12, 28, 0.55)'; api.ctx.fillRect(0, 0, 480, 480); }
+      else api.clear();
       api.ctx.fillStyle = 'rgba(238,241,238,0.9)'; api.ctx.fillRect(0, 0, 480, 24);
       api.text('Score: ' + score, 240, 17, 15, '#0f2236');
-      api.ctx.fillStyle = '#d64545';
-      api.ctx.beginPath(); api.ctx.arc(food.x * C + 12, food.y * C + 12, 8, 0, Math.PI * 2); api.ctx.fill();
-      for (var i = 0; i < snake.length; i++){ api.ctx.fillStyle = i === 0 ? '#0a4f45' : '#0e6b5e'; api.ctx.fillRect(snake[i].x * C + 1, snake[i].y * C + 1, C - 2, C - 2); }
+      if (ZV) ZV.glowDisc(api.ctx, food.x * C + 12, food.y * C + 12, 22, 'rgba(255, 179, 71, 0.8)');
+      api.ctx.fillStyle = '#b9975b';
+      api.ctx.beginPath(); api.ctx.arc(food.x * C + 12, food.y * C + 12, 9, 0, Math.PI * 2); api.ctx.fill();
+      api.ctx.fillStyle = '#0f2236'; api.ctx.font = 'bold 9px sans-serif'; api.ctx.textAlign = 'center';
+      api.ctx.fillText('Rs', food.x * C + 12, food.y * C + 15);
+      for (var i = 1; i < snake.length; i++){ api.ctx.fillStyle = '#0e6b5e'; api.ctx.fillRect(snake[i].x * C + 1, snake[i].y * C + 1, C - 2, C - 2); }
+      heroFace(api.ctx, snake[0].x * C + 12, snake[0].y * C + 12, 12);
+      fxDraw(api.ctx, burstFx);
+      vig(api.ctx);
     }
     function stepFn(){
       if (q.length) dir = q.shift();
       var h = {x: snake[0].x + dir.x, y: snake[0].y + dir.y};
       if (h.x < 0 || h.y < 0 || h.x >= N || h.y >= N || snake.some(function(p){ return p.x === h.x && p.y === h.y; })){ end(); return; }
       snake.unshift(h);
-      if (h.x === food.x && h.y === food.y){ score++; api.score(score); api.beep(660, 0.08); place(); }
+      if (h.x === food.x && h.y === food.y){ score++; api.score(score); api.beep(660, 0.08); fxFire(burstFx, h.x * C + 12, h.y * C + 12); place(); }
       else snake.pop();
       draw();
     }
@@ -111,7 +178,7 @@ window.ZGAMES.push(
   id: 'snake-rush', name: 'Zaighum\'s Rush-Hour Snake', tag: 'Arcade',
   desc: 'A faster Zaighum races through Karachi rush hour collecting offer letters. Walls wrap around, but his own tail still ends the run.',
   play: function(api){
-    var N = 20, C = 24, dead = false, score = 0, acc = 0, step = 95;
+    var N = 20, C = 24, dead = false, score = 0, acc = 0, step = 95, burstFx = fx();
     var snake = [{x: 10, y: 10}, {x: 9, y: 10}, {x: 8, y: 10}], dir = {x: 1, y: 0}, q = [];
     var food = {x: 15, y: 10};
     function place(){ do { food = {x: Math.floor(Math.random() * N), y: Math.floor(Math.random() * N)}; } while (snake.some(function(p){ return p.x === food.x && p.y === food.y; })); }
@@ -119,19 +186,22 @@ window.ZGAMES.push(
     api.key(function(e){ var k = e.key; if (k === 'ArrowUp' || k === 'w' || k === 'W') setDir(0, -1); else if (k === 'ArrowDown' || k === 's' || k === 'S') setDir(0, 1); else if (k === 'ArrowLeft' || k === 'a' || k === 'A') setDir(-1, 0); else if (k === 'ArrowRight' || k === 'd' || k === 'D') setDir(1, 0); });
     api.touch(function(dx, dy){ if (Math.abs(dx) > Math.abs(dy)) setDir(dx > 0 ? 1 : -1, 0); else setDir(0, dy > 0 ? 1 : -1); });
     function draw(){
-      api.clear();
+      if (ZV){ sunsetSky(api.ctx, 13, 440); api.ctx.fillStyle = 'rgba(8, 12, 28, 0.55)'; api.ctx.fillRect(0, 0, 480, 480); }
+      else api.clear();
       api.ctx.fillStyle = 'rgba(238,241,238,0.9)'; api.ctx.fillRect(0, 0, 480, 24);
       api.text('Letters: ' + score + '  (walls wrap!)', 240, 17, 15, '#0f2236');
-      api.ctx.fillStyle = '#d64545';
-      api.ctx.beginPath(); api.ctx.arc(food.x * C + 12, food.y * C + 12, 8, 0, Math.PI * 2); api.ctx.fill();
-      for (var i = 0; i < snake.length; i++){ api.ctx.fillStyle = i === 0 ? '#0a4f45' : '#0e6b5e'; api.ctx.fillRect(snake[i].x * C + 1, snake[i].y * C + 1, C - 2, C - 2); }
+      card(api.ctx, food.x * C + 12, food.y * C + 12, 20, 15, 'CV', '#ffffff', '#0f2236', 9);
+      for (var i = 1; i < snake.length; i++){ api.ctx.fillStyle = '#0e6b5e'; api.ctx.fillRect(snake[i].x * C + 1, snake[i].y * C + 1, C - 2, C - 2); }
+      heroFace(api.ctx, snake[0].x * C + 12, snake[0].y * C + 12, 12);
+      fxDraw(api.ctx, burstFx);
+      vig(api.ctx);
     }
     function stepFn(){
       if (q.length) dir = q.shift();
       var h = {x: (snake[0].x + dir.x + N) % N, y: (snake[0].y + dir.y + N) % N};
       if (snake.some(function(p){ return p.x === h.x && p.y === h.y; })){ end(); return; }
       snake.unshift(h);
-      if (h.x === food.x && h.y === food.y){ score++; api.score(score); api.beep(660, 0.08); place(); }
+      if (h.x === food.x && h.y === food.y){ score++; api.score(score); api.beep(660, 0.08); fxFire(burstFx, h.x * C + 12, h.y * C + 12); place(); }
       else snake.pop();
       draw();
     }
@@ -152,7 +222,7 @@ window.ZGAMES.push(
   id: 'snake-maze', name: 'Zaighum\'s Gulshan Maze', tag: 'Arcade',
   desc: 'Zaighum winds through Gulshan-e-Jauhar collecting 10 offer letters. Eat all 10 to land the interview!',
   play: function(api){
-    var N = 20, C = 24, dead = false, score = 0, acc = 0, step = 150;
+    var N = 20, C = 24, dead = false, score = 0, acc = 0, step = 150, burstFx = fx();
     var snake = [{x: 3, y: 3}, {x: 2, y: 3}, {x: 1, y: 3}], dir = {x: 1, y: 0}, q = [];
     var food = {x: 16, y: 16};
     var blocks = [];
@@ -164,14 +234,16 @@ window.ZGAMES.push(
     api.key(function(e){ var k = e.key; if (k === 'ArrowUp' || k === 'w' || k === 'W') setDir(0, -1); else if (k === 'ArrowDown' || k === 's' || k === 'S') setDir(0, 1); else if (k === 'ArrowLeft' || k === 'a' || k === 'A') setDir(-1, 0); else if (k === 'ArrowRight' || k === 'd' || k === 'D') setDir(1, 0); });
     api.touch(function(dx, dy){ if (Math.abs(dx) > Math.abs(dy)) setDir(dx > 0 ? 1 : -1, 0); else setDir(0, dy > 0 ? 1 : -1); });
     function draw(){
-      api.clear();
+      if (ZV){ sunsetSky(api.ctx, 13, 440); api.ctx.fillStyle = 'rgba(8, 12, 28, 0.55)'; api.ctx.fillRect(0, 0, 480, 480); }
+      else api.clear();
       api.ctx.fillStyle = 'rgba(238,241,238,0.9)'; api.ctx.fillRect(0, 0, 480, 24);
       api.text('Letters: ' + score + ' / 10', 240, 17, 15, '#0f2236');
-      api.ctx.fillStyle = '#0f2236';
-      blocks.forEach(function(b){ api.ctx.fillRect(b.x * C, b.y * C, C, C); });
-      api.ctx.fillStyle = '#d64545';
-      api.ctx.beginPath(); api.ctx.arc(food.x * C + 12, food.y * C + 12, 8, 0, Math.PI * 2); api.ctx.fill();
-      for (var i = 0; i < snake.length; i++){ api.ctx.fillStyle = i === 0 ? '#0a4f45' : '#0e6b5e'; api.ctx.fillRect(snake[i].x * C + 1, snake[i].y * C + 1, C - 2, C - 2); }
+      blocks.forEach(function(b){ card(api.ctx, b.x * C + 12, b.y * C + 12, 24, 24, 'SALES', '#d64545', '#ffffff', 7); });
+      card(api.ctx, food.x * C + 12, food.y * C + 12, 22, 15, 'CERT', '#ffffff', '#0f2236', 8);
+      for (var i = 1; i < snake.length; i++){ api.ctx.fillStyle = '#0e6b5e'; api.ctx.fillRect(snake[i].x * C + 1, snake[i].y * C + 1, C - 2, C - 2); }
+      heroFace(api.ctx, snake[0].x * C + 12, snake[0].y * C + 12, 12);
+      fxDraw(api.ctx, burstFx);
+      vig(api.ctx);
     }
     function stepFn(){
       if (q.length) dir = q.shift();
@@ -179,7 +251,7 @@ window.ZGAMES.push(
       if (h.x < 0 || h.y < 0 || h.x >= N || h.y >= N || isBlock(h.x, h.y) || snake.some(function(p){ return p.x === h.x && p.y === h.y; })){ end(false); return; }
       snake.unshift(h);
       if (h.x === food.x && h.y === food.y){
-        score++; api.score(score); api.beep(660, 0.08);
+        score++; api.score(score); api.beep(660, 0.08); fxFire(burstFx, h.x * C + 12, h.y * C + 12);
         if (score >= 10){ draw(); end(true); return; }
         place();
       } else snake.pop();
@@ -203,14 +275,13 @@ window.ZGAMES.push(
   desc: 'Zaighum sprints through Gulshan on his way to an interview. Jump the rickshaws and bins with Space or a tap.',
   play: function(api){
     var py = 400, vy = 0, jumping = false, score = 0, dead = false;
-    var obs = [], spawnT = 0, dist = 0;
+    var obs = [], spawnT = 0, dist = 0, burstFx = fx();
     function jump(){ if (dead || jumping) return; jumping = true; vy = -12.5; api.beep(480, 0.07); }
     api.key(function(e){ if (e.key === ' ' || e.key === 'ArrowUp') jump(); });
     api.click(function(){ jump(); });
     function draw(){
-      api.clear('#fdeeda');
-      api.ctx.fillStyle = '#b9975b';
-      api.ctx.beginPath(); api.ctx.arc(420, 60, 28, 0, Math.PI * 2); api.ctx.fill();
+      if (ZV){ sunsetSky(api.ctx, 11, 400); ZV.palm(api.ctx, 26, 400, 1, '#0d1526'); ZV.palm(api.ctx, 458, 400, 0.8, '#0d1526'); }
+      else api.clear('#fdeeda');
       api.ctx.fillStyle = '#334155';
       api.ctx.fillRect(0, 400, 480, 80);
       api.ctx.fillStyle = '#b9975b';
@@ -225,17 +296,15 @@ window.ZGAMES.push(
           api.ctx.beginPath(); api.ctx.arc(o.x + 12, 400, 7, 0, Math.PI * 2); api.ctx.fill();
           api.ctx.beginPath(); api.ctx.arc(o.x + o.w - 12, 400, 7, 0, Math.PI * 2); api.ctx.fill();
         } else {
-          api.ctx.fillStyle = '#0f2236';
-          api.ctx.fillRect(o.x, 400 - o.h, o.w, o.h);
-          api.ctx.fillStyle = '#d64545';
-          api.ctx.fillRect(o.x, 400 - o.h, o.w, 5);
+          card(api.ctx, o.x + o.w / 2, 400 - o.h / 2, o.w + 6, o.h, 'SALES', '#d64545', '#ffffff', 8);
         }
       });
-      api.ctx.fillStyle = '#b9975b';
-      api.ctx.beginPath(); api.ctx.arc(85, py - 44, 13, 0, Math.PI * 2); api.ctx.fill();
+      heroFace(api.ctx, 85, py - 44, 14);
       api.ctx.fillStyle = '#0e6b5e';
       api.ctx.fillRect(72, py - 34, 26, 34);
-      api.text('Score: ' + score, 240, 30, 20, '#0f2236');
+      hud(api.ctx, 'Score: ' + score, 240, 30, 20, '#ffffff');
+      fxDraw(api.ctx, burstFx);
+      vig(api.ctx);
     }
     draw();
     api.loop(function(dt){
@@ -251,7 +320,7 @@ window.ZGAMES.push(
       if (jumping){ vy += 0.7; py += vy; if (py >= 400){ py = 400; vy = 0; jumping = false; } }
       for (var i = obs.length - 1; i >= 0; i--){
         var o = obs[i]; o.x -= speed;
-        if (o.x + o.w < 70){ obs.splice(i, 1); score++; api.score(score); continue; }
+        if (o.x + o.w < 70){ obs.splice(i, 1); score++; api.score(score); fxFire(burstFx, 85, py - 44); continue; }
         if (o.x < 98 && o.x + o.w > 72 && py > 400 - o.h - 30){ end(); return; }
       }
       draw();
@@ -268,12 +337,13 @@ window.ZGAMES.push(
   desc: 'Zaighum rides his bike KMW-7902 down Shahrah-e-Faisal, dodging traffic to reach the bank on time. Left / Right or swipe.',
   play: function(api){
     var lanes = [120, 240, 360], lane = 1, score = 0, dead = false;
-    var cars = [], spawnT = 0;
+    var cars = [], spawnT = 0, burstFx = fx();
     function move(d){ lane = Math.max(0, Math.min(2, lane + d)); api.beep(420, 0.04); }
     api.key(function(e){ if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') move(-1); else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') move(1); });
     api.touch(function(dx){ if (Math.abs(dx) > 20) move(dx > 0 ? 1 : -1); });
     function draw(){
-      api.clear();
+      if (ZV){ sunsetSky(api.ctx, 19, 440); ZV.palm(api.ctx, 30, 440, 1, '#0d1526'); ZV.palm(api.ctx, 452, 440, 0.8, '#0d1526'); }
+      else api.clear();
       api.ctx.fillStyle = '#334155';
       api.ctx.fillRect(80, 0, 320, 480);
       api.ctx.fillStyle = '#b9975b';
@@ -288,9 +358,12 @@ window.ZGAMES.push(
       api.ctx.fillRect(lanes[lane] - 22, 390, 44, 66);
       api.ctx.fillStyle = '#eef1ee';
       api.ctx.fillRect(lanes[lane] - 16, 400, 32, 16);
+      heroFace(api.ctx, lanes[lane], 384, 18);
       api.ctx.fillStyle = 'rgba(238,241,238,0.92)';
       api.ctx.fillRect(0, 0, 480, 34);
       api.text('Score: ' + score, 240, 24, 18, '#0f2236');
+      fxDraw(api.ctx, burstFx);
+      vig(api.ctx);
     }
     draw();
     api.loop(function(dt){
@@ -304,7 +377,7 @@ window.ZGAMES.push(
       }
       for (var i = cars.length - 1; i >= 0; i--){
         var c = cars[i]; c.y += speed;
-        if (c.y > 480){ cars.splice(i, 1); score++; api.score(score); continue; }
+        if (c.y > 480){ cars.splice(i, 1); score++; api.score(score); fxFire(burstFx, lanes[lane], 384); continue; }
         if (c.lane === lane && Math.abs(c.y - 390) < 62){ end(); return; }
       }
       draw();
@@ -320,41 +393,42 @@ window.ZGAMES.push(
   id: 'catch-rupee', name: 'Zaighum Catches the Rupees', tag: 'Arcade',
   desc: 'Zaighum catches falling rupees with his basket for his Rs 60,000 salary dream. Dodge the rejection letters! 3 lives.',
   play: function(api){
-    var bx = 240, lives = 3, score = 0, dead = false, items = [], spawnT = 0;
+    var bx = 240, lives = 3, score = 0, dead = false, items = [], spawnT = 0, burstFx = fx();
     api.key(function(e){ if (e.key === 'ArrowLeft' || e.key === 'a') bx = Math.max(50, bx - 24); else if (e.key === 'ArrowRight' || e.key === 'd') bx = Math.max(50, Math.min(430, bx + 24)); });
     api.click(function(x){ bx = Math.max(50, Math.min(430, x)); });
     function draw(){
-      api.clear();
+      if (ZV) outdoor(api.ctx, 29); else api.clear();
       items.forEach(function(it){
         if (it.kind === 'coin'){
+          if (ZV) ZV.glowDisc(api.ctx, it.x, it.y, 26, 'rgba(255, 179, 71, 0.7)');
           api.ctx.fillStyle = '#b9975b';
           api.ctx.beginPath(); api.ctx.arc(it.x, it.y, 13, 0, Math.PI * 2); api.ctx.fill();
           api.ctx.fillStyle = '#0f2236';
           api.ctx.font = '11px sans-serif'; api.ctx.textAlign = 'center';
           api.ctx.fillText('Rs', it.x, it.y + 4);
         } else {
-          api.ctx.fillStyle = '#0f2236';
-          api.ctx.beginPath(); api.ctx.arc(it.x, it.y, 13, 0, Math.PI * 2); api.ctx.fill();
-          api.ctx.strokeStyle = '#d64545'; api.ctx.lineWidth = 3;
-          api.ctx.beginPath(); api.ctx.moveTo(it.x, it.y - 13); api.ctx.lineTo(it.x + 8, it.y - 22); api.ctx.stroke();
+          card(api.ctx, it.x, it.y, 40, 22, 'SALES', '#d64545', '#ffffff', 9);
         }
       });
       api.ctx.fillStyle = '#0e6b5e';
       api.ctx.fillRect(bx - 45, 440, 90, 16);
       api.ctx.fillStyle = '#0f2236';
       api.ctx.fillRect(bx - 45, 440, 90, 5);
-      api.text('Score: ' + score + '   Lives: ' + lives, 240, 24, 18, '#0f2236');
+      heroFace(api.ctx, bx, 428, 13);
+      hud(api.ctx, 'Score: ' + score + '   Lives: ' + lives, 240, 24, 18, '#ffffff');
+      fxDraw(api.ctx, burstFx);
+      vig(api.ctx);
     }
     draw();
     api.loop(function(dt){
       if (dead) return;
       spawnT += dt;
-      if (spawnT > 560){ spawnT = 0; items.push({x: 30 + Math.random() * 420, y: -16, vy: 2.6 + Math.random() * 1.6, kind: Math.random() < 0.72 ? 'coin' : 'bomb'}); }
+      if (spawnT > 560){ spawnT = 0; items.push({x: 30 + Math.random() * 420, y: -16, vy: 2.6 + Math.random() * 1.6, kind: Math.random() < 0.72 ? 'coin' : 'sales'}); }
       for (var i = items.length - 1; i >= 0; i--){
         var it = items[i]; it.y += it.vy;
         if (it.y > 436 && it.y < 470 && Math.abs(it.x - bx) < 48){
           items.splice(i, 1);
-          if (it.kind === 'coin'){ score++; api.score(score); api.beep(760, 0.08); }
+          if (it.kind === 'coin'){ score++; api.score(score); api.beep(760, 0.08); fxFire(burstFx, it.x, it.y); }
           else { lives--; api.beep(160, 0.25, 'sawtooth'); if (lives <= 0){ end(); return; } }
           continue;
         }
@@ -377,21 +451,22 @@ window.ZGAMES.push(
     function moveToken(){ token = Math.floor(Math.random() * 9); }
     moveToken();
     function draw(){
-      api.clear();
-      api.text('Time: ' + t + 's    Score: ' + score, 240, 30, 20, '#0f2236');
+      if (ZV) interior(api.ctx); else api.clear();
+      if (ZV) ZV.neonText(api.ctx, 'COUNTER DUTY', 240, 30, 22, '#ffd682');
+      hud(api.ctx, 'Time: ' + t + 's    Score: ' + score, 240, 58, 18, '#ffffff');
       for (var i = 0; i < 9; i++){
         var cx = 90 + (i % 3) * 150, cy = 120 + Math.floor(i / 3) * 130;
         api.ctx.fillStyle = '#ffffff';
         api.ctx.fillRect(cx - 55, cy - 55, 110, 110);
         api.ctx.strokeStyle = '#dde3e0'; api.ctx.strokeRect(cx - 55, cy - 55, 110, 110);
         if (i === token){
+          if (ZV) ZV.glowDisc(api.ctx, cx, cy, 62, 'rgba(255, 214, 130, 0.55)');
+          card(api.ctx, cx, cy + 8, 76, 46, 'CUSTOMER', '#ffffff', '#0f2236', 11);
           api.ctx.fillStyle = '#b9975b';
-          api.ctx.beginPath(); api.ctx.arc(cx, cy, 42, 0, Math.PI * 2); api.ctx.fill();
-          api.ctx.fillStyle = '#0f2236';
-          api.ctx.font = 'bold 16px sans-serif'; api.ctx.textAlign = 'center';
-          api.ctx.fillText('TOKEN', cx, cy + 5);
+          api.ctx.beginPath(); api.ctx.arc(cx, cy - 26, 11, 0, Math.PI * 2); api.ctx.fill();
         }
       }
+      vig(api.ctx);
     }
     draw();
     api.interval(function(){ if (over2) return; moveToken(); draw(); }, 700);
@@ -413,7 +488,7 @@ window.ZGAMES.push(
   id: 'vault-breakout', name: 'Zaighum Cracks the Vault', tag: 'Arcade',
   desc: 'Zaighum must crack the bank vault, brick by brick. Move the paddle with arrows or a tap. 3 lives.',
   play: function(api){
-    var px = 195, lives = 3, score = 0, dead = false;
+    var px = 195, lives = 3, score = 0, dead = false, burstFx = fx();
     var ball = {x: 240, y: 300, vx: 2.6, vy: -3};
     var bricks = [];
     for (var r = 0; r < 5; r++) for (var c = 0; c < 8; c++) bricks.push({x: 14 + c * 58, y: 56 + r * 24, alive: true, col: ['#0e6b5e', '#b9975b', '#d64545', '#0f2236', '#0e6b5e'][r]});
@@ -421,13 +496,17 @@ window.ZGAMES.push(
     api.click(function(x){ px = Math.max(0, Math.min(390, x - 45)); });
     function resetBall(){ ball = {x: 240, y: 300, vx: 2.6, vy: -3}; }
     function draw(){
-      api.clear();
-      bricks.forEach(function(b){ if (!b.alive) return; api.ctx.fillStyle = b.col; api.ctx.fillRect(b.x, b.y, 52, 18); });
-      api.ctx.fillStyle = '#0f2236';
+      if (ZV) interior(api.ctx); else api.clear();
+      if (ZV) ZV.neonText(api.ctx, 'THE VAULT', 240, 22, 20, '#ffd682');
+      bricks.forEach(function(b){ if (!b.alive) return; api.ctx.fillStyle = b.col; api.ctx.fillRect(b.x, b.y, 52, 18); api.ctx.fillStyle = '#ffffff'; api.ctx.font = 'bold 10px sans-serif'; api.ctx.textAlign = 'center'; api.ctx.fillText('Rs', b.x + 26, b.y + 13); });
+      api.ctx.fillStyle = '#b9975b';
       api.ctx.fillRect(px, 445, 90, 12);
-      api.ctx.fillStyle = '#d64545';
-      api.ctx.beginPath(); api.ctx.arc(ball.x, ball.y, 8, 0, Math.PI * 2); api.ctx.fill();
-      api.text('Score: ' + score + '   Lives: ' + lives, 240, 30, 18, '#0f2236');
+      api.ctx.fillStyle = '#0e6b5e';
+      api.ctx.fillRect(px, 445, 90, 4);
+      heroFace(api.ctx, ball.x, ball.y, 10);
+      hud(api.ctx, 'Score: ' + score + '   Lives: ' + lives, 240, 44, 16, '#ffffff');
+      fxDraw(api.ctx, burstFx);
+      vig(api.ctx);
     }
     draw();
     api.loop(function(dt){
@@ -446,7 +525,7 @@ window.ZGAMES.push(
         var b = bricks[i];
         if (!b.alive) continue;
         if (ball.x > b.x - 8 && ball.x < b.x + 60 && ball.y > b.y - 8 && ball.y < b.y + 26){
-          b.alive = false; ball.vy = -ball.vy; score++; api.score(score); api.beep(700, 0.06);
+          b.alive = false; ball.vy = -ball.vy; score++; api.score(score); api.beep(700, 0.06); fxFire(burstFx, ball.x, ball.y);
           break;
         }
       }
@@ -477,16 +556,17 @@ window.ZGAMES.push(
       ball = {x: 240, y: 240, vx: 3.4 * dir, vy: (Math.random() < 0.5 ? -1 : 1) * (1.5 + Math.random() * 1.5)};
     }
     function draw(){
-      api.clear();
+      if (ZV) interior(api.ctx); else api.clear();
       api.ctx.strokeStyle = '#dde3e0'; api.ctx.setLineDash([8, 8]);
       api.ctx.beginPath(); api.ctx.moveTo(240, 0); api.ctx.lineTo(240, 480); api.ctx.stroke();
       api.ctx.setLineDash([]);
       api.ctx.fillStyle = '#0e6b5e'; api.ctx.fillRect(16, py, 12, 90);
+      heroFace(api.ctx, 22, py + 45, 12);
       api.ctx.fillStyle = '#d64545'; api.ctx.fillRect(452, ay, 12, 90);
-      api.ctx.fillStyle = '#0f2236';
-      api.ctx.beginPath(); api.ctx.arc(ball.x, ball.y, 9, 0, Math.PI * 2); api.ctx.fill();
-      api.text('Zaighum ' + ps + '  :  ' + as + ' Counter', 240, 30, 22, '#0f2236');
-      api.text('First to 5 — Zaighum serves!', 240, 56, 14, '#334155');
+      heroFace(api.ctx, ball.x, ball.y, 11);
+      hud(api.ctx, 'Zaighum ' + ps + '  :  ' + as + ' Counter', 240, 30, 22, '#ffffff');
+      hud(api.ctx, 'First to 5 — Zaighum serves!', 240, 56, 14, '#ffe9b0');
+      vig(api.ctx);
     }
     draw();
     api.loop(function(dt){
@@ -514,7 +594,7 @@ window.ZGAMES.push(
   id: 'space-banker', name: 'Zaighum, Space Banker', tag: 'Arcade',
   desc: 'Banker Zaighum flies his ship past the State Bank of the stars, blasting asteroids (sales offers!) with Space. 3 lives.',
   play: function(api){
-    var sx = 240, lives = 3, score = 0, dead = false, lastShot = 0;
+    var sx = 240, lives = 3, score = 0, dead = false, lastShot = 0, burstFx = fx();
     var bullets = [], rocks = [], spawnT = 0;
     api.key(function(e){
       if (e.key === 'ArrowLeft' || e.key === 'a') sx = Math.max(24, sx - 20);
@@ -524,19 +604,17 @@ window.ZGAMES.push(
     api.click(function(x){ sx = Math.max(24, Math.min(456, x)); var now = Date.now(); if (now - lastShot > 200){ lastShot = now; bullets.push({x: sx, y: 420}); api.beep(900, 0.05, 'square'); } });
     api.touch(function(dx){ sx = Math.max(24, Math.min(456, sx + dx)); });
     function draw(){
-      api.clear('#0f2236');
-      api.ctx.fillStyle = '#ffffff';
-      for (var s = 0; s < 40; s++){ api.ctx.fillRect((s * 97) % 480, (s * 53) % 480, 2, 2); }
+      if (ZV) nightScene(api.ctx); else api.clear('#0f2236');
       rocks.forEach(function(r){
-        api.ctx.fillStyle = '#64748b';
-        api.ctx.beginPath(); api.ctx.arc(r.x, r.y, r.r, 0, Math.PI * 2); api.ctx.fill();
-        api.ctx.fillStyle = '#334155';
-        api.ctx.beginPath(); api.ctx.arc(r.x - r.r / 3, r.y - r.r / 4, r.r / 4, 0, Math.PI * 2); api.ctx.fill();
+        card(api.ctx, r.x, r.y, r.r * 2, r.r * 1.3, 'SALES', '#d64545', '#ffffff', Math.max(7, Math.min(10, r.r * 0.55)));
       });
       bullets.forEach(function(b){ api.ctx.fillStyle = '#b9975b'; api.ctx.fillRect(b.x - 2, b.y, 4, 14); });
       api.ctx.fillStyle = '#0e6b5e';
       api.ctx.beginPath(); api.ctx.moveTo(sx, 410); api.ctx.lineTo(sx - 18, 440); api.ctx.lineTo(sx + 18, 440); api.ctx.closePath(); api.ctx.fill();
-      api.text('Score: ' + score + '   Lives: ' + lives, 240, 24, 18, '#eef1ee');
+      heroFace(api.ctx, sx, 422, 15);
+      hud(api.ctx, 'Score: ' + score + '   Lives: ' + lives, 240, 24, 18, '#ffffff');
+      fxDraw(api.ctx, burstFx);
+      vig(api.ctx);
     }
     draw();
     api.loop(function(dt){
@@ -549,7 +627,7 @@ window.ZGAMES.push(
         for (var j = rocks.length - 1; j >= 0; j--){
           var r = rocks[j];
           if (Math.abs(b.x - r.x) < r.r + 4 && Math.abs(b.y - r.y) < r.r + 4){
-            rocks.splice(j, 1); bullets.splice(i, 1); score++; api.score(score); api.beep(700, 0.07); break;
+            rocks.splice(j, 1); bullets.splice(i, 1); score++; api.score(score); api.beep(700, 0.07); fxFire(burstFx, r.x, r.y); break;
           }
         }
       }
@@ -566,34 +644,32 @@ window.ZGAMES.push(
     function end(){
       if (dead) return; dead = true; api.stop();
       api.beep(180, 0.3, 'sawtooth');
-      api.over('Zaighum\'s ship destroyed!', 'Zaighum shot down ' + score + ' asteroids.');
+      api.over('Zaighum\'s ship destroyed!', 'Zaighum shot down ' + score + ' sales offers.');
     }
   }
 },
 {
   id: 'mango-slice', name: 'Zaighum\'s Mango Season', tag: 'Arcade',
-  desc: 'It is mango season in Karachi — Zaighum slices flying mangoes for the family. Never slice a bomb! 30 seconds.',
+  desc: 'It is mango season in Karachi — Zaighum slices flying mangoes for the family. Never slice a sales offer! 30 seconds.',
   play: function(api){
-    var score = 0, t = 30, dead = false, items = [], spawnT = 0;
+    var score = 0, t = 30, dead = false, items = [], spawnT = 0, burstFx = fx();
     function draw(){
-      api.clear();
-      api.text('Time: ' + t + 's    Score: ' + score, 240, 28, 20, '#0f2236');
+      if (ZV) outdoor(api.ctx, 31); else api.clear();
+      hud(api.ctx, 'Time: ' + t + 's    Score: ' + score, 240, 28, 20, '#ffffff');
       items.forEach(function(it){
         if (it.kind === 'mango'){
+          if (ZV) ZV.glowDisc(api.ctx, it.x, it.y, 34, 'rgba(255, 179, 71, 0.6)');
           api.ctx.fillStyle = '#b9975b';
           api.ctx.beginPath(); api.ctx.arc(it.x, it.y, 20, 0, Math.PI * 2); api.ctx.fill();
           api.ctx.fillStyle = '#0e6b5e';
           api.ctx.beginPath(); api.ctx.ellipse(it.x + 8, it.y - 20, 10, 5, 0.6, 0, Math.PI * 2); api.ctx.fill();
         } else {
-          api.ctx.fillStyle = '#0f2236';
-          api.ctx.beginPath(); api.ctx.arc(it.x, it.y, 20, 0, Math.PI * 2); api.ctx.fill();
-          api.ctx.strokeStyle = '#d64545'; api.ctx.lineWidth = 3;
-          api.ctx.beginPath(); api.ctx.moveTo(it.x, it.y - 20); api.ctx.lineTo(it.x + 10, it.y - 32); api.ctx.stroke();
-          api.ctx.fillStyle = '#d64545';
-          api.ctx.beginPath(); api.ctx.arc(it.x + 10, it.y - 32, 4, 0, Math.PI * 2); api.ctx.fill();
+          card(api.ctx, it.x, it.y, 44, 26, 'SALES', '#d64545', '#ffffff', 10);
         }
       });
-      api.text('Slice mangoes for Ammi, not bombs!', 240, 460, 15, '#334155');
+      hud(api.ctx, 'Slice mangoes for Ammi, not sales offers!', 240, 460, 15, '#ffffff');
+      fxDraw(api.ctx, burstFx);
+      vig(api.ctx);
     }
     draw();
     api.interval(function(){
@@ -607,8 +683,8 @@ window.ZGAMES.push(
       for (var i = items.length - 1; i >= 0; i--){
         var it = items[i];
         if (Math.abs(it.x - x) < 32 && Math.abs(it.y - y) < 32){
-          if (it.kind === 'bomb'){ dead = true; api.stop(); api.beep(140, 0.4, 'sawtooth'); api.over('Boom!', 'Zaighum sliced a bomb. He still sliced ' + score + ' mangoes.'); return; }
-          items.splice(i, 1); score++; api.score(score); api.beep(800, 0.06);
+          if (it.kind === 'sales'){ dead = true; api.stop(); api.beep(140, 0.4, 'sawtooth'); api.over('Sales offer sliced!', 'Zaighum sliced a sales offer. He still sliced ' + score + ' mangoes.'); return; }
+          items.splice(i, 1); score++; api.score(score); api.beep(800, 0.06); fxFire(burstFx, it.x, it.y);
           draw(); return;
         }
       }
@@ -616,7 +692,7 @@ window.ZGAMES.push(
     api.loop(function(dt){
       if (dead) return;
       spawnT += dt;
-      if (spawnT > 650){ spawnT = 0; items.push({x: 40 + Math.random() * 400, y: 500, vx: (Math.random() - 0.5) * 4, vy: -(8 + Math.random() * 3.5), kind: Math.random() < 0.7 ? 'mango' : 'bomb'}); }
+      if (spawnT > 650){ spawnT = 0; items.push({x: 40 + Math.random() * 400, y: 500, vx: (Math.random() - 0.5) * 4, vy: -(8 + Math.random() * 3.5), kind: Math.random() < 0.7 ? 'mango' : 'sales'}); }
       for (var i = items.length - 1; i >= 0; i--){
         var it = items[i];
         it.vy += 0.3; it.x += it.vx; it.y += it.vy;
@@ -630,10 +706,11 @@ window.ZGAMES.push(
   id: 'balloon-pop', name: 'Zaighum\'s Clifton Beach Day', tag: 'Arcade',
   desc: 'Zaighum pops balloons over Clifton Beach on his day off. Tap to pop them — 30 seconds!',
   play: function(api){
-    var score = 0, t = 30, dead = false, bals = [], spawnT = 0;
+    var score = 0, t = 30, dead = false, bals = [], spawnT = 0, burstFx = fx();
     var cols = ['#d64545', '#b9975b', '#0e6b5e', '#0f2236'];
     function draw(){
-      api.clear('#e6f2ef');
+      if (ZV){ ZV.sunset(api.ctx, 480, 480); ZV.skyline(api.ctx, 480, 430, 37); ZV.palm(api.ctx, 30, 430, 1, '#0d1526'); ZV.palm(api.ctx, 452, 430, 0.8, '#0d1526'); }
+      else api.clear('#e6f2ef');
       api.ctx.fillStyle = '#b9975b';
       api.ctx.fillRect(0, 430, 480, 50);
       bals.forEach(function(b){
@@ -641,10 +718,12 @@ window.ZGAMES.push(
         api.ctx.beginPath(); api.ctx.moveTo(b.x, b.y + 24); api.ctx.lineTo(b.x, b.y + 52); api.ctx.stroke();
         api.ctx.fillStyle = b.col;
         api.ctx.beginPath(); api.ctx.ellipse(b.x, b.y, 22, 26, 0, 0, Math.PI * 2); api.ctx.fill();
-        api.ctx.fillStyle = 'rgba(255,255,255,0.5)';
-        api.ctx.beginPath(); api.ctx.arc(b.x - 7, b.y - 8, 5, 0, Math.PI * 2); api.ctx.fill();
+        api.ctx.fillStyle = '#ffffff'; api.ctx.font = 'bold 9px sans-serif'; api.ctx.textAlign = 'center';
+        api.ctx.fillText('OFFER', b.x, b.y + 3);
       });
-      api.text('Time: ' + t + 's    Score: ' + score, 240, 28, 20, '#0f2236');
+      hud(api.ctx, 'Time: ' + t + 's    Score: ' + score, 240, 28, 20, '#ffffff');
+      fxDraw(api.ctx, burstFx);
+      vig(api.ctx);
     }
     draw();
     api.interval(function(){
@@ -658,7 +737,7 @@ window.ZGAMES.push(
       for (var i = bals.length - 1; i >= 0; i--){
         var b = bals[i];
         if (Math.abs(b.x - x) < 26 && Math.abs(b.y - y) < 30){
-          bals.splice(i, 1); score++; api.score(score); api.beep(980, 0.06); draw(); return;
+          bals.splice(i, 1); score++; api.score(score); api.beep(980, 0.06); fxFire(burstFx, b.x, b.y); draw(); return;
         }
       }
     });
@@ -678,7 +757,7 @@ window.ZGAMES.push(
   id: 'jump-master', name: 'Zaighum\'s Big Jump', tag: 'Arcade',
   desc: 'Zaighum leaps between Karachi rooftops toward the State Bank. Press Space when the platform lines up!',
   play: function(api){
-    var score = 0, dead = false, state = 'idle';
+    var score = 0, dead = false, state = 'idle', burstFx = fx();
     var px = 120, py = 380, vx = 0, vy = 0;
     var tx = 260, tw = 90, tdir = 1, tspeed = 2;
     api.key(function(e){ if (e.key === ' ') doJump(); });
@@ -688,20 +767,23 @@ window.ZGAMES.push(
       state = 'jump'; vx = 6.8; vy = -11.5; api.beep(520, 0.07);
     }
     function draw(){
-      api.clear();
+      if (ZV) sunsetSky(api.ctx, 41, 400); else api.clear();
       api.ctx.fillStyle = '#0f2236';
       api.ctx.fillRect(40, 380, 160, 20);
       api.ctx.fillRect(tx, 380, tw, 20);
       api.ctx.fillStyle = '#b9975b';
       api.ctx.fillRect(tx, 380, tw, 6);
+      api.ctx.fillStyle = '#0f2236'; api.ctx.font = 'bold 11px sans-serif'; api.ctx.textAlign = 'center';
+      api.ctx.fillText('SBP', tx + tw / 2, 372);
       api.ctx.fillStyle = '#0e6b5e';
       api.ctx.fillRect(40, 380, 160, 6);
-      api.ctx.fillStyle = '#b9975b';
-      api.ctx.beginPath(); api.ctx.arc(px, py - 16, 14, 0, Math.PI * 2); api.ctx.fill();
+      heroFace(api.ctx, px, py - 16, 15);
       api.ctx.fillStyle = '#0e6b5e';
       api.ctx.fillRect(px - 8, py - 6, 16, 8);
-      api.text('Score: ' + score, 240, 30, 20, '#0f2236');
-      if (state === 'idle') api.text('Press Space to jump when the platform is in range — Zaighum is counting on you!', 240, 120, 16, '#334155');
+      hud(api.ctx, 'Score: ' + score, 240, 30, 20, '#ffffff');
+      if (state === 'idle') hud(api.ctx, 'Press Space to jump — Zaighum is counting on you!', 240, 120, 16, '#ffe9b0');
+      fxDraw(api.ctx, burstFx);
+      vig(api.ctx);
     }
     draw();
     api.loop(function(dt){
@@ -715,7 +797,7 @@ window.ZGAMES.push(
         if (py >= 380){
           py = 380;
           if (px >= tx - 6 && px <= tx + tw + 6){
-            state = 'idle'; px = 120; score++; api.score(score); api.beep(760, 0.09);
+            fxFire(burstFx, px, 380); state = 'idle'; px = 120; score++; api.score(score); api.beep(760, 0.09);
             tspeed = Math.min(5, tspeed + 0.25); tw = Math.max(55, tw - 3);
             tx = 260; tdir = 1;
           } else { end(); return; }
@@ -735,17 +817,20 @@ window.ZGAMES.push(
   id: 'heli-rescue', name: 'Zaighum\'s Rescue Flight', tag: 'Arcade',
   desc: 'Zaighum flies the rescue helicopter over Karachi. Hold Space or tap to rise, release to fall. Fly through the gaps.',
   play: function(api){
-    var y = 240, vy = 0, thrust = false, score = 0, dead = false, rot = 0;
+    var y = 240, vy = 0, thrust = false, score = 0, dead = false, rot = 0, burstFx = fx();
     var walls = [], spawnT = 0;
     function lift(){ if (dead) return; thrust = true; api.timeout(function(){ thrust = false; }, 220); }
     api.key(function(e){ if (e.key === ' ') lift(); });
     api.click(function(){ lift(); });
     function draw(){
-      api.clear('#dcebf5');
-      api.ctx.fillStyle = '#0f2236';
+      if (ZV) nightScene(api.ctx); else api.clear('#dcebf5');
       walls.forEach(function(w){
+        api.ctx.fillStyle = '#3d2b6b';
         api.ctx.fillRect(w.x, 0, 56, w.gapY);
         api.ctx.fillRect(w.x, w.gapY + w.gap, 56, 480 - w.gapY - w.gap);
+        api.ctx.fillStyle = '#b9975b';
+        api.ctx.fillRect(w.x, w.gapY - 4, 56, 4);
+        api.ctx.fillRect(w.x, w.gapY + w.gap, 56, 4);
       });
       api.ctx.save();
       api.ctx.translate(110, y);
@@ -756,10 +841,11 @@ window.ZGAMES.push(
       api.ctx.strokeStyle = '#0f2236'; api.ctx.lineWidth = 4;
       rot += 0.5;
       api.ctx.beginPath(); api.ctx.moveTo(-34 * Math.cos(rot), -14 - 6 * Math.sin(rot)); api.ctx.lineTo(34 * Math.cos(rot), -14 + 6 * Math.sin(rot)); api.ctx.stroke();
-      api.ctx.fillStyle = '#eef1ee';
-      api.ctx.beginPath(); api.ctx.arc(12, -3, 5, 0, Math.PI * 2); api.ctx.fill();
+      heroFace(api.ctx, 12, -3, 9);
       api.ctx.restore();
-      api.text('Score: ' + score, 240, 28, 20, '#0f2236');
+      hud(api.ctx, 'Score: ' + score, 240, 28, 20, '#ffffff');
+      fxDraw(api.ctx, burstFx);
+      vig(api.ctx);
     }
     draw();
     api.loop(function(dt){
@@ -772,7 +858,7 @@ window.ZGAMES.push(
       if (spawnT > 1500){ spawnT = 0; walls.push({x: 480, gapY: 60 + Math.random() * 240, gap: 145}); }
       for (var i = walls.length - 1; i >= 0; i--){
         var w = walls[i]; w.x -= speed;
-        if (!w.passed && w.x + 56 < 84){ w.passed = true; score++; api.score(score); api.beep(760, 0.08); }
+        if (!w.passed && w.x + 56 < 84){ w.passed = true; score++; api.score(score); api.beep(760, 0.08); fxFire(burstFx, 110, y); }
         if (w.x < -60) walls.splice(i, 1);
       }
       if (y < 12 || y > 468){ end(); return; }
@@ -793,24 +879,22 @@ window.ZGAMES.push(
   id: 'meteor-dodge', name: 'Zaighum Dodges the Meteors', tag: 'Arcade',
   desc: 'Zaighum steers his ship through a storm of rejection letters. Every one dodged is a point.',
   play: function(api){
-    var sx = 240, sy = 380, score = 0, dead = false;
+    var sx = 240, sy = 380, score = 0, dead = false, burstFx = fx();
     var mets = [], spawnT = 0;
     function move(dx, dy){ sx = Math.max(20, Math.min(460, sx + dx)); sy = Math.max(40, Math.min(450, sy + dy)); }
     api.key(function(e){ var k = e.key; if (k === 'ArrowUp' || k === 'w') move(0, -22); else if (k === 'ArrowDown' || k === 's') move(0, 22); else if (k === 'ArrowLeft' || k === 'a') move(-22, 0); else if (k === 'ArrowRight' || k === 'd') move(22, 0); });
     api.touch(function(dx, dy){ move(dx, dy); });
     function draw(){
-      api.clear('#0f2236');
-      api.ctx.fillStyle = '#ffffff';
-      for (var s = 0; s < 36; s++){ api.ctx.fillRect((s * 113) % 480, (s * 71) % 480, 2, 2); }
+      if (ZV) nightScene(api.ctx); else api.clear('#0f2236');
       mets.forEach(function(m){
-        api.ctx.fillStyle = '#d64545';
-        api.ctx.beginPath(); api.ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2); api.ctx.fill();
-        api.ctx.fillStyle = '#b9975b';
-        api.ctx.beginPath(); api.ctx.arc(m.x - m.r / 3, m.y - m.r / 3, m.r / 4, 0, Math.PI * 2); api.ctx.fill();
+        card(api.ctx, m.x, m.y, Math.max(m.r * 2, 36), Math.max(m.r * 1.4, 16), 'REJECT', '#ffffff', '#d64545', 8);
       });
       api.ctx.fillStyle = '#0e6b5e';
       api.ctx.beginPath(); api.ctx.moveTo(sx, sy - 18); api.ctx.lineTo(sx - 15, sy + 14); api.ctx.lineTo(sx + 15, sy + 14); api.ctx.closePath(); api.ctx.fill();
-      api.text('Dodged: ' + score, 240, 26, 20, '#eef1ee');
+      heroFace(api.ctx, sx, sy - 2, 13);
+      hud(api.ctx, 'Dodged: ' + score, 240, 26, 20, '#ffffff');
+      fxDraw(api.ctx, burstFx);
+      vig(api.ctx);
     }
     draw();
     api.loop(function(dt){
@@ -819,7 +903,7 @@ window.ZGAMES.push(
       if (spawnT > Math.max(280, 620 - score * 6)){ spawnT = 0; mets.push({x: 20 + Math.random() * 440, y: -20, r: 10 + Math.random() * 12, vy: 2.4 + Math.random() * 2 + score * 0.02}); }
       for (var i = mets.length - 1; i >= 0; i--){
         var m = mets[i]; m.y += m.vy;
-        if (m.y > 490){ mets.splice(i, 1); score++; api.score(score); continue; }
+        if (m.y > 490){ mets.splice(i, 1); score++; api.score(score); fxFire(burstFx, sx, sy); continue; }
         var dx = m.x - sx, dy = m.y - sy;
         if (dx * dx + dy * dy < (m.r + 15) * (m.r + 15)){ end(); return; }
       }
@@ -828,7 +912,7 @@ window.ZGAMES.push(
     function end(){
       if (dead) return; dead = true; api.stop();
       api.beep(180, 0.3, 'sawtooth');
-      api.over('Zaighum was hit by a meteor!', 'Zaighum dodged ' + score + ' meteors.');
+      api.over('Zaighum was hit by a rejection letter!', 'Zaighum dodged ' + score + ' rejection letters.');
     }
   }
 },
@@ -846,24 +930,23 @@ window.ZGAMES.push(
     });
     api.touch(function(dx, dy){ if (Math.abs(dx) > Math.abs(dy)) px = Math.max(30, Math.min(450, px + dx)); else if (dy < -20){ height = Math.min(100, height + 4); api.score(height); if (height >= 100) end(true); } });
     function draw(){
-      api.clear('#dcebf5');
-      api.ctx.fillStyle = '#334155';
+      if (ZV) nightScene(api.ctx); else api.clear('#dcebf5');
+      api.ctx.fillStyle = '#4a5a75';
       api.ctx.beginPath(); api.ctx.moveTo(60, 460); api.ctx.lineTo(240, 60); api.ctx.lineTo(420, 460); api.ctx.closePath(); api.ctx.fill();
       api.ctx.fillStyle = '#ffffff';
       api.ctx.beginPath(); api.ctx.moveTo(212, 120); api.ctx.lineTo(240, 60); api.ctx.lineTo(268, 120); api.ctx.lineTo(250, 132); api.ctx.lineTo(240, 118); api.ctx.lineTo(230, 132); api.ctx.closePath(); api.ctx.fill();
       rocks.forEach(function(r){
-        api.ctx.fillStyle = '#0f2236';
-        api.ctx.beginPath(); api.ctx.arc(r.x, r.y, r.r, 0, Math.PI * 2); api.ctx.fill();
+        card(api.ctx, r.x, r.y, r.r * 2, r.r * 1.4, 'NO', '#d64545', '#ffffff', 10);
       });
-      api.ctx.fillStyle = '#d64545';
-      api.ctx.beginPath(); api.ctx.arc(px, 430, 14, 0, Math.PI * 2); api.ctx.fill();
+      heroFace(api.ctx, px, 430, 15);
       api.ctx.fillStyle = '#b9975b';
       api.ctx.fillRect(px - 20, 424, 40, 6);
       api.ctx.fillStyle = '#0f2236';
       api.ctx.fillRect(20, 20, 200, 16);
       api.ctx.fillStyle = '#0e6b5e';
       api.ctx.fillRect(20, 20, 200 * height / 100, 16);
-      api.text('Height: ' + height + 'm   Lives: ' + lives, 240, 56, 18, '#0f2236');
+      hud(api.ctx, 'Height: ' + height + 'm   Lives: ' + lives, 240, 56, 18, '#ffffff');
+      vig(api.ctx);
     }
     draw();
     api.loop(function(dt){
@@ -892,18 +975,20 @@ window.ZGAMES.push(
   desc: 'Zaighum drives the rickshaw through Karachi, collecting fares and dodging cars. 45-second shift, 3 lives.',
   play: function(api){
     var lanes = [120, 240, 360], lane = 1, score = 0, lives = 3, t = 45, dead = false, invuln = 0;
-    var items = [], spawnT = 0;
+    var items = [], spawnT = 0, burstFx = fx();
     function move(d){ lane = Math.max(0, Math.min(2, lane + d)); api.beep(420, 0.04); }
     api.key(function(e){ if (e.key === 'ArrowLeft' || e.key === 'a') move(-1); else if (e.key === 'ArrowRight' || e.key === 'd') move(1); });
     api.touch(function(dx){ if (Math.abs(dx) > 20) move(dx > 0 ? 1 : -1); });
     function draw(){
-      api.clear();
+      if (ZV){ sunsetSky(api.ctx, 43, 440); ZV.palm(api.ctx, 30, 440, 1, '#0d1526'); ZV.palm(api.ctx, 452, 440, 0.8, '#0d1526'); }
+      else api.clear();
       api.ctx.fillStyle = '#334155';
       api.ctx.fillRect(80, 0, 320, 480);
       api.ctx.fillStyle = '#b9975b';
       for (var y = 0; y < 480; y += 48){ api.ctx.fillRect(196, y, 6, 26); api.ctx.fillRect(276, y, 6, 26); }
       items.forEach(function(it){
         if (it.kind === 'coin'){
+          if (ZV) ZV.glowDisc(api.ctx, lanes[it.lane], it.y, 26, 'rgba(255, 179, 71, 0.7)');
           api.ctx.fillStyle = '#b9975b';
           api.ctx.beginPath(); api.ctx.arc(lanes[it.lane], it.y, 13, 0, Math.PI * 2); api.ctx.fill();
           api.ctx.fillStyle = '#0f2236'; api.ctx.font = '11px sans-serif'; api.ctx.textAlign = 'center';
@@ -923,10 +1008,13 @@ window.ZGAMES.push(
         api.ctx.fillStyle = '#0f2236';
         api.ctx.beginPath(); api.ctx.arc(lanes[lane] - 12, 436, 7, 0, Math.PI * 2); api.ctx.fill();
         api.ctx.beginPath(); api.ctx.arc(lanes[lane] + 12, 436, 7, 0, Math.PI * 2); api.ctx.fill();
+        heroFace(api.ctx, lanes[lane], 362, 13);
       }
       api.ctx.fillStyle = 'rgba(238,241,238,0.92)';
       api.ctx.fillRect(0, 0, 480, 34);
       api.text('Fares: ' + score + '   Lives: ' + lives + '   Time: ' + t + 's', 240, 24, 17, '#0f2236');
+      fxDraw(api.ctx, burstFx);
+      vig(api.ctx);
     }
     draw();
     api.interval(function(){
@@ -946,7 +1034,7 @@ window.ZGAMES.push(
         if (it.y > 500){ items.splice(i, 1); continue; }
         if (it.lane === lane && Math.abs(it.y - 408) < 52){
           items.splice(i, 1);
-          if (it.kind === 'coin'){ score++; api.score(score); api.beep(760, 0.07); }
+          if (it.kind === 'coin'){ score++; api.score(score); api.beep(760, 0.07); fxFire(burstFx, lanes[it.lane], it.y); }
           else if (invuln <= 0){
             lives--; invuln = 1200; api.beep(160, 0.25, 'sawtooth');
             if (lives <= 0){ dead = true; api.stop(); api.over('Zaighum\'s rickshaw wrecked!', 'Zaighum collected ' + score + ' fares.'); return; }
@@ -963,29 +1051,37 @@ window.ZGAMES.push(
   play: function(api){
     var cols = ['#d64545', '#b9975b', '#0e6b5e', '#0f2236'];
     var CW = 60, CH = 50, ROWS = 7, COLS = 8;
-    var grid = [], cur = 0, shots = 0, score = 0, dead = false, flying = null;
+    var grid = [], cur = 0, shots = 0, score = 0, dead = false, flying = null, burstFx = fx();
     function rndCol(){ return Math.floor(Math.random() * 4); }
     for (var r = 0; r < 4; r++){ var row = []; for (var c = 0; c < COLS; c++) row.push(rndCol()); grid.push(row); }
     cur = rndCol();
     function cx(c){ return 30 + c * CW; }
     function cy(r){ return 25 + r * CH; }
     function draw(){
-      api.clear();
+      if (ZV) daySky(api.ctx); else api.clear();
+      var letters = ['R', 'C', 'O', 'J'];
       for (var r = 0; r < grid.length; r++) for (var c = 0; c < COLS; c++){
         if (grid[r][c] === null) continue;
         api.ctx.fillStyle = cols[grid[r][c]];
         api.ctx.beginPath(); api.ctx.arc(cx(c), cy(r), 23, 0, Math.PI * 2); api.ctx.fill();
+        api.ctx.fillStyle = '#ffffff'; api.ctx.font = 'bold 14px sans-serif'; api.ctx.textAlign = 'center';
+        api.ctx.fillText(letters[grid[r][c]], cx(c), cy(r) + 5);
       }
       if (flying){
         api.ctx.fillStyle = cols[flying.col];
         api.ctx.beginPath(); api.ctx.arc(flying.x, flying.y, 23, 0, Math.PI * 2); api.ctx.fill();
+        api.ctx.fillStyle = '#ffffff'; api.ctx.font = 'bold 14px sans-serif'; api.ctx.textAlign = 'center';
+        api.ctx.fillText(letters[flying.col], flying.x, flying.y + 5);
       }
       api.ctx.fillStyle = cols[cur];
       api.ctx.beginPath(); api.ctx.arc(240, 448, 23, 0, Math.PI * 2); api.ctx.fill();
+      heroFace(api.ctx, 240, 448, 19);
       api.ctx.strokeStyle = '#0f2236'; api.ctx.lineWidth = 2;
       api.ctx.beginPath(); api.ctx.arc(240, 448, 23, 0, Math.PI * 2); api.ctx.stroke();
       api.text('Score: ' + score + '   Shots: ' + shots, 240, 14, 14, '#334155');
       api.text('Click above to aim — Zaighum shoots!', 240, 478, 13, '#334155');
+      fxDraw(api.ctx, burstFx);
+      vig(api.ctx);
     }
     function connected(r0, c0){
       var col = grid[r0][c0], seen = {}, stack = [[r0, c0]], out = [];
@@ -1033,7 +1129,7 @@ window.ZGAMES.push(
       var grp = connected(best[0], best[1]);
       if (grp.length >= 3){
         grp.forEach(function(p){ grid[p[0]][p[1]] = null; });
-        score += grp.length; api.score(score); api.beep(800, 0.1);
+        score += grp.length; api.score(score); api.beep(800, 0.1); fxFire(burstFx, 240, 200);
         score += dropFloating(); api.score(score);
       }
       shots++;
@@ -1085,21 +1181,33 @@ window.ZGAMES.push(
   id: 'stack-tower', name: 'Zaighum Stacks the Tower', tag: 'Arcade',
   desc: 'Zaighum stacks the new State Bank tower, block by block. Click or press Space to drop the sliding block!',
   play: function(api){
-    var BH = 22, dead = false, score = 0;
+    var BH = 22, dead = false, score = 0, burstFx = fx();
     var tower = [{x: 130, w: 220}];
     var cur = {x: 0, w: 220, dir: 1, speed: 2.2};
     function camY(){ return Math.max(0, tower.length * BH - 330); }
     function draw(){
-      api.clear();
+      if (ZV) daySky(api.ctx); else api.clear();
       var off = camY();
+      var certs = ['BI', 'CYBER', 'AI', 'BANK', 'DEFI', 'YALE', 'IBM', 'IOT', 'CIT'];
       for (var i = 0; i < tower.length; i++){
         api.ctx.fillStyle = ['#0e6b5e', '#b9975b', '#0f2236'][i % 3];
         api.ctx.fillRect(tower[i].x, 438 - i * BH + off, tower[i].w, BH - 2);
+        if (tower[i].w > 40){
+          api.ctx.fillStyle = '#ffffff'; api.ctx.font = 'bold 11px sans-serif'; api.ctx.textAlign = 'center';
+          api.ctx.fillText(certs[i % 9], tower[i].x + tower[i].w / 2, 438 - i * BH + off + 15);
+        }
       }
-      api.ctx.fillStyle = '#d64545';
+      api.ctx.fillStyle = '#b9975b';
       api.ctx.fillRect(cur.x, 438 - tower.length * BH + off, cur.w, BH - 2);
-      api.text('Height: ' + score, 240, 26, 20, '#0f2236');
+      if (cur.w > 40){
+        api.ctx.fillStyle = '#0f2236'; api.ctx.font = 'bold 11px sans-serif'; api.ctx.textAlign = 'center';
+        api.ctx.fillText(certs[tower.length % 9], cur.x + cur.w / 2, 438 - tower.length * BH + off + 15);
+      }
+      if (ZV) ZV.neonText(api.ctx, 'HEIGHT: ' + score, 240, 26, 20, '#ffd682');
+      else api.text('Height: ' + score, 240, 26, 20, '#0f2236');
       api.text('Click or press Space to drop — Zaighum builds!', 240, 52, 14, '#334155');
+      fxDraw(api.ctx, burstFx);
+      vig(api.ctx);
     }
     function drop(){
       if (dead) return;
@@ -1107,7 +1215,7 @@ window.ZGAMES.push(
       var lo = Math.max(cur.x, top.x), hi = Math.min(cur.x + cur.w, top.x + top.w);
       if (hi - lo <= 4){ end(); return; }
       tower.push({x: lo, w: hi - lo});
-      score++; api.score(score); api.beep(700, 0.07);
+      score++; api.score(score); api.beep(700, 0.07); fxFire(burstFx, lo + (hi - lo) / 2, 438 - tower.length * BH + camY());
       cur = {x: 0, w: hi - lo, dir: score % 2 === 0 ? 1 : -1, speed: Math.min(6, 2.2 + score * 0.18)};
       draw();
     }
@@ -1137,12 +1245,13 @@ window.ZGAMES.push(
     words.forEach(function(w){ deck.push(w); deck.push(w); });
     for (var i = deck.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var tmp = deck[i]; deck[i] = deck[j]; deck[j] = tmp; }
     function draw(){
-      api.clear();
+      if (ZV) daySky(api.ctx); else api.clear();
       api.text('Pairs: ' + pairs + ' / 8    Moves: ' + moves, 240, 26, 18, '#0f2236');
       for (var k = 0; k < 16; k++){
         var cx = 28 + (k % 4) * 108, cy = 44 + Math.floor(k / 4) * 108;
         var face = matched[k] || flipped.indexOf(k) >= 0;
         if (face){
+          if (matched[k] && ZV) ZV.glowDisc(api.ctx, cx + 50, cy + 50, 70, 'rgba(45, 212, 191, 0.45)');
           api.ctx.fillStyle = matched[k] ? '#e6f2ef' : '#ffffff';
           api.ctx.fillRect(cx, cy, 100, 100);
           api.ctx.strokeStyle = matched[k] ? '#0e6b5e' : '#dde3e0'; api.ctx.lineWidth = 2;
@@ -1153,9 +1262,10 @@ window.ZGAMES.push(
           api.ctx.fillStyle = '#0e6b5e';
           api.ctx.fillRect(cx, cy, 100, 100);
           api.ctx.fillStyle = '#eef1ee'; api.ctx.font = 'bold 28px sans-serif'; api.ctx.textAlign = 'center';
-          api.ctx.fillText('?', cx + 50, cy + 60);
+          api.ctx.fillText('Z', cx + 50, cy + 60);
         }
       }
+      vig(api.ctx);
     }
     draw();
     api.click(function(x, y){
@@ -1190,12 +1300,13 @@ window.ZGAMES.push(
     words.forEach(function(w){ deck.push(w); deck.push(w); });
     for (var i = deck.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var tmp = deck[i]; deck[i] = deck[j]; deck[j] = tmp; }
     function draw(){
-      api.clear();
+      if (ZV) interior(api.ctx); else api.clear();
       api.text('Pairs: ' + pairs + ' / 8    Moves: ' + moves, 240, 26, 18, '#0f2236');
       for (var k = 0; k < 16; k++){
         var cx = 28 + (k % 4) * 108, cy = 44 + Math.floor(k / 4) * 108;
         var face = matched[k] || flipped.indexOf(k) >= 0;
         if (face){
+          if (matched[k] && ZV) ZV.glowDisc(api.ctx, cx + 50, cy + 50, 70, 'rgba(45, 212, 191, 0.45)');
           api.ctx.fillStyle = matched[k] ? '#e6f2ef' : '#ffffff';
           api.ctx.fillRect(cx, cy, 100, 100);
           api.ctx.strokeStyle = matched[k] ? '#0e6b5e' : '#dde3e0'; api.ctx.lineWidth = 2;
@@ -1206,9 +1317,10 @@ window.ZGAMES.push(
           api.ctx.fillStyle = '#0e6b5e';
           api.ctx.fillRect(cx, cy, 100, 100);
           api.ctx.fillStyle = '#eef1ee'; api.ctx.font = 'bold 28px sans-serif'; api.ctx.textAlign = 'center';
-          api.ctx.fillText('?', cx + 50, cy + 60);
+          api.ctx.fillText('Z', cx + 50, cy + 60);
         }
       }
+      vig(api.ctx);
     }
     draw();
     api.click(function(x, y){
@@ -1249,8 +1361,8 @@ window.ZGAMES.push(
     spawn(); spawn();
     var tileCols = {2: '#ffffff', 4: '#e6f2ef', 8: '#b9975b', 16: '#0e6b5e', 32: '#0a4f45', 64: '#d64545', 128: '#0f2236', 256: '#334155', 512: '#b9975b', 1024: '#0e6b5e', 2048: '#d64545'};
     function draw(){
-      api.clear();
-      api.text('Score: ' + score + '   — reach 2048, Zaighum!', 240, 24, 18, '#0f2236');
+      if (ZV) daySky(api.ctx); else api.clear();
+      api.text('Score: ' + score + '   — reach Rs 2048 for the salary pot!', 240, 24, 18, '#0f2236');
       for (var i = 0; i < 16; i++){
         var x = 20 + (i % 4) * 112, y = 40 + Math.floor(i / 4) * 112;
         api.ctx.fillStyle = g[i] ? (tileCols[g[i]] || '#0f2236') : '#ffffff';
@@ -1258,11 +1370,12 @@ window.ZGAMES.push(
         api.ctx.strokeStyle = '#dde3e0'; api.ctx.strokeRect(x, y, 104, 104);
         if (g[i]){
           api.ctx.fillStyle = (g[i] <= 8) ? '#0f2236' : '#ffffff';
-          api.ctx.font = 'bold ' + (g[i] < 100 ? 30 : g[i] < 1000 ? 26 : 22) + 'px sans-serif';
+          api.ctx.font = 'bold ' + (g[i] < 100 ? 26 : g[i] < 1000 ? 22 : 19) + 'px sans-serif';
           api.ctx.textAlign = 'center';
-          api.ctx.fillText(g[i], x + 52, y + 60);
+          api.ctx.fillText('Rs ' + g[i], x + 52, y + 60);
         }
       }
+      vig(api.ctx);
     }
     function slideLine(a){
       var arr = a.filter(function(v){ return v !== 0; });
@@ -1328,8 +1441,8 @@ window.ZGAMES.push(
     }
     var numCols = {1: '#0e6b5e', 2: '#b9975b', 3: '#d64545', 4: '#0f2236', 5: '#334155', 6: '#0e6b5e', 7: '#d64545', 8: '#0f2236'};
     function draw(){
-      api.clear();
-      api.text('Mines: ' + MINES + '    Revealed: ' + revealed + ' / ' + (64 - MINES), 140, 34, 16, '#0f2236');
+      if (ZV) daySky(api.ctx); else api.clear();
+      api.text('Sales roles: ' + MINES + '    Revealed: ' + revealed + ' / ' + (64 - MINES), 140, 34, 16, '#0f2236');
       api.ctx.fillStyle = flagMode ? '#d64545' : '#0e6b5e';
       api.ctx.fillRect(300, 12, 148, 40);
       api.text(flagMode ? 'FLAG: ON' : 'FLAG: OFF', 374, 38, 17, '#ffffff');
@@ -1339,8 +1452,7 @@ window.ZGAMES.push(
           api.ctx.fillStyle = '#ffffff';
           api.ctx.fillRect(x, y, C, C);
           if (mines[i]){
-            api.ctx.fillStyle = '#d64545';
-            api.ctx.beginPath(); api.ctx.arc(x + C / 2, y + C / 2, 14, 0, Math.PI * 2); api.ctx.fill();
+            card(api.ctx, x + C / 2, y + C / 2, 46, 30, 'SALES', '#d64545', '#ffffff', 9);
           } else if (counts[i] > 0){
             api.ctx.fillStyle = numCols[counts[i]];
             api.ctx.font = 'bold 22px sans-serif'; api.ctx.textAlign = 'center';
@@ -1358,6 +1470,7 @@ window.ZGAMES.push(
         }
         api.ctx.strokeStyle = '#dde3e0'; api.ctx.strokeRect(x, y, C, C);
       }
+      vig(api.ctx);
     }
     function reveal(ix){
       if (rev[ix] || flag[ix]) return;
@@ -1386,7 +1499,7 @@ window.ZGAMES.push(
       if (mines[ix]){
         for (var i = 0; i < 64; i++) if (mines[i]) rev[i] = true;
         draw(); dead = true; api.beep(140, 0.4, 'sawtooth');
-        api.over('Boom! Zaighum hit a mine.', 'Zaighum revealed ' + revealed + ' safe cells.');
+        api.over('Sales role! Zaighum stepped on one.', 'Zaighum revealed ' + revealed + ' safe cells.');
         return;
       }
       reveal(ix); api.beep(660, 0.05); draw();
@@ -1420,8 +1533,8 @@ window.ZGAMES.push(
       if (Math.random() < 0.55){ user[r4][c4] = sol[r4][c4]; given[r4][c4] = true; }
     }
     function draw(){
-      api.clear();
-      api.text(msg || 'Click a cell, press 1-6, then CHECK — Zaighum is counting on you!', 240, 20, 15, '#334155');
+      if (ZV) daySky(api.ctx); else api.clear();
+      api.text(msg || 'Zaighum\'s bank test: fill the grid to reach the State Bank!', 240, 20, 15, '#334155');
       for (var r = 0; r < 6; r++) for (var c = 0; c < 6; c++){
         var x = 30 + c * 70, y = 30 + r * 70;
         api.ctx.fillStyle = (sel && sel[0] === r && sel[1] === c) ? '#e6f2ef' : '#ffffff';
@@ -1441,7 +1554,8 @@ window.ZGAMES.push(
       api.ctx.beginPath(); api.ctx.moveTo(30, 310); api.ctx.lineTo(450, 310); api.ctx.stroke();
       api.ctx.fillStyle = '#0e6b5e';
       api.ctx.fillRect(180, 456, 120, 22);
-      api.text('CHECK', 240, 472, 15, '#ffffff');
+      if (ZV) ZV.neonText(api.ctx, 'BANK TEST', 240, 467, 14, '#2dd4bf'); else api.text('BANK TEST', 240, 472, 14, '#ffffff');
+      vig(api.ctx);
     }
     draw();
     api.click(function(x, y){
