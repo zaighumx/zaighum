@@ -1,0 +1,647 @@
+window.ZGAMES = window.ZGAMES || [];
+window.ZGAMES.push(
+{
+  id: 'lucky-7', name: 'Lucky 7 Slots', tag: 'Board & Cards',
+  desc: 'Spin the slots. Match 3 symbols to win big!',
+  play: function(api){
+    var syms = ['7', 'BAR', '$', '*', 'BELL'];
+    var reels = ['7', '7', '7'], spins = 0, sc = 0, spinning = false, t = 0, acc = 0;
+    function draw(msg){
+      api.clear();
+      api.text('LUCKY 7 SLOTS', 240, 60, 28, '#0f2236');
+      api.text('Score: ' + sc + '   Spins left: ' + (10 - spins), 240, 100, 18, '#334155');
+      for (var i = 0; i < 3; i++){
+        api.ctx.fillStyle = '#ffffff';
+        api.ctx.strokeStyle = '#0f2236'; api.ctx.lineWidth = 3;
+        api.ctx.fillRect(90 + i * 110, 150, 90, 110);
+        api.ctx.strokeRect(90 + i * 110, 150, 90, 110);
+        api.text(reels[i], 135 + i * 110, 225, reels[i].length > 1 ? 30 : 52, reels[i] === '7' ? '#d64545' : '#0f2236');
+      }
+      api.ctx.fillStyle = spinning ? '#94a3b8' : '#0e6b5e';
+      api.ctx.fillRect(170, 320, 140, 52);
+      api.text('SPIN', 240, 355, 24, '#ffffff');
+      api.text(msg || 'Tap SPIN or press Space', 240, 420, 17, '#334155');
+      api.text('Match 3 = 100 (three 7s = 200) · Any pair = 10', 240, 448, 14, '#334155');
+    }
+    function spin(){
+      if (spinning || spins >= 10) return;
+      spinning = true; spins++; t = 0; acc = 0;
+      api.loop(function(dt){
+        acc += dt; t += dt;
+        if (acc > 90){
+          acc = 0;
+          for (var i = 0; i < 3; i++) reels[i] = syms[Math.floor(Math.random() * syms.length)];
+          draw('Spinning...');
+        }
+        if (t > 900){
+          api.stop(); spinning = false;
+          var win = 0;
+          if (reels[0] === reels[1] && reels[1] === reels[2]) win = reels[0] === '7' ? 200 : 100;
+          else if (reels[0] === reels[1] || reels[1] === reels[2] || reels[0] === reels[2]) win = 10;
+          if (win > 0){ sc += win; api.score(sc); api.beep(880, 0.15, 'triangle'); }
+          else api.beep(220, 0.15, 'sawtooth');
+          if (spins >= 10) api.over('Slots finished', 'Final score: ' + sc + ' points');
+          else draw(win > 0 ? 'You won ' + win + ' points!' : 'No match. Try again!');
+        }
+      });
+    }
+    draw();
+    api.click(function(x, y){ if (x > 170 && x < 310 && y > 320 && y < 372) spin(); });
+    api.key(function(e){ if (e.key === ' ') spin(); });
+  }
+},
+{
+  id: 'spin-wheel', name: 'Spin the Wheel: Karachi', tag: 'Board & Cards',
+  desc: 'Spin the wheel for points — but avoid the traffic jam slice!',
+  play: function(api){
+    var vals = [100, 50, 200, 0, 150, 75, 300, 25];
+    var labels = ['100', '50', '200', 'JAM', '150', '75', '300', '25'];
+    var cols = ['#0e6b5e', '#b9975b', '#0f2236', '#d64545'];
+    var rot = 0, spinning = false, vel = 0, spins = 0, sc = 0;
+    function draw(msg){
+      api.clear();
+      api.text('SPIN THE WHEEL: KARACHI', 240, 50, 24, '#0f2236');
+      api.text('Score: ' + sc + '   Spins left: ' + (5 - spins), 240, 84, 17, '#334155');
+      var cx = 240, cy = 250, r = 150;
+      for (var i = 0; i < 8; i++){
+        var a0 = rot + i * Math.PI / 4, a1 = a0 + Math.PI / 4;
+        api.ctx.fillStyle = cols[i % 4];
+        api.ctx.beginPath(); api.ctx.moveTo(cx, cy);
+        api.ctx.arc(cx, cy, r, a0, a1); api.ctx.closePath(); api.ctx.fill();
+        api.ctx.save();
+        api.ctx.translate(cx, cy);
+        api.ctx.rotate(a0 + Math.PI / 8);
+        api.ctx.fillStyle = '#ffffff';
+        api.ctx.font = 'bold 20px sans-serif';
+        api.ctx.textAlign = 'left'; api.ctx.textBaseline = 'middle';
+        api.ctx.fillText(labels[i], r - 62, 0);
+        api.ctx.restore();
+      }
+      api.ctx.fillStyle = '#0f2236';
+      api.ctx.beginPath(); api.ctx.arc(cx, cy, 18, 0, Math.PI * 2); api.ctx.fill();
+      api.ctx.fillStyle = '#d64545';
+      api.ctx.beginPath(); api.ctx.moveTo(cx - 12, cy - r - 14); api.ctx.lineTo(cx + 12, cy - r - 14); api.ctx.lineTo(cx, cy - r + 8); api.ctx.closePath(); api.ctx.fill();
+      api.ctx.fillStyle = spinning ? '#94a3b8' : '#0e6b5e';
+      api.ctx.fillRect(170, 420, 140, 48);
+      api.text('SPIN', 240, 452, 22, '#ffffff');
+      if (msg) api.text(msg, 240, 406, 16, '#334155');
+    }
+    function spin(){
+      if (spinning || spins >= 5) return;
+      spinning = true; spins++;
+      vel = 10 + Math.random() * 6;
+      api.loop(function(dt){
+        rot += vel * dt / 1000;
+        vel *= 0.97;
+        draw();
+        if (vel < 0.15){
+          api.stop(); spinning = false;
+          var ang = ((-rot - Math.PI / 2) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+          var idx = Math.floor(ang / (Math.PI / 4)) % 8;
+          var v = vals[idx];
+          if (v > 0){ sc += v; api.score(sc); api.beep(880, 0.15, 'triangle'); }
+          else api.beep(220, 0.3, 'sawtooth');
+          if (spins >= 5) api.over('Wheel finished', 'Final score: ' + sc + ' points');
+          else draw(v > 0 ? '+' + v + ' points!' : 'Traffic jam! Zero points.');
+        }
+      });
+    }
+    draw();
+    api.click(function(x, y){ if (x > 170 && x < 310 && y > 420 && y < 468) spin(); });
+    api.key(function(e){ if (e.key === ' ') spin(); });
+  }
+},
+{
+  id: 'darts-lite', name: 'Darts Lite', tag: 'Board & Cards',
+  desc: 'The target moves — click to throw. 5 darts, highest total wins.',
+  play: function(api){
+    var rings = [[100, 1], [80, 5], [60, 10], [40, 25], [20, 50]];
+    var cols = ['#0f2236', '#ffffff', '#d64545', '#ffffff', '#b9975b'];
+    var t = 0, darts = 0, sc = 0, cx = 240, cy = 220, tx = 240, ty = 220, lastMsg = '';
+    function draw(){
+      api.clear();
+      api.text('DARTS LITE', 240, 50, 28, '#0f2236');
+      api.text('Score: ' + sc + '   Darts left: ' + (5 - darts), 240, 84, 17, '#334155');
+      for (var i = 0; i < 5; i++){
+        api.ctx.fillStyle = cols[i];
+        api.ctx.beginPath(); api.ctx.arc(cx, cy, rings[i][0], 0, Math.PI * 2); api.ctx.fill();
+      }
+      api.ctx.strokeStyle = '#0e6b5e'; api.ctx.lineWidth = 2;
+      api.ctx.beginPath(); api.ctx.moveTo(tx - 16, ty); api.ctx.lineTo(tx + 16, ty); api.ctx.stroke();
+      api.ctx.beginPath(); api.ctx.moveTo(tx, ty - 16); api.ctx.lineTo(tx, ty + 16); api.ctx.stroke();
+      api.ctx.beginPath(); api.ctx.arc(tx, ty, 10, 0, Math.PI * 2); api.ctx.stroke();
+      api.text('Bullseye 50 · Inner 25 · Mid 10 · Outer 5 · Edge 1', 240, 380, 15, '#334155');
+      api.text(lastMsg || 'Click anywhere to throw a dart', 240, 420, 18, lastMsg ? '#0e6b5e' : '#334155');
+    }
+    api.loop(function(dt){
+      t += dt;
+      tx = 240 + 130 * Math.sin(t / 520);
+      ty = 220 + 95 * Math.sin(t / 340 + 1);
+      draw();
+    });
+    api.click(function(){
+      if (darts >= 5) return;
+      darts++;
+      var d = Math.hypot(tx - cx, ty - cy), pts = 0;
+      for (var i = 4; i >= 0; i--){ if (d <= rings[i][0]){ pts = rings[i][1]; break; } }
+      sc += pts; api.score(sc);
+      if (pts >= 25) api.beep(880, 0.12, 'triangle');
+      else if (pts > 0) api.beep(520, 0.08);
+      else api.beep(220, 0.15, 'sawtooth');
+      lastMsg = pts > 0 ? 'Hit! +' + pts + ' points' : 'Missed the board!';
+      if (darts >= 5){ api.stop(); api.over('Darts finished', 'Total score: ' + sc + ' points'); }
+      else draw();
+    });
+  }
+},
+{
+  id: 'bowling-lite', name: 'Bowling Lite', tag: 'Board & Cards',
+  desc: 'Aim, set power, and roll. 5 frames to knock down 10 pins.',
+  play: function(api){
+    var frame = 1, sc = 0, phase = 'aim', aimX = 240, power = 50, t = 0, msg = '';
+    var pinPos = [];
+    (function(){
+      var rows = [1, 2, 3, 4], y = 110;
+      for (var r = 0; r < 4; r++){
+        for (var c = 0; c < rows[r]; c++) pinPos.push({ x: 240 + (c - (rows[r] - 1) / 2) * 34, y: y });
+        y += 30;
+      }
+    })();
+    var pins = [];
+    function resetPins(){ pins = pinPos.map(function(p){ return { x: p.x, y: p.y, down: false }; }); }
+    resetPins();
+    function draw(){
+      api.clear();
+      api.text('BOWLING LITE', 240, 46, 26, '#0f2236');
+      api.text('Frame ' + frame + ' of 5   Score: ' + sc + ' pins', 240, 82, 17, '#334155');
+      api.ctx.fillStyle = '#ffffff';
+      api.ctx.fillRect(120, 100, 240, 260);
+      api.ctx.strokeStyle = '#0f2236'; api.ctx.lineWidth = 2; api.ctx.strokeRect(120, 100, 240, 260);
+      pins.forEach(function(p){
+        api.ctx.fillStyle = p.down ? '#cbd5e1' : '#0f2236';
+        api.ctx.beginPath(); api.ctx.arc(p.x, p.y, 10, 0, Math.PI * 2); api.ctx.fill();
+        if (!p.down){
+          api.ctx.fillStyle = '#ffffff';
+          api.ctx.beginPath(); api.ctx.arc(p.x, p.y - 3, 4, 0, Math.PI * 2); api.ctx.fill();
+        }
+      });
+      if (phase === 'aim'){
+        api.ctx.strokeStyle = '#d64545'; api.ctx.lineWidth = 3;
+        api.ctx.beginPath(); api.ctx.moveTo(aimX, 100); api.ctx.lineTo(aimX, 360); api.ctx.stroke();
+        api.text('Click to lock your aim', 240, 400, 17, '#334155');
+      } else if (phase === 'power'){
+        api.ctx.fillStyle = '#eef1ee'; api.ctx.fillRect(120, 390, 240, 22);
+        api.ctx.fillStyle = power > 70 ? '#d64545' : '#0e6b5e';
+        api.ctx.fillRect(120, 390, 240 * power / 100, 22);
+        api.text('Click to roll! Power: ' + Math.round(power), 240, 430, 17, '#334155');
+      } else {
+        api.text(msg, 240, 410, 18, '#0e6b5e');
+        api.text('Click for the next frame', 240, 440, 16, '#334155');
+      }
+    }
+    api.loop(function(dt){
+      t += dt;
+      if (phase === 'aim') aimX = 240 + 110 * Math.sin(t / 450);
+      else if (phase === 'power') power = 50 + 50 * Math.sin(t / 280);
+      draw();
+    });
+    api.click(function(){
+      if (phase === 'aim'){ phase = 'power'; return; }
+      if (phase === 'power'){
+        var fallen = 0;
+        pins.forEach(function(p){
+          if (!p.down && Math.abs(p.x - aimX) < 20 + power * 0.55 && Math.random() < 0.85){ p.down = true; fallen++; }
+        });
+        sc += fallen; api.score(sc);
+        if (fallen === 10){ msg = 'STRIKE! All 10 pins down!'; api.beep(880, 0.2, 'triangle'); }
+        else if (fallen > 0){ msg = 'Knocked down ' + fallen + ' pin' + (fallen > 1 ? 's' : '') + '!'; api.beep(660, 0.1); }
+        else { msg = 'Gutter ball! No pins down.'; api.beep(220, 0.2, 'sawtooth'); }
+        phase = 'result';
+        return;
+      }
+      frame++;
+      if (frame > 5){ api.stop(); api.over('Bowling finished', 'You knocked down ' + sc + ' of 50 pins'); }
+      else { resetPins(); phase = 'aim'; }
+    });
+  }
+},
+{
+  id: 'golf-putt', name: 'Mini Golf Putt', tag: 'Board & Cards',
+  desc: 'Aim with arrows, charge power with Space, and sink the putt.',
+  play: function(api){
+    var hole = 1, sc = 0, putts = 0;
+    var ball = { x: 70, y: 400 }, cup = { x: 380, y: 140 };
+    var ang = 0, charging = false, power = 0, moving = false, vx = 0, vy = 0;
+    function newHole(){
+      cup.x = 300 + Math.random() * 130; cup.y = 110 + Math.random() * 120;
+      ball.x = 70; ball.y = 400; vx = 0; vy = 0; moving = false; charging = false; power = 0; putts = 0;
+      ang = Math.atan2(cup.y - ball.y, cup.x - ball.x);
+    }
+    newHole();
+    function draw(){
+      api.clear();
+      api.text('MINI GOLF PUTT', 240, 46, 26, '#0f2236');
+      api.text('Hole ' + hole + ' of 5   Score: ' + sc + '   Putts: ' + putts, 240, 82, 17, '#334155');
+      api.ctx.fillStyle = '#0e6b5e';
+      api.ctx.beginPath(); api.ctx.ellipse(240, 280, 210, 160, 0, 0, Math.PI * 2); api.ctx.fill();
+      api.ctx.fillStyle = '#0f2236';
+      api.ctx.beginPath(); api.ctx.arc(cup.x, cup.y, 13, 0, Math.PI * 2); api.ctx.fill();
+      api.ctx.strokeStyle = '#ffffff'; api.ctx.lineWidth = 2;
+      api.ctx.beginPath(); api.ctx.moveTo(cup.x, cup.y); api.ctx.lineTo(cup.x, cup.y - 34); api.ctx.stroke();
+      api.ctx.fillStyle = '#d64545';
+      api.ctx.beginPath(); api.ctx.moveTo(cup.x, cup.y - 34); api.ctx.lineTo(cup.x + 16, cup.y - 28); api.ctx.lineTo(cup.x, cup.y - 22); api.ctx.closePath(); api.ctx.fill();
+      if (!moving){
+        api.ctx.strokeStyle = 'rgba(255,255,255,0.7)'; api.ctx.lineWidth = 2; api.ctx.setLineDash([6, 6]);
+        api.ctx.beginPath(); api.ctx.moveTo(ball.x, ball.y);
+        api.ctx.lineTo(ball.x + Math.cos(ang) * 70, ball.y + Math.sin(ang) * 70); api.ctx.stroke();
+        api.ctx.setLineDash([]);
+      }
+      api.ctx.fillStyle = '#ffffff';
+      api.ctx.beginPath(); api.ctx.arc(ball.x, ball.y, 9, 0, Math.PI * 2); api.ctx.fill();
+      api.ctx.strokeStyle = '#0f2236'; api.ctx.lineWidth = 2; api.ctx.stroke();
+      if (charging){
+        api.ctx.fillStyle = '#eef1ee'; api.ctx.fillRect(120, 440, 240, 20);
+        api.ctx.fillStyle = power > 70 ? '#d64545' : '#b9975b';
+        api.ctx.fillRect(120, 440, 240 * power / 100, 20);
+      }
+      api.text('Arrows aim · Space starts power · Space again putts', 240, 420, 15, '#334155');
+    }
+    api.loop(function(dt){
+      if (charging){ power += dt / 12; if (power > 100) power = 0; }
+      if (moving){
+        ball.x += vx * dt / 16; ball.y += vy * dt / 16;
+        vx *= 0.97; vy *= 0.97;
+        var d = Math.hypot(ball.x - cup.x, ball.y - cup.y);
+        if (d < 14){
+          moving = false;
+          sc += Math.max(20, 100 - (putts - 1) * 20); api.score(sc); api.beep(880, 0.2, 'triangle');
+          if (hole >= 5){ api.stop(); api.over('Round finished', 'Final score: ' + sc + ' points'); }
+          else { hole++; newHole(); }
+        } else if (Math.hypot(vx, vy) < 0.3 || ball.x < 20 || ball.x > 460 || ball.y < 20 || ball.y > 460){
+          moving = false;
+          if (ball.x < 20 || ball.x > 460 || ball.y < 20 || ball.y > 460){ ball.x = 70; ball.y = 400; }
+        }
+      }
+      draw();
+    });
+    api.key(function(e){
+      if (moving) return;
+      if (e.key === 'ArrowLeft') ang -= 0.08;
+      else if (e.key === 'ArrowRight') ang += 0.08;
+      else if (e.key === ' '){
+        if (!charging){ charging = true; power = 0; }
+        else {
+          charging = false; moving = true; putts++;
+          var sp = 2 + power / 10;
+          vx = Math.cos(ang) * sp; vy = Math.sin(ang) * sp;
+          api.beep(440, 0.08);
+        }
+      }
+    });
+    draw();
+  }
+},
+{
+  id: 'karachi-quiz', name: 'Karachi Quiz', tag: 'Quiz',
+  desc: '10 questions about Karachi. How well do you know the city?',
+  play: function(api){
+    var Q = [
+      { q: 'Karachi is the capital of which province?', o: ['Punjab', 'Sindh', 'Khyber Pakhtunkhwa', 'Balochistan'], a: 1 },
+      { q: 'Which beach is famous in Karachi?', o: ['Clifton', 'Murree', 'Hingol', 'Thar'], a: 0 },
+      { q: 'The Quaid-e-Azam mausoleum is called?', o: ['Badshahi Mosque', 'Mazar-e-Quaid', 'Minar-e-Pakistan', 'Faisal Mosque'], a: 1 },
+      { q: 'Karachi airport is named after?', o: ['Allama Iqbal', 'Liaquat Ali Khan', 'Muhammad Ali Jinnah', 'Ayub Khan'], a: 2 },
+      { q: 'Which is the main seaport of Karachi?', o: ['Port Qasim', 'Karachi Port', 'Gwadar Port', 'Pasni Port'], a: 1 },
+      { q: 'Karachi was the capital of Pakistan until?', o: ['1947', '1951', '1959', '1971'], a: 2 },
+      { q: 'Which river flows through Karachi?', o: ['Indus', 'Ravi', 'Lyari', 'Chenab'], a: 2 },
+      { q: 'Burns Road in Karachi is famous for?', o: ['Food', 'Textiles', 'Fishing', 'Gold'], a: 0 },
+      { q: 'Which is the tallest building in Karachi?', o: ['Bahria Icon Tower', 'HBL Plaza', 'UBL Tower', 'Ocean Tower'], a: 0 },
+      { q: 'What is the old name of Karachi?', o: ['Kolachi', 'Karach', 'Korangi', 'Kiamari'], a: 0 }
+    ];
+    var i = 0, sc = 0, lock = false, pick = -1;
+    function draw(){
+      api.clear();
+      api.text('KARACHI QUIZ', 240, 46, 26, '#0f2236');
+      api.text('Question ' + (i + 1) + ' of 10   Score: ' + sc, 240, 84, 16, '#334155');
+      api.text(Q[i].q, 240, 130, 19, '#0f2236');
+      for (var k = 0; k < 4; k++){
+        var y = 190 + k * 62;
+        api.ctx.fillStyle = pick >= 0 ? (k === Q[i].a ? '#0e6b5e' : (k === pick ? '#d64545' : '#eef1ee')) : '#ffffff';
+        api.ctx.strokeStyle = '#dde3e0'; api.ctx.lineWidth = 1;
+        api.ctx.fillRect(60, y - 24, 360, 48);
+        api.ctx.strokeRect(60, y - 24, 360, 48);
+        api.text('ABCD'[k] + ') ' + Q[i].o[k], 240, y + 1, 18, pick >= 0 && k === Q[i].a ? '#ffffff' : '#0f2236');
+      }
+      if (pick >= 0) api.text(pick === Q[i].a ? 'Correct! +10' : 'Wrong! Answer: ' + Q[i].o[Q[i].a], 240, 452, 18, pick === Q[i].a ? '#0e6b5e' : '#d64545');
+    }
+    draw();
+    api.click(function(x, y){
+      if (lock || i >= 10) return;
+      var k = Math.floor((y - 166) / 62);
+      if (k < 0 || k > 3) return;
+      lock = true; pick = k;
+      if (k === Q[i].a){ sc += 10; api.score(sc); api.beep(660, 0.08); }
+      else api.beep(220, 0.2, 'sawtooth');
+      draw();
+      api.timeout(function(){
+        i++; pick = -1; lock = false;
+        if (i >= 10) api.over('Quiz finished', 'You scored ' + sc + ' out of 100');
+        else draw();
+      }, 900);
+    });
+  }
+},
+{
+  id: 'pakistan-quiz', name: 'Pakistan Quiz', tag: 'Quiz',
+  desc: '10 questions about Pakistan. Test your national knowledge.',
+  play: function(api){
+    var Q = [
+      { q: 'What is the capital of Pakistan?', o: ['Lahore', 'Karachi', 'Islamabad', 'Peshawar'], a: 2 },
+      { q: 'Pakistan became independent in?', o: ['1945', '1947', '1948', '1950'], a: 1 },
+      { q: 'What is the national language?', o: ['Punjabi', 'Urdu', 'English', 'Sindhi'], a: 1 },
+      { q: 'The national animal of Pakistan is?', o: ['Lion', 'Markhor', 'Tiger', 'Leopard'], a: 1 },
+      { q: 'Which is the largest province by area?', o: ['Punjab', 'Sindh', 'KPK', 'Balochistan'], a: 3 },
+      { q: 'The national flower of Pakistan is?', o: ['Rose', 'Jasmine', 'Tulip', 'Lily'], a: 1 },
+      { q: 'What is the currency of Pakistan?', o: ['Dinar', 'Rupee', 'Taka', 'Riyal'], a: 1 },
+      { q: 'The highest mountain in Pakistan is?', o: ['Nanga Parbat', 'K2', 'Mount Everest', 'Broad Peak'], a: 1 },
+      { q: 'The national sport of Pakistan is?', o: ['Cricket', 'Hockey', 'Squash', 'Football'], a: 1 },
+      { q: 'The longest river in Pakistan is?', o: ['Indus', 'Ravi', 'Jhelum', 'Chenab'], a: 0 }
+    ];
+    var i = 0, sc = 0, lock = false, pick = -1;
+    function draw(){
+      api.clear();
+      api.text('PAKISTAN QUIZ', 240, 46, 26, '#0f2236');
+      api.text('Question ' + (i + 1) + ' of 10   Score: ' + sc, 240, 84, 16, '#334155');
+      api.text(Q[i].q, 240, 130, 19, '#0f2236');
+      for (var k = 0; k < 4; k++){
+        var y = 190 + k * 62;
+        api.ctx.fillStyle = pick >= 0 ? (k === Q[i].a ? '#0e6b5e' : (k === pick ? '#d64545' : '#eef1ee')) : '#ffffff';
+        api.ctx.strokeStyle = '#dde3e0'; api.ctx.lineWidth = 1;
+        api.ctx.fillRect(60, y - 24, 360, 48);
+        api.ctx.strokeRect(60, y - 24, 360, 48);
+        api.text('ABCD'[k] + ') ' + Q[i].o[k], 240, y + 1, 18, pick >= 0 && k === Q[i].a ? '#ffffff' : '#0f2236');
+      }
+      if (pick >= 0) api.text(pick === Q[i].a ? 'Correct! +10' : 'Wrong! Answer: ' + Q[i].o[Q[i].a], 240, 452, 18, pick === Q[i].a ? '#0e6b5e' : '#d64545');
+    }
+    draw();
+    api.click(function(x, y){
+      if (lock || i >= 10) return;
+      var k = Math.floor((y - 166) / 62);
+      if (k < 0 || k > 3) return;
+      lock = true; pick = k;
+      if (k === Q[i].a){ sc += 10; api.score(sc); api.beep(660, 0.08); }
+      else api.beep(220, 0.2, 'sawtooth');
+      draw();
+      api.timeout(function(){
+        i++; pick = -1; lock = false;
+        if (i >= 10) api.over('Quiz finished', 'You scored ' + sc + ' out of 100');
+        else draw();
+      }, 900);
+    });
+  }
+},
+{
+  id: 'banking-quiz', name: 'Banking Quiz', tag: 'Quiz',
+  desc: '10 questions about banking. A quiz for a future banker.',
+  play: function(api){
+    var Q = [
+      { q: 'What is the central bank of Pakistan?', o: ['National Bank', 'State Bank of Pakistan', 'Habib Bank', 'Meezan Bank'], a: 1 },
+      { q: 'What does ATM stand for?', o: ['Automatic Teller Machine', 'Automated Teller Machine', 'Any Time Money', 'Auto Transfer Machine'], a: 1 },
+      { q: 'What does KYC stand for?', o: ['Know Your Customer', 'Keep Your Cash', 'Know Your Card', 'Key Yearly Check'], a: 0 },
+      { q: 'A cheque is what kind of document?', o: ['A loan paper', 'A written payment order', 'A bank card', 'A tax form'], a: 1 },
+      { q: 'What do banks pay you on savings?', o: ['Tax', 'Interest', 'Fees', 'Rent'], a: 1 },
+      { q: 'IBAN is used to identify what?', o: ['A bank branch', 'A bank account', 'A credit score', 'A currency'], a: 1 },
+      { q: 'Which account is for daily use?', o: ['Fixed deposit', 'Current account', 'Savings bond', 'Locker'], a: 1 },
+      { q: 'What is a debit card?', o: ['Borrows bank money', 'Spends your own money', 'A credit line', 'A gift card'], a: 1 },
+      { q: 'What is the main job of a bank?', o: ['Sell gold', 'Take deposits and lend', 'Print money', 'Run shops'], a: 1 },
+      { q: 'A loan is money that you?', o: ['Save', 'Borrow and repay', 'Invest free', 'Gift'], a: 1 }
+    ];
+    var i = 0, sc = 0, lock = false, pick = -1;
+    function draw(){
+      api.clear();
+      api.text('BANKING QUIZ', 240, 46, 26, '#0f2236');
+      api.text('Question ' + (i + 1) + ' of 10   Score: ' + sc, 240, 84, 16, '#334155');
+      api.text(Q[i].q, 240, 130, 19, '#0f2236');
+      for (var k = 0; k < 4; k++){
+        var y = 190 + k * 62;
+        api.ctx.fillStyle = pick >= 0 ? (k === Q[i].a ? '#0e6b5e' : (k === pick ? '#d64545' : '#eef1ee')) : '#ffffff';
+        api.ctx.strokeStyle = '#dde3e0'; api.ctx.lineWidth = 1;
+        api.ctx.fillRect(60, y - 24, 360, 48);
+        api.ctx.strokeRect(60, y - 24, 360, 48);
+        api.text('ABCD'[k] + ') ' + Q[i].o[k], 240, y + 1, 18, pick >= 0 && k === Q[i].a ? '#ffffff' : '#0f2236');
+      }
+      if (pick >= 0) api.text(pick === Q[i].a ? 'Correct! +10' : 'Wrong! Answer: ' + Q[i].o[Q[i].a], 240, 452, 18, pick === Q[i].a ? '#0e6b5e' : '#d64545');
+    }
+    draw();
+    api.click(function(x, y){
+      if (lock || i >= 10) return;
+      var k = Math.floor((y - 166) / 62);
+      if (k < 0 || k > 3) return;
+      lock = true; pick = k;
+      if (k === Q[i].a){ sc += 10; api.score(sc); api.beep(660, 0.08); }
+      else api.beep(220, 0.2, 'sawtooth');
+      draw();
+      api.timeout(function(){
+        i++; pick = -1; lock = false;
+        if (i >= 10) api.over('Quiz finished', 'You scored ' + sc + ' out of 100');
+        else draw();
+      }, 900);
+    });
+  }
+},
+{
+  id: 'cricket-quiz', name: 'Cricket Quiz', tag: 'Quiz',
+  desc: '10 questions about cricket. Howzat for a challenge?',
+  play: function(api){
+    var Q = [
+      { q: 'How many players are on a cricket team?', o: ['9', '10', '11', '12'], a: 2 },
+      { q: 'How many balls are in one over?', o: ['4', '5', '6', '8'], a: 2 },
+      { q: 'Pakistan won the World Cup in?', o: ['1987', '1992', '1999', '2011'], a: 1 },
+      { q: 'A batsman out on zero is called a?', o: ['Duck', 'Goose', 'Egg', 'Zero'], a: 0 },
+      { q: 'A ball hit over the rope is worth?', o: ['4 runs', '5 runs', '6 runs', '8 runs'], a: 2 },
+      { q: 'Three wickets in three balls is a?', o: ['Triple', 'Hat-trick', 'Treble', 'Streak'], a: 1 },
+      { q: 'The Ashes is played by England and?', o: ['India', 'Australia', 'South Africa', 'New Zealand'], a: 1 },
+      { q: 'How many stumps are on the pitch?', o: ['2', '3', '4', '5'], a: 1 },
+      { q: 'Gaddafi Stadium is in which city?', o: ['Karachi', 'Lahore', 'Islamabad', 'Rawalpindi'], a: 1 },
+      { q: 'Who is called the Little Master?', o: ['Sachin Tendulkar', 'Brian Lara', 'Ricky Ponting', 'Virat Kohli'], a: 0 }
+    ];
+    var i = 0, sc = 0, lock = false, pick = -1;
+    function draw(){
+      api.clear();
+      api.text('CRICKET QUIZ', 240, 46, 26, '#0f2236');
+      api.text('Question ' + (i + 1) + ' of 10   Score: ' + sc, 240, 84, 16, '#334155');
+      api.text(Q[i].q, 240, 130, 19, '#0f2236');
+      for (var k = 0; k < 4; k++){
+        var y = 190 + k * 62;
+        api.ctx.fillStyle = pick >= 0 ? (k === Q[i].a ? '#0e6b5e' : (k === pick ? '#d64545' : '#eef1ee')) : '#ffffff';
+        api.ctx.strokeStyle = '#dde3e0'; api.ctx.lineWidth = 1;
+        api.ctx.fillRect(60, y - 24, 360, 48);
+        api.ctx.strokeRect(60, y - 24, 360, 48);
+        api.text('ABCD'[k] + ') ' + Q[i].o[k], 240, y + 1, 18, pick >= 0 && k === Q[i].a ? '#ffffff' : '#0f2236');
+      }
+      if (pick >= 0) api.text(pick === Q[i].a ? 'Correct! +10' : 'Wrong! Answer: ' + Q[i].o[Q[i].a], 240, 452, 18, pick === Q[i].a ? '#0e6b5e' : '#d64545');
+    }
+    draw();
+    api.click(function(x, y){
+      if (lock || i >= 10) return;
+      var k = Math.floor((y - 166) / 62);
+      if (k < 0 || k > 3) return;
+      lock = true; pick = k;
+      if (k === Q[i].a){ sc += 10; api.score(sc); api.beep(660, 0.08); }
+      else api.beep(220, 0.2, 'sawtooth');
+      draw();
+      api.timeout(function(){
+        i++; pick = -1; lock = false;
+        if (i >= 10) api.over('Quiz finished', 'You scored ' + sc + ' out of 100');
+        else draw();
+      }, 900);
+    });
+  }
+},
+{
+  id: 'gk-quiz', name: 'General Knowledge Quiz', tag: 'Quiz',
+  desc: '10 general knowledge questions from around the world.',
+  play: function(api){
+    var Q = [
+      { q: 'What is the largest planet?', o: ['Mars', 'Saturn', 'Jupiter', 'Neptune'], a: 2 },
+      { q: 'What is the chemical symbol for water?', o: ['O2', 'CO2', 'H2O', 'NaCl'], a: 2 },
+      { q: 'How many continents are there?', o: ['5', '6', '7', '8'], a: 2 },
+      { q: 'What is the fastest land animal?', o: ['Lion', 'Cheetah', 'Horse', 'Deer'], a: 1 },
+      { q: 'What is the capital of France?', o: ['Rome', 'Paris', 'Madrid', 'Berlin'], a: 1 },
+      { q: 'How many days are in a leap year?', o: ['365', '366', '364', '367'], a: 1 },
+      { q: 'What is the largest ocean?', o: ['Atlantic', 'Indian', 'Arctic', 'Pacific'], a: 3 },
+      { q: 'Who wrote Romeo and Juliet?', o: ['Shakespeare', 'Dickens', 'Austen', 'Twain'], a: 0 },
+      { q: 'Water boils at what temperature?', o: ['90 C', '95 C', '100 C', '120 C'], a: 2 },
+      { q: 'How many minutes are in one hour?', o: ['30', '45', '60', '90'], a: 2 }
+    ];
+    var i = 0, sc = 0, lock = false, pick = -1;
+    function draw(){
+      api.clear();
+      api.text('GENERAL KNOWLEDGE QUIZ', 240, 46, 24, '#0f2236');
+      api.text('Question ' + (i + 1) + ' of 10   Score: ' + sc, 240, 84, 16, '#334155');
+      api.text(Q[i].q, 240, 130, 19, '#0f2236');
+      for (var k = 0; k < 4; k++){
+        var y = 190 + k * 62;
+        api.ctx.fillStyle = pick >= 0 ? (k === Q[i].a ? '#0e6b5e' : (k === pick ? '#d64545' : '#eef1ee')) : '#ffffff';
+        api.ctx.strokeStyle = '#dde3e0'; api.ctx.lineWidth = 1;
+        api.ctx.fillRect(60, y - 24, 360, 48);
+        api.ctx.strokeRect(60, y - 24, 360, 48);
+        api.text('ABCD'[k] + ') ' + Q[i].o[k], 240, y + 1, 18, pick >= 0 && k === Q[i].a ? '#ffffff' : '#0f2236');
+      }
+      if (pick >= 0) api.text(pick === Q[i].a ? 'Correct! +10' : 'Wrong! Answer: ' + Q[i].o[Q[i].a], 240, 452, 18, pick === Q[i].a ? '#0e6b5e' : '#d64545');
+    }
+    draw();
+    api.click(function(x, y){
+      if (lock || i >= 10) return;
+      var k = Math.floor((y - 166) / 62);
+      if (k < 0 || k > 3) return;
+      lock = true; pick = k;
+      if (k === Q[i].a){ sc += 10; api.score(sc); api.beep(660, 0.08); }
+      else api.beep(220, 0.2, 'sawtooth');
+      draw();
+      api.timeout(function(){
+        i++; pick = -1; lock = false;
+        if (i >= 10) api.over('Quiz finished', 'You scored ' + sc + ' out of 100');
+        else draw();
+      }, 900);
+    });
+  }
+},
+{
+  id: 'math-quiz', name: 'Math Quiz', tag: 'Quiz',
+  desc: '10 quick maths questions. Fast fingers, fast brain.',
+  play: function(api){
+    var Q = [
+      { q: 'What is 7 + 8?', o: ['14', '15', '16', '17'], a: 1 },
+      { q: 'What is 9 x 6?', o: ['52', '54', '56', '48'], a: 1 },
+      { q: 'What is 100 - 37?', o: ['63', '67', '73', '53'], a: 0 },
+      { q: 'What is 12 x 12?', o: ['124', '132', '144', '142'], a: 2 },
+      { q: 'What is 56 / 8?', o: ['6', '7', '8', '9'], a: 1 },
+      { q: 'What is 15 + 26?', o: ['41', '39', '43', '31'], a: 0 },
+      { q: 'What is 8 x 7?', o: ['54', '56', '48', '64'], a: 1 },
+      { q: 'What is 144 / 12?', o: ['11', '12', '13', '14'], a: 1 },
+      { q: 'What is 25 + 25?', o: ['40', '45', '50', '55'], a: 2 },
+      { q: 'What is 9 x 9?', o: ['79', '81', '89', '91'], a: 1 }
+    ];
+    var i = 0, sc = 0, lock = false, pick = -1;
+    function draw(){
+      api.clear();
+      api.text('MATH QUIZ', 240, 46, 26, '#0f2236');
+      api.text('Question ' + (i + 1) + ' of 10   Score: ' + sc, 240, 84, 16, '#334155');
+      api.text(Q[i].q, 240, 130, 19, '#0f2236');
+      for (var k = 0; k < 4; k++){
+        var y = 190 + k * 62;
+        api.ctx.fillStyle = pick >= 0 ? (k === Q[i].a ? '#0e6b5e' : (k === pick ? '#d64545' : '#eef1ee')) : '#ffffff';
+        api.ctx.strokeStyle = '#dde3e0'; api.ctx.lineWidth = 1;
+        api.ctx.fillRect(60, y - 24, 360, 48);
+        api.ctx.strokeRect(60, y - 24, 360, 48);
+        api.text('ABCD'[k] + ') ' + Q[i].o[k], 240, y + 1, 18, pick >= 0 && k === Q[i].a ? '#ffffff' : '#0f2236');
+      }
+      if (pick >= 0) api.text(pick === Q[i].a ? 'Correct! +10' : 'Wrong! Answer: ' + Q[i].o[Q[i].a], 240, 452, 18, pick === Q[i].a ? '#0e6b5e' : '#d64545');
+    }
+    draw();
+    api.click(function(x, y){
+      if (lock || i >= 10) return;
+      var k = Math.floor((y - 166) / 62);
+      if (k < 0 || k > 3) return;
+      lock = true; pick = k;
+      if (k === Q[i].a){ sc += 10; api.score(sc); api.beep(660, 0.08); }
+      else api.beep(220, 0.2, 'sawtooth');
+      draw();
+      api.timeout(function(){
+        i++; pick = -1; lock = false;
+        if (i >= 10) api.over('Quiz finished', 'You scored ' + sc + ' out of 100');
+        else draw();
+      }, 900);
+    });
+  }
+},
+{
+  id: 'english-quiz', name: 'English Words Quiz', tag: 'Quiz',
+  desc: '10 vocabulary questions. How strong is your English?',
+  play: function(api){
+    var Q = [
+      { q: 'What is a synonym of happy?', o: ['Sad', 'Joyful', 'Angry', 'Tired'], a: 1 },
+      { q: 'What is the opposite of brave?', o: ['Bold', 'Cowardly', 'Strong', 'Calm'], a: 1 },
+      { q: 'Benevolent means?', o: ['Cruel', 'Kind', 'Rich', 'Fast'], a: 1 },
+      { q: 'What is the past tense of go?', o: ['Goed', 'Went', 'Gone', 'Goes'], a: 1 },
+      { q: 'Which word is a noun?', o: ['Run', 'Quickly', 'Karachi', 'Blue'], a: 2 },
+      { q: 'Enormous means?', o: ['Tiny', 'Very large', 'Round', 'Heavy'], a: 1 },
+      { q: 'What is the opposite of ancient?', o: ['Old', 'Modern', 'Rusty', 'Big'], a: 1 },
+      { q: 'Which spelling is correct?', o: ['Beautifull', 'Beautiful', 'Beautifel', 'Beutiful'], a: 1 },
+      { q: 'Honest means?', o: ['Truthful', 'Clever', 'Rich', 'Lucky'], a: 0 },
+      { q: 'What is the plural of child?', o: ['Childs', 'Childes', 'Children', 'Childrens'], a: 2 }
+    ];
+    var i = 0, sc = 0, lock = false, pick = -1;
+    function draw(){
+      api.clear();
+      api.text('ENGLISH WORDS QUIZ', 240, 46, 26, '#0f2236');
+      api.text('Question ' + (i + 1) + ' of 10   Score: ' + sc, 240, 84, 16, '#334155');
+      api.text(Q[i].q, 240, 130, 19, '#0f2236');
+      for (var k = 0; k < 4; k++){
+        var y = 190 + k * 62;
+        api.ctx.fillStyle = pick >= 0 ? (k === Q[i].a ? '#0e6b5e' : (k === pick ? '#d64545' : '#eef1ee')) : '#ffffff';
+        api.ctx.strokeStyle = '#dde3e0'; api.ctx.lineWidth = 1;
+        api.ctx.fillRect(60, y - 24, 360, 48);
+        api.ctx.strokeRect(60, y - 24, 360, 48);
+        api.text('ABCD'[k] + ') ' + Q[i].o[k], 240, y + 1, 18, pick >= 0 && k === Q[i].a ? '#ffffff' : '#0f2236');
+      }
+      if (pick >= 0) api.text(pick === Q[i].a ? 'Correct! +10' : 'Wrong! Answer: ' + Q[i].o[Q[i].a], 240, 452, 18, pick === Q[i].a ? '#0e6b5e' : '#d64545');
+    }
+    draw();
+    api.click(function(x, y){
+      if (lock || i >= 10) return;
+      var k = Math.floor((y - 166) / 62);
+      if (k < 0 || k > 3) return;
+      lock = true; pick = k;
+      if (k === Q[i].a){ sc += 10; api.score(sc); api.beep(660, 0.08); }
+      else api.beep(220, 0.2, 'sawtooth');
+      draw();
+      api.timeout(function(){
+        i++; pick = -1; lock = false;
+        if (i >= 10) api.over('Quiz finished', 'You scored ' + sc + ' out of 100');
+        else draw();
+      }, 900);
+    });
+  }
+}
+);
