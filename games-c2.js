@@ -1,15 +1,15 @@
 window.ZGAMES = window.ZGAMES || [];
 window.ZGAMES.push(
 {
-  id: 'lucky-7', name: 'Lucky 7 Slots', tag: 'Board & Cards',
-  desc: 'Spin the slots. Match 3 symbols to win big!',
+  id: 'lucky-7', name: "Zaighum's Lucky 7 Slots", tag: 'Board & Cards',
+  desc: 'Zaighum spins the slots on his way to the bank — match 3 to win big!',
   play: function(api){
     var syms = ['7', 'BAR', '$', '*', 'BELL'];
     var reels = ['7', '7', '7'], spins = 0, sc = 0, spinning = false, t = 0, acc = 0;
     function draw(msg){
       api.clear();
-      api.text('LUCKY 7 SLOTS', 240, 60, 28, '#0f2236');
-      api.text('Score: ' + sc + '   Spins left: ' + (10 - spins), 240, 100, 18, '#334155');
+      api.text("ZAIGHUM'S LUCKY 7", 240, 60, 28, '#0f2236');
+      api.text('Zaighum: Rs ' + sc + '   Spins left: ' + (10 - spins), 240, 100, 18, '#334155');
       for (var i = 0; i < 3; i++){
         api.ctx.fillStyle = '#ffffff';
         api.ctx.strokeStyle = '#0f2236'; api.ctx.lineWidth = 3;
@@ -20,8 +20,8 @@ window.ZGAMES.push(
       api.ctx.fillStyle = spinning ? '#94a3b8' : '#0e6b5e';
       api.ctx.fillRect(170, 320, 140, 52);
       api.text('SPIN', 240, 355, 24, '#ffffff');
-      api.text(msg || 'Tap SPIN or press Space', 240, 420, 17, '#334155');
-      api.text('Match 3 = 100 (three 7s = 200) · Any pair = 10', 240, 448, 14, '#334155');
+      api.text(msg || 'Zaighum, tap SPIN or press Space', 240, 420, 17, '#334155');
+      api.text('Match 3 = Rs 100 (three 7s = Rs 200) · Any pair = Rs 10', 240, 448, 14, '#334155');
     }
     function spin(){
       if (spinning || spins >= 10) return;
@@ -31,7 +31,7 @@ window.ZGAMES.push(
         if (acc > 90){
           acc = 0;
           for (var i = 0; i < 3; i++) reels[i] = syms[Math.floor(Math.random() * syms.length)];
-          draw('Spinning...');
+          draw('Spinning for Zaighum...');
         }
         if (t > 900){
           api.stop(); spinning = false;
@@ -40,8 +40,8 @@ window.ZGAMES.push(
           else if (reels[0] === reels[1] || reels[1] === reels[2] || reels[0] === reels[2]) win = 10;
           if (win > 0){ sc += win; api.score(sc); api.beep(880, 0.15, 'triangle'); }
           else api.beep(220, 0.15, 'sawtooth');
-          if (spins >= 10) api.over('Slots finished', 'Final score: ' + sc + ' points');
-          else draw(win > 0 ? 'You won ' + win + ' points!' : 'No match. Try again!');
+          if (spins >= 10) api.over("Zaighum's lucky day ends", 'Zaighum banked Rs ' + sc);
+          else draw(win > 0 ? 'Zaighum won Rs ' + win + '!' : 'No offer yet. Spin again, Zaighum!');
         }
       });
     }
@@ -51,8 +51,8 @@ window.ZGAMES.push(
   }
 },
 {
-  id: 'spin-wheel', name: 'Spin the Wheel: Karachi', tag: 'Board & Cards',
-  desc: 'Spin the wheel for points — but avoid the traffic jam slice!',
+  id: 'spin-wheel', name: "Zaighum's Karachi Wheel", tag: 'Board & Cards',
+  desc: 'Zaighum spins the wheel on Shahrah-e-Faisal — dodge the traffic jam slice!',
   play: function(api){
     var vals = [100, 50, 200, 0, 150, 75, 300, 25];
     var labels = ['100', '50', '200', 'JAM', '150', '75', '300', '25'];
@@ -60,8 +60,8 @@ window.ZGAMES.push(
     var rot = 0, spinning = false, vel = 0, spins = 0, sc = 0;
     function draw(msg){
       api.clear();
-      api.text('SPIN THE WHEEL: KARACHI', 240, 50, 24, '#0f2236');
-      api.text('Score: ' + sc + '   Spins left: ' + (5 - spins), 240, 84, 17, '#334155');
+      api.text("ZAIGHUM'S KARACHI WHEEL", 240, 50, 24, '#0f2236');
+      api.text('Zaighum: Rs ' + sc + '   Spins left: ' + (5 - spins), 240, 84, 17, '#334155');
       var cx = 240, cy = 250, r = 150;
       for (var i = 0; i < 8; i++){
         var a0 = rot + i * Math.PI / 4, a1 = a0 + Math.PI / 4;
@@ -101,8 +101,8 @@ window.ZGAMES.push(
           var v = vals[idx];
           if (v > 0){ sc += v; api.score(sc); api.beep(880, 0.15, 'triangle'); }
           else api.beep(220, 0.3, 'sawtooth');
-          if (spins >= 5) api.over('Wheel finished', 'Final score: ' + sc + ' points');
-          else draw(v > 0 ? '+' + v + ' points!' : 'Traffic jam! Zero points.');
+          if (spins >= 5) api.over('The wheel stops for Zaighum', 'Zaighum collected Rs ' + sc);
+          else draw(v > 0 ? '+Rs ' + v + ' for Zaighum!' : 'Traffic jam on Shahrah-e-Faisal! Zero rupees.');
         }
       });
     }
@@ -112,16 +112,16 @@ window.ZGAMES.push(
   }
 },
 {
-  id: 'darts-lite', name: 'Darts Lite', tag: 'Board & Cards',
-  desc: 'The target moves — click to throw. 5 darts, highest total wins.',
+  id: 'darts-lite', name: "Zaighum's Darts", tag: 'Board & Cards',
+  desc: "Zaighum throws darts at the bank's target board — 5 darts, highest total wins.",
   play: function(api){
     var rings = [[100, 1], [80, 5], [60, 10], [40, 25], [20, 50]];
     var cols = ['#0f2236', '#ffffff', '#d64545', '#ffffff', '#b9975b'];
     var t = 0, darts = 0, sc = 0, cx = 240, cy = 220, tx = 240, ty = 220, lastMsg = '';
     function draw(){
       api.clear();
-      api.text('DARTS LITE', 240, 50, 28, '#0f2236');
-      api.text('Score: ' + sc + '   Darts left: ' + (5 - darts), 240, 84, 17, '#334155');
+      api.text("ZAIGHUM'S DARTS", 240, 50, 28, '#0f2236');
+      api.text('Zaighum: Rs ' + sc + '   Darts left: ' + (5 - darts), 240, 84, 17, '#334155');
       for (var i = 0; i < 5; i++){
         api.ctx.fillStyle = cols[i];
         api.ctx.beginPath(); api.ctx.arc(cx, cy, rings[i][0], 0, Math.PI * 2); api.ctx.fill();
@@ -131,7 +131,7 @@ window.ZGAMES.push(
       api.ctx.beginPath(); api.ctx.moveTo(tx, ty - 16); api.ctx.lineTo(tx, ty + 16); api.ctx.stroke();
       api.ctx.beginPath(); api.ctx.arc(tx, ty, 10, 0, Math.PI * 2); api.ctx.stroke();
       api.text('Bullseye 50 · Inner 25 · Mid 10 · Outer 5 · Edge 1', 240, 380, 15, '#334155');
-      api.text(lastMsg || 'Click anywhere to throw a dart', 240, 420, 18, lastMsg ? '#0e6b5e' : '#334155');
+      api.text(lastMsg || 'Zaighum, click anywhere to throw a dart', 240, 420, 18, lastMsg ? '#0e6b5e' : '#334155');
     }
     api.loop(function(dt){
       t += dt;
@@ -148,15 +148,15 @@ window.ZGAMES.push(
       if (pts >= 25) api.beep(880, 0.12, 'triangle');
       else if (pts > 0) api.beep(520, 0.08);
       else api.beep(220, 0.15, 'sawtooth');
-      lastMsg = pts > 0 ? 'Hit! +' + pts + ' points' : 'Missed the board!';
-      if (darts >= 5){ api.stop(); api.over('Darts finished', 'Total score: ' + sc + ' points'); }
+      lastMsg = pts > 0 ? 'Hit! +Rs ' + pts + ' for Zaighum' : 'Zaighum missed the board!';
+      if (darts >= 5){ api.stop(); api.over("Zaighum's darts done", 'Zaighum scored Rs ' + sc); }
       else draw();
     });
   }
 },
 {
-  id: 'bowling-lite', name: 'Bowling Lite', tag: 'Board & Cards',
-  desc: 'Aim, set power, and roll. 5 frames to knock down 10 pins.',
+  id: 'bowling-lite', name: "Zaighum's Bowling", tag: 'Board & Cards',
+  desc: 'Zaighum bowls at the Gulshan lanes — knock down all 10 pins for a strike!',
   play: function(api){
     var frame = 1, sc = 0, phase = 'aim', aimX = 240, power = 50, t = 0, msg = '';
     var pinPos = [];
@@ -172,8 +172,8 @@ window.ZGAMES.push(
     resetPins();
     function draw(){
       api.clear();
-      api.text('BOWLING LITE', 240, 46, 26, '#0f2236');
-      api.text('Frame ' + frame + ' of 5   Score: ' + sc + ' pins', 240, 82, 17, '#334155');
+      api.text("ZAIGHUM'S BOWLING", 240, 46, 26, '#0f2236');
+      api.text('Frame ' + frame + ' of 5   Zaighum: ' + sc + ' pins', 240, 82, 17, '#334155');
       api.ctx.fillStyle = '#ffffff';
       api.ctx.fillRect(120, 100, 240, 260);
       api.ctx.strokeStyle = '#0f2236'; api.ctx.lineWidth = 2; api.ctx.strokeRect(120, 100, 240, 260);
@@ -188,15 +188,15 @@ window.ZGAMES.push(
       if (phase === 'aim'){
         api.ctx.strokeStyle = '#d64545'; api.ctx.lineWidth = 3;
         api.ctx.beginPath(); api.ctx.moveTo(aimX, 100); api.ctx.lineTo(aimX, 360); api.ctx.stroke();
-        api.text('Click to lock your aim', 240, 400, 17, '#334155');
+        api.text('Zaighum, click to lock your aim', 240, 400, 17, '#334155');
       } else if (phase === 'power'){
         api.ctx.fillStyle = '#eef1ee'; api.ctx.fillRect(120, 390, 240, 22);
         api.ctx.fillStyle = power > 70 ? '#d64545' : '#0e6b5e';
         api.ctx.fillRect(120, 390, 240 * power / 100, 22);
-        api.text('Click to roll! Power: ' + Math.round(power), 240, 430, 17, '#334155');
+        api.text('Click to roll, Zaighum! Power: ' + Math.round(power), 240, 430, 17, '#334155');
       } else {
         api.text(msg, 240, 410, 18, '#0e6b5e');
-        api.text('Click for the next frame', 240, 440, 16, '#334155');
+        api.text("Click for Zaighum's next frame", 240, 440, 16, '#334155');
       }
     }
     api.loop(function(dt){
@@ -213,21 +213,21 @@ window.ZGAMES.push(
           if (!p.down && Math.abs(p.x - aimX) < 20 + power * 0.55 && Math.random() < 0.85){ p.down = true; fallen++; }
         });
         sc += fallen; api.score(sc);
-        if (fallen === 10){ msg = 'STRIKE! All 10 pins down!'; api.beep(880, 0.2, 'triangle'); }
-        else if (fallen > 0){ msg = 'Knocked down ' + fallen + ' pin' + (fallen > 1 ? 's' : '') + '!'; api.beep(660, 0.1); }
-        else { msg = 'Gutter ball! No pins down.'; api.beep(220, 0.2, 'sawtooth'); }
+        if (fallen === 10){ msg = 'STRIKE! Zaighum knocked down all 10!'; api.beep(880, 0.2, 'triangle'); }
+        else if (fallen > 0){ msg = 'Zaighum knocked down ' + fallen + ' pin' + (fallen > 1 ? 's' : '') + '!'; api.beep(660, 0.1); }
+        else { msg = 'Gutter ball! Zaighum missed them all.'; api.beep(220, 0.2, 'sawtooth'); }
         phase = 'result';
         return;
       }
       frame++;
-      if (frame > 5){ api.stop(); api.over('Bowling finished', 'You knocked down ' + sc + ' of 50 pins'); }
+      if (frame > 5){ api.stop(); api.over("Zaighum's bowling ends", 'Zaighum knocked down ' + sc + ' of 50 pins'); }
       else { resetPins(); phase = 'aim'; }
     });
   }
 },
 {
-  id: 'golf-putt', name: 'Mini Golf Putt', tag: 'Board & Cards',
-  desc: 'Aim with arrows, charge power with Space, and sink the putt.',
+  id: 'golf-putt', name: "Zaighum's Mini Golf", tag: 'Board & Cards',
+  desc: 'Zaighum putts across the Clifton green — sink the ball to reach the bank.',
   play: function(api){
     var hole = 1, sc = 0, putts = 0;
     var ball = { x: 70, y: 400 }, cup = { x: 380, y: 140 };
@@ -240,8 +240,8 @@ window.ZGAMES.push(
     newHole();
     function draw(){
       api.clear();
-      api.text('MINI GOLF PUTT', 240, 46, 26, '#0f2236');
-      api.text('Hole ' + hole + ' of 5   Score: ' + sc + '   Putts: ' + putts, 240, 82, 17, '#334155');
+      api.text("ZAIGHUM'S MINI GOLF", 240, 46, 26, '#0f2236');
+      api.text('Hole ' + hole + ' of 5   Zaighum: Rs ' + sc + '   Putts: ' + putts, 240, 82, 17, '#334155');
       api.ctx.fillStyle = '#0e6b5e';
       api.ctx.beginPath(); api.ctx.ellipse(240, 280, 210, 160, 0, 0, Math.PI * 2); api.ctx.fill();
       api.ctx.fillStyle = '#0f2236';
@@ -264,7 +264,7 @@ window.ZGAMES.push(
         api.ctx.fillStyle = power > 70 ? '#d64545' : '#b9975b';
         api.ctx.fillRect(120, 440, 240 * power / 100, 20);
       }
-      api.text('Arrows aim · Space starts power · Space again putts', 240, 420, 15, '#334155');
+      api.text('Arrows aim · Space starts power · Space again putts — Zaighum, sink it!', 240, 420, 15, '#334155');
     }
     api.loop(function(dt){
       if (charging){ power += dt / 12; if (power > 100) power = 0; }
@@ -275,7 +275,7 @@ window.ZGAMES.push(
         if (d < 14){
           moving = false;
           sc += Math.max(20, 100 - (putts - 1) * 20); api.score(sc); api.beep(880, 0.2, 'triangle');
-          if (hole >= 5){ api.stop(); api.over('Round finished', 'Final score: ' + sc + ' points'); }
+          if (hole >= 5){ api.stop(); api.over("Zaighum's round finished", 'Zaighum scored Rs ' + sc); }
           else { hole++; newHole(); }
         } else if (Math.hypot(vx, vy) < 0.3 || ball.x < 20 || ball.x > 460 || ball.y < 20 || ball.y > 460){
           moving = false;
@@ -302,8 +302,8 @@ window.ZGAMES.push(
   }
 },
 {
-  id: 'karachi-quiz', name: 'Karachi Quiz', tag: 'Quiz',
-  desc: '10 questions about Karachi. How well do you know the city?',
+  id: 'karachi-quiz', name: "Zaighum's Karachi Quiz", tag: 'Quiz',
+  desc: "Prove you know Zaighum's city — 10 questions about Karachi, his home.",
   play: function(api){
     var Q = [
       { q: 'Karachi is the capital of which province?', o: ['Punjab', 'Sindh', 'Khyber Pakhtunkhwa', 'Balochistan'], a: 1 },
@@ -320,7 +320,7 @@ window.ZGAMES.push(
     var i = 0, sc = 0, lock = false, pick = -1;
     function draw(){
       api.clear();
-      api.text('KARACHI QUIZ', 240, 46, 26, '#0f2236');
+      api.text("ZAIGHUM'S KARACHI QUIZ", 240, 46, 26, '#0f2236');
       api.text('Question ' + (i + 1) + ' of 10   Score: ' + sc, 240, 84, 16, '#334155');
       api.text(Q[i].q, 240, 130, 19, '#0f2236');
       for (var k = 0; k < 4; k++){
@@ -331,7 +331,7 @@ window.ZGAMES.push(
         api.ctx.strokeRect(60, y - 24, 360, 48);
         api.text('ABCD'[k] + ') ' + Q[i].o[k], 240, y + 1, 18, pick >= 0 && k === Q[i].a ? '#ffffff' : '#0f2236');
       }
-      if (pick >= 0) api.text(pick === Q[i].a ? 'Correct! +10' : 'Wrong! Answer: ' + Q[i].o[Q[i].a], 240, 452, 18, pick === Q[i].a ? '#0e6b5e' : '#d64545');
+      if (pick >= 0) api.text(pick === Q[i].a ? "Zaighum says correct! +10" : "Zaighum missed it! Answer: " + Q[i].o[Q[i].a], 240, 452, 18, pick === Q[i].a ? '#0e6b5e' : '#d64545');
     }
     draw();
     api.click(function(x, y){
@@ -344,15 +344,15 @@ window.ZGAMES.push(
       draw();
       api.timeout(function(){
         i++; pick = -1; lock = false;
-        if (i >= 10) api.over('Quiz finished', 'You scored ' + sc + ' out of 100');
+        if (i >= 10) api.over("Zaighum's Karachi test done", 'Zaighum scored ' + sc + ' out of 100');
         else draw();
       }, 900);
     });
   }
 },
 {
-  id: 'pakistan-quiz', name: 'Pakistan Quiz', tag: 'Quiz',
-  desc: '10 questions about Pakistan. Test your national knowledge.',
+  id: 'pakistan-quiz', name: "Zaighum's Pakistan Quiz", tag: 'Quiz',
+  desc: "Zaighum's challenge — 10 questions about his country, Pakistan.",
   play: function(api){
     var Q = [
       { q: 'What is the capital of Pakistan?', o: ['Lahore', 'Karachi', 'Islamabad', 'Peshawar'], a: 2 },
@@ -369,7 +369,7 @@ window.ZGAMES.push(
     var i = 0, sc = 0, lock = false, pick = -1;
     function draw(){
       api.clear();
-      api.text('PAKISTAN QUIZ', 240, 46, 26, '#0f2236');
+      api.text("ZAIGHUM'S PAKISTAN QUIZ", 240, 46, 26, '#0f2236');
       api.text('Question ' + (i + 1) + ' of 10   Score: ' + sc, 240, 84, 16, '#334155');
       api.text(Q[i].q, 240, 130, 19, '#0f2236');
       for (var k = 0; k < 4; k++){
@@ -380,7 +380,7 @@ window.ZGAMES.push(
         api.ctx.strokeRect(60, y - 24, 360, 48);
         api.text('ABCD'[k] + ') ' + Q[i].o[k], 240, y + 1, 18, pick >= 0 && k === Q[i].a ? '#ffffff' : '#0f2236');
       }
-      if (pick >= 0) api.text(pick === Q[i].a ? 'Correct! +10' : 'Wrong! Answer: ' + Q[i].o[Q[i].a], 240, 452, 18, pick === Q[i].a ? '#0e6b5e' : '#d64545');
+      if (pick >= 0) api.text(pick === Q[i].a ? "Zaighum says correct! +10" : "Zaighum missed it! Answer: " + Q[i].o[Q[i].a], 240, 452, 18, pick === Q[i].a ? '#0e6b5e' : '#d64545');
     }
     draw();
     api.click(function(x, y){
@@ -393,15 +393,15 @@ window.ZGAMES.push(
       draw();
       api.timeout(function(){
         i++; pick = -1; lock = false;
-        if (i >= 10) api.over('Quiz finished', 'You scored ' + sc + ' out of 100');
+        if (i >= 10) api.over("Zaighum's Pakistan test done", 'Zaighum scored ' + sc + ' out of 100');
         else draw();
       }, 900);
     });
   }
 },
 {
-  id: 'banking-quiz', name: 'Banking Quiz', tag: 'Quiz',
-  desc: '10 questions about banking. A quiz for a future banker.',
+  id: 'banking-quiz', name: "Zaighum's Banking Quiz", tag: 'Quiz',
+  desc: "Zaighum's dream-job test — 10 questions about banking, his field.",
   play: function(api){
     var Q = [
       { q: 'What is the central bank of Pakistan?', o: ['National Bank', 'State Bank of Pakistan', 'Habib Bank', 'Meezan Bank'], a: 1 },
@@ -418,7 +418,7 @@ window.ZGAMES.push(
     var i = 0, sc = 0, lock = false, pick = -1;
     function draw(){
       api.clear();
-      api.text('BANKING QUIZ', 240, 46, 26, '#0f2236');
+      api.text("ZAIGHUM'S BANKING QUIZ", 240, 46, 26, '#0f2236');
       api.text('Question ' + (i + 1) + ' of 10   Score: ' + sc, 240, 84, 16, '#334155');
       api.text(Q[i].q, 240, 130, 19, '#0f2236');
       for (var k = 0; k < 4; k++){
@@ -429,7 +429,7 @@ window.ZGAMES.push(
         api.ctx.strokeRect(60, y - 24, 360, 48);
         api.text('ABCD'[k] + ') ' + Q[i].o[k], 240, y + 1, 18, pick >= 0 && k === Q[i].a ? '#ffffff' : '#0f2236');
       }
-      if (pick >= 0) api.text(pick === Q[i].a ? 'Correct! +10' : 'Wrong! Answer: ' + Q[i].o[Q[i].a], 240, 452, 18, pick === Q[i].a ? '#0e6b5e' : '#d64545');
+      if (pick >= 0) api.text(pick === Q[i].a ? "Zaighum says correct! +10" : "Zaighum missed it! Answer: " + Q[i].o[Q[i].a], 240, 452, 18, pick === Q[i].a ? '#0e6b5e' : '#d64545');
     }
     draw();
     api.click(function(x, y){
@@ -442,15 +442,15 @@ window.ZGAMES.push(
       draw();
       api.timeout(function(){
         i++; pick = -1; lock = false;
-        if (i >= 10) api.over('Quiz finished', 'You scored ' + sc + ' out of 100');
+        if (i >= 10) api.over("Zaighum's banking test done", 'Zaighum scored ' + sc + ' out of 100');
         else draw();
       }, 900);
     });
   }
 },
 {
-  id: 'cricket-quiz', name: 'Cricket Quiz', tag: 'Quiz',
-  desc: '10 questions about cricket. Howzat for a challenge?',
+  id: 'cricket-quiz', name: "Zaighum's Cricket Quiz", tag: 'Quiz',
+  desc: "Zaighum's cricket challenge — 10 questions, howzat for a test?",
   play: function(api){
     var Q = [
       { q: 'How many players are on a cricket team?', o: ['9', '10', '11', '12'], a: 2 },
@@ -467,7 +467,7 @@ window.ZGAMES.push(
     var i = 0, sc = 0, lock = false, pick = -1;
     function draw(){
       api.clear();
-      api.text('CRICKET QUIZ', 240, 46, 26, '#0f2236');
+      api.text("ZAIGHUM'S CRICKET QUIZ", 240, 46, 26, '#0f2236');
       api.text('Question ' + (i + 1) + ' of 10   Score: ' + sc, 240, 84, 16, '#334155');
       api.text(Q[i].q, 240, 130, 19, '#0f2236');
       for (var k = 0; k < 4; k++){
@@ -478,7 +478,7 @@ window.ZGAMES.push(
         api.ctx.strokeRect(60, y - 24, 360, 48);
         api.text('ABCD'[k] + ') ' + Q[i].o[k], 240, y + 1, 18, pick >= 0 && k === Q[i].a ? '#ffffff' : '#0f2236');
       }
-      if (pick >= 0) api.text(pick === Q[i].a ? 'Correct! +10' : 'Wrong! Answer: ' + Q[i].o[Q[i].a], 240, 452, 18, pick === Q[i].a ? '#0e6b5e' : '#d64545');
+      if (pick >= 0) api.text(pick === Q[i].a ? "Zaighum says correct! +10" : "Zaighum missed it! Answer: " + Q[i].o[Q[i].a], 240, 452, 18, pick === Q[i].a ? '#0e6b5e' : '#d64545');
     }
     draw();
     api.click(function(x, y){
@@ -491,15 +491,15 @@ window.ZGAMES.push(
       draw();
       api.timeout(function(){
         i++; pick = -1; lock = false;
-        if (i >= 10) api.over('Quiz finished', 'You scored ' + sc + ' out of 100');
+        if (i >= 10) api.over("Zaighum's cricket test done", 'Zaighum scored ' + sc + ' out of 100');
         else draw();
       }, 900);
     });
   }
 },
 {
-  id: 'gk-quiz', name: 'General Knowledge Quiz', tag: 'Quiz',
-  desc: '10 general knowledge questions from around the world.',
+  id: 'gk-quiz', name: "Zaighum's General Knowledge Quiz", tag: 'Quiz',
+  desc: "Zaighum's general knowledge challenge — 10 questions from around the world.",
   play: function(api){
     var Q = [
       { q: 'What is the largest planet?', o: ['Mars', 'Saturn', 'Jupiter', 'Neptune'], a: 2 },
@@ -516,7 +516,7 @@ window.ZGAMES.push(
     var i = 0, sc = 0, lock = false, pick = -1;
     function draw(){
       api.clear();
-      api.text('GENERAL KNOWLEDGE QUIZ', 240, 46, 24, '#0f2236');
+      api.text("ZAIGHUM'S GK QUIZ", 240, 46, 24, '#0f2236');
       api.text('Question ' + (i + 1) + ' of 10   Score: ' + sc, 240, 84, 16, '#334155');
       api.text(Q[i].q, 240, 130, 19, '#0f2236');
       for (var k = 0; k < 4; k++){
@@ -527,7 +527,7 @@ window.ZGAMES.push(
         api.ctx.strokeRect(60, y - 24, 360, 48);
         api.text('ABCD'[k] + ') ' + Q[i].o[k], 240, y + 1, 18, pick >= 0 && k === Q[i].a ? '#ffffff' : '#0f2236');
       }
-      if (pick >= 0) api.text(pick === Q[i].a ? 'Correct! +10' : 'Wrong! Answer: ' + Q[i].o[Q[i].a], 240, 452, 18, pick === Q[i].a ? '#0e6b5e' : '#d64545');
+      if (pick >= 0) api.text(pick === Q[i].a ? "Zaighum says correct! +10" : "Zaighum missed it! Answer: " + Q[i].o[Q[i].a], 240, 452, 18, pick === Q[i].a ? '#0e6b5e' : '#d64545');
     }
     draw();
     api.click(function(x, y){
@@ -540,15 +540,15 @@ window.ZGAMES.push(
       draw();
       api.timeout(function(){
         i++; pick = -1; lock = false;
-        if (i >= 10) api.over('Quiz finished', 'You scored ' + sc + ' out of 100');
+        if (i >= 10) api.over("Zaighum's GK test done", 'Zaighum scored ' + sc + ' out of 100');
         else draw();
       }, 900);
     });
   }
 },
 {
-  id: 'math-quiz', name: 'Math Quiz', tag: 'Quiz',
-  desc: '10 quick maths questions. Fast fingers, fast brain.',
+  id: 'math-quiz', name: "Zaighum's Math Quiz", tag: 'Quiz',
+  desc: 'Zaighum counts rupees fast — 10 quick maths questions for the counter.',
   play: function(api){
     var Q = [
       { q: 'What is 7 + 8?', o: ['14', '15', '16', '17'], a: 1 },
@@ -565,7 +565,7 @@ window.ZGAMES.push(
     var i = 0, sc = 0, lock = false, pick = -1;
     function draw(){
       api.clear();
-      api.text('MATH QUIZ', 240, 46, 26, '#0f2236');
+      api.text("ZAIGHUM'S MATH QUIZ", 240, 46, 26, '#0f2236');
       api.text('Question ' + (i + 1) + ' of 10   Score: ' + sc, 240, 84, 16, '#334155');
       api.text(Q[i].q, 240, 130, 19, '#0f2236');
       for (var k = 0; k < 4; k++){
@@ -576,7 +576,7 @@ window.ZGAMES.push(
         api.ctx.strokeRect(60, y - 24, 360, 48);
         api.text('ABCD'[k] + ') ' + Q[i].o[k], 240, y + 1, 18, pick >= 0 && k === Q[i].a ? '#ffffff' : '#0f2236');
       }
-      if (pick >= 0) api.text(pick === Q[i].a ? 'Correct! +10' : 'Wrong! Answer: ' + Q[i].o[Q[i].a], 240, 452, 18, pick === Q[i].a ? '#0e6b5e' : '#d64545');
+      if (pick >= 0) api.text(pick === Q[i].a ? "Zaighum says correct! +10" : "Zaighum missed it! Answer: " + Q[i].o[Q[i].a], 240, 452, 18, pick === Q[i].a ? '#0e6b5e' : '#d64545');
     }
     draw();
     api.click(function(x, y){
@@ -589,15 +589,15 @@ window.ZGAMES.push(
       draw();
       api.timeout(function(){
         i++; pick = -1; lock = false;
-        if (i >= 10) api.over('Quiz finished', 'You scored ' + sc + ' out of 100');
+        if (i >= 10) api.over("Zaighum's maths test done", 'Zaighum scored ' + sc + ' out of 100');
         else draw();
       }, 900);
     });
   }
 },
 {
-  id: 'english-quiz', name: 'English Words Quiz', tag: 'Quiz',
-  desc: '10 vocabulary questions. How strong is your English?',
+  id: 'english-quiz', name: "Zaighum's English Words Quiz", tag: 'Quiz',
+  desc: 'Zaighum polishes his English for the interview — 10 vocabulary questions.',
   play: function(api){
     var Q = [
       { q: 'What is a synonym of happy?', o: ['Sad', 'Joyful', 'Angry', 'Tired'], a: 1 },
@@ -614,7 +614,7 @@ window.ZGAMES.push(
     var i = 0, sc = 0, lock = false, pick = -1;
     function draw(){
       api.clear();
-      api.text('ENGLISH WORDS QUIZ', 240, 46, 26, '#0f2236');
+      api.text("ZAIGHUM'S ENGLISH QUIZ", 240, 46, 26, '#0f2236');
       api.text('Question ' + (i + 1) + ' of 10   Score: ' + sc, 240, 84, 16, '#334155');
       api.text(Q[i].q, 240, 130, 19, '#0f2236');
       for (var k = 0; k < 4; k++){
@@ -625,7 +625,7 @@ window.ZGAMES.push(
         api.ctx.strokeRect(60, y - 24, 360, 48);
         api.text('ABCD'[k] + ') ' + Q[i].o[k], 240, y + 1, 18, pick >= 0 && k === Q[i].a ? '#ffffff' : '#0f2236');
       }
-      if (pick >= 0) api.text(pick === Q[i].a ? 'Correct! +10' : 'Wrong! Answer: ' + Q[i].o[Q[i].a], 240, 452, 18, pick === Q[i].a ? '#0e6b5e' : '#d64545');
+      if (pick >= 0) api.text(pick === Q[i].a ? "Zaighum says correct! +10" : "Zaighum missed it! Answer: " + Q[i].o[Q[i].a], 240, 452, 18, pick === Q[i].a ? '#0e6b5e' : '#d64545');
     }
     draw();
     api.click(function(x, y){
@@ -638,7 +638,7 @@ window.ZGAMES.push(
       draw();
       api.timeout(function(){
         i++; pick = -1; lock = false;
-        if (i >= 10) api.over('Quiz finished', 'You scored ' + sc + ' out of 100');
+        if (i >= 10) api.over("Zaighum's English test done", 'Zaighum scored ' + sc + ' out of 100');
         else draw();
       }, 900);
     });

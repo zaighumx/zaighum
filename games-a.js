@@ -36,7 +36,7 @@ window.ZGAMES.push(
       api.ctx.beginPath(); api.ctx.arc(106, y - 4, 3, 0, Math.PI * 2); api.ctx.fill();
       api.ctx.fillStyle = '#d64545';
       api.ctx.beginPath(); api.ctx.moveTo(114, y); api.ctx.lineTo(124, y + 3); api.ctx.lineTo(114, y + 6); api.ctx.fill();
-      if (!started) api.text('Tap or press Space to fly', 240, 200, 20, '#0f2236');
+      if (!started) api.text('Tap or press Space — Zaighum flies!', 240, 200, 20, '#0f2236');
       api.text('Score: ' + score, 240, 30, 20, '#0f2236');
     }
     draw();
@@ -62,13 +62,13 @@ window.ZGAMES.push(
     function end(){
       if (dead) return; dead = true; api.stop();
       api.beep(180, 0.3, 'sawtooth');
-      api.over('Crashed!', 'Flappy Zaighum scored ' + score + ' gaps.');
+      api.over('Zaighum crashed!', 'Zaighum flew past ' + score + ' Karachi landmarks.');
     }
   }
 },
 {
-  id: 'snake-classic', name: 'Snake Classic', tag: 'Arcade',
-  desc: 'Eat the dots, grow longer. Walls and your own tail end the run.',
+  id: 'snake-classic', name: 'Zaighum\'s Job Hunt Snake', tag: 'Arcade',
+  desc: 'Zaighum the snake collects job offer letters across Karachi — every letter grows his CV. Walls and his own tail end the run.',
   play: function(api){
     var N = 20, C = 24, dead = false, score = 0, acc = 0, step = 140;
     var snake = [{x: 10, y: 10}, {x: 9, y: 10}, {x: 8, y: 10}], dir = {x: 1, y: 0}, q = [];
@@ -103,13 +103,13 @@ window.ZGAMES.push(
     function end(){
       if (dead) return; dead = true; api.stop();
       api.beep(180, 0.3, 'sawtooth');
-      api.over('Game over', 'Snake Classic scored ' + score + ' dots.');
+      api.over('Zaighum got stuck!', 'Zaighum collected ' + score + ' offer letters.');
     }
   }
 },
 {
-  id: 'snake-rush', name: 'Snake Rush', tag: 'Arcade',
-  desc: 'A faster snake. Walls wrap around, but your own tail still kills.',
+  id: 'snake-rush', name: 'Zaighum\'s Rush-Hour Snake', tag: 'Arcade',
+  desc: 'A faster Zaighum races through Karachi rush hour collecting offer letters. Walls wrap around, but his own tail still ends the run.',
   play: function(api){
     var N = 20, C = 24, dead = false, score = 0, acc = 0, step = 95;
     var snake = [{x: 10, y: 10}, {x: 9, y: 10}, {x: 8, y: 10}], dir = {x: 1, y: 0}, q = [];
@@ -121,7 +121,7 @@ window.ZGAMES.push(
     function draw(){
       api.clear();
       api.ctx.fillStyle = 'rgba(238,241,238,0.9)'; api.ctx.fillRect(0, 0, 480, 24);
-      api.text('Score: ' + score + '  (walls wrap!)', 240, 17, 15, '#0f2236');
+      api.text('Letters: ' + score + '  (walls wrap!)', 240, 17, 15, '#0f2236');
       api.ctx.fillStyle = '#d64545';
       api.ctx.beginPath(); api.ctx.arc(food.x * C + 12, food.y * C + 12, 8, 0, Math.PI * 2); api.ctx.fill();
       for (var i = 0; i < snake.length; i++){ api.ctx.fillStyle = i === 0 ? '#0a4f45' : '#0e6b5e'; api.ctx.fillRect(snake[i].x * C + 1, snake[i].y * C + 1, C - 2, C - 2); }
@@ -144,13 +144,13 @@ window.ZGAMES.push(
     function end(){
       if (dead) return; dead = true; api.stop();
       api.beep(180, 0.3, 'sawtooth');
-      api.over('Game over', 'Snake Rush scored ' + score + ' dots.');
+      api.over('Zaighum got stuck!', 'Zaighum collected ' + score + ' offer letters in the rush.');
     }
   }
 },
 {
-  id: 'snake-maze', name: 'Snake Maze', tag: 'Arcade',
-  desc: 'Fixed walls inside the maze. Eat 10 dots to clear it.',
+  id: 'snake-maze', name: 'Zaighum\'s Gulshan Maze', tag: 'Arcade',
+  desc: 'Zaighum winds through Gulshan-e-Jauhar collecting 10 offer letters. Eat all 10 to land the interview!',
   play: function(api){
     var N = 20, C = 24, dead = false, score = 0, acc = 0, step = 150;
     var snake = [{x: 3, y: 3}, {x: 2, y: 3}, {x: 1, y: 3}], dir = {x: 1, y: 0}, q = [];
@@ -166,7 +166,7 @@ window.ZGAMES.push(
     function draw(){
       api.clear();
       api.ctx.fillStyle = 'rgba(238,241,238,0.9)'; api.ctx.fillRect(0, 0, 480, 24);
-      api.text('Dots: ' + score + ' / 10', 240, 17, 15, '#0f2236');
+      api.text('Letters: ' + score + ' / 10', 240, 17, 15, '#0f2236');
       api.ctx.fillStyle = '#0f2236';
       blocks.forEach(function(b){ api.ctx.fillRect(b.x * C, b.y * C, C, C); });
       api.ctx.fillStyle = '#d64545';
@@ -193,14 +193,14 @@ window.ZGAMES.push(
     });
     function end(won){
       if (dead) return; dead = true; api.stop();
-      if (won){ api.beep(880, 0.15); api.over('Maze cleared!', 'You ate all 10 dots.'); }
-      else { api.beep(180, 0.3, 'sawtooth'); api.over('Game over', 'Snake Maze scored ' + score + ' / 10 dots.'); }
+      if (won){ api.beep(880, 0.15); api.over('Interview landed!', 'Zaighum collected all 10 offer letters!'); }
+      else { api.beep(180, 0.3, 'sawtooth'); api.over('Zaighum got stuck!', 'Zaighum collected ' + score + ' / 10 offer letters.'); }
     }
   }
 },
 {
   id: 'zaighum-runner', name: 'Zaighum Runner', tag: 'Arcade',
-  desc: 'Auto-run through Gulshan. Jump over rickshaws and bins with Space or a tap.',
+  desc: 'Zaighum sprints through Gulshan on his way to an interview. Jump the rickshaws and bins with Space or a tap.',
   play: function(api){
     var py = 400, vy = 0, jumping = false, score = 0, dead = false;
     var obs = [], spawnT = 0, dist = 0;
@@ -259,13 +259,13 @@ window.ZGAMES.push(
     function end(){
       if (dead) return; dead = true; api.stop();
       api.beep(180, 0.3, 'sawtooth');
-      api.over('Tripped!', 'Zaighum Runner dodged ' + score + ' obstacles.');
+      api.over('Zaighum tripped!', 'Zaighum dodged ' + score + ' obstacles on his way to the interview.');
     }
   }
 },
 {
-  id: 'traffic-dodge', name: 'Karachi Traffic Dodge', tag: 'Arcade',
-  desc: 'Switch lanes to dodge the cars on Shahrah-e-Faisal. Left / Right or swipe.',
+  id: 'traffic-dodge', name: 'Zaighum\'s Shahrah-e-Faisal Dash', tag: 'Arcade',
+  desc: 'Zaighum rides his bike KMW-7902 down Shahrah-e-Faisal, dodging traffic to reach the bank on time. Left / Right or swipe.',
   play: function(api){
     var lanes = [120, 240, 360], lane = 1, score = 0, dead = false;
     var cars = [], spawnT = 0;
@@ -312,13 +312,13 @@ window.ZGAMES.push(
     function end(){
       if (dead) return; dead = true; api.stop();
       api.beep(180, 0.3, 'sawtooth');
-      api.over('Crash!', 'Traffic Dodge: you passed ' + score + ' cars.');
+      api.over('Zaighum crashed!', 'Zaighum slipped past ' + score + ' cars on Shahrah-e-Faisal.');
     }
   }
 },
 {
-  id: 'catch-rupee', name: 'Catch the Rupee', tag: 'Arcade',
-  desc: 'Move the basket with arrows or a tap. Catch coins, avoid the bombs. 3 lives.',
+  id: 'catch-rupee', name: 'Zaighum Catches the Rupees', tag: 'Arcade',
+  desc: 'Zaighum catches falling rupees with his basket for his Rs 60,000 salary dream. Dodge the rejection letters! 3 lives.',
   play: function(api){
     var bx = 240, lives = 3, score = 0, dead = false, items = [], spawnT = 0;
     api.key(function(e){ if (e.key === 'ArrowLeft' || e.key === 'a') bx = Math.max(50, bx - 24); else if (e.key === 'ArrowRight' || e.key === 'd') bx = Math.max(50, Math.min(430, bx + 24)); });
@@ -365,13 +365,13 @@ window.ZGAMES.push(
     function end(){
       if (dead) return; dead = true; api.stop();
       api.beep(180, 0.3, 'sawtooth');
-      api.over('Basket busted!', 'Catch the Rupee: you caught ' + score + ' coins.');
+      api.over('Zaighum\'s basket busted!', 'Zaighum banked ' + score + ' rupees toward his salary.');
     }
   }
 },
 {
-  id: 'whack-bank', name: 'Whack-a-Mole Bank Queue', tag: 'Arcade',
-  desc: 'Tokens pop up in the queue. Tap them fast — 30 seconds!',
+  id: 'whack-bank', name: 'Zaighum Serves the Queue', tag: 'Arcade',
+  desc: 'Zaighum is on counter duty — customer tokens pop up in the queue. Serve them fast, 30 seconds!',
   play: function(api){
     var score = 0, t = 30, token = -1, over2 = false;
     function moveToken(){ token = Math.floor(Math.random() * 9); }
@@ -398,7 +398,7 @@ window.ZGAMES.push(
     api.interval(function(){
       if (over2) return;
       t--;
-      if (t <= 0){ over2 = true; api.stop(); api.over('Time up!', 'Whack-a-Mole Bank Queue: ' + score + ' tokens served.'); return; }
+      if (t <= 0){ over2 = true; api.stop(); api.over('Shift over!', 'Zaighum served ' + score + ' customers at the counter.'); return; }
       draw();
     }, 1000);
     api.click(function(x, y){
@@ -410,8 +410,8 @@ window.ZGAMES.push(
   }
 },
 {
-  id: 'vault-breakout', name: 'Breakout: Bank Vault', tag: 'Arcade',
-  desc: 'Move the paddle with arrows or a tap. Break every brick. 3 lives.',
+  id: 'vault-breakout', name: 'Zaighum Cracks the Vault', tag: 'Arcade',
+  desc: 'Zaighum must crack the bank vault, brick by brick. Move the paddle with arrows or a tap. 3 lives.',
   play: function(api){
     var px = 195, lives = 3, score = 0, dead = false;
     var ball = {x: 240, y: 300, vx: 2.6, vy: -3};
@@ -460,14 +460,14 @@ window.ZGAMES.push(
     });
     function end(won){
       if (dead) return; dead = true; api.stop();
-      if (won){ api.beep(880, 0.2); api.over('Vault cracked!', 'Every brick broken. Score: ' + score + '.'); }
-      else { api.beep(180, 0.3, 'sawtooth'); api.over('Out of lives', 'Breakout: Bank Vault scored ' + score + ' bricks.'); }
+      if (won){ api.beep(880, 0.2); api.over('Vault cracked!', 'Zaighum broke every brick. Score: ' + score + '.'); }
+      else { api.beep(180, 0.3, 'sawtooth'); api.over('Zaighum is out of lives!', 'Zaighum smashed ' + score + ' bricks.'); }
     }
   }
 },
 {
-  id: 'counter-pong', name: 'Counter Service Pong', tag: 'Arcade',
-  desc: 'Pong against the bank counter. First to 5 points wins.',
+  id: 'counter-pong', name: 'Zaighum vs the Counter', tag: 'Arcade',
+  desc: 'Zaighum plays pong against the bank counter — first to 5 points wins the shift.',
   play: function(api){
     var py = 195, ay = 195, ps = 0, as = 0, dead = false;
     var ball = {x: 240, y: 240, vx: 3.4, vy: 2.2};
@@ -485,8 +485,8 @@ window.ZGAMES.push(
       api.ctx.fillStyle = '#d64545'; api.ctx.fillRect(452, ay, 12, 90);
       api.ctx.fillStyle = '#0f2236';
       api.ctx.beginPath(); api.ctx.arc(ball.x, ball.y, 9, 0, Math.PI * 2); api.ctx.fill();
-      api.text('You ' + ps + '  :  ' + as + ' Counter', 240, 30, 22, '#0f2236');
-      api.text('First to 5', 240, 56, 14, '#334155');
+      api.text('Zaighum ' + ps + '  :  ' + as + ' Counter', 240, 30, 22, '#0f2236');
+      api.text('First to 5 — Zaighum serves!', 240, 56, 14, '#334155');
     }
     draw();
     api.loop(function(dt){
@@ -505,14 +505,14 @@ window.ZGAMES.push(
     });
     function end(won){
       if (dead) return; dead = true; api.stop();
-      if (won) api.over('You win 5-' + as + '!', 'Counter Service Pong: you beat the counter.');
-      else api.over('Counter wins 5-' + ps, 'Counter Service Pong: the counter was faster.');
+      if (won) api.over('Zaighum wins 5-' + as + '!', 'Zaighum beat the bank counter.');
+      else api.over('Counter wins 5-' + ps, 'The bank counter was faster than Zaighum.');
     }
   }
 },
 {
-  id: 'space-banker', name: 'Space Banker', tag: 'Arcade',
-  desc: 'Fly the ship with arrows, shoot asteroids with Space. 3 lives.',
+  id: 'space-banker', name: 'Zaighum, Space Banker', tag: 'Arcade',
+  desc: 'Banker Zaighum flies his ship past the State Bank of the stars, blasting asteroids (sales offers!) with Space. 3 lives.',
   play: function(api){
     var sx = 240, lives = 3, score = 0, dead = false, lastShot = 0;
     var bullets = [], rocks = [], spawnT = 0;
@@ -566,13 +566,13 @@ window.ZGAMES.push(
     function end(){
       if (dead) return; dead = true; api.stop();
       api.beep(180, 0.3, 'sawtooth');
-      api.over('Ship destroyed!', 'Space Banker shot down ' + score + ' asteroids.');
+      api.over('Zaighum\'s ship destroyed!', 'Zaighum shot down ' + score + ' asteroids.');
     }
   }
 },
 {
-  id: 'mango-slice', name: 'Mango Slice', tag: 'Arcade',
-  desc: 'Mangoes fly up — tap to slice them. Never slice a bomb! 30 seconds.',
+  id: 'mango-slice', name: 'Zaighum\'s Mango Season', tag: 'Arcade',
+  desc: 'It is mango season in Karachi — Zaighum slices flying mangoes for the family. Never slice a bomb! 30 seconds.',
   play: function(api){
     var score = 0, t = 30, dead = false, items = [], spawnT = 0;
     function draw(){
@@ -593,13 +593,13 @@ window.ZGAMES.push(
           api.ctx.beginPath(); api.ctx.arc(it.x + 10, it.y - 32, 4, 0, Math.PI * 2); api.ctx.fill();
         }
       });
-      api.text('Slice mangoes, not bombs!', 240, 460, 15, '#334155');
+      api.text('Slice mangoes for Ammi, not bombs!', 240, 460, 15, '#334155');
     }
     draw();
     api.interval(function(){
       if (dead) return;
       t--;
-      if (t <= 0){ dead = true; api.stop(); api.over('Time up!', 'Mango Slice: you sliced ' + score + ' mangoes.'); }
+      if (t <= 0){ dead = true; api.stop(); api.over('Mango season over!', 'Zaighum sliced ' + score + ' mangoes.'); }
       else draw();
     }, 1000);
     api.click(function(x, y){
@@ -607,7 +607,7 @@ window.ZGAMES.push(
       for (var i = items.length - 1; i >= 0; i--){
         var it = items[i];
         if (Math.abs(it.x - x) < 32 && Math.abs(it.y - y) < 32){
-          if (it.kind === 'bomb'){ dead = true; api.stop(); api.beep(140, 0.4, 'sawtooth'); api.over('Boom!', 'You sliced a bomb. Mango Slice: ' + score + ' mangoes.'); return; }
+          if (it.kind === 'bomb'){ dead = true; api.stop(); api.beep(140, 0.4, 'sawtooth'); api.over('Boom!', 'Zaighum sliced a bomb. He still sliced ' + score + ' mangoes.'); return; }
           items.splice(i, 1); score++; api.score(score); api.beep(800, 0.06);
           draw(); return;
         }
@@ -627,8 +627,8 @@ window.ZGAMES.push(
   }
 },
 {
-  id: 'balloon-pop', name: 'Clifton Beach Balloons', tag: 'Arcade',
-  desc: 'Balloons float up over Clifton beach. Tap to pop them — 30 seconds!',
+  id: 'balloon-pop', name: 'Zaighum\'s Clifton Beach Day', tag: 'Arcade',
+  desc: 'Zaighum pops balloons over Clifton Beach on his day off. Tap to pop them — 30 seconds!',
   play: function(api){
     var score = 0, t = 30, dead = false, bals = [], spawnT = 0;
     var cols = ['#d64545', '#b9975b', '#0e6b5e', '#0f2236'];
@@ -650,7 +650,7 @@ window.ZGAMES.push(
     api.interval(function(){
       if (dead) return;
       t--;
-      if (t <= 0){ dead = true; api.stop(); api.over('Time up!', 'Clifton Beach Balloons: you popped ' + score + '.'); }
+      if (t <= 0){ dead = true; api.stop(); api.over('Beach day over!', 'Zaighum popped ' + score + ' balloons at Clifton.'); }
       else draw();
     }, 1000);
     api.click(function(x, y){
@@ -675,8 +675,8 @@ window.ZGAMES.push(
   }
 },
 {
-  id: 'jump-master', name: 'Jump Master', tag: 'Arcade',
-  desc: 'Press Space when the moving platform lines up, then jump to land on it.',
+  id: 'jump-master', name: 'Zaighum\'s Big Jump', tag: 'Arcade',
+  desc: 'Zaighum leaps between Karachi rooftops toward the State Bank. Press Space when the platform lines up!',
   play: function(api){
     var score = 0, dead = false, state = 'idle';
     var px = 120, py = 380, vx = 0, vy = 0;
@@ -701,7 +701,7 @@ window.ZGAMES.push(
       api.ctx.fillStyle = '#0e6b5e';
       api.ctx.fillRect(px - 8, py - 6, 16, 8);
       api.text('Score: ' + score, 240, 30, 20, '#0f2236');
-      if (state === 'idle') api.text('Press Space to jump when the platform is in range', 240, 120, 16, '#334155');
+      if (state === 'idle') api.text('Press Space to jump when the platform is in range — Zaighum is counting on you!', 240, 120, 16, '#334155');
     }
     draw();
     api.loop(function(dt){
@@ -727,13 +727,13 @@ window.ZGAMES.push(
     function end(){
       if (dead) return; dead = true; api.stop();
       api.beep(180, 0.3, 'sawtooth');
-      api.over('Missed the platform!', 'Jump Master: you landed ' + score + ' jumps.');
+      api.over('Zaighum missed the platform!', 'Zaighum landed ' + score + ' jumps.');
     }
   }
 },
 {
-  id: 'heli-rescue', name: 'Helicopter Rescue', tag: 'Arcade',
-  desc: 'Hold Space or tap repeatedly to rise, release to fall. Fly through the gaps.',
+  id: 'heli-rescue', name: 'Zaighum\'s Rescue Flight', tag: 'Arcade',
+  desc: 'Zaighum flies the rescue helicopter over Karachi. Hold Space or tap to rise, release to fall. Fly through the gaps.',
   play: function(api){
     var y = 240, vy = 0, thrust = false, score = 0, dead = false, rot = 0;
     var walls = [], spawnT = 0;
@@ -785,13 +785,13 @@ window.ZGAMES.push(
     function end(){
       if (dead) return; dead = true; api.stop();
       api.beep(180, 0.3, 'sawtooth');
-      api.over('Helicopter down!', 'Helicopter Rescue flew through ' + score + ' gaps.');
+      api.over('Zaighum\'s helicopter is down!', 'Zaighum flew through ' + score + ' gaps.');
     }
   }
 },
 {
-  id: 'meteor-dodge', name: 'Meteor Dodge', tag: 'Arcade',
-  desc: 'Steer your ship with arrows or swipes. Dodge the meteors — every one dodged is a point.',
+  id: 'meteor-dodge', name: 'Zaighum Dodges the Meteors', tag: 'Arcade',
+  desc: 'Zaighum steers his ship through a storm of rejection letters. Every one dodged is a point.',
   play: function(api){
     var sx = 240, sy = 380, score = 0, dead = false;
     var mets = [], spawnT = 0;
@@ -828,13 +828,13 @@ window.ZGAMES.push(
     function end(){
       if (dead) return; dead = true; api.stop();
       api.beep(180, 0.3, 'sawtooth');
-      api.over('Hit by a meteor!', 'Meteor Dodge: you dodged ' + score + ' meteors.');
+      api.over('Zaighum was hit by a meteor!', 'Zaighum dodged ' + score + ' meteors.');
     }
   }
 },
 {
-  id: 'k2-climber', name: 'K2 Climber', tag: 'Arcade',
-  desc: 'Climb with Up, dodge falling rocks with Left / Right. Reach the summit (100m).',
+  id: 'k2-climber', name: 'Zaighum Climbs K2', tag: 'Arcade',
+  desc: 'Zaighum climbs toward his dream job — 100 metres up. Climb with Up, dodge falling rocks with Left / Right.',
   play: function(api){
     var px = 240, height = 0, lives = 3, dead = false;
     var rocks = [], spawnT = 0;
@@ -882,14 +882,14 @@ window.ZGAMES.push(
     });
     function end(won){
       if (dead) return; dead = true; api.stop();
-      if (won){ api.beep(880, 0.2); api.over('Summit reached!', 'K2 Climber: you reached 100m.'); }
-      else { api.beep(180, 0.3, 'sawtooth'); api.over('Knocked off the mountain!', 'K2 Climber: you reached ' + height + 'm.'); }
+      if (won){ api.beep(880, 0.2); api.over('Zaighum reached the summit!', 'Zaighum climbed all 100m to his dream job.'); }
+      else { api.beep(180, 0.3, 'sawtooth'); api.over('Zaighum was knocked off the mountain!', 'Zaighum climbed ' + height + 'm.'); }
     }
   }
 },
 {
-  id: 'rickshaw-racer', name: 'Rickshaw Racer', tag: 'Arcade',
-  desc: 'Drive the rickshaw, collect fares, dodge the cars. 45-second shift, 3 lives.',
+  id: 'rickshaw-racer', name: 'Zaighum\'s Rickshaw Shift', tag: 'Arcade',
+  desc: 'Zaighum drives the rickshaw through Karachi, collecting fares and dodging cars. 45-second shift, 3 lives.',
   play: function(api){
     var lanes = [120, 240, 360], lane = 1, score = 0, lives = 3, t = 45, dead = false, invuln = 0;
     var items = [], spawnT = 0;
@@ -932,7 +932,7 @@ window.ZGAMES.push(
     api.interval(function(){
       if (dead) return;
       t--;
-      if (t <= 0){ dead = true; api.stop(); api.over('Shift complete!', 'Rickshaw Racer collected ' + score + ' fares.'); }
+      if (t <= 0){ dead = true; api.stop(); api.over('Zaighum\'s shift is complete!', 'Zaighum collected ' + score + ' fares.'); }
       else draw();
     }, 1000);
     api.loop(function(dt){
@@ -949,7 +949,7 @@ window.ZGAMES.push(
           if (it.kind === 'coin'){ score++; api.score(score); api.beep(760, 0.07); }
           else if (invuln <= 0){
             lives--; invuln = 1200; api.beep(160, 0.25, 'sawtooth');
-            if (lives <= 0){ dead = true; api.stop(); api.over('Rickshaw wrecked!', 'Rickshaw Racer collected ' + score + ' fares.'); return; }
+            if (lives <= 0){ dead = true; api.stop(); api.over('Zaighum\'s rickshaw wrecked!', 'Zaighum collected ' + score + ' fares.'); return; }
           }
         }
       }
@@ -958,8 +958,8 @@ window.ZGAMES.push(
   }
 },
 {
-  id: 'bubble-shooter', name: 'Gulshan Bubble Shooter', tag: 'Arcade',
-  desc: 'Click to aim and shoot. Match 3+ bubbles of a color to clear them. Clear them all to win!',
+  id: 'bubble-shooter', name: 'Zaighum\'s Gulshan Bubbles', tag: 'Arcade',
+  desc: 'Zaighum clears the bubbles over Gulshan-e-Iqbal. Click to aim and shoot. Match 3+ of a color to clear them all!',
   play: function(api){
     var cols = ['#d64545', '#b9975b', '#0e6b5e', '#0f2236'];
     var CW = 60, CH = 50, ROWS = 7, COLS = 8;
@@ -985,7 +985,7 @@ window.ZGAMES.push(
       api.ctx.strokeStyle = '#0f2236'; api.ctx.lineWidth = 2;
       api.ctx.beginPath(); api.ctx.arc(240, 448, 23, 0, Math.PI * 2); api.ctx.stroke();
       api.text('Score: ' + score + '   Shots: ' + shots, 240, 14, 14, '#334155');
-      api.text('Click above to aim and shoot', 240, 478, 13, '#334155');
+      api.text('Click above to aim — Zaighum shoots!', 240, 478, 13, '#334155');
     }
     function connected(r0, c0){
       var col = grid[r0][c0], seen = {}, stack = [[r0, c0]], out = [];
@@ -1076,14 +1076,14 @@ window.ZGAMES.push(
     });
     function end(won){
       if (dead) return; dead = true; api.stop();
-      if (won){ api.beep(880, 0.2); api.over('Board cleared!', 'Gulshan Bubble Shooter: score ' + score + '.'); }
-      else { api.beep(180, 0.3, 'sawtooth'); api.over('Bubbles reached the bottom!', 'Gulshan Bubble Shooter: score ' + score + '.'); }
+      if (won){ api.beep(880, 0.2); api.over('Zaighum cleared the board!', 'Zaighum\'s score: ' + score + '.'); }
+      else { api.beep(180, 0.3, 'sawtooth'); api.over('The bubbles reached the bottom!', 'Zaighum\'s score: ' + score + '.'); }
     }
   }
 },
 {
-  id: 'stack-tower', name: 'Stack Tower', tag: 'Arcade',
-  desc: 'Click or press Space to drop the sliding block. Stack as high as you can!',
+  id: 'stack-tower', name: 'Zaighum Stacks the Tower', tag: 'Arcade',
+  desc: 'Zaighum stacks the new State Bank tower, block by block. Click or press Space to drop the sliding block!',
   play: function(api){
     var BH = 22, dead = false, score = 0;
     var tower = [{x: 130, w: 220}];
@@ -1099,7 +1099,7 @@ window.ZGAMES.push(
       api.ctx.fillStyle = '#d64545';
       api.ctx.fillRect(cur.x, 438 - tower.length * BH + off, cur.w, BH - 2);
       api.text('Height: ' + score, 240, 26, 20, '#0f2236');
-      api.text('Click or press Space to drop', 240, 52, 14, '#334155');
+      api.text('Click or press Space to drop — Zaighum builds!', 240, 52, 14, '#334155');
     }
     function drop(){
       if (dead) return;
@@ -1124,13 +1124,13 @@ window.ZGAMES.push(
     function end(){
       if (dead) return; dead = true; api.stop();
       api.beep(180, 0.3, 'sawtooth');
-      api.over('Tower toppled!', 'Stack Tower: you stacked ' + score + ' blocks.');
+      api.over('Zaighum\'s tower toppled!', 'Zaighum stacked ' + score + ' blocks.');
     }
   }
 },
 {
-  id: 'memory-landmarks', name: 'Memory Match: Karachi Landmarks', tag: 'Puzzle',
-  desc: 'Flip two cards to find matching Karachi landmarks. Match all 8 pairs!',
+  id: 'memory-landmarks', name: 'Zaighum\'s Karachi Landmarks Memory', tag: 'Puzzle',
+  desc: 'Zaighum flips cards to match the Karachi landmarks he flies past every day. Match all 8 pairs!',
   play: function(api){
     var words = ['HBL Plaza', 'UBL Tower', 'State Bank', 'Icon Tower', 'Clifton', 'Quaid Tomb', 'Empress', 'Mohatta'];
     var deck = [], flipped = [], matched = {}, lock = false, pairs = 0, moves = 0, done = false;
@@ -1172,7 +1172,7 @@ window.ZGAMES.push(
           pairs++; api.score(pairs); api.beep(880, 0.1);
           flipped = [];
           draw();
-          if (pairs === 8){ done = true; api.over('All matched!', 'Memory Match: Karachi Landmarks in ' + moves + ' moves.'); }
+          if (pairs === 8){ done = true; api.over('Zaighum matched them all!', 'Zaighum matched all 8 Karachi landmarks in ' + moves + ' moves.'); }
         } else {
           lock = true;
           api.timeout(function(){ flipped = []; lock = false; draw(); }, 650);
@@ -1182,8 +1182,8 @@ window.ZGAMES.push(
   }
 },
 {
-  id: 'memory-bank', name: 'Memory Match: Bank Terms', tag: 'Puzzle',
-  desc: 'Flip two cards to match banking words. Match all 8 pairs!',
+  id: 'memory-bank', name: 'Zaighum\'s Bank Terms Memory', tag: 'Puzzle',
+  desc: 'Zaighum matches the banking words from his 9 certificates. Match all 8 pairs!',
   play: function(api){
     var words = ['Cheque', 'Deposit', 'Credit', 'Debit', 'Loan', 'ATM', 'Branch', 'Vault'];
     var deck = [], flipped = [], matched = {}, lock = false, pairs = 0, moves = 0, done = false;
@@ -1225,7 +1225,7 @@ window.ZGAMES.push(
           pairs++; api.score(pairs); api.beep(880, 0.1);
           flipped = [];
           draw();
-          if (pairs === 8){ done = true; api.over('All matched!', 'Memory Match: Bank Terms in ' + moves + ' moves.'); }
+          if (pairs === 8){ done = true; api.over('Zaighum matched them all!', 'Zaighum matched all 8 bank terms in ' + moves + ' moves.'); }
         } else {
           lock = true;
           api.timeout(function(){ flipped = []; lock = false; draw(); }, 650);
@@ -1235,8 +1235,8 @@ window.ZGAMES.push(
   }
 },
 {
-  id: 'rupee-2048', name: '2048: Rupee Edition', tag: 'Puzzle',
-  desc: 'Slide the tiles with arrows or swipes. Combine equal rupee tiles to reach 2048.',
+  id: 'rupee-2048', name: 'Zaighum\'s Rupee 2048', tag: 'Puzzle',
+  desc: 'Zaighum slides rupee tiles toward his Rs 60,000 salary — combine equal tiles to reach 2048!',
   play: function(api){
     var g = [], score = 0, dead = false, won = false;
     for (var i = 0; i < 16; i++) g.push(0);
@@ -1250,7 +1250,7 @@ window.ZGAMES.push(
     var tileCols = {2: '#ffffff', 4: '#e6f2ef', 8: '#b9975b', 16: '#0e6b5e', 32: '#0a4f45', 64: '#d64545', 128: '#0f2236', 256: '#334155', 512: '#b9975b', 1024: '#0e6b5e', 2048: '#d64545'};
     function draw(){
       api.clear();
-      api.text('Score: ' + score + '   — reach 2048!', 240, 24, 18, '#0f2236');
+      api.text('Score: ' + score + '   — reach 2048, Zaighum!', 240, 24, 18, '#0f2236');
       for (var i = 0; i < 16; i++){
         var x = 20 + (i % 4) * 112, y = 40 + Math.floor(i / 4) * 112;
         api.ctx.fillStyle = g[i] ? (tileCols[g[i]] || '#0f2236') : '#ffffff';
@@ -1291,7 +1291,7 @@ window.ZGAMES.push(
       api.score(score); api.beep(600, 0.05);
       spawn();
       draw();
-      if (g.indexOf(2048) >= 0){ won = true; api.over('You reached 2048!', '2048: Rupee Edition — score ' + score + '.'); return; }
+      if (g.indexOf(2048) >= 0){ won = true; api.over('Zaighum reached 2048!', 'Zaighum\'s salary pot: ' + score + '.'); return; }
       var stuck = g.indexOf(0) < 0;
       if (stuck){
         for (var r = 0; r < 4 && stuck; r++) for (var c = 0; c < 4 && stuck; c++){
@@ -1299,7 +1299,7 @@ window.ZGAMES.push(
           if (r < 3 && g[r * 4 + c] === g[(r + 1) * 4 + c]) stuck = false;
         }
       }
-      if (stuck){ dead = true; api.over('No moves left!', '2048: Rupee Edition — score ' + score + '.'); }
+      if (stuck){ dead = true; api.over('No moves left for Zaighum!', 'Zaighum\'s salary pot: ' + score + '.'); }
     }
     api.key(function(e){ var k = e.key; if (k === 'ArrowLeft' || k === 'a') move('left'); else if (k === 'ArrowRight' || k === 'd') move('right'); else if (k === 'ArrowUp' || k === 'w') move('up'); else if (k === 'ArrowDown' || k === 's') move('down'); });
     api.touch(function(dx, dy){ if (Math.abs(dx) > Math.abs(dy)) move(dx > 0 ? 'right' : 'left'); else move(dy > 0 ? 'down' : 'up'); });
@@ -1307,8 +1307,8 @@ window.ZGAMES.push(
   }
 },
 {
-  id: 'minesweeper-mini', name: 'Minesweeper Mini', tag: 'Puzzle',
-  desc: '8x8, 10 mines. Click to reveal, use the FLAG toggle to mark mines. Clear all safe cells!',
+  id: 'minesweeper-mini', name: 'Zaighum\'s Minefield Interview', tag: 'Puzzle',
+  desc: 'Zaighum must cross the interview minefield — one wrong step and it is over. 8x8, 10 mines. Click to reveal, FLAG to mark mines!',
   play: function(api){
     var N = 8, MINES = 10, C = 52, OX = 32, OY = 64;
     var mines = {}, counts = [], rev = [], flag = [], flagMode = false, revealed = 0, dead = false, won = false;
@@ -1386,17 +1386,17 @@ window.ZGAMES.push(
       if (mines[ix]){
         for (var i = 0; i < 64; i++) if (mines[i]) rev[i] = true;
         draw(); dead = true; api.beep(140, 0.4, 'sawtooth');
-        api.over('Boom! You hit a mine.', 'Minesweeper Mini: ' + revealed + ' safe cells revealed.');
+        api.over('Boom! Zaighum hit a mine.', 'Zaighum revealed ' + revealed + ' safe cells.');
         return;
       }
       reveal(ix); api.beep(660, 0.05); draw();
-      if (revealed === 64 - MINES){ won = true; api.beep(880, 0.2); api.over('Minefield cleared!', 'Minesweeper Mini: all ' + revealed + ' safe cells revealed.'); }
+      if (revealed === 64 - MINES){ won = true; api.beep(880, 0.2); api.over('Zaighum cleared the minefield!', 'Zaighum revealed all ' + revealed + ' safe cells.'); }
     });
   }
 },
 {
-  id: 'sudoku-6', name: 'Sudoku 6x6', tag: 'Puzzle',
-  desc: 'Click a cell, then press 1-6. Press CHECK to verify. Fill the whole grid!',
+  id: 'sudoku-6', name: 'Zaighum\'s Sudoku 6x6', tag: 'Puzzle',
+  desc: 'Zaighum sharpens his numbers before the bank test. Click a cell, press 1-6, then CHECK. Fill the whole grid!',
   play: function(api){
     var sol = [], user = [], given = [], sel = null, wrong = {}, msg = '', done = false;
     for (var r = 0; r < 6; r++){
@@ -1421,7 +1421,7 @@ window.ZGAMES.push(
     }
     function draw(){
       api.clear();
-      api.text(msg || 'Click a cell, press 1-6, then CHECK', 240, 20, 15, '#334155');
+      api.text(msg || 'Click a cell, press 1-6, then CHECK — Zaighum is counting on you!', 240, 20, 15, '#334155');
       for (var r = 0; r < 6; r++) for (var c = 0; c < 6; c++){
         var x = 30 + c * 70, y = 30 + r * 70;
         api.ctx.fillStyle = (sel && sel[0] === r && sel[1] === c) ? '#e6f2ef' : '#ffffff';
@@ -1453,8 +1453,8 @@ window.ZGAMES.push(
           if (user[r][c]){ filled++; if (user[r][c] === sol[r][c]) correct++; else { wrong[r + ',' + c] = true; bad++; } }
         }
         api.score(correct);
-        if (filled === 36 && bad === 0){ done = true; api.beep(880, 0.2); api.over('Sudoku solved!', 'Sudoku 6x6 complete — all 36 cells correct.'); return; }
-        msg = bad > 0 ? bad + ' wrong — fix the red cells!' : filled + ' / 36 filled, ' + correct + ' correct so far.';
+        if (filled === 36 && bad === 0){ done = true; api.beep(880, 0.2); api.over('Zaighum solved the Sudoku!', 'Zaighum filled all 36 cells correctly.'); return; }
+        msg = bad > 0 ? bad + ' wrong — Zaighum, fix the red cells!' : filled + ' / 36 filled, ' + correct + ' correct so far — keep going, Zaighum!';
         api.beep(bad > 0 ? 220 : 660, 0.1);
         draw();
         return;
