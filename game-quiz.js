@@ -36,11 +36,13 @@ window.ZGAMES.push(
       return lines;
     }
     function qzFace(x, y, r, ringColor){
-      if (ZV) ZV.glowDisc(api.ctx, x, y, r * 2.2, 'rgba(255, 214, 130, 0.5)');
+      // Feedback lives in the glow behind the face now, not a ring around it:
+      // gold glow = correct, red glow = wrong, soft gold = neutral.
+      var glow = ringColor === '#ffd682' ? 'rgba(255, 214, 130, 0.7)'
+        : (ringColor === '#ff5a5a' ? 'rgba(255, 90, 90, 0.7)' : 'rgba(255, 214, 130, 0.5)');
+      if (ZV) ZV.glowDisc(api.ctx, x, y, r * 2.2, glow);
       if (HAS_FACE) window.drawZaighum(api.ctx, x, y, r);
       else { api.ctx.fillStyle = '#0e6b5e'; api.ctx.beginPath(); api.ctx.arc(x, y, r, 0, Math.PI * 2); api.ctx.fill(); }
-      api.ctx.strokeStyle = ringColor; api.ctx.lineWidth = 3;
-      api.ctx.beginPath(); api.ctx.arc(x, y, r + 2, 0, Math.PI * 2); api.ctx.stroke();
     }
     function qzGrade(n){
       if (n === 10) return 'SBP Material!';
