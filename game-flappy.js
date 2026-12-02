@@ -180,9 +180,16 @@ window.ZGAMES.push(
     }
 
     function spawnPipe(){
-      var g = Math.max(118, 150 - score * 1.2);
+      // Gentle start: the first three gaps are wider, and the very first gap
+      // is centred near the bird's start height so the first pass is fair.
+      var g = score < 3 ? 172 : Math.max(118, 150 - (score - 3) * 1.2);
       gap = g;
-      var gapY = 60 + Math.random() * (GROUND - 60 - g - 60);
+      var gapY;
+      if (pipes.length === 0 && score === 0){
+        gapY = 230 - g / 2 + (Math.random() * 40 - 20);
+      } else {
+        gapY = 60 + Math.random() * (GROUND - 60 - g - 60);
+      }
       var coin = null;
       if (Math.random() < 0.45) coin = { x: 480 + 33, y: gapY + g / 2, taken: false };
       pipes.push({ x: 480, gapY: gapY, gap: g, name: names[ni++ % 4], coin: coin, passed: false });
@@ -218,7 +225,7 @@ window.ZGAMES.push(
 
       var slow = (state === 'dying') ? 0.3 : 1;
       var sdt = dt * slow;
-      speed = Math.min(250, 140 + score * 3);
+      speed = Math.min(250, 120 + score * 3);
       scroll += speed * sdt;
 
       if (state === 'play'){
