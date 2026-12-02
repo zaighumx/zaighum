@@ -87,15 +87,7 @@ window.ZGAMES.push(
       for (var wy2 = p.gapY + p.gap + 10; wy2 < GROUND - 12; wy2 += 18)
         for (var wx2 = p.x + 10; wx2 < p.x + w - 10; wx2 += 16)
           if (((wx2 * 7 + wy2 * 13) % 5) < 2) ctx.fillRect(wx2, wy2, 6, 8);
-      // gold name plates on the gap edges
-      ctx.fillStyle = '#b9975b';
-      ctx.fillRect(p.x - 3, p.gapY - 14, w + 6, 14);
-      ctx.fillRect(p.x - 3, p.gapY + p.gap, w + 6, 14);
-      ctx.fillStyle = '#0f2236';
-      ctx.font = 'bold 9px sans-serif';
-      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText(p.name, p.x + w / 2, p.gapY - 7);
-      ctx.fillText(p.name, p.x + w / 2, p.gapY + p.gap + 7);
+      // (no name plates on the towers — plain buildings)
     }
 
     function drawBird(){
@@ -104,26 +96,37 @@ window.ZGAMES.push(
       ctx.save();
       ctx.translate(BX, y);
       ctx.rotate(tilt);
-      // flapping wing on the head's lower side — a bird's wing, not a tail:
-      // attached at the cheek, leaf-shaped with a pointed tip and feather
-      // lines, sweeping up and down with each flap
-      var wa = Math.sin(wingPhase) * 0.9 - 0.5;
-      ctx.save();
-      ctx.translate(-6, 10);
-      ctx.rotate(wa);
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
-      ctx.beginPath();
-      ctx.moveTo(0, 0);
-      ctx.quadraticCurveTo(-10, -10, -24, -8);
-      ctx.quadraticCurveTo(-18, -2, -22, 2);
-      ctx.quadraticCurveTo(-10, 6, 0, 0);
-      ctx.closePath(); ctx.fill();
-      ctx.strokeStyle = '#0f2236'; ctx.lineWidth = 1.5;
-      ctx.stroke();
-      ctx.strokeStyle = 'rgba(15, 34, 54, 0.45)'; ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.moveTo(-5, -4); ctx.quadraticCurveTo(-13, -7, -20, -6); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(-4, 0); ctx.quadraticCurveTo(-12, -2, -19, 0); ctx.stroke();
-      ctx.restore();
+      // Two feathered wings, one on each side of the head at ear level,
+      // like his winged-head picture — white with pale-blue feather shading
+      // and a dark outline, flapping up and down together. Drawn first so
+      // the head covers their bases; never a tail.
+      var wa = Math.sin(wingPhase) * 0.7 - 0.1;
+      function drawWing(dir){
+        ctx.save();
+        ctx.translate(dir * 9, 0);
+        ctx.rotate(-dir * wa);
+        ctx.scale(dir, 1);
+        var feathers = [
+          { x: 12, y: 6, rx: 11, ry: 5, rot: 0.35 },
+          { x: 15, y: 0, rx: 14, ry: 5.5, rot: -0.05 },
+          { x: 14, y: -6, rx: 13, ry: 5, rot: -0.45 }
+        ];
+        for (var i = 0; i < feathers.length; i++){
+          var f = feathers[i];
+          ctx.save();
+          ctx.translate(f.x, f.y); ctx.rotate(f.rot);
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath(); ctx.ellipse(0, 0, f.rx, f.ry, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#0f2236'; ctx.lineWidth = 1.5; ctx.stroke();
+          ctx.restore();
+        }
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.8)'; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(6, -4); ctx.quadraticCurveTo(14, -7, 22, -8); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(7, 1); ctx.quadraticCurveTo(15, -1, 23, -1); ctx.stroke();
+        ctx.restore();
+      }
+      drawWing(-1);
+      drawWing(1);
       if (hasFace) window.drawZaighum(ctx, 0, 0, 17);
       else {
         ctx.fillStyle = '#0e6b5e';
