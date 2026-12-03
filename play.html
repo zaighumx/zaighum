@@ -55,7 +55,7 @@ h1{font-family:"IBM Plex Serif",Georgia,serif;font-size:34px;line-height:1.05;ma
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;cursor:pointer;text-align:left;font-family:inherit;min-height:0}
 .card:hover{border-color:var(--accent);filter:brightness(1.02)}
-.tile{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;color:#fff;font-family:"IBM Plex Serif",serif;font-size:20px;font-weight:700;margin-bottom:12px}
+.tile{width:52px;height:52px;border-radius:12px;display:block;object-fit:cover;margin-bottom:12px}
 .card h3{margin:0 0 4px;font-size:16px;line-height:1.3}
 .card p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.55}
 .tag{display:inline-block;margin-top:10px;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 9px}
@@ -185,6 +185,13 @@ footer a{color:#e8eef4}
 (function(){
   "use strict";
   var TAGS = ['All', 'Arcade', 'Puzzle', 'Reflex', 'Board & Cards', 'Quiz', 'Word & Creative'];
+  var TILE_IMAGES = {
+    'flappy-zaighum': 'logos/game-flappy.svg',
+    'snake-classic': 'logos/game-snake.svg',
+    'karachi-quiz': 'logos/game-quiz.svg',
+    'penalty-shootout': 'logos/game-shootout.svg',
+    'teller-rush': 'logos/game-teller.svg'
+  };
   var TILE_GRADIENTS = {
     'Arcade': 'linear-gradient(135deg,#ff2e88,#7c3aed)',
     'Puzzle': 'linear-gradient(135deg,#0891b2,#2563eb)',
@@ -232,7 +239,7 @@ footer a{color:#e8eef4}
     }
     grid.innerHTML = list.map(function(g){
       return '<button class="card" data-id="' + esc(g.id) + '">' +
-        '<span class="tile" style="background:' + colorFor(g) + '">' + esc(initials(g.name)) + '</span>' +
+        '<img class="tile" src="' + (TILE_IMAGES[g.id] || '') + '" alt="' + esc(g.name) + ' logo">' +
         '<h3>' + esc(g.name) + '</h3>' +
         '<p>' + esc(g.desc || '') + '</p>' +
         '<span class="tag">' + esc(g.tag || '') + '</span>' +
