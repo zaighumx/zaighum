@@ -1,13 +1,16 @@
-// Zaighum's Penalty Shootout — professional rebuild (3 Dec 2026), keeper/ball/juice upgrade.
+// Zaighum's Penalty Shootout — fun-first rebuild (3 Dec 2026).
 // Full-body player cut from his 3D-style character sheet (blue #99 kit,
 // captain's armband): idle/standing, run-up, left-foot kick, right-foot
 // kick, goal celebration, miss reaction. Sunset pitch, Karachi skyline,
-// the hiring manager in goal — now a proper articulated keeper with a real
+// the hiring manager in goal — a proper articulated keeper with a real
 // dive, a spinning ball with a ground shadow, goal juice (shake, confetti,
-// crowd), and a difficulty ramp: the reticle sways faster and the keeper
-// dives faster and reads better on later shots. 5 shots, swaying aim
-// reticle, curved ball flight with trail, GOAL / SAVED / Wide, decider 5th
-// shot, verdict ending.
+// crowd), and now SKILL shooting: click to lock the aim, then lock the
+// power on a fast-sweeping bar. The keeper telegraphs his dive with a
+// visible lean and shuffle — strike when he leans the wrong way. Weak
+// shots get saved, perfect rockets cannot be stopped, overhits balloon
+// over the bar, and shots on the woodwork clang off the post. Score 4 of
+// 5 to reach the next round against a quicker keeper; the run ends when a
+// round falls short. 5 shots per round, commentary lines, verdict ending.
 window.ZGAMES = window.ZGAMES || [];
 
 var ZVSO = (typeof window !== 'undefined' && window.ZV) ? window.ZV : null;
@@ -32,7 +35,7 @@ function hudSO(ctx, str, x, y, size, color, align){
 window.ZGAMES.push(
 {
   id: 'penalty-shootout', name: "Zaighum's Penalty Shootout", tag: 'Arcade',
-  desc: 'Zaighum takes five penalties past the hiring manager at sunset — idle, run-up, left- and right-foot kicks, celebrations and all. The keeper is a proper goalkeeper now, and he reads you better with every shot. Score 4 to get signed by the bank.',
+  desc: 'Two clicks to shoot: lock your aim, then time the power bar. The keeper telegraphs his dive — strike when he leans the wrong way. Score 4 of 5 to reach the next round against a quicker keeper.',
   play: function(api){
     var ctx = api.ctx, W = 480, H = 480;
     // Goal mouth (far end, near the stands) and penalty spot (near end).
@@ -41,15 +44,16 @@ window.ZGAMES.push(
     var BALL0 = { x: 270, y: 426 }; // ball rests at Zaighum's feet
     var PH = 130; // player draw height
     var shots = 0, goals = 0, done = false;
-    var phase = 'aim'; // 'aim' | 'runup' | 'kick' | 'fly' | 'show'
-    var results = []; // true = goal, false = saved, 'wide' = wide
+    var round = 1, roundsWon = 0, totalGoals = 0, totalShots = 0;
+    var phase = 'aim'; // 'aim' | 'power' | 'runup' | 'kick' | 'fly' | 'show' | 'break'
+    var results = []; // true = goal, false = saved, 'wide' = wide / post / overhit
     var msg = '', msgColor = '#ffd682';
     var t = 0;
     var ret = { x: 240, y: 222, ox: 0, oy: 0 }; // aim reticle + keyboard offset
     var ball = { x: BALL0.x, y: BALL0.y, r: 13, t: 0, spin: 0 };
     var fly = null; // {sx, sy, cx, cy, ex, ey, dur}
     var trail = [];
-    var keeper = { x: 240, y: 268, tx: 240, ty: 252, lean: 0, leanT: 0, e: 0, third: 1 };
+    var keeper = { x: 240, y: 268, tx: 240, ty: 252, lean: 0, leanT: 0, e: 0, third: 1, lockLean: 0, lockX: 240 };
     var outcome = null, burstAt = null;
     // Juice state.
     var shake = 0; // screen-shake magnitude (px), decays in the loop
@@ -59,7 +63,19 @@ window.ZGAMES.push(
     var ballInNet = false, rippleStart = 0;
     // Player animation state.
     var player = { pose: 'idle', x: 240, y: 368, runT: 0, kickT: 0, kickPose: 'kickR', slump: 0 };
-    var pendingShot = null; // {tx, ty} while running up
+    var pendingShot = null; // {tx, ty, power} while aiming / running up
+    // Power bar state: the needle sweeps 0 -> 1 -> 0, one way per 700ms.
+    var power = { p: 0, dir: 1 };
+    var breakTitle = '', breakSub = '';
+    // Commentary lines — picked deterministically by shot count so every
+    // shot reads differently without a random roll deciding the outcome.
+    var GOAL_LINES = ['GOAL! Top bins!', 'GOAL! Clinical finish!', 'GOAL! What a strike!', 'GOAL! Buried in the corner!', 'GOAL! No chance for the keeper!', 'GOAL! Beaten all ends up!'];
+    var ROCKET_LINES = ['GOAL! An absolute rocket!', 'GOAL! Unstoppable — top corner!', 'GOAL! He leathered it in!'];
+    var SAVE_LINES = ['SAVED! Keeper read it like a book!', 'SAVED! What a stop!', 'SAVED! The keeper had it covered!', 'SAVED! Denied by the big gloves!'];
+    var WIDE_LINES = ['Wide! Inches away!', 'Wide! The bank groans!', 'Wide! Dragged it past the post!'];
+    var POST_LINES = ['Off the woodwork!', 'CLANG! Off the post!', 'So close — the post denies him!'];
+    var OVER_LINES = ['Too much power — over the bar!', 'Over the bar and into Row Z!', 'He smashed it into the stands!'];
+    function pickLine(lines){ return lines[totalShots % lines.length]; }
 
     function thirdOf(x){
       if (x < 200) return 0;
@@ -67,6 +83,21 @@ window.ZGAMES.push(
       return 1;
     }
     function thirdX(third){ return [172, 240, 308][third]; }
+
+    // Power zones on the bar: weak < 0.25, good < 0.70, perfect < 0.85,
+    // overhit above that.
+    function powerZone(p){
+      if (p < 0.25) return 'weak';
+      if (p < 0.70) return 'good';
+      if (p < 0.85) return 'perfect';
+      return 'over';
+    }
+    // The keeper's telegraph: in later rounds he shuffles faster and his
+    // lean is subtler — never an invisible dice increase.
+    function leanAmp(){ return 0.35 - Math.min(0.13, (round - 1) * 0.06); }
+    function leanSpeed(){ return 1 + (round - 1) * 0.35; }
+    function shuffleAmp(){ return 14 + (round - 1) * 6; }
+    function shuffleSpeed(){ return 1 + (round - 1) * 0.25; }
 
     function crowd(){
       if (!ZVSO) return;
@@ -156,7 +187,7 @@ window.ZGAMES.push(
       var kx = keeper.x, ky = keeper.y;
       var e = keeper.e || 0;
       var bounce = 0, tap = 0;
-      if (phase === 'aim'){ bounce = Math.sin(t * 0.005) * 2; tap = Math.sin(t * 0.012) * 2; }
+      if (phase === 'aim' || phase === 'power'){ bounce = Math.sin(t * 0.005) * 2; tap = Math.sin(t * 0.012) * 2; }
       // Ground shadow.
       ctx.fillStyle = 'rgba(0,0,0,0.25)';
       ctx.beginPath(); ctx.ellipse(kx, ky + 36, 24 - 6 * e, 5, 0, 0, Math.PI * 2); ctx.fill();
@@ -280,6 +311,50 @@ window.ZGAMES.push(
       ctx.restore();
     }
 
+    function drawReticle(x, y){
+      ctx.strokeStyle = '#ffd682'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(x, y, 13, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x - 19, y); ctx.lineTo(x - 7, y); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x + 7, y); ctx.lineTo(x + 19, y); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x, y - 19); ctx.lineTo(x, y - 7); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x, y + 7); ctx.lineTo(x, y + 19); ctx.stroke();
+    }
+
+    function drawPowerBar(){
+      // The power bar: WEAK / GOOD / PERFECT / OVER zones, needle sweeps.
+      var bx = 110, bw = 260, by = 304, bh = 20;
+      var zones = [
+        { x0: 0, x1: 0.25, c: '#64748b', l: 'WEAK' },
+        { x0: 0.25, x1: 0.70, c: '#2dd4bf', l: 'GOOD' },
+        { x0: 0.70, x1: 0.85, c: '#ffd682', l: 'PERFECT' },
+        { x0: 0.85, x1: 1, c: '#d64545', l: 'OVER' }
+      ];
+      ctx.save();
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = 'rgba(10, 16, 34, 0.55)';
+      ctx.fillRect(bx - 8, by - 22, bw + 16, bh + 44);
+      for (var zi = 0; zi < zones.length; zi++){
+        var z = zones[zi];
+        ctx.fillStyle = z.c;
+        ctx.fillRect(bx + z.x0 * bw, by, (z.x1 - z.x0) * bw, bh);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 9px sans-serif';
+        ctx.fillText(z.l, bx + (z.x0 + z.x1) / 2 * bw, by + bh + 10);
+      }
+      ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2;
+      ctx.strokeRect(bx, by, bw, bh);
+      ctx.fillStyle = '#ffd682';
+      ctx.font = 'bold 11px sans-serif';
+      ctx.fillText('POWER', 240, by - 12);
+      // The sweeping needle.
+      var nx = bx + power.p * bw;
+      ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(nx, by - 5); ctx.lineTo(nx, by + bh + 5); ctx.stroke();
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath(); ctx.moveTo(nx - 5, by - 5); ctx.lineTo(nx + 5, by - 5); ctx.lineTo(nx, by - 11); ctx.closePath(); ctx.fill();
+      ctx.restore();
+    }
+
     function draw(){
       ctx.save();
       if (shake > 0.3) ctx.translate(Math.sin(t * 0.13) * shake, Math.cos(t * 0.11) * shake);
@@ -308,26 +383,27 @@ window.ZGAMES.push(
       drawKeeper();
       drawPlayer();
       if (!ballInNet) drawBall();
-      // Swaying aim reticle (aim phase only). Later shots sway faster and wider.
+      // Swaying aim reticle (aim phase only). Later rounds sway faster.
       if (phase === 'aim'){
-        var swayF = 1 + shots * 0.16;
+        var swayF = (1 + shots * 0.16) * (1 + (round - 1) * 0.15);
         var rx = 240 + Math.sin(t * 0.0016 * swayF) * 88 * (1 + shots * 0.05);
         var ry = 222 + Math.sin(t * 0.0023 * swayF) * 34 * (1 + shots * 0.05);
-        rx = Math.max(GX0 + 12, Math.min(GX1 - 12, rx));
-        ry = Math.max(GY0 + 12, Math.min(GY1 - 12, ry));
+        // Arrow keys nudge the aim (ret.ox / ret.oy) — the old code stored
+        // the nudge but never applied it, so the arrows did nothing.
+        rx = Math.max(GX0 + 12, Math.min(GX1 - 12, rx + ret.ox));
+        ry = Math.max(GY0 + 12, Math.min(GY1 - 12, ry + ret.oy));
         ret.x = rx; ret.y = ry;
-        ctx.strokeStyle = '#ffd682'; ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.arc(rx, ry, 13, 0, Math.PI * 2); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(rx - 19, ry); ctx.lineTo(rx - 7, ry); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(rx + 7, ry); ctx.lineTo(rx + 19, ry); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(rx, ry - 19); ctx.lineTo(rx, ry - 7); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(rx, ry + 7); ctx.lineTo(rx, ry + 19); ctx.stroke();
+        drawReticle(rx, ry);
+      } else if (phase === 'power'){
+        // The locked aim stays frozen on the goal while the power sweeps.
+        drawReticle(ret.x, ret.y);
+        drawPowerBar();
       }
       // HUD.
       if (ZVSO) ZVSO.neonText(ctx, "ZAIGHUM'S PENALTY SHOOTOUT", 240, 22, 19, '#ffd682');
       else hudSO(ctx, "ZAIGHUM'S PENALTY SHOOTOUT", 240, 22, 19, '#ffd682');
       if (typeof window !== 'undefined' && window.drawPlayer) window.drawPlayer(ctx, 'face', 56, 48, 42);
-      hudSO(ctx, 'Shot ' + Math.min(shots + 1, 5) + ' of 5    •    Goals ' + goals, 240, 48, 16, '#ffffff');
+      hudSO(ctx, 'Round ' + round + '  •  Shot ' + Math.min(shots + 1, 5) + ' of 5  •  Goals ' + goals, 240, 48, 16, '#ffffff');
       // Result dots.
       for (var d = 0; d < 5; d++){
         ctx.fillStyle = d < results.length ? (results[d] === true ? '#2dd4bf' : (results[d] === false ? '#d64545' : '#9aa5c4')) : 'rgba(255,255,255,0.25)';
@@ -335,11 +411,18 @@ window.ZGAMES.push(
         ctx.strokeStyle = 'rgba(255,255,255,0.6)'; ctx.lineWidth = 1;
         ctx.beginPath(); ctx.arc(200 + d * 20, 452, 7, 0, Math.PI * 2); ctx.stroke();
       }
-      // Hint / result message.
+      // Hint / result message / round banner.
       if (phase === 'aim'){
         if (shots === 4) hudSO(ctx, 'FINAL SHOT — the bank is watching!', 240, 330, 19, '#ffd682');
-        else if (shots === 3) hudSO(ctx, 'Shot 4 — the keeper is reading you now!', 240, 330, 17, '#ffd682');
-        else hudSO(ctx, 'Click a spot in the goal — or move the aim with arrows and press Space', 240, 330, 14, '#f5f0dc');
+        else if (shots === 3) hudSO(ctx, 'Shot 4 — stay calm, pick your corner!', 240, 330, 17, '#ffd682');
+        else if (round > 1) hudSO(ctx, 'Round ' + round + ' — the keeper is quicker now. Click a spot, then lock the power!', 240, 330, 14, '#f5f0dc');
+        else hudSO(ctx, 'Click a spot in the goal — then lock the power!', 240, 330, 14, '#f5f0dc');
+      } else if (phase === 'power'){
+        hudSO(ctx, 'Click again — or press Space — to lock the power!', 240, 330, 14, '#f5f0dc');
+      } else if (phase === 'break'){
+        if (ZVSO) ZVSO.neonText(ctx, breakTitle, 240, 210, 34, '#ffd682');
+        else hudSO(ctx, breakTitle, 240, 210, 34, '#ffd682');
+        hudSO(ctx, breakSub, 240, 252, 15, '#f5f0dc');
       } else if (msg){
         if (ZVSO) ZVSO.neonText(ctx, msg, 240, 330, 26, msgColor);
         else hudSO(ctx, msg, 240, 330, 26, msgColor);
@@ -358,11 +441,26 @@ window.ZGAMES.push(
       ctx.restore();
     }
 
-    function shoot(tx, ty){
+    // Click 1: lock the aim. Click 2 (or Space): lock the power and shoot.
+    function lockAim(tx, ty){
       if (done || phase !== 'aim') return;
-      pendingShot = { tx: tx, ty: ty };
+      pendingShot = { tx: tx, ty: ty, power: null };
+      ret.x = tx; ret.y = ty; // freeze the reticle on the locked spot
+      power.p = 0; power.dir = 1;
+      phase = 'power';
+      api.beep(440, 0.06, 'triangle');
+      draw();
+    }
+
+    function lockPower(){
+      if (done || phase !== 'power') return;
+      pendingShot.power = powerZone(power.p);
+      // The keeper plants his feet here: the lean you see at the lock is
+      // the dive he is about to make. No hidden changes during the run-up.
+      keeper.lockLean = keeper.lean;
+      keeper.lockX = keeper.x;
       // Left-foot kick for the left side of the goal, right-foot for the right.
-      player.kickPose = (tx < 240) ? 'kickL' : 'kickR';
+      player.kickPose = (pendingShot.tx < 240) ? 'kickL' : 'kickR';
       player.pose = 'run'; player.runT = 0;
       phase = 'runup';
       api.beep(160, 0.1, 'triangle');
@@ -370,24 +468,38 @@ window.ZGAMES.push(
     }
 
     function launchBall(){
-      var tx = pendingShot.tx, ty = pendingShot.ty;
+      var tx = pendingShot.tx, ty = pendingShot.ty, pz = pendingShot.power;
       var inGoal = tx >= GX0 && tx <= GX1 && ty >= GY0 && ty <= GY1;
-      var st = thirdOf(tx);
-      // The keeper guesses: better odds on central shots — and he reads
-      // better on every later shot (save chance rises with shots).
-      var saveChance = (st === 1 ? 0.55 : 0.35) + shots * 0.05;
-      saveChance = Math.min(saveChance, st === 1 ? 0.8 : 0.6);
-      var saved = inGoal && Math.random() < saveChance;
-      keeper.third = saved ? st : (function(){
-        var o = [0, 1, 2].filter(function(v){ return v !== st; });
-        return o[(Math.random() * o.length) | 0];
-      })();
-      keeper.tx = thirdX(keeper.third);
+      var ballThird = thirdOf(tx);
+      // The keeper dives the way he was leaning at the lock. A set keeper
+      // (near-zero lean) reads the shot and dives to the ball's third.
+      var lk = keeper.lockLean;
+      var diveDir = lk > 0.12 ? 1 : (lk < -0.12 ? -1 : 0);
+      var keeperThird = diveDir === 0 ? ballThird : (diveDir < 0 ? 0 : 2);
+      keeper.third = keeperThird;
+      keeper.tx = thirdX(keeperThird);
       keeper.ty = 252;
       var dir = keeper.tx < 240 ? -1 : keeper.tx > 240 ? 1 : 0;
       // Full horizontal dive on the sides, a small lean for a central dive.
       keeper.leanT = dir * 1.25 + (dir === 0 ? 0.12 : 0);
-      if (saved){
+      // Placement: how tight to the woodwork.
+      var postDist = Math.min(Math.abs(tx - GX0), Math.abs(tx - GX1));
+      var barDist = Math.abs(ty - GY0);
+      var tight = postDist <= 16 || barDist <= 12;
+      var postBand = inGoal && (postDist <= 7 || barDist <= 7);
+      // Skill-based resolution — no flat dice roll:
+      // overhit balloons over the bar; a shot on the woodwork clangs off
+      // unless it is perfect; a perfect rocket beats the keeper even when
+      // he guesses right; a weak ball is always saved; a good ball scores
+      // when the keeper dives the wrong way or when it is placed too tight
+      // for him to reach.
+      if (pz === 'over'){ outcome = 'overhit'; }
+      else if (!inGoal){ outcome = 'wide'; }
+      else if (postBand && pz !== 'perfect'){ outcome = 'post'; }
+      else if (pz === 'perfect'){ outcome = 'goal'; }
+      else if (pz === 'weak'){ outcome = 'save'; }
+      else { outcome = (keeperThird !== ballThird || tight) ? 'goal' : 'save'; }
+      if (outcome === 'save'){
         // The gloves must meet the ball: place the keeper's body so the
         // glove offset (54px along the dive, from the rotated arms) lands
         // exactly on the ball.
@@ -397,10 +509,14 @@ window.ZGAMES.push(
         keeper.ty = Math.max(GY0 + 30, Math.min(GY1 + 10, keeper.ty));
       }
       keeper.e = 0;
-      outcome = !inGoal ? 'wide' : (saved ? 'save' : 'goal');
-      // Curved flight: control point bowed away from the keeper's dive.
+      // Flight: duration by power; overhit balloons over the bar; a post
+      // shot rebounds out off the woodwork.
+      var dur = pz === 'weak' ? 640 : (pz === 'perfect' ? 330 : (pz === 'over' ? 460 : 480));
+      var ex = tx, ey = ty;
+      if (outcome === 'overhit'){ ey = Math.max(GY0 - 46, ty - 80); }
+      else if (outcome === 'post'){ ex = tx + (tx < 240 ? -20 : 20); ey = ty + 34; }
       var bow = (tx < keeper.tx ? -1 : 1) * 26;
-      fly = { sx: BALL0.x, sy: BALL0.y, cx: (BALL0.x + tx) / 2 + bow, cy: (BALL0.y + ty) / 2 - 46, ex: tx, ey: ty, dur: 480 };
+      fly = { sx: BALL0.x, sy: BALL0.y, cx: (BALL0.x + ex) / 2 + bow, cy: (BALL0.y + ey) / 2 - 46, ex: ex, ey: ey, dur: dur };
       ball.t = 0; ball.spin = 0; trail = []; burstAt = null;
       player.pose = player.kickPose; player.kickT = 0;
       player.x = 232; player.y = 402;
@@ -411,15 +527,20 @@ window.ZGAMES.push(
 
     function resolveShot(){
       phase = 'show';
+      var pz = pendingShot.power;
       if (outcome === 'goal'){
-        goals++; api.score(goals);
+        goals++; totalGoals++; api.score(totalGoals);
         results.push(true);
-        msg = 'GOAL!'; msgColor = '#ffd682';
+        if (pz === 'perfect') msg = pickLine(ROCKET_LINES);
+        else if (Math.min(Math.abs(pendingShot.tx - GX0), Math.abs(pendingShot.tx - GX1)) <= 7 || Math.abs(pendingShot.ty - GY0) <= 7) msg = 'GOAL! In off the post!';
+        else if (Math.min(Math.abs(pendingShot.tx - GX0), Math.abs(pendingShot.tx - GX1)) <= 16 || Math.abs(pendingShot.ty - GY0) <= 12) msg = pickLine(['GOAL! Top bins!', 'GOAL! Buried in the corner!', 'GOAL! Right in the postage stamp!']);
+        else msg = pickLine(GOAL_LINES);
+        msgColor = '#ffd682';
         burstAt = { x: fly.ex, y: fly.ey };
         // The ball lands IN the net and the net ripples.
         ballInNet = true; rippleStart = t; trail = [];
         shake = 9; crowdEnergy = 1; spawnConfetti();
-        // Clinching the win on the final shot: the kneeling celebration.
+        // Clinching the round on the final shot: the kneeling celebration.
         player.pose = (shots + 1 >= 5 && goals + 1 >= 4) ? 'kneel' : 'celebrate';
         player.x = 240; player.y = 368; player.slump = 0;
         api.beep(880, 0.15);
@@ -428,31 +549,52 @@ window.ZGAMES.push(
         api.timeout(function(){ burstAt = { x: 330, y: 200 }; draw(); }, 500);
       } else if (outcome === 'save'){
         results.push(false);
-        msg = 'SAVED!'; msgColor = '#ff7a7a';
+        msg = pz === 'weak' ? 'SAVED! Too weak — an easy take for the keeper!' : pickLine(SAVE_LINES);
+        msgColor = '#ff7a7a';
         shake = 3; crowdEnergy = -1;
         player.pose = 'miss'; player.x = 240; player.y = 368; player.slump = 5;
         api.beep(180, 0.3, 'sawtooth');
+      } else if (outcome === 'post'){
+        results.push('wide');
+        msg = pickLine(POST_LINES); msgColor = '#ffd682';
+        shake = 6; crowdEnergy = -1;
+        player.pose = 'miss'; player.x = 240; player.y = 368; player.slump = 5;
+        api.beep(2400, 0.12, 'square');
+        api.timeout(function(){ api.beep(180, 0.2, 'sawtooth'); }, 120);
+      } else if (outcome === 'overhit'){
+        results.push('wide');
+        msg = pickLine(OVER_LINES); msgColor = '#f5f0dc';
+        crowdEnergy = -1;
+        player.pose = 'miss'; player.x = 240; player.y = 368; player.slump = 5;
+        api.beep(300, 0.25, 'sine');
       } else {
         results.push('wide');
-        msg = 'Wide!'; msgColor = '#f5f0dc';
+        msg = pickLine(WIDE_LINES); msgColor = '#f5f0dc';
         crowdEnergy = -1;
         player.pose = 'miss'; player.x = 240; player.y = 368; player.slump = 5;
         api.beep(240, 0.15, 'sine');
       }
-      shots++;
+      shots++; totalShots++;
       draw();
       api.timeout(function(){
         burstAt = null; ballInNet = false; shake = 0;
         if (shots >= 5){
-          done = true;
-          api.stop();
-          api.beep(2200, 0.12); api.timeout(function(){ api.beep(2200, 0.12); }, 180);
-          api.timeout(function(){ api.beep(2200, 0.3); }, 360);
-          var title, sub;
-          if (goals >= 4){ title = 'Signed by the Bank!'; sub = 'Zaighum scored ' + goals + ' of 5 — the State Bank wants him.'; }
-          else if (goals >= 2){ title = 'Trialist'; sub = 'Zaighum scored ' + goals + ' of 5 — the bank will call him back for another look.'; }
-          else { title = 'Back to Training'; sub = 'Zaighum scored ' + goals + ' of 5 — more practice at the Jauhar ground.'; }
-          api.over(title, sub);
+          if (goals >= 4){
+            // Round won: a breather, then a quicker keeper next round.
+            roundsWon++;
+            phase = 'break';
+            breakTitle = 'ROUND ' + (round + 1);
+            breakSub = round === 1 ? 'The first-team keeper — faster shuffles, subtler lean' : 'Round ' + (round + 1) + ' — the keeper is even quicker now';
+            msg = '';
+            keeper.x = 240; keeper.y = 268; keeper.lean = 0; keeper.leanT = 0; keeper.e = 0; keeper.third = 1;
+            keeper.tx = 240; keeper.ty = 252;
+            ball.x = BALL0.x; ball.y = BALL0.y; ball.r = 13; ball.t = 0; ball.spin = 0;
+            trail = [];
+            draw();
+            api.timeout(function(){ nextRound(); }, 1800);
+            return;
+          }
+          endRun();
           return;
         }
         phase = 'aim';
@@ -463,6 +605,32 @@ window.ZGAMES.push(
         player.pose = 'idle'; player.x = 240; player.y = 368; player.slump = 0;
         draw();
       }, 1400);
+    }
+
+    function nextRound(){
+      round++;
+      shots = 0; goals = 0; results = [];
+      phase = 'aim';
+      keeper.x = 240; keeper.y = 268; keeper.lean = 0; keeper.leanT = 0; keeper.e = 0; keeper.third = 1;
+      keeper.tx = 240; keeper.ty = 252;
+      ball.x = BALL0.x; ball.y = BALL0.y; ball.r = 13; ball.t = 0; ball.spin = 0;
+      trail = []; msg = ''; outcome = null; pendingShot = null;
+      player.pose = 'idle'; player.x = 240; player.y = 368; player.slump = 0;
+      draw();
+    }
+
+    function endRun(){
+      done = true;
+      api.stop();
+      api.beep(2200, 0.12); api.timeout(function(){ api.beep(2200, 0.12); }, 180);
+      api.timeout(function(){ api.beep(2200, 0.3); }, 360);
+      var title, sub;
+      if (roundsWon >= 3){ title = 'Signed by the Bank!'; sub = 'Zaighum conquered ' + roundsWon + ' rounds and scored ' + totalGoals + ' goals — the State Bank wants him.'; }
+      else if (roundsWon === 2){ title = 'Bank Regular'; sub = 'Zaighum survived ' + roundsWon + ' rounds and scored ' + totalGoals + ' goals — a proper squad player.'; }
+      else if (roundsWon === 1){ title = 'Trialist'; sub = 'Zaighum reached Round 2 and scored ' + totalGoals + ' goals — the bank will call him back for another look.'; }
+      else if (goals >= 2){ title = 'Trialist'; sub = 'Zaighum scored ' + goals + ' of 5 — the bank will call him back for another look.'; }
+      else { title = 'Back to Training'; sub = 'Zaighum scored ' + goals + ' of 5 — more practice at the Jauhar ground.'; }
+      api.over(title, sub);
     }
 
     api.loop(function(dt){
@@ -479,6 +647,18 @@ window.ZGAMES.push(
         cf.rot += cf.vr * dt / 16; cf.life -= dt;
         if (cf.life <= 0 || cf.y > 480) confetti.splice(ci, 1);
       }
+      // The keeper telegraphs while the player aims and locks power:
+      // he shuffles side to side and leans toward the side he will dive.
+      if (phase === 'aim' || phase === 'power'){
+        keeper.x = 240 + Math.sin(t * 0.0013 * shuffleSpeed()) * shuffleAmp();
+        keeper.lean = Math.sin(t * 0.0022 * leanSpeed()) * leanAmp();
+      }
+      // The power needle sweeps one way per 700ms while it is on screen.
+      if (phase === 'power'){
+        power.p += power.dir * dt / 700;
+        if (power.p >= 1){ power.p = 1; power.dir = -1; }
+        else if (power.p <= 0){ power.p = 0; power.dir = 1; }
+      }
       if (phase === 'runup'){
         player.runT += dt / 550;
         var u = Math.min(player.runT, 1);
@@ -491,7 +671,7 @@ window.ZGAMES.push(
       }
       if ((phase === 'kick' || phase === 'fly') && fly){
         ball.t += dt / fly.dur;
-        ball.spin += dt * 0.02;
+        ball.spin += dt * (pendingShot && pendingShot.power === 'perfect' ? 0.04 : 0.02);
         var u2 = Math.min(ball.t, 1);
         var iu = 1 - u2;
         ball.x = iu * iu * fly.sx + 2 * iu * u2 * fly.cx + u2 * u2 * fly.ex;
@@ -499,10 +679,10 @@ window.ZGAMES.push(
         ball.r = 13 - 5 * u2;
         trail.push({ x: ball.x, y: ball.y });
         if (trail.length > 8) trail.shift();
-        // Keeper dives toward his chosen spot with an ease-out — and on
-        // later shots he gets there faster (he reads the shot better).
+        // Keeper dives toward his chosen spot with an ease-out — a quicker
+        // keeper in later rounds gets there faster.
         var e = 1 - (1 - u2) * (1 - u2);
-        var eK = Math.min(1, u2 * (1.25 + shots * 0.08));
+        var eK = Math.min(1, u2 * (1.15 + (round - 1) * 0.12));
         var ek = 1 - (1 - eK) * (1 - eK);
         keeper.e = ek;
         keeper.x = 240 + (keeper.tx - 240) * ek;
@@ -514,15 +694,19 @@ window.ZGAMES.push(
     });
 
     api.click(function(x, y){
-      if (phase === 'aim') shoot(x, y);
+      if (phase === 'aim') lockAim(x, y);
+      else if (phase === 'power') lockPower();
     });
     api.key(function(e){
-      if (phase !== 'aim') return;
-      if (e.key === 'ArrowLeft') ret.ox = Math.max(-90, ret.ox - 16);
-      else if (e.key === 'ArrowRight') ret.ox = Math.min(90, ret.ox + 16);
-      else if (e.key === 'ArrowUp') ret.oy = Math.max(-40, ret.oy - 12);
-      else if (e.key === 'ArrowDown') ret.oy = Math.min(40, ret.oy + 12);
-      else if (e.key === ' ' || e.key === 'Enter') shoot(ret.x, ret.y);
+      if (phase === 'aim'){
+        if (e.key === 'ArrowLeft') ret.ox = Math.max(-90, ret.ox - 16);
+        else if (e.key === 'ArrowRight') ret.ox = Math.min(90, ret.ox + 16);
+        else if (e.key === 'ArrowUp') ret.oy = Math.max(-40, ret.oy - 12);
+        else if (e.key === 'ArrowDown') ret.oy = Math.min(40, ret.oy + 12);
+        else if (e.key === ' ' || e.key === 'Enter') lockAim(ret.x, ret.y);
+      } else if (phase === 'power'){
+        if (e.key === ' ' || e.key === 'Enter') lockPower();
+      }
     });
     draw();
   }
