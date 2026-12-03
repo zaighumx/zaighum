@@ -181,10 +181,8 @@ section:first-child{padding-top:8px}
 .vcard-lines{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;margin:auto 0 0;padding-top:12px;font-size:12.5px}
 .vcard-lines span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vcard-foot{margin:10px 0 0;font-size:12px;font-weight:600;color:var(--accent)}
-.vcard-back{background:var(--navy);color:#fff;transform:rotateY(180deg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
-.vcard-big{font-family:"IBM Plex Serif",Georgia,serif;font-size:30px;font-weight:700;letter-spacing:.18em}
-.vcard-back p{margin:8px 0 0;color:#c8d6e2;font-size:12.5px;line-height:1.5;max-width:32ch}
-.vcard-site{margin-top:12px;font-size:13px;font-weight:700;letter-spacing:.14em;color:#7fe3cf}
+.vcard-back{background:var(--surface);border:1px solid var(--line);transform:rotateY(180deg);display:flex;align-items:center;justify-content:center;padding:20px}
+.vcard-logo{width:86%;max-width:360px;height:auto;display:block}
 .vcard-hint{text-align:center;color:var(--muted);font-size:12.5px;margin:14px 0 0}
 @keyframes vcard-spin{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
 
@@ -415,9 +413,7 @@ footer a{color:var(--muted);text-decoration:underline}
             <p class="vcard-foot">Available for interviews in Karachi</p>
           </div>
           <div class="vcard-face vcard-back">
-            <span class="vcard-big">ZAIGHUM</span>
-            <p>Banking Operations &middot; Counter Service &middot; Customer Service</p>
-            <span class="vcard-site">zaighum.co</span>
+            <img class="vcard-logo" src="logos/zaighum-co-logo.png" alt="zaighum.co logo">
           </div>
         </div>
       </div>
