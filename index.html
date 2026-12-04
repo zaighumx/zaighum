@@ -141,7 +141,7 @@ section:first-child{padding-top:8px}
 .cert-body h4{margin:0;font-size:15.5px;line-height:1.4}
 .cert-body p{margin:3px 0 0;color:var(--muted);font-size:13.5px;line-height:1.55}
 .cert-id{font-family:"IBM Plex Mono",monospace;font-size:12px;background:var(--surface-2);border:1px solid var(--line);padding:4px 7px;border-radius:6px;white-space:nowrap;color:var(--ink-2)}
-.cert-date{font-size:12.5px;color:var(--muted);white-space:nowrap;padding-top:2px}
+.cert-date{font-size:12.5px;color:var(--muted);white-space:nowrap;padding-top:2px}.cert-verify{display:inline-block;margin-top:4px;font-size:12px;font-weight:600;color:var(--accent);text-decoration:none}.cert-verify:hover{text-decoration:underline}
 @media(max-width:560px){.cert{flex-wrap:wrap}.cert-date{width:100%}}
 
 /* Skills */
@@ -175,13 +175,13 @@ section:first-child{padding-top:8px}
 
 .vcard-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;overflow:hidden;border:2px solid var(--gold);box-shadow:0 18px 40px rgba(15,34,54,.18),0 0 22px rgba(185,151,91,.35);animation:vcard-glow 3s ease-in-out infinite alternate}
 .vcard-face::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.45) 50%,transparent 68%);transform:translateX(-130%);animation:vcard-shine 3.2s ease-in-out infinite;pointer-events:none}
-.vcard-front{background:linear-gradient(135deg,var(--surface),var(--surface-2) 45%,var(--surface) 62%,var(--surface-2));border-top:4px solid var(--gold);padding:16px 20px;display:flex;flex-direction:column;transform:translateZ(6px)}
-.vcard-brand{font-size:11px;font-weight:700;letter-spacing:.22em;color:var(--gold)}
-.vcard-name{font-size:clamp(26px,7.5vw,38px);font-weight:800;letter-spacing:.04em;line-height:1.02;margin:6px 0 2px;background:linear-gradient(120deg,var(--ink) 15%,var(--accent) 55%,var(--gold) 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.vcard-title{margin:0;color:var(--muted);font-size:13px}
-.vcard-lines{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;margin:auto 0 0;padding-top:10px;font-size:12px}
+.vcard-front{background:linear-gradient(135deg,var(--surface),var(--surface-2) 45%,var(--surface) 62%,var(--surface-2));border-top:4px solid var(--gold);padding:0;display:flex;flex-direction:row;align-items:stretch;transform:translateZ(6px)}
+
+.vcard-name{margin:0}.vcard-name-gif{width:100%;height:auto;display:block}
+.vcard-title{margin:8px 0 0;color:var(--muted);font-size:13px}
+.vcard-lines{display:grid;grid-template-columns:1fr;gap:3px;margin:auto 0 0;padding-top:8px;font-size:12px}
 .vcard-lines span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.vcard-foot{margin:8px 0 0;font-size:12px;font-weight:600;color:var(--accent)}
+.vcard-foot{margin:8px 0 0;font-size:12px;font-weight:600;color:var(--accent)}.vcard-info{flex:1;min-width:0;padding:14px 16px;display:flex;flex-direction:column}.vcard-photo{width:150px;flex-shrink:0;height:100%;object-fit:cover;object-position:center top;border-left:2px solid var(--gold);display:block}@media(max-width:560px){.vcard-photo{width:120px}}
 .vcard-back{background:#ffffff;transform:rotateY(180deg) translateZ(6px);display:flex;align-items:center;justify-content:center;padding:20px}
 .vcard-logo{width:86%;max-width:360px;height:auto;display:block}
 .vcard-edge{position:absolute;border-radius:6px;background:linear-gradient(90deg,#8a6d2f,#d4af37 25%,#f6e27a 50%,#d4af37 75%,#8a6d2f)}
@@ -373,23 +373,23 @@ footer a{color:var(--muted);text-decoration:underline}
 
       <div class="cert-group">
         <h3>Banking &amp; Finance</h3>
-        <article class="cert"><div class="cert-icon"><img src="logos/illinois.svg" alt="University of Illinois logo"></div><div class="cert-body"><h4>Banking and Financial Institutions</h4><p>University of Illinois Urbana-Champaign · via Coursera</p></div><div style="text-align:right"><span class="cert-id">R5WF5JC83IM7</span><div class="cert-date">20 Nov 2026</div></div></article>
-        <article class="cert"><div class="cert-icon"><img src="logos/duke.svg" alt="Duke University logo"></div><div class="cert-body"><h4>Decentralized Finance (DeFi)</h4><p>Duke University · via Coursera</p></div><div style="text-align:right"><span class="cert-id">E3XPRGGQUC1E</span><div class="cert-date">19 Sep 2026</div></div></article>
-        <article class="cert"><div class="cert-icon"><img src="logos/yale.svg" alt="Yale University logo"></div><div class="cert-body"><h4>Financial Markets</h4><p>Yale University · via Coursera</p></div><div style="text-align:right"><span class="cert-id">FPGJPSAGYBFM</span><div class="cert-date">7 Sep 2026</div></div></article>
+        <article class="cert"><div class="cert-icon"><img src="logos/illinois.svg" alt="University of Illinois logo"></div><div class="cert-body"><h4>Banking and Financial Institutions</h4><p>University of Illinois Urbana-Champaign · via Coursera</p></div><div style="text-align:right"><span class="cert-id">R5WF5JC83IM7</span><div class="cert-date">20 Nov 2026</div><a class="cert-verify" href="https://www.coursera.org/account/accomplishments/verify/R5WF5JC83IM7" target="_blank" rel="noopener">Verify Certificate</a></div></article>
+        <article class="cert"><div class="cert-icon"><img src="logos/duke.svg" alt="Duke University logo"></div><div class="cert-body"><h4>Decentralized Finance (DeFi)</h4><p>Duke University · via Coursera</p></div><div style="text-align:right"><span class="cert-id">E3XPRGGQUC1E</span><div class="cert-date">19 Sep 2026</div><a class="cert-verify" href="https://www.coursera.org/account/accomplishments/verify/E3XPRGGQUC1E" target="_blank" rel="noopener">Verify Certificate</a></div></article>
+        <article class="cert"><div class="cert-icon"><img src="logos/yale.svg" alt="Yale University logo"></div><div class="cert-body"><h4>Financial Markets</h4><p>Yale University · via Coursera</p></div><div style="text-align:right"><span class="cert-id">FPGJPSAGYBFM</span><div class="cert-date">7 Sep 2026</div><a class="cert-verify" href="https://www.coursera.org/account/accomplishments/verify/FPGJPSAGYBFM" target="_blank" rel="noopener">Verify Certificate</a></div></article>
       </div>
 
       <div class="cert-group">
         <h3>Google — Professional Certificates</h3>
-        <article class="cert"><div class="cert-icon"><img src="logos/google-g.svg" alt="Google logo"></div><div class="cert-body"><h4>Google Business Intelligence Professional Certificate</h4><p>Google · 7 courses · via Coursera &amp; Credly</p></div><div style="text-align:right"><span class="cert-id">5PJ195NEZBE6</span><div class="cert-date">20 Nov 2026</div></div></article>
-        <article class="cert"><div class="cert-icon"><img src="logos/google-g.svg" alt="Google logo"></div><div class="cert-body"><h4>Google Cybersecurity Professional Certificate v.2</h4><p>Google · 8 courses · via Coursera &amp; Credly</p></div><div style="text-align:right"><span class="cert-id">86KZLH7H41CK</span><div class="cert-date">17 Nov 2026</div></div></article>
-        <article class="cert"><div class="cert-icon"><img src="logos/google-g.svg" alt="Google logo"></div><div class="cert-body"><h4>Google AI</h4><p>Google · 8 courses — AI Fundamentals, App Building, Data Analysis, Research, Writing &amp; more · via Coursera &amp; Credly</p></div><div style="text-align:right"><span class="cert-id">2H0KFEKF5LBE</span><div class="cert-date">10 Sep 2026</div></div></article>
+        <article class="cert"><div class="cert-icon"><img src="logos/google-g.svg" alt="Google logo"></div><div class="cert-body"><h4>Google Business Intelligence Professional Certificate</h4><p>Google · 7 courses · via Coursera &amp; Credly</p></div><div style="text-align:right"><span class="cert-id">5PJ195NEZBE6</span><div class="cert-date">20 Nov 2026</div><a class="cert-verify" href="https://www.coursera.org/account/accomplishments/verify/5PJ195NEZBE6" target="_blank" rel="noopener">Verify Certificate</a></div></article>
+        <article class="cert"><div class="cert-icon"><img src="logos/google-g.svg" alt="Google logo"></div><div class="cert-body"><h4>Google Cybersecurity Professional Certificate v.2</h4><p>Google · 8 courses · via Coursera &amp; Credly</p></div><div style="text-align:right"><span class="cert-id">86KZLH7H41CK</span><div class="cert-date">17 Nov 2026</div><a class="cert-verify" href="https://www.coursera.org/account/accomplishments/verify/86KZLH7H41CK" target="_blank" rel="noopener">Verify Certificate</a></div></article>
+        <article class="cert"><div class="cert-icon"><img src="logos/google-g.svg" alt="Google logo"></div><div class="cert-body"><h4>Google AI</h4><p>Google · 8 courses — AI Fundamentals, App Building, Data Analysis, Research, Writing &amp; more · via Coursera &amp; Credly</p></div><div style="text-align:right"><span class="cert-id">2H0KFEKF5LBE</span><div class="cert-date">10 Sep 2026</div><a class="cert-verify" href="https://www.coursera.org/account/accomplishments/verify/2H0KFEKF5LBE" target="_blank" rel="noopener">Verify Certificate</a></div></article>
       </div>
 
       <div class="cert-group">
         <h3>Technology</h3>
-        <article class="cert"><div class="cert-icon"><img src="logos/ibm.svg" alt="IBM logo"></div><div class="cert-body"><h4>Key Technologies for Business</h4><p>IBM · 3 courses · via Coursera</p></div><div style="text-align:right"><span class="cert-id">HE1SSU0AHJJH</span><div class="cert-date">18 Sep 2026</div></div></article>
-        <article class="cert"><div class="cert-icon"><img src="logos/hec.png" alt="Higher Education Commission Pakistan logo"></div><div class="cert-body"><h4>IoT for Everyone</h4><p>HEC · via Coursera</p></div><div style="text-align:right"><span class="cert-id">7B3UXLRJA7WS</span><div class="cert-date">8 Sep 2026</div></div></article>
-        <article class="cert"><div class="cert-icon"><img src="logos/sdc.jpg" alt="Skill Development Council Karachi logo"></div><div class="cert-body"><h4>Certificate in Information Technology (CIT)</h4><p>Skill Development Council, Karachi · Includes MS Office</p></div><div style="text-align:right"><span class="cert-id">83556</span><div class="cert-date">Jun 2017</div></div></article>
+        <article class="cert"><div class="cert-icon"><img src="logos/ibm.svg" alt="IBM logo"></div><div class="cert-body"><h4>Key Technologies for Business</h4><p>IBM · 3 courses · via Coursera</p></div><div style="text-align:right"><span class="cert-id">HE1SSU0AHJJH</span><div class="cert-date">18 Sep 2026</div><a class="cert-verify" href="https://www.coursera.org/account/accomplishments/verify/HE1SSU0AHJJH" target="_blank" rel="noopener">Verify Certificate</a></div></article>
+        <article class="cert"><div class="cert-icon"><img src="logos/hec.png" alt="Higher Education Commission Pakistan logo"></div><div class="cert-body"><h4>IoT for Everyone</h4><p>HEC · via Coursera</p></div><div style="text-align:right"><span class="cert-id">7B3UXLRJA7WS</span><div class="cert-date">8 Sep 2026</div><a class="cert-verify" href="https://www.coursera.org/account/accomplishments/verify/7B3UXLRJA7WS" target="_blank" rel="noopener">Verify Certificate</a></div></article>
+        <article class="cert"><div class="cert-icon"><img src="logos/sdc.jpg" alt="Skill Development Council Karachi logo"></div><div class="cert-body"><h4>Certificate in Information Technology (CIT)</h4><p>Skill Development Council, Karachi · Includes MS Office</p></div><div style="text-align:right"><span class="cert-id">83556</span><div class="cert-date">Jun 2017</div><a class="cert-verify" href="https://sdckarachi.org.pk/" target="_blank" rel="noopener">Verify Certificate</a></div></article>
       </div>
     </section>
 
@@ -409,16 +409,16 @@ footer a{color:var(--muted);text-decoration:underline}
       <div class="vcard-wrap" tabindex="0">
         <div class="vcard-inner">
           <div class="vcard-face vcard-front">
-            <span class="vcard-brand">ZAIGHUM &middot; KARACHI</span>
-            <h3 class="vcard-name">ZAIGHUM<br>ABBAS SHAH</h3>
-            <p class="vcard-title">BSBA Banking &middot; Banking Graduate</p>
-            <div class="vcard-lines">
-              <span>zaighumx@gmail.com</span>
-              <span>+92 308 2806188</span>
-              <span>linkedin.com/in/zaighumx</span>
-              <span>zaighum.co</span>
+            <div class="vcard-info">
+              <h3 class="vcard-name"><img class="vcard-name-gif" src="logos/running-name.gif" alt="Syed Zaighum Abbas Shah"></h3>
+              <p class="vcard-title">BSBA Banking &middot; Banking Graduate</p>
+              <div class="vcard-lines">
+                <span>zaighumx@gmail.com</span>
+                <span>+92 308 2806188</span>
+                <span>linkedin.com/in/zaighumx</span>
+                <span>zaighum.co</span>
             </div>
-            <p class="vcard-foot">Available for interviews in Karachi</p>
+              <p class="vcard-foot">Available for interviews in Karachi</p></div><img class="vcard-photo" src="logos/zaighum-suit.jpg" alt="Syed Zaighum Abbas Shah">
           </div>
           <div class="vcard-face vcard-back">
             <img class="vcard-logo" src="logos/zaighum-co-logo.png" alt="zaighum.co logo">
