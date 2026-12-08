@@ -175,13 +175,13 @@ section:first-child{padding-top:8px}
 
 .vcard-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;overflow:hidden;border:2px solid var(--gold);box-shadow:0 18px 40px rgba(15,34,54,.18),0 0 22px rgba(185,151,91,.35);animation:vcard-glow 3s ease-in-out infinite alternate}
 .vcard-face::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.45) 50%,transparent 68%);transform:translateX(-130%);animation:vcard-shine 3.2s ease-in-out infinite;pointer-events:none}
-.vcard-front{background:linear-gradient(135deg,var(--surface),var(--surface-2) 45%,var(--surface) 62%,var(--surface-2));border-top:4px solid var(--gold);padding:0;display:flex;flex-direction:row;align-items:stretch;transform:translateZ(6px)}
+.vcard-front{background:#fff;padding:0;transform:translateZ(6px)}.vcard-front-img{width:100%;height:100%;object-fit:cover;display:block}
 
-.vcard-name{margin:0}.vcard-name-gif{width:100%;height:auto;display:block}
-.vcard-title{margin:8px 0 0;color:var(--muted);font-size:13px}
-.vcard-lines{display:grid;grid-template-columns:1fr;gap:3px;margin:auto 0 0;padding-top:8px;font-size:12px}
-.vcard-lines span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.vcard-foot{margin:8px 0 0;font-size:12px;font-weight:600;color:var(--accent)}.vcard-info{flex:1;min-width:0;padding:14px 16px;display:flex;flex-direction:column}.vcard-photo{width:150px;flex-shrink:0;height:100%;object-fit:cover;object-position:center top;border-left:2px solid var(--gold);display:block}@media(max-width:560px){.vcard-photo{width:120px}}
+
+
+
+
+
 .vcard-back{background:#ffffff;transform:rotateY(180deg) translateZ(6px);display:flex;align-items:center;justify-content:center;padding:20px}
 .vcard-logo{width:86%;max-width:360px;height:auto;display:block}
 .vcard-edge{position:absolute;border-radius:6px;background:linear-gradient(90deg,#8a6d2f,#d4af37 25%,#f6e27a 50%,#d4af37 75%,#8a6d2f)}
@@ -409,18 +409,10 @@ footer a{color:var(--muted);text-decoration:underline}
       <div class="vcard-wrap" tabindex="0">
         <div class="vcard-inner">
           <div class="vcard-face vcard-front">
-            <div class="vcard-info">
-              <h3 class="vcard-name"><img class="vcard-name-gif" src="logos/running-name.gif" alt="Syed Zaighum Abbas Shah"></h3>
-              <p class="vcard-title">BSBA Banking &middot; Banking Graduate</p>
-              <div class="vcard-lines">
-                <span>zaighumx@gmail.com</span>
-                <span>+92 308 2806188</span>
-                <span>linkedin.com/in/zaighumx</span>
-                <span>zaighum.co</span>
-            </div>
-              <p class="vcard-foot">Available for interviews in Karachi</p></div><img class="vcard-photo" src="logos/zaighum-suit.jpg" alt="Syed Zaighum Abbas Shah">
+            <img class="vcard-front-img" src="logos/card-front.jpg" alt="Syed Zaighum Abbas Shah">
           </div>
-          <div class="vcard-face vcard-back">
+          
+<div class="vcard-face vcard-back">
             <img class="vcard-logo" src="logos/zaighum-co-logo.png" alt="zaighum.co logo">
           </div>
           <div class="vcard-edge vcard-edge-t"></div>
