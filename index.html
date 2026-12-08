@@ -174,6 +174,25 @@ section:first-child{padding-top:8px}
 .deploy .btn-light{background:#fff;color:#0f2236 !important}
 .deploy .btn-ghost{background:transparent;color:#fff !important;border-color:rgba(255,255,255,.35)}
 
+/* Services */
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0 4px}
+@media(max-width:900px){.services{grid-template-columns:1fr}}
+.service-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column}
+.service-card h3{margin:0 0 8px;font-size:16px}
+.service-card p{margin:0;color:var(--muted);font-size:14px;line-height:1.6;flex:1}
+.service-card .price{margin-top:14px;font-family:"IBM Plex Serif",Georgia,serif;font-size:19px;font-weight:700;color:var(--ink)}
+.service-card .price span{display:block;font-family:"IBM Plex Sans",sans-serif;font-size:12.5px;font-weight:500;color:var(--muted);margin-top:2px}
+.service-how{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-top:16px}
+.service-how h3{margin:0 0 10px;font-size:16px}
+.service-how ol{margin:0 0 12px;padding-left:20px;color:var(--ink-2);font-size:14.5px;line-height:1.7}
+.service-how ol li{margin-bottom:6px}
+.service-how .muted{font-size:13.5px}
+.service-cta{margin-top:16px}
+
+/* Footer visitor counter */
+.visitors{display:flex;align-items:center;gap:8px}
+.visitors img{height:20px;vertical-align:middle}
+
 /* Contact */
 .contact-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center}
 @media(max-width:560px){.contact-card{grid-template-columns:1fr}}
@@ -231,8 +250,8 @@ footer a{color:var(--muted);text-decoration:underline}
 .domain-badge i{animation:pulseDot 2.4s ease-out infinite}
 
 /* Hover lift on cards */
-.role-card,.edu,.cert,.skill-box,.stat{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
-.role-card:hover,.edu:hover,.cert:hover,.skill-box:hover,.stat:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 12px 28px rgba(15,34,54,.10)}
+.role-card,.edu,.cert,.skill-box,.stat,.service-card,.service-how{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.role-card:hover,.edu:hover,.cert:hover,.skill-box:hover,.stat:hover,.service-card:hover,.service-how:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 12px 28px rgba(15,34,54,.10)}
 .tag{transition:transform .2s ease,border-color .2s ease,color .2s ease}
 .tag:hover{transform:translateY(-2px);border-color:var(--accent);color:var(--accent-ink)}
 .btn{transition:transform .2s ease,box-shadow .2s ease,filter .2s ease}
@@ -316,6 +335,7 @@ footer a{color:var(--muted);text-decoration:underline}
         <a href="#education">Education</a>
         <a href="#certifications">Certifications</a>
         <a href="#skills">Skills</a>
+        <a href="#services">Services</a>
         <a href="#contact">Contact</a>
         <a href="play.html">Play</a>
       </nav>
@@ -435,11 +455,41 @@ footer a{color:var(--muted);text-decoration:underline}
 
         </div>
       </div>
+    <section id="services">
+      <div class="sec-head"><span class="sec-num">06</span><h2>Services</h2></div>
+      <p class="lead">I help fresh graduates and small businesses with the same work I did for myself — a clean CV, a LinkedIn profile that shows real proof, and simple spreadsheets and summaries that make sense. No jargon, no copied templates, no work I cannot do well.</p>
+      <div class="services">
+        <div class="service-card">
+          <h3>CV + LinkedIn clean-up</h3>
+          <p>For fresh graduates. A recruiter-ready CV (PDF) and a LinkedIn profile rebuilt the way I rebuilt mine — headline, About, skills attached to your certificates, and your proof in Featured.</p>
+          <div class="price">Rs 2,500<span>Fixed price · delivered in 3 working days</span></div>
+        </div>
+        <div class="service-card">
+          <h3>Spreadsheet &amp; documentation help</h3>
+          <p>For small businesses. Clean, organised spreadsheets and proper documents — sales records, stock lists, letters and forms — done carefully and checked twice.</p>
+          <div class="price">Quoted per job<span>Price agreed before I start</span></div>
+        </div>
+        <div class="service-card">
+          <h3>Simple data summaries</h3>
+          <p>For small shops and businesses. Your sales or records turned into a short, plain summary you can actually read — what sold, what it earned, what to watch.</p>
+          <div class="price">Quoted per job<span>Price agreed before I start</span></div>
+        </div>
+      </div>
+      <div class="service-how">
+        <h3>How it works</h3>
+        <ol>
+          <li><b>Email me</b> with what you need, in your own words.</li>
+          <li><b>I confirm the price and delivery time</b> before anything starts. No surprises.</li>
+          <li><b>50% advance to start, the rest on delivery.</b> Pay by JazzCash or bank transfer — payment details shared after you order.</li>
+        </ol>
+        <p class="muted">See the proof on my own profile: <a href="https://www.linkedin.com/in/zaighumx" target="_blank" rel="noopener">linkedin.com/in/zaighumx</a> — every badge and skill there is real and verifiable.</p>
+        <div class="service-cta"><a class="btn btn-primary" href="mailto:zaighumx@gmail.com?subject=Service%20enquiry%20—%20zaighum.co">Email to order</a></div>
+      </div>
     </section>
 
 
     <section id="contact">
-      <div class="sec-head"><span class="sec-num">06</span><h2>Get in touch</h2></div>
+      <div class="sec-head"><span class="sec-num">07</span><h2>Get in touch</h2></div>
       <div class="contact-card">
         <div>
           <h3>I'm available for interviews in Karachi</h3>
@@ -456,6 +506,7 @@ footer a{color:var(--muted);text-decoration:underline}
     <footer>
       <p>Syed Zaighum Abbas Shah · Karachi, Pakistan · <a href="mailto:zaighumx@gmail.com">zaighumx@gmail.com</a> · zaighum.co</p>
       <p>© 2026 Syed Zaighum Abbas Shah</p>
+      <p class="visitors">Visitors <img src="https://hits.sh/zaighum.co.svg" alt="Visitor count for zaighum.co" loading="lazy" onerror="this.style.display='none'"></p>
     </footer>
 
   </main>
