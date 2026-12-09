@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Make a monthly or yearly calendar to print or download as an image.">
+<link rel="canonical" href="https://zaighum.co/tools/calendar-maker/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="zaighum.co">
+<meta property="og:title" content="Calendar Maker — Free Tool | zaighum.co">
+<meta property="og:description" content="Make a monthly or yearly calendar to print or download as an image.">
+<meta property="og:url" content="https://zaighum.co/tools/calendar-maker/">
+<meta property="og:image" content="https://zaighum.co/logos/card-front.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Calendar Maker — Free Tool | zaighum.co">
+<meta name="twitter:description" content="Make a monthly or yearly calendar to print or download as an image.">
+<link rel="icon" href="data:,">
+<title>Calendar Maker — Free Tool | zaighum.co</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/tools.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="name"><a href="/">Syed Zaighum Abbas Shah</a></div>
+  </header>
+
+  <p class="back"><a href="/tools/">&larr; All tools</a></p>
+  <h1>Calendar Maker</h1>
+  <p class="lead">Make a monthly or yearly calendar to print or download as an image.</p>
+  <div class="tool">
+    <div class="tool-panel">
+      <div class="field-row">
+        <div class="field">
+          <label for="cal-month">Month</label>
+          <select id="cal-month">
+            <option value="1">January</option>
+            <option value="2">February</option>
+            <option value="3">March</option>
+            <option value="4">April</option>
+            <option value="5">May</option>
+            <option value="6">June</option>
+            <option value="7">July</option>
+            <option value="8">August</option>
+            <option value="9">September</option>
+            <option value="10">October</option>
+            <option value="11">November</option>
+            <option value="12" selected>December</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="cal-year">Year</label>
+          <input type="number" id="cal-year" value="2026" min="1900" max="2100">
+        </div>
+      </div>
+      <div class="field">
+        <label for="cal-view">View</label>
+        <select id="cal-view">
+          <option value="monthly" selected>One month</option>
+          <option value="yearly">Whole year</option>
+        </select>
+      </div>
+      <div class="tool-actions">
+        <button class="btn btn-primary" type="button" id="cal-download">Download PNG</button>
+        <button class="btn btn-secondary" type="button" id="cal-print">Print</button>
+        <button class="btn btn-secondary" type="button" data-clear-saved>Clear saved data</button>
+      </div>
+    </div>
+    <div class="result" id="calendar-out"></div>
+    <p class="save-note">Your entries are saved in this browser only — nothing is uploaded anywhere.</p>
+    <p class="privacy-note">Everything on this page runs in your browser. Your entries and files are never sent to any server.</p>
+  </div>
+
+  <footer>
+    <p>Syed Zaighum Abbas Shah &middot; Karachi, Pakistan &middot; <a href="mailto:zaighumx@gmail.com">zaighumx@gmail.com</a> &middot; <a href="/">zaighum.co</a></p>
+    <p>&copy; 2026 Syed Zaighum Abbas Shah</p>
+  </footer>
+</div>
+<script src="/tools/tools.js"></script>
+<script>
+(function () {
+  'use strict';
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+
+  function daysInMonth(year, month) { return new Date(year, month, 0).getDate(); }
+
+  function monthTable(year, month) {
+    var first = new Date(year, month - 1, 1);
+    var startCol = (first.getDay() + 6) % 7; // Monday-first
+    var total = daysInMonth(year, month);
+    var html = '<h2>' + MONTHS[month - 1] + ' ' + year + '</h2>';
+    html += '<table class="out"><thead><tr>';
+    DAYS.forEach(function (d) { html += '<th>' + d + '</th>'; });
+    html += '</tr></thead><tbody><tr>';
+    var col = 0;
+    for (var i = 0; i < startCol; i++) { html += '<td></td>'; col++; }
+    for (var day = 1; day <= total; day++) {
+      html += '<td>' + day + '</td>';
+      col++;
+      if (col === 7 && day !== total) { html += '</tr><tr>'; col = 0; }
+    }
+    while (col > 0 && col < 7) { html += '<td></td>'; col++; }
+    html += '</tr></tbody></table>';
+    return html;
+  }
+
+  function run() {
+    var now = new Date();
+    var monthEl = document.getElementById('cal-month');
+    var yearEl = document.getElementById('cal-year');
+    var viewEl = document.getElementById('cal-view');
+    var month = parseInt(monthEl.value, 10);
+    if (!month || month < 1 || month > 12) month = now.getMonth() + 1;
+    var year = parseInt(yearEl.value, 10);
+    if (!year || year < 1900 || year > 2100) year = now.getFullYear();
+    var view = viewEl.value || 'monthly';
+    var out = document.getElementById('calendar-out');
+    var html = '';
+    if (view === 'yearly') {
+      var yearDays = 0;
+      for (var m = 1; m <= 12; m++) yearDays += daysInMonth(year, m);
+      html += '<p><strong>' + year + '</strong> — ' + yearDays + ' days.</p>';
+      for (var m2 = 1; m2 <= 12; m2++) html += monthTable(year, m2);
+    } else {
+      html += '<p><strong>' + MONTHS[month - 1] + ' ' + year + '</strong> has ' + daysInMonth(year, month) + ' days.</p>';
+      html += monthTable(year, month);
+    }
+    out.innerHTML = html;
+  }
+
+  function drawMonthOnCanvas(ctx, x, y, w, year, month) {
+    var cellW = w / 7;
+    var cellH = 34;
+    var titleH = 34;
+    ctx.fillStyle = '#0f2236';
+    ctx.font = 'bold 20px "IBM Plex Sans", sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText(MONTHS[month - 1] + ' ' + year, x, y + 22);
+    ctx.font = '13px "IBM Plex Sans", sans-serif';
+    ctx.fillStyle = '#64748b';
+    DAYS.forEach(function (d, i) { ctx.fillText(d, x + i * cellW + 6, y + titleH + 18); });
+    var first = new Date(year, month - 1, 1);
+    var startCol = (first.getDay() + 6) % 7;
+    var total = daysInMonth(year, month);
+    var rows = Math.ceil((startCol + total) / 7);
+    ctx.strokeStyle = '#dde3e0';
+    ctx.fillStyle = '#0f2236';
+    ctx.font = '15px "IBM Plex Sans", sans-serif';
+    for (var r = 0; r < rows; r++) {
+      for (var c = 0; c < 7; c++) {
+        var dayNum = r * 7 + c - startCol + 1;
+        var cy = y + titleH + 28 + r * cellH;
+        ctx.strokeRect(x + c * cellW, cy, cellW, cellH);
+        if (dayNum >= 1 && dayNum <= total) ctx.fillText(String(dayNum), x + c * cellW + 6, cy + 21);
+      }
+    }
+    return titleH + 28 + rows * cellH;
+  }
+
+  function downloadPNG() {
+    var now = new Date();
+    var month = parseInt(document.getElementById('cal-month').value, 10) || now.getMonth() + 1;
+    var year = parseInt(document.getElementById('cal-year').value, 10) || now.getFullYear();
+    var view = document.getElementById('cal-view').value || 'monthly';
+    var canvas = document.createElement('canvas');
+    var ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    if (view === 'yearly') {
+      canvas.width = 1000; canvas.height = 1180;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = '#0f2236';
+      ctx.font = 'bold 32px "IBM Plex Sans", sans-serif';
+      ctx.fillText(String(year), 40, 56);
+      var colW = 300, gap = 20;
+      for (var m = 0; m < 12; m++) {
+        var cx = 40 + (m % 3) * (colW + gap);
+        var cy = 90 + Math.floor(m / 3) * 270;
+        drawMonthOnCanvas(ctx, cx, cy, colW, year, m + 1);
+      }
+    } else {
+      canvas.width = 900; canvas.height = 480;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      drawMonthOnCanvas(ctx, 40, 30, 820, year, month);
+    }
+    canvas.toBlob(function (blob) {
+      if (blob && window.ZaighumTools) window.ZaighumTools.downloadBlob(blob, view === 'yearly' ? 'calendar-' + year + '.png' : 'calendar-' + year + '-' + month + '.png');
+    }, 'image/png');
+  }
+
+  document.getElementById('cal-month').addEventListener('change', run);
+  document.getElementById('cal-year').addEventListener('input', run);
+  document.getElementById('cal-view').addEventListener('change', run);
+  document.getElementById('cal-print').addEventListener('click', function () { window.print(); });
+  document.getElementById('cal-download').addEventListener('click', downloadPNG);
+  window.ZaighumTool = { run: run };
+})();
+</script>
+</body>
+</html>

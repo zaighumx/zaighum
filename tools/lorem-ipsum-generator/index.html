@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Make filler text of any length for a draft or a design.">
+<link rel="canonical" href="https://zaighum.co/tools/lorem-ipsum-generator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="zaighum.co">
+<meta property="og:title" content="Lorem Ipsum Generator — Free Tool | zaighum.co">
+<meta property="og:description" content="Make filler text of any length for a draft or a design.">
+<meta property="og:url" content="https://zaighum.co/tools/lorem-ipsum-generator/">
+<meta property="og:image" content="https://zaighum.co/logos/card-front.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lorem Ipsum Generator — Free Tool | zaighum.co">
+<meta name="twitter:description" content="Make filler text of any length for a draft or a design.">
+<link rel="icon" href="data:,">
+<title>Lorem Ipsum Generator — Free Tool | zaighum.co</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/tools.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="name"><a href="/">Syed Zaighum Abbas Shah</a></div>
+  </header>
+  <p class="back"><a href="/tools/">&larr; All tools</a></p>
+  <h1>Lorem Ipsum Generator</h1>
+  <p class="lead">Make filler text of any length for a draft or a design.</p>
+  <div class="tool">
+    <div class="tool-panel">
+      <div class="field-row">
+        <div class="field">
+          <label for="para-count">How many?</label>
+          <input type="number" id="para-count" value="3" min="1" max="50">
+        </div>
+        <div class="field">
+          <label for="lorem-type">Count by</label>
+          <select id="lorem-type">
+            <option value="paragraphs" selected>Paragraphs</option>
+            <option value="sentences">Sentences</option>
+            <option value="words">Words</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="result" data-clearable="false">
+      <div class="field"><label for="lorem-output">Filler text</label><textarea id="lorem-output" readonly></textarea></div>
+    </div>
+    <div class="tool-actions">
+      <button class="btn btn-primary" type="button" data-copy="lorem-output">Copy text</button>
+      <button class="btn btn-secondary" type="button" data-download="lorem-output" data-filename="lorem-ipsum.txt">Download text</button>
+      <button class="btn btn-secondary" type="button" data-clear-saved>Clear saved data</button>
+    </div>
+    <p class="save-note">Your entries are saved in this browser only — nothing is uploaded anywhere.</p>
+    <p class="privacy-note">Everything on this page runs in your browser. Your entries and files are never sent to any server.</p>
+  </div>
+  <footer>
+    <p>Syed Zaighum Abbas Shah &middot; Karachi, Pakistan &middot; <a href="mailto:zaighumx@gmail.com">zaighumx@gmail.com</a> &middot; <a href="/">zaighum.co</a></p>
+    <p>&copy; 2026 Syed Zaighum Abbas Shah</p>
+  </footer>
+</div>
+<script src="/tools/tools.js"></script>
+<script>
+(function () {
+  'use strict';
+  var PARAS = [
+    'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
+    'Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.',
+    'Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem. Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur.',
+    'At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident, similique sunt in culpa qui officia deserunt mollitia animi, id est laborum et dolorum fuga.'
+  ];
+  var WORDS = 'lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua enim minim veniam quis nostrud exercitation ullamco laboris nisi aliquip ex ea commodo consequat duis aute irure in reprehenderit voluptate velit esse cillum fugiat nulla pariatur excepteur sint occaecat cupidatat non proident sunt culpa qui officia deserunt mollit anim id est laborum'.split(' ');
+  function sentenceFromWords(start, count) {
+    var words = [];
+    for (var i = 0; i < count; i++) words.push(WORDS[(start + i) % WORDS.length]);
+    words[0] = words[0].charAt(0).toUpperCase() + words[0].slice(1);
+    return words.join(' ') + '.';
+  }
+  function run() {
+    var n = parseInt(document.getElementById('para-count').value, 10);
+    if (isNaN(n) || n < 1) n = 1;
+    if (n > 50) n = 50;
+    var type = document.getElementById('lorem-type').value;
+    var out = '';
+    if (type === 'paragraphs') {
+      var paras = [];
+      for (var i = 0; i < n; i++) paras.push(PARAS[i % PARAS.length]);
+      out = paras.join('\n\n');
+    } else if (type === 'sentences') {
+      var sents = [];
+      var idx = 0;
+      for (var j = 0; j < n; j++) {
+        var len = 8 + (j % 7);
+        sents.push(sentenceFromWords(idx, len));
+        idx += len;
+      }
+      out = sents.join(' ');
+    } else {
+      var total = n;
+      var parts = [];
+      var k = 0;
+      while (k < total) {
+        var chunk = Math.min(10, total - k);
+        parts.push(sentenceFromWords(k, chunk));
+        k += chunk;
+      }
+      out = parts.join(' ');
+    }
+    document.getElementById('lorem-output').value = out;
+  }
+  document.getElementById('para-count').addEventListener('input', run);
+  document.getElementById('para-count').addEventListener('change', run);
+  document.getElementById('lorem-type').addEventListener('change', run);
+  window.ZaighumTool = { run: run };
+  run();
+})();
+</script>
+</body>
+</html>

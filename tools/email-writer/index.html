@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="A ready-to-edit email — job application, request, complaint, follow-up.">
+<link rel="canonical" href="https://zaighum.co/tools/email-writer/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="zaighum.co">
+<meta property="og:title" content="Email Templates — Free Tool | zaighum.co">
+<meta property="og:description" content="A ready-to-edit email — job application, request, complaint, follow-up.">
+<meta property="og:url" content="https://zaighum.co/tools/email-writer/">
+<meta property="og:image" content="https://zaighum.co/logos/card-front.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Email Templates — Free Tool | zaighum.co">
+<meta name="twitter:description" content="A ready-to-edit email — job application, request, complaint, follow-up.">
+<link rel="icon" href="data:,">
+<title>Email Templates — Free Tool | zaighum.co</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/tools.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="name"><a href="/">Syed Zaighum Abbas Shah</a></div>
+  </header>
+
+  <p class="back"><a href="/tools/">&larr; All tools</a></p>
+  <h1>Email Templates</h1>
+  <p class="lead">A ready-to-edit email — job application, request, complaint, follow-up.</p>
+  <div class="tool-note"><strong>Note:</strong> Built from proven templates — not AI.</div>
+  <div class="tool">
+    <div class="tool-panel">
+      <div class="field">
+        <label for="email-type">Email type</label>
+        <select id="email-type">
+          <option value="job">Job application</option>
+          <option value="request">Request</option>
+          <option value="complaint">Complaint</option>
+          <option value="followup">Follow-up</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="email-name">Your name</label>
+        <input type="text" id="email-name" placeholder="e.g. Syed Zaighum Abbas Shah" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="email-recipient">Recipient</label>
+        <input type="text" id="email-recipient" placeholder="e.g. Hiring Manager" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="email-subject">Subject matter</label>
+        <input type="text" id="email-subject" placeholder="e.g. Cash Officer post" autocomplete="off">
+        <span class="hint">What the email is about — the job, the request, the issue.</span>
+      </div>
+    </div>
+    <div class="result" id="email-output"></div>
+    <div class="tool-actions">
+      <button class="btn btn-primary" type="button" data-copy="email-output">Copy result</button>
+      <button class="btn btn-secondary" type="button" data-download="email-output" data-filename="email.txt">Download as text</button>
+      <button class="btn btn-secondary" type="button" data-clear-saved>Clear saved data</button>
+    </div>
+
+    <p class="save-note">Your entries are saved in this browser only — nothing is uploaded anywhere.</p>
+    <p class="privacy-note">Everything on this page runs in your browser. Your entries and files are never sent to any server.</p>
+  </div>
+
+  <footer>
+    <p>Syed Zaighum Abbas Shah &middot; Karachi, Pakistan &middot; <a href="mailto:zaighumx@gmail.com">zaighumx@gmail.com</a> &middot; <a href="/">zaighum.co</a></p>
+    <p>&copy; 2026 Syed Zaighum Abbas Shah</p>
+  </footer>
+</div>
+<script src="/tools/tools.js"></script>
+<script>
+(function(){
+'use strict';
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function cap(s){return s? s.charAt(0).toUpperCase()+s.slice(1):s;}
+function words(s){return String(s||'').trim().split(/\s+/).filter(Boolean);}
+function run(){
+  var type=document.getElementById('email-type').value;
+  var name=document.getElementById('email-name').value.trim();
+  var recip=document.getElementById('email-recipient').value.trim();
+  var subj=document.getElementById('email-subject').value.trim();
+  var out=document.getElementById('email-output');
+  if(!name||!recip||!subj){out.innerHTML='<p>Fill in all fields to see your email.</p>';return;}
+  var n=esc(name), r=esc(recip), s=esc(subj);
+  var body='';
+  if(type==='job'){
+    body='Subject: Application — '+s+'\n\nDear '+r+',\n\nI am writing to apply for '+s+'. I have attached my CV for your consideration and would welcome the chance to discuss how I can contribute to your team.\n\nThank you for your time and consideration.\n\nKind regards,\n'+n;
+  }else if(type==='request'){
+    body='Subject: Request — '+s+'\n\nDear '+r+',\n\nI hope you are well. I am writing to ask about '+s+'. I would be grateful for any information or help you can offer on this.\n\nThank you for your help.\n\nKind regards,\n'+n;
+  }else if(type==='complaint'){
+    body='Subject: Complaint — '+s+'\n\nDear '+r+',\n\nI am writing to raise a concern about '+s+'. I would like this looked into, and I would appreciate an update on what can be done.\n\nThank you for your time.\n\nKind regards,\n'+n;
+  }else{
+    body='Subject: Follow-up — '+s+'\n\nDear '+r+',\n\nI am writing to follow up on '+s+'. I wanted to check whether there is any update, and whether you need anything further from me.\n\nThank you for your time.\n\nKind regards,\n'+n;
+  }
+  out.innerHTML='<pre>'+body+'</pre>';
+}
+["email-type", "email-name", "email-recipient", "email-subject"].forEach(function(id){var el=document.getElementById(id);if(el){el.addEventListener('input',run);el.addEventListener('change',run);}});
+window.ZaighumTool={run:run};
+run();
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Make a simple poster: pick a size and background, add a headline and text, and download it as a PNG.">
+<link rel="canonical" href="https://zaighum.co/tools/poster-maker/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="zaighum.co">
+<meta property="og:title" content="Poster Maker — Free Tool | zaighum.co">
+<meta property="og:description" content="Make a simple poster: pick a size and background, add a headline and text, and download it as a PNG.">
+<meta property="og:url" content="https://zaighum.co/tools/poster-maker/">
+<meta property="og:image" content="https://zaighum.co/logos/card-front.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Poster Maker — Free Tool | zaighum.co">
+<meta name="twitter:description" content="Make a simple poster: pick a size and background, add a headline and text, and download it as a PNG.">
+<link rel="icon" href="data:,">
+<title>Poster Maker — Free Tool | zaighum.co</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/tools.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="name"><a href="/">Syed Zaighum Abbas Shah</a></div>
+  </header>
+
+  <p class="back"><a href="/tools/">&larr; All tools</a></p>
+  <h1>Poster Maker</h1>
+  <p class="lead">Make a simple poster: pick a size and background, add a headline and text, and download it as a PNG.</p>
+  <div class="tool-note"><strong>Note:</strong> Replaces Admaker, which is a separate external site, not a Picsart tool.</div>
+  <div class="tool">
+    <div class="tool-panel">
+      <div class="field-row">
+        <div class="field">
+          <label for="poster-size">Size</label>
+          <select id="poster-size">
+            <option value="1080x1080" selected>Square — 1080 &times; 1080</option>
+            <option value="1080x1920">Story (9:16) — 1080 &times; 1920</option>
+            <option value="1240x1754">A4 portrait — 1240 &times; 1754</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="poster-bg">Background colour</label>
+          <input type="color" id="poster-bg" value="#0F2236">
+        </div>
+      </div>
+      <div class="field">
+        <label for="poster-text-color">Text colour</label>
+        <input type="color" id="poster-text-color" value="#FFFFFF">
+      </div>
+      <div class="field">
+        <label for="poster-headline">Headline</label>
+        <input type="text" id="poster-headline" value="Your headline here" maxlength="120">
+      </div>
+      <div class="field">
+        <label for="poster-body">Body text</label>
+        <textarea id="poster-body">Add a few lines of text for your poster.</textarea>
+      </div>
+      <div class="tool-actions">
+        <button class="btn btn-primary" type="button" id="poster-download">Download PNG</button>
+        <button class="btn btn-secondary" type="button" data-clear-saved>Clear saved data</button>
+      </div>
+    </div>
+    <canvas class="preview" id="poster-canvas" width="1080" height="1080"></canvas>
+    <p class="muted" id="poster-status">Poster ready — 1080 × 1080 px.</p>
+    <p class="save-note">Your entries are saved in this browser only — nothing is uploaded anywhere.</p>
+    <p class="privacy-note">Everything on this page runs in your browser. Your entries and files are never sent to any server.</p>
+  </div>
+
+  <footer>
+    <p>Syed Zaighum Abbas Shah &middot; Karachi, Pakistan &middot; <a href="mailto:zaighumx@gmail.com">zaighumx@gmail.com</a> &middot; <a href="/">zaighum.co</a></p>
+    <p>&copy; 2026 Syed Zaighum Abbas Shah</p>
+  </footer>
+</div>
+<script src="/tools/tools.js"></script>
+<script>
+(function () {
+  'use strict';
+  function wrapText(ctx, text, maxWidth) {
+    var words = text.split(/\s+/).filter(Boolean);
+    var lines = [];
+    var line = '';
+    words.forEach(function (word) {
+      var test = line ? line + ' ' + word : word;
+      if (ctx.measureText(test).width > maxWidth && line) {
+        lines.push(line);
+        line = word;
+      } else {
+        line = test;
+      }
+    });
+    if (line) lines.push(line);
+    return lines;
+  }
+
+  function run() {
+    var sizeEl = document.getElementById('poster-size');
+    var size = (sizeEl.value || '1080x1080').split('x');
+    var w = parseInt(size[0], 10) || 1080;
+    var h = parseInt(size[1], 10) || 1080;
+    var bg = document.getElementById('poster-bg').value || '#0F2236';
+    var fg = document.getElementById('poster-text-color').value || '#FFFFFF';
+    var headline = document.getElementById('poster-headline').value.trim() || 'Your headline here';
+    var body = document.getElementById('poster-body').value.trim();
+    var canvas = document.getElementById('poster-canvas');
+    canvas.width = w;
+    canvas.height = h;
+    var ctx = canvas.getContext('2d');
+    var scale = w / 1080;
+    var pad = Math.round(90 * scale);
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = '#B9975B';
+    ctx.fillRect(pad, Math.round(70 * scale), Math.round(120 * scale), Math.round(8 * scale));
+    ctx.fillStyle = fg;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'top';
+    var headSize = Math.round(96 * scale);
+    ctx.font = '700 ' + headSize + 'px "IBM Plex Serif", Georgia, serif';
+    var headLines = wrapText(ctx, headline, w - pad * 2);
+    var y = Math.round(120 * scale);
+    headLines.forEach(function (ln) {
+      ctx.fillText(ln, pad, y);
+      y += Math.round(headSize * 1.15);
+    });
+    if (body) {
+      var bodySize = Math.round(44 * scale);
+      ctx.font = '400 ' + bodySize + 'px "IBM Plex Sans", sans-serif';
+      y += Math.round(30 * scale);
+      wrapText(ctx, body, w - pad * 2).forEach(function (ln) {
+        ctx.fillText(ln, pad, y);
+        y += Math.round(bodySize * 1.5);
+      });
+    }
+    document.getElementById('poster-status').textContent = 'Poster ready — ' + w + ' × ' + h + ' px.';
+  }
+
+  document.getElementById('poster-download').addEventListener('click', function () {
+    var canvas = document.getElementById('poster-canvas');
+    canvas.toBlob(function (blob) {
+      if (blob && window.ZaighumTools) window.ZaighumTools.downloadBlob(blob, 'poster.png');
+    }, 'image/png');
+  });
+  ['poster-size', 'poster-bg', 'poster-text-color', 'poster-headline', 'poster-body'].forEach(function (id) {
+    var el = document.getElementById(id);
+    el.addEventListener('input', run);
+    el.addEventListener('change', run);
+  });
+  window.ZaighumTool = { run: run };
+})();
+</script>
+</body>
+</html>

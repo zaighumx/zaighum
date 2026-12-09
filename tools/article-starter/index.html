@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="A headline, an outline and opening lines for an article on your topic.">
+<link rel="canonical" href="https://zaighum.co/tools/article-starter/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="zaighum.co">
+<meta property="og:title" content="Article Starter — Free Tool | zaighum.co">
+<meta property="og:description" content="A headline, an outline and opening lines for an article on your topic.">
+<meta property="og:url" content="https://zaighum.co/tools/article-starter/">
+<meta property="og:image" content="https://zaighum.co/logos/card-front.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Article Starter — Free Tool | zaighum.co">
+<meta name="twitter:description" content="A headline, an outline and opening lines for an article on your topic.">
+<link rel="icon" href="data:,">
+<title>Article Starter — Free Tool | zaighum.co</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/tools.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="name"><a href="/">Syed Zaighum Abbas Shah</a></div>
+  </header>
+
+  <p class="back"><a href="/tools/">&larr; All tools</a></p>
+  <h1>Article Starter</h1>
+  <p class="lead">A headline, an outline and opening lines for an article on your topic.</p>
+  <div class="tool-note"><strong>Note:</strong> Built from proven article patterns — not AI.</div>
+  <div class="tool">
+    <div class="tool-panel">
+      <h2>Your topic</h2>
+      <div class="field">
+        <label for="as-topic">Article topic</label>
+        <input type="text" id="as-topic" placeholder="Saving money on a small salary">
+      </div>
+      <button class="btn btn-primary" type="button" id="as-generate">Start my article</button>
+    </div>
+    <div class="tool-panel">
+      <h2>Your result</h2>
+      <div class="result" id="as-output"></div>
+    <div class="tool-actions">
+      <button class="btn btn-secondary" type="button" data-copy="as-output">Copy</button>
+      <button class="btn btn-secondary" type="button" data-download="as-output" data-filename="article-starter.txt">Download</button>
+      <button class="btn btn-secondary" type="button" data-clear-saved>Clear saved data</button>
+    </div>
+    </div>
+  </div>
+  <p class="save-note">Your entries are saved in this browser only — nothing is uploaded anywhere.</p>
+  <p class="privacy-note">Everything on this page runs in your browser. Your entries and files are never sent to any server.</p>
+  <footer>
+    <p>Syed Zaighum Abbas Shah &middot; Karachi, Pakistan &middot; <a href="mailto:zaighumx@gmail.com">zaighumx@gmail.com</a> &middot; <a href="/">zaighum.co</a></p>
+    <p>&copy; 2026 Syed Zaighum Abbas Shah</p>
+  </footer>
+</div>
+<script src="/tools/tools.js"></script>
+<script>
+(function () {
+  'use strict';
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+  function run() {
+    var out = document.getElementById('as-output');
+    var topic = document.getElementById('as-topic').value.trim();
+    if (!topic) {
+      out.innerHTML = '<p class="muted">Enter a topic above and your headline, outline and opening lines will appear here.</p>';
+      return;
+    }
+    var t = esc(topic);
+    var T = esc(cap(topic));
+    var html = '<h3>Headline options</h3><ol>'
+      + '<li>How to Get Started with ' + T + '</li>'
+      + '<li>' + T + ': What You Need to Know First</li>'
+      + '<li>The Beginner&apos;s Guide to ' + T + '</li>'
+      + '</ol>'
+      + '<h3>Outline</h3><ol>'
+      + '<li><strong>Introduction:</strong> why ' + t + ' matters, and what this article will cover.</li>'
+      + '<li><strong>Point 1 — The basics:</strong> what ' + t + ' really means, in plain words.</li>'
+      + '<li><strong>Point 2 — The common mistakes:</strong> where people usually go wrong with ' + t + ', and how to avoid it.</li>'
+      + '<li><strong>Point 3 — The practical steps:</strong> what to do first, second and third with ' + t + '.</li>'
+      + '<li><strong>Conclusion:</strong> the one thing to remember about ' + t + ', and the next step to take.</li>'
+      + '</ol>'
+      + '<h3>Opening lines — pick one</h3><ol>'
+      + '<li>Most people get ' + t + ' wrong before they even start. Here is how to get it right.</li>'
+      + '<li>If ' + t + ' has ever confused you, you are not alone — and this article will clear it up.</li>'
+      + '<li>' + T + ' sounds complicated. It is not, once you know the three things that matter.</li>'
+      + '<li>Ask ten people about ' + t + ' and you will get ten different answers. Here is the plain version.</li>'
+      + '</ol>';
+    out.innerHTML = html;
+  }
+  window.ZaighumTool = { run: run };
+  var el = document.getElementById('as-topic');
+  el.addEventListener('input', run); el.addEventListener('change', run);
+  document.getElementById('as-generate').addEventListener('click', run);
+  run();
+})();
+</script>
+</body>
+</html>

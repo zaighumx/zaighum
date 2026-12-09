@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Count words, characters, sentences and paragraphs, with reading time.">
+<link rel="canonical" href="https://zaighum.co/tools/word-counter/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="zaighum.co">
+<meta property="og:title" content="Word Counter — Free Tool | zaighum.co">
+<meta property="og:description" content="Count words, characters, sentences and paragraphs, with reading time.">
+<meta property="og:url" content="https://zaighum.co/tools/word-counter/">
+<meta property="og:image" content="https://zaighum.co/logos/card-front.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Word Counter — Free Tool | zaighum.co">
+<meta name="twitter:description" content="Count words, characters, sentences and paragraphs, with reading time.">
+<link rel="icon" href="data:,">
+<title>Word Counter — Free Tool | zaighum.co</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/tools.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="name"><a href="/">Syed Zaighum Abbas Shah</a></div>
+  </header>
+  <p class="back"><a href="/tools/">&larr; All tools</a></p>
+  <h1>Word Counter</h1>
+  <p class="lead">Count words, characters, sentences and paragraphs, with reading time.</p>
+  <div class="tool">
+    <div class="tool-panel">
+      <div class="field">
+        <label for="input-text">Your text</label>
+        <textarea id="input-text" placeholder="Type or paste your text here"></textarea>
+      </div>
+    </div>
+    <div class="result" data-clearable="false">
+      <table class="out">
+        <tr><th>Words</th><td class="num" id="word-count">0</td></tr>
+        <tr><th>Characters (with spaces)</th><td class="num" id="char-count">0</td></tr>
+        <tr><th>Characters (without spaces)</th><td class="num" id="char-no-spaces">0</td></tr>
+        <tr><th>Sentences</th><td class="num" id="sentence-count">0</td></tr>
+        <tr><th>Paragraphs</th><td class="num" id="paragraph-count">0</td></tr>
+        <tr><th>Reading time</th><td class="num" id="reading-time">—</td></tr>
+      </table>
+    </div>
+    <div class="tool-actions">
+      <button class="btn btn-secondary" type="button" data-clear-saved>Clear saved data</button>
+    </div>
+    <p class="save-note">Your entries are saved in this browser only — nothing is uploaded anywhere.</p>
+    <p class="privacy-note">Everything on this page runs in your browser. Your entries and files are never sent to any server.</p>
+  </div>
+  <footer>
+    <p>Syed Zaighum Abbas Shah &middot; Karachi, Pakistan &middot; <a href="mailto:zaighumx@gmail.com">zaighumx@gmail.com</a> &middot; <a href="/">zaighum.co</a></p>
+    <p>&copy; 2026 Syed Zaighum Abbas Shah</p>
+  </footer>
+</div>
+<script src="/tools/tools.js"></script>
+<script>
+(function () {
+  'use strict';
+  function run() {
+    var t = document.getElementById('input-text').value;
+    var words = t.trim() ? t.trim().split(/\s+/).length : 0;
+    var sentences = t.split(/[.!?]+/).filter(function (s) { return s.trim().length > 0; }).length;
+    var paragraphs = t.split(/\n\s*\n/).filter(function (p) { return p.trim().length > 0; }).length;
+    var reading;
+    if (words === 0) reading = '—';
+    else if (words < 200) reading = 'less than 1 minute';
+    else {
+      var m = Math.ceil(words / 200);
+      reading = m + ' minute' + (m === 1 ? '' : 's');
+    }
+    document.getElementById('word-count').textContent = String(words);
+    document.getElementById('char-count').textContent = String(t.length);
+    document.getElementById('char-no-spaces').textContent = String(t.replace(/\s/g, '').length);
+    document.getElementById('sentence-count').textContent = String(sentences);
+    document.getElementById('paragraph-count').textContent = String(paragraphs);
+    document.getElementById('reading-time').textContent = reading;
+  }
+  document.getElementById('input-text').addEventListener('input', run);
+  window.ZaighumTool = { run: run };
+  run();
+})();
+</script>
+</body>
+</html>

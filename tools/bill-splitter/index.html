@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Split a restaurant or household bill fairly between friends or family.">
+<link rel="canonical" href="https://zaighum.co/tools/bill-splitter/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="zaighum.co">
+<meta property="og:title" content="Bill Splitter — Free Tool | zaighum.co">
+<meta property="og:description" content="Split a restaurant or household bill fairly between friends or family.">
+<meta property="og:url" content="https://zaighum.co/tools/bill-splitter/">
+<meta property="og:image" content="https://zaighum.co/logos/card-front.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bill Splitter — Free Tool | zaighum.co">
+<meta name="twitter:description" content="Split a restaurant or household bill fairly between friends or family.">
+<link rel="icon" href="data:,">
+<title>Bill Splitter — Free Tool | zaighum.co</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/tools.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="name"><a href="/">Syed Zaighum Abbas Shah</a></div>
+  </header>
+
+  <p class="back"><a href="/tools/">← All tools</a></p>
+  <h1>Bill Splitter</h1>
+  <p class="lead">Split a restaurant or household bill fairly between friends or family.</p>
+
+  <div class="tool">
+    <div class="tool-panel">
+      <div class="field-row">
+        <div class="field">
+          <label for="bill-total">Bill total (Rs)</label>
+          <input type="number" id="bill-total" min="0" step="any" placeholder="1000">
+        </div>
+        <div class="field">
+          <label for="bill-people">Number of people</label>
+          <input type="number" id="bill-people" min="1" step="1" placeholder="4">
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="bill-tip">Tip (%) <span class="hint">optional</span></label>
+          <input type="number" id="bill-tip" min="0" step="any" placeholder="0">
+        </div>
+        <div class="field">
+          <label for="bill-service">Service charge (%) <span class="hint">optional</span></label>
+          <input type="number" id="bill-service" min="0" step="any" placeholder="0">
+        </div>
+      </div>
+    </div>
+
+    <div class="result" id="bill-result"></div>
+
+    <div class="tool-actions">
+      <button class="btn btn-secondary" type="button" data-copy="bill-result">Copy result</button>
+      <button class="btn btn-secondary" type="button" data-download="bill-result" data-filename="bill-split.txt">Download result</button>
+      <button class="btn btn-secondary" type="button" data-clear-saved>Clear saved data</button>
+    </div>
+
+    <p class="save-note">Your entries are saved in this browser only — nothing is uploaded anywhere.</p>
+    <p class="privacy-note">Everything on this page runs in your browser. Your entries and files are never sent to any server.</p>
+  </div>
+
+  <footer>
+    <p>Syed Zaighum Abbas Shah &middot; Karachi, Pakistan &middot; <a href="mailto:zaighumx@gmail.com">zaighumx@gmail.com</a> &middot; <a href="/">zaighum.co</a></p>
+    <p>&copy; 2026 Syed Zaighum Abbas Shah</p>
+  </footer>
+</div>
+<script src="/tools/tools.js"></script>
+<script>
+(function () {
+  'use strict';
+  var totalEl = document.getElementById('bill-total');
+  var peopleEl = document.getElementById('bill-people');
+  var tipEl = document.getElementById('bill-tip');
+  var serviceEl = document.getElementById('bill-service');
+  var out = document.getElementById('bill-result');
+
+  function money(n) {
+    return 'Rs ' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function run() {
+    var total = parseFloat(totalEl.value);
+    var people = parseInt(peopleEl.value, 10);
+    var tipPct = parseFloat(tipEl.value) || 0;
+    var servicePct = parseFloat(serviceEl.value) || 0;
+    if (isNaN(total) || isNaN(people)) {
+      out.textContent = '';
+      return;
+    }
+    if (total < 0) { out.textContent = 'Enter a bill total of 0 or more.'; return; }
+    if (people < 1) { out.textContent = 'Enter the number of people (at least 1).'; return; }
+    var tip = total * tipPct / 100;
+    var service = total * servicePct / 100;
+    var grand = total + tip + service;
+    var each = grand / people;
+    var html = '<p style="margin:0 0 6px">Each person pays <span class="big">' + money(each) + '</span></p>' +
+      '<p style="margin:0">Bill total: ' + money(total) +
+      '<br>Tip (' + tipPct + '%): ' + money(tip) +
+      '<br>Service charge (' + servicePct + '%): ' + money(service) +
+      '<br>Total with tip and service charge: ' + money(grand) +
+      '<br>Split between ' + people + (people === 1 ? ' person' : ' people') + '</p>';
+    out.innerHTML = html;
+  }
+
+  [totalEl, peopleEl, tipEl, serviceEl].forEach(function (el) {
+    el.addEventListener('input', run);
+    el.addEventListener('change', run);
+  });
+
+  window.ZaighumTool = { run: run };
+})();
+</script>
+</body>
+</html>

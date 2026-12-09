@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Start a piece of writing from proven templates — a formal email, a job application, a complaint, a request.">
+<link rel="canonical" href="https://zaighum.co/tools/writing-helper/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="zaighum.co">
+<meta property="og:title" content="Writing Helper — Free Tool | zaighum.co">
+<meta property="og:description" content="Start a piece of writing from proven templates — a formal email, a job application, a complaint, a request.">
+<meta property="og:url" content="https://zaighum.co/tools/writing-helper/">
+<meta property="og:image" content="https://zaighum.co/logos/card-front.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Writing Helper — Free Tool | zaighum.co">
+<meta name="twitter:description" content="Start a piece of writing from proven templates — a formal email, a job application, a complaint, a request.">
+<link rel="icon" href="data:,">
+<title>Writing Helper — Free Tool | zaighum.co</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/tools.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="name"><a href="/">Syed Zaighum Abbas Shah</a></div>
+  </header>
+
+  <p class="back"><a href="/tools/">&larr; All tools</a></p>
+  <h1>Writing Helper</h1>
+  <p class="lead">Start a piece of writing from proven templates — a formal email, a job application, a complaint, a request.</p>
+  <div class="tool-note"><strong>Note:</strong> Generates from proven patterns — not AI.</div>
+  <div class="tool">
+    <div class="tool-panel">
+      <h2>Your details</h2>
+      <div class="field">
+        <label for="wh-template">Template</label>
+        <select id="wh-template">
+          <option value="formal-email">Formal email</option>
+          <option value="job-application">Job application</option>
+          <option value="complaint">Complaint</option>
+          <option value="request-letter">Request letter</option>
+          <option value="follow-up">Follow-up email</option>
+          <option value="thank-you">Thank-you note</option>
+        </select>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="wh-name">Your name</label>
+          <input type="text" id="wh-name" placeholder="Syed Zaighum Abbas Shah">
+        </div>
+        <div class="field">
+          <label for="wh-recipient">Recipient name</label>
+          <input type="text" id="wh-recipient" placeholder="Hiring Manager">
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="wh-company">Company or organisation</label>
+          <input type="text" id="wh-company" placeholder="HBL">
+        </div>
+        <div class="field">
+          <label for="wh-purpose">Purpose — what is this about?</label>
+          <input type="text" id="wh-purpose" placeholder="applying for the Teller role">
+        </div>
+      </div>
+      <div class="field">
+        <label for="wh-detail">Extra details <span class="hint">(one or two sentences)</span></label>
+        <textarea id="wh-detail" placeholder="Anything the reader needs to know: dates, reference numbers, what you are asking for."></textarea>
+      </div>
+      <button class="btn btn-primary" type="button" id="wh-generate">Build my letter</button>
+    </div>
+    <div class="tool-panel">
+      <h2>Your result</h2>
+      <div class="result" id="wh-output"></div>
+    <div class="tool-actions">
+      <button class="btn btn-secondary" type="button" data-copy="wh-output">Copy</button>
+      <button class="btn btn-secondary" type="button" data-download="wh-output" data-filename="writing-helper.txt">Download</button>
+      <button class="btn btn-secondary" type="button" data-clear-saved>Clear saved data</button>
+    </div>
+    </div>
+  </div>
+  <p class="save-note">Your entries are saved in this browser only — nothing is uploaded anywhere.</p>
+  <p class="privacy-note">Everything on this page runs in your browser. Your entries and files are never sent to any server.</p>
+  <footer>
+    <p>Syed Zaighum Abbas Shah &middot; Karachi, Pakistan &middot; <a href="mailto:zaighumx@gmail.com">zaighumx@gmail.com</a> &middot; <a href="/">zaighum.co</a></p>
+    <p>&copy; 2026 Syed Zaighum Abbas Shah</p>
+  </footer>
+</div>
+<script src="/tools/tools.js"></script>
+<script>
+(function () {
+  'use strict';
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function val(id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; }
+  var TEMPLATES = {
+    'formal-email': function (d) {
+      return 'Subject: ' + d.purpose + '\n\nDear ' + d.recipient + ',\n\nI hope you are well. I am writing to you about ' + d.purpose + '.\n\n' + d.detail + '\n\nThank you for your time. I look forward to hearing from you.\n\nKind regards,\n' + d.name;
+    },
+    'job-application': function (d) {
+      return 'Subject: Application — ' + d.purpose + '\n\nDear ' + d.recipient + ',\n\nI am writing to apply for the role described in ' + d.purpose + ' at ' + d.company + '.\n\n' + d.detail + '\n\nI would welcome the chance to discuss my application with you. My contact details are below.\n\nThank you for considering my application.\n\nYours sincerely,\n' + d.name;
+    },
+    'complaint': function (d) {
+      return 'Subject: Complaint — ' + d.purpose + '\n\nDear ' + d.recipient + ',\n\nI am writing to raise a concern about ' + d.purpose + ' at ' + d.company + '.\n\n' + d.detail + '\n\nI would like this looked into, and I would appreciate a reply explaining what will be done.\n\nYours faithfully,\n' + d.name;
+    },
+    'request-letter': function (d) {
+      return 'Subject: Request — ' + d.purpose + '\n\nDear ' + d.recipient + ',\n\nI am writing to request help with ' + d.purpose + ' at ' + d.company + '.\n\n' + d.detail + '\n\nI would be grateful if you could let me know what is possible, and what you need from me.\n\nThank you.\n\nYours sincerely,\n' + d.name;
+    },
+    'follow-up': function (d) {
+      return 'Subject: Following up — ' + d.purpose + '\n\nDear ' + d.recipient + ',\n\nI am following up on ' + d.purpose + ' with ' + d.company + '.\n\n' + d.detail + '\n\nI would be grateful for an update when you have a moment.\n\nKind regards,\n' + d.name;
+    },
+    'thank-you': function (d) {
+      return 'Subject: Thank you — ' + d.purpose + '\n\nDear ' + d.recipient + ',\n\nThank you for your help with ' + d.purpose + ' at ' + d.company + '.\n\n' + d.detail + '\n\nI really appreciate your time and support.\n\nWith thanks,\n' + d.name;
+    }
+  };
+  function run() {
+    var out = document.getElementById('wh-output');
+    var d = {
+      name: val('wh-name') || '[Your name]',
+      recipient: val('wh-recipient') || '[Recipient]',
+      company: val('wh-company') || '[Company]',
+      purpose: val('wh-purpose'),
+      detail: val('wh-detail') || '[Add one or two sentences of detail here.]'
+    };
+    if (!d.purpose) {
+      out.innerHTML = '<p class="muted">Fill in the purpose above and your letter will be built here.</p>';
+      return;
+    }
+    var tpl = document.getElementById('wh-template').value;
+    var text = TEMPLATES[tpl] ? TEMPLATES[tpl](d) : TEMPLATES['formal-email'](d);
+    out.innerHTML = '<pre>' + esc(text) + '</pre>';
+  }
+  window.ZaighumTool = { run: run };
+  ['wh-template', 'wh-name', 'wh-recipient', 'wh-company', 'wh-purpose', 'wh-detail'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) { el.addEventListener('input', run); el.addEventListener('change', run); }
+  });
+  document.getElementById('wh-generate').addEventListener('click', run);
+  run();
+})();
+</script>
+</body>
+</html>

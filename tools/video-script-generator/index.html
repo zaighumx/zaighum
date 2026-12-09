@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="A script outline for a short video: hook, main points and closing.">
+<link rel="canonical" href="https://zaighum.co/tools/video-script-generator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="zaighum.co">
+<meta property="og:title" content="Video Script Outline — Free Tool | zaighum.co">
+<meta property="og:description" content="A script outline for a short video: hook, main points and closing.">
+<meta property="og:url" content="https://zaighum.co/tools/video-script-generator/">
+<meta property="og:image" content="https://zaighum.co/logos/card-front.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Video Script Outline — Free Tool | zaighum.co">
+<meta name="twitter:description" content="A script outline for a short video: hook, main points and closing.">
+<link rel="icon" href="data:,">
+<title>Video Script Outline — Free Tool | zaighum.co</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/tools.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="name"><a href="/">Syed Zaighum Abbas Shah</a></div>
+  </header>
+
+  <p class="back"><a href="/tools/">&larr; All tools</a></p>
+  <h1>Video Script Outline</h1>
+  <p class="lead">A script outline for a short video: hook, main points and closing.</p>
+  <div class="tool-note"><strong>Note:</strong> Built from proven structures — not AI.</div>
+  <div class="tool">
+    <div class="tool-panel">
+      <h2>Your video</h2>
+      <div class="field">
+        <label for="vs-topic">Video topic</label>
+        <input type="text" id="vs-topic" placeholder="tea shop">
+      </div>
+      <div class="field">
+        <label for="vs-length">Video length</label>
+        <select id="vs-length">
+          <option value="1">About 1 minute</option>
+          <option value="3" selected>About 3 minutes</option>
+          <option value="5">About 5 minutes</option>
+          <option value="10">About 10 minutes</option>
+        </select>
+      </div>
+      <button class="btn btn-primary" type="button" id="vs-generate">Build my outline</button>
+    </div>
+    <div class="tool-panel">
+      <h2>Your result</h2>
+      <div class="result" id="vs-output"></div>
+    <div class="tool-actions">
+      <button class="btn btn-secondary" type="button" data-copy="vs-output">Copy</button>
+      <button class="btn btn-secondary" type="button" data-download="vs-output" data-filename="video-script-outline.txt">Download</button>
+      <button class="btn btn-secondary" type="button" data-clear-saved>Clear saved data</button>
+    </div>
+    </div>
+  </div>
+  <p class="save-note">Your entries are saved in this browser only — nothing is uploaded anywhere.</p>
+  <p class="privacy-note">Everything on this page runs in your browser. Your entries and files are never sent to any server.</p>
+  <footer>
+    <p>Syed Zaighum Abbas Shah &middot; Karachi, Pakistan &middot; <a href="mailto:zaighumx@gmail.com">zaighumx@gmail.com</a> &middot; <a href="/">zaighum.co</a></p>
+    <p>&copy; 2026 Syed Zaighum Abbas Shah</p>
+  </footer>
+</div>
+<script src="/tools/tools.js"></script>
+<script>
+(function () {
+  'use strict';
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+  function run() {
+    var out = document.getElementById('vs-output');
+    var topic = document.getElementById('vs-topic').value.trim();
+    if (!topic) {
+      out.innerHTML = '<p class="muted">Enter a video topic above and your script outline will appear here.</p>';
+      return;
+    }
+    var mins = parseInt(document.getElementById('vs-length').value, 10) || 3;
+    var t = esc(topic), T = esc(cap(topic));
+    var html = '<p><strong>Topic:</strong> ' + t + ' &middot; <strong>Length:</strong> about ' + mins + ' minute' + (mins === 1 ? '' : 's') + '</p>'
+      + '<h3>Hook — pick one opening</h3><ol>'
+      + '<li><strong>Question hook:</strong> &ldquo;Have you ever wondered why ' + t + ' works the way it does?&rdquo; Then promise the answer in this video.</li>'
+      + '<li><strong>Bold statement hook:</strong> &ldquo;Most people get ' + t + ' completely wrong.&rdquo; Then say what they get wrong.</li>'
+      + '<li><strong>Story hook:</strong> &ldquo;Last week, I walked into a ' + t + ' and noticed something strange.&rdquo; Then tell the short story.</li>'
+      + '</ol>'
+      + '<h3>Main points</h3><ol>'
+      + '<li><strong>Point 1 — The basics:</strong> what ' + t + ' is, in plain words. Say it in one short sentence first, then explain.</li>'
+      + '<li><strong>Point 2 — The part people miss:</strong> the one thing about ' + t + ' that most people overlook, with a clear example.</li>'
+      + '<li><strong>Point 3 — What to do next:</strong> the practical step the viewer can take with ' + t + ' today.</li>'
+      + '</ol>'
+      + '<h3>Closing and call to action</h3>'
+      + '<p>Sum up ' + t + ' in one sentence: the single idea you want the viewer to remember. Then ask them to try the step from Point 3, and to leave a comment about their own experience with ' + t + '.</p>'
+      + '<p><strong>Suggested timing:</strong> hook — first 15 seconds; Point 1, 2 and 3 — the middle of the video; closing — the last 30 seconds.</p>';
+    out.innerHTML = html;
+  }
+  window.ZaighumTool = { run: run };
+  ['vs-topic', 'vs-length'].forEach(function (id) {
+    var el = document.getElementById(id);
+    el.addEventListener('input', run); el.addEventListener('change', run);
+  });
+  document.getElementById('vs-generate').addEventListener('click', run);
+  run();
+})();
+</script>
+</body>
+</html>

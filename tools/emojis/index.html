@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Search and copy emojis by name or feeling.">
+<link rel="canonical" href="https://zaighum.co/tools/emojis/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="zaighum.co">
+<meta property="og:title" content="Emoji Picker — Free Tool | zaighum.co">
+<meta property="og:description" content="Search and copy emojis by name or feeling.">
+<meta property="og:url" content="https://zaighum.co/tools/emojis/">
+<meta property="og:image" content="https://zaighum.co/logos/card-front.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Emoji Picker — Free Tool | zaighum.co">
+<meta name="twitter:description" content="Search and copy emojis by name or feeling.">
+<link rel="icon" href="data:,">
+<title>Emoji Picker — Free Tool | zaighum.co</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/tools.css">
+<style>
+.emoji-btn{font-size:22px;line-height:1.2;padding:6px 10px}
+.picker-group h2{font-family:"IBM Plex Serif",Georgia,serif;font-size:20px;margin:22px 0 10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="name"><a href="/">Syed Zaighum Abbas Shah</a></div>
+  </header>
+  <p class="back"><a href="/tools/">&larr; All tools</a></p>
+  <h1>Emoji Picker</h1>
+  <p class="lead">Search and copy emojis by name or feeling.</p>
+  <div class="tool">
+    <div class="tool-panel">
+      <div class="field">
+        <label for="emoji-search">Search emojis</label>
+        <input type="text" id="emoji-search" placeholder="Try “happy”, “cat”, “pizza”…">
+      </div>
+      <p class="muted">Tap an emoji to copy it. Then paste it wherever you like.</p>
+    </div>
+    <div class="result" data-clearable="false"><strong id="emoji-count"></strong> <span id="emoji-copied" class="muted"></span></div>
+    <div id="emoji-groups"></div>
+    <div class="tool-actions">
+      <button class="btn btn-secondary" type="button" data-clear-saved>Clear saved data</button>
+    </div>
+    <p class="save-note">Your entries are saved in this browser only — nothing is uploaded anywhere.</p>
+    <p class="privacy-note">Everything on this page runs in your browser. Your entries and files are never sent to any server.</p>
+  </div>
+  <footer>
+    <p>Syed Zaighum Abbas Shah &middot; Karachi, Pakistan &middot; <a href="mailto:zaighumx@gmail.com">zaighumx@gmail.com</a> &middot; <a href="/">zaighum.co</a></p>
+    <p>&copy; 2026 Syed Zaighum Abbas Shah</p>
+  </footer>
+</div>
+<script src="/tools/tools.js"></script>
+<script>
+(function () {
+  'use strict';
+  var GROUPS = [
+    { name: 'Smileys', items: [
+      ['😀', 'grinning face happy smile'], ['😃', 'grinning face big eyes happy'], ['😄', 'grinning face smiling eyes happy'],
+      ['😁', 'beaming face grin happy'], ['😆', 'grinning squinting face laugh'], ['😅', 'grinning face sweat nervous laugh'],
+      ['😂', 'face tears joy laugh cry'], ['🤣', 'rolling floor laughing'], ['😊', 'smiling face blush happy'],
+      ['😇', 'smiling face halo angel'], ['🙂', 'slightly smiling face'], ['🙃', 'upside down face silly'],
+      ['😉', 'winking face'], ['😌', 'relieved face calm'], ['😍', 'smiling face heart eyes love'],
+      ['🥰', 'smiling face hearts love'], ['😘', 'face blowing kiss love'], ['😋', 'face savouring food yum delicious'],
+      ['😛', 'face tongue cheeky'], ['😝', 'squinting face tongue playful'], ['😜', 'winking face tongue silly'],
+      ['🤪', 'zany face crazy silly'], ['😎', 'smiling face sunglasses cool'], ['🤩', 'star struck wow amazed'],
+      ['🥳', 'partying face celebration party'], ['😏', 'smirking face'], ['😒', 'unamused face bored'],
+      ['😞', 'disappointed face sad'], ['😔', 'pensive face sad'], ['😢', 'crying face sad tear'],
+      ['😭', 'loudly crying face sob sad'], ['😡', 'enraged face angry mad'], ['🥶', 'cold face freezing'],
+      ['😱', 'face screaming fear shock'], ['🤔', 'thinking face'], ['🥱', 'yawning face tired sleepy'],
+      ['😴', 'sleeping face zzz'], ['🤐', 'zipper mouth face quiet'], ['🤑', 'money mouth face rich'],
+      ['🤠', 'cowboy hat face'], ['😈', 'smiling face horns devil'], ['👻', 'ghost halloween'],
+      ['💩', 'pile of poo'], ['🤖', 'robot face'], ['🎃', 'jack o lantern pumpkin halloween']
+    ]},
+    { name: 'Animals', items: [
+      ['🐶', 'dog face puppy'], ['🐱', 'cat face kitten'], ['🐭', 'mouse face'], ['🐹', 'hamster'],
+      ['🐰', 'rabbit face bunny'], ['🦊', 'fox'], ['🐻', 'bear'], ['🐼', 'panda'], ['🐨', 'koala'],
+      ['🐯', 'tiger'], ['🦁', 'lion'], ['🐮', 'cow'], ['🐷', 'pig'], ['🐸', 'frog'],
+      ['🐵', 'monkey'], ['🐔', 'chicken hen'], ['🐧', 'penguin'], ['🐦', 'bird'], ['🦆', 'duck'],
+      ['🦅', 'eagle'], ['🦉', 'owl'], ['🐺', 'wolf'], ['🐴', 'horse'], ['🦄', 'unicorn'],
+      ['🐝', 'honeybee bee'], ['🦋', 'butterfly'], ['🐌', 'snail'], ['🐞', 'ladybug'], ['🐢', 'turtle'],
+      ['🐍', 'snake'], ['🐙', 'octopus'], ['🦀', 'crab'], ['🐠', 'tropical fish'], ['🐬', 'dolphin'],
+      ['🐳', 'whale'], ['🦈', 'shark'], ['🐘', 'elephant'], ['🦒', 'giraffe'], ['🐕', 'dog'], ['🐈', 'cat']
+    ]},
+    { name: 'Food', items: [
+      ['🍏', 'green apple fruit'], ['🍎', 'red apple fruit'], ['🍐', 'pear fruit'], ['🍊', 'orange fruit'],
+      ['🍋', 'lemon fruit'], ['🍌', 'banana fruit'], ['🍉', 'watermelon fruit'], ['🍇', 'grapes fruit'],
+      ['🍓', 'strawberry fruit'], ['🍒', 'cherries fruit'], ['🍑', 'peach fruit'], ['🥭', 'mango fruit'],
+      ['🍍', 'pineapple fruit'], ['🥝', 'kiwi fruit'], ['🍅', 'tomato'], ['🥑', 'avocado'],
+      ['🥦', 'broccoli'], ['🥕', 'carrot'], ['🌽', 'corn'], ['🍞', 'bread'],
+      ['🧀', 'cheese'], ['🥚', 'egg'], ['🍳', 'cooking egg frying pan'], ['🥞', 'pancakes'],
+      ['🍗', 'poultry leg chicken'], ['🌭', 'hot dog'], ['🍔', 'hamburger burger'], ['🍟', 'french fries'],
+      ['🍕', 'pizza'], ['🥪', 'sandwich'], ['🌮', 'taco'], ['🍝', 'spaghetti pasta'],
+      ['🍜', 'noodle soup ramen'], ['🍣', 'sushi'], ['🍦', 'ice cream cone'], ['🍰', 'cake slice'],
+      ['🎂', 'birthday cake'], ['🍩', 'doughnut'], ['🍪', 'cookie'], ['🍫', 'chocolate bar'],
+      ['🍿', 'popcorn'], ['☕', 'coffee hot drink'], ['🍵', 'tea cup'], ['🥛', 'milk glass'],
+      ['🍺', 'beer'], ['🍷', 'wine glass']
+    ]},
+    { name: 'Activities', items: [
+      ['⚽', 'soccer football ball'], ['🏀', 'basketball'], ['🏈', 'american football'], ['⚾', 'baseball'],
+      ['🎾', 'tennis'], ['🏐', 'volleyball'], ['🏓', 'table tennis ping pong'], ['🏸', 'badminton'],
+      ['🏏', 'cricket'], ['⛳', 'golf flag'], ['🎣', 'fishing'], ['🥊', 'boxing glove'],
+      ['🎽', 'running shirt'], ['🏊', 'swimmer swimming'], ['🚴', 'cyclist cycling bike'], ['🏃', 'runner running'],
+      ['🧘', 'yoga meditation'], ['🎮', 'video game controller'], ['🎲', 'dice game'], ['🎯', 'target darts'],
+      ['🎨', 'art palette painting'], ['🎤', 'microphone singing'], ['🎧', 'headphones music'], ['🎸', 'guitar music'],
+      ['🧩', 'puzzle piece']
+    ]},
+    { name: 'Objects', items: [
+      ['⌚', 'watch time'], ['📱', 'mobile phone'], ['💻', 'laptop computer'], ['📷', 'camera photo'],
+      ['📺', 'television tv'], ['💡', 'light bulb idea'], ['🔑', 'key'], ['🔒', 'lock'],
+      ['✂️', 'scissors cut'], ['📚', 'books reading'], ['✏️', 'pencil write'], ['📏', 'ruler'],
+      ['✈️', 'airplane flight travel'], ['🚗', 'car automobile'], ['🚲', 'bicycle bike'], ['⛵', 'sailboat'],
+      ['🎁', 'gift present'], ['🎈', 'balloon party'], ['💰', 'money bag'], ['💎', 'gem diamond'],
+      ['🏆', 'trophy winner']
+    ]},
+    { name: 'Symbols', items: [
+      ['❤️', 'red heart love'], ['💛', 'yellow heart'], ['💚', 'green heart'], ['💙', 'blue heart'],
+      ['💜', 'purple heart'], ['🖤', 'black heart'], ['💔', 'broken heart'], ['✨', 'sparkles'],
+      ['⭐', 'star'], ['🌟', 'glowing star'], ['☀️', 'sun sunny'], ['🌙', 'crescent moon night'],
+      ['🔥', 'fire flame hot'], ['💯', 'hundred points score'], ['✅', 'check mark tick correct'], ['❌', 'cross mark wrong'],
+      ['⚠️', 'warning sign'], ['♻️', 'recycling symbol']
+    ]}
+  ];
+  var container = document.getElementById('emoji-groups');
+  var copiedEl = document.getElementById('emoji-copied');
+  function copyText(text, done) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+    } else { fallbackCopy(text); done(); }
+  }
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    ta.remove();
+  }
+  GROUPS.forEach(function (g) {
+    var section = document.createElement('div');
+    section.className = 'picker-group';
+    var h = document.createElement('h2');
+    h.textContent = g.name;
+    section.appendChild(h);
+    var row = document.createElement('div');
+    row.className = 'chip-row';
+    g.items.forEach(function (item) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip emoji-btn';
+      b.textContent = item[0];
+      b.title = item[1];
+      b.setAttribute('aria-label', item[1]);
+      b.setAttribute('data-name', item[1]);
+      b.addEventListener('click', function () {
+        copyText(item[0], function () { copiedEl.textContent = 'Copied ' + item[0] + ' — ' + item[1]; });
+      });
+      row.appendChild(b);
+    });
+    section.appendChild(row);
+    container.appendChild(section);
+  });
+  function run() {
+    var q = document.getElementById('emoji-search').value.trim().toLowerCase();
+    var shown = 0;
+    container.querySelectorAll('.picker-group').forEach(function (section) {
+      var anyVisible = false;
+      section.querySelectorAll('.emoji-btn').forEach(function (b) {
+        var match = !q || b.getAttribute('data-name').indexOf(q) !== -1 || b.textContent === q;
+        b.style.display = match ? '' : 'none';
+        if (match) { shown++; anyVisible = true; }
+      });
+      section.style.display = anyVisible ? '' : 'none';
+    });
+    document.getElementById('emoji-count').textContent = shown + ' emoji' + (shown === 1 ? '' : 's') + ' shown';
+  }
+  document.getElementById('emoji-search').addEventListener('input', run);
+  window.ZaighumTool = { run: run };
+  run();
+})();
+</script>
+</body>
+</html>

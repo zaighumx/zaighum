@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Cut a video to a shorter clip and save it.">
+<link rel="canonical" href="https://zaighum.co/tools/trim-video/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="zaighum.co">
+<meta property="og:title" content="Trim Video — Free Tool | zaighum.co">
+<meta property="og:description" content="Cut a video to a shorter clip and save it.">
+<meta property="og:url" content="https://zaighum.co/tools/trim-video/">
+<meta property="og:image" content="https://zaighum.co/logos/card-front.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Trim Video — Free Tool | zaighum.co">
+<meta name="twitter:description" content="Cut a video to a shorter clip and save it.">
+<link rel="icon" href="data:,">
+<title>Trim Video — Free Tool | zaighum.co</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/tools.css">
+
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="name"><a href="/">Syed Zaighum Abbas Shah</a></div>
+  </header>
+
+  <p class="back"><a href="/tools/">&larr; All tools</a></p>
+  <h1>Trim Video</h1>
+  <p class="lead">Cut a video to a shorter clip and save it.</p>
+  <div class="tool-note"><strong>Note:</strong> Re-records in your browser — the saved file is WebM video, not MP4.</div>
+  <div class="tool">
+    <div class="tool-panel">
+      <div class="field">
+        <label for="file-input">Choose a video</label>
+        <input type="file" id="file-input" accept="video/*">
+      </div>
+      <p id="file-status" class="result"></p>
+      <video id="video" controls style="max-width:100%;display:none"></video>
+      <div class="field-row">
+        <div class="field">
+          <label for="start-time">Start time (seconds)</label>
+          <input type="number" id="start-time" value="0" min="0" step="0.1">
+        </div>
+        <div class="field">
+          <label for="end-time">End time (seconds)</label>
+          <input type="number" id="end-time" value="0" min="0" step="0.1">
+        </div>
+      </div>
+      <div class="tool-actions">
+        <button type="button" class="btn btn-primary" id="trim-btn">Trim video</button>
+      </div>
+      <video id="output-video" controls style="max-width:100%;display:none"></video>
+      <div class="tool-actions">
+        <a id="download-link" class="btn btn-primary" href="#" download="trimmed.webm" hidden>Download trimmed video (WebM)</a>
+    <button type="button" class="btn btn-secondary" data-clear-saved>Clear saved data</button>
+      </div>
+    </div>
+    <p class="save-note">Your entries are saved in this browser only — nothing is uploaded anywhere.</p>
+    <p class="privacy-note">Everything on this page runs in your browser. Your entries and files are never sent to any server.</p>
+  </div>
+
+  <footer>
+    <p>Syed Zaighum Abbas Shah &middot; Karachi, Pakistan &middot; <a href="mailto:zaighumx@gmail.com">zaighumx@gmail.com</a> &middot; <a href="/">zaighum.co</a></p>
+    <p>&copy; 2026 Syed Zaighum Abbas Shah</p>
+  </footer>
+</div>
+<script src="/tools/tools.js"></script>
+<script>
+function setStatus(msg){var el=document.getElementById('file-status');if(el){el.textContent=msg;}}
+function seekTo(video,time){return new Promise(function(resolve){function onSeeked(){video.removeEventListener('seeked',onSeeked);resolve();}video.addEventListener('seeked',onSeeked);video.currentTime=time;});}
+function formatBytes(n){if(!isFinite(n)){return 'Unknown';}var units=['bytes','KB','MB','GB'];var i=0;while(n>=1024&&i<units.length-1){n/=1024;i++;}return (i===0?Math.round(n):n.toFixed(1))+' '+units[i];}
+function formatTime(s){if(!isFinite(s)){return 'Unknown';}s=Math.round(s);var m=Math.floor(s/60);var r=s%60;return m+':'+(r<10?'0':'')+r;}
+function supported(){
+  return typeof window.MediaRecorder!=='undefined'&&!!document.createElement('canvas').captureStream;
+}
+function unsupportedMsg(){
+  setStatus('This browser cannot re-record video (MediaRecorder or canvas capture is not supported). Try a recent version of Chrome or Firefox.');
+}
+function run(){if(!supported()){unsupportedMsg();}}
+function handleFile(file){
+  if(!file){return;}
+  if(file.type&&file.type.indexOf('video/')!==0){setStatus('Please choose a video file.');return;}
+  var video=document.getElementById('video');
+  video.src=URL.createObjectURL(file);
+  video.style.display='block';
+  video.addEventListener('loadedmetadata',function onMeta(){
+    video.removeEventListener('loadedmetadata',onMeta);
+    document.getElementById('start-time').value=0;
+    document.getElementById('end-time').value=video.duration.toFixed(1);
+    if(supported()){setStatus('Video loaded — '+formatTime(video.duration)+' long. Set the start and end times, then trim. The saved file is WebM video, not MP4.');}
+    else{unsupportedMsg();}
+  });
+  video.addEventListener('error',function(){setStatus('Could not load that video. Try a different file.');});
+}
+async function trimClip(){
+  if(!supported()){unsupportedMsg();return;}
+  var video=document.getElementById('video');
+  if(!video.duration||!isFinite(video.duration)){setStatus('Load a video first.');return;}
+  var start=parseFloat(document.getElementById('start-time').value)||0;
+  var end=parseFloat(document.getElementById('end-time').value)||0;
+  if(start<0){start=0;}
+  if(end>video.duration){end=video.duration;}
+  if(end<=start){setStatus('End time must be after the start time.');return;}
+  var canvas=document.createElement('canvas');
+  canvas.width=video.videoWidth;
+  canvas.height=video.videoHeight;
+  var ctx=canvas.getContext('2d');
+  var stream=canvas.captureStream(30);
+  var mime='';
+  if(window.MediaRecorder.isTypeSupported&&window.MediaRecorder.isTypeSupported('video/webm;codecs=vp9')){mime='video/webm;codecs=vp9';}
+  else if(window.MediaRecorder.isTypeSupported&&window.MediaRecorder.isTypeSupported('video/webm')){mime='video/webm';}
+  var rec;
+  try{rec=mime?new MediaRecorder(stream,{mimeType:mime}):new MediaRecorder(stream);}
+  catch(e){setStatus('This browser could not start recording. Try a recent version of Chrome or Firefox.');return;}
+  var chunks=[];
+  rec.ondataavailable=function(e){if(e.data&&e.data.size){chunks.push(e.data);}};
+  var done=new Promise(function(resolve){rec.onstop=resolve;});
+  await seekTo(video,start);
+  setStatus('Recording the trimmed clip…');
+  try{await video.play();}catch(e){setStatus('Could not play that video.');return;}
+  rec.start();
+  (function draw(){
+    ctx.drawImage(video,0,0);
+    if(video.currentTime>=end||video.ended){video.pause();if(rec.state!=='inactive'){rec.stop();}return;}
+    requestAnimationFrame(draw);
+  })();
+  await done;
+  var blob=new Blob(chunks,{type:'video/webm'});
+  var url=URL.createObjectURL(blob);
+  var out=document.getElementById('output-video');
+  out.src=url;
+  out.style.display='block';
+  var link=document.getElementById('download-link');
+  link.href=url;
+  link.hidden=false;
+  setStatus('Trimmed clip ready — '+start.toFixed(1)+'s to '+end.toFixed(1)+'s, saved as WebM video, not MP4. Download it below.');
+}
+document.getElementById('file-input').addEventListener('change',function(e){if(e.target.files&&e.target.files[0]){handleFile(e.target.files[0]);}});
+document.getElementById('trim-btn').addEventListener('click',trimClip);
+window.ZaighumTool={handleFile:handleFile,run:run};
+</script>
+</body>
+</html>

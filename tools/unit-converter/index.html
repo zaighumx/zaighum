@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Convert length, weight, volume, temperature, area and land units — including marla, kanal and square feet.">
+<link rel="canonical" href="https://zaighum.co/tools/unit-converter/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="zaighum.co">
+<meta property="og:title" content="Unit Converter &mdash; Free Tool | zaighum.co">
+<meta property="og:description" content="Convert length, weight, volume, temperature, area and land units — including marla, kanal and square feet.">
+<meta property="og:url" content="https://zaighum.co/tools/unit-converter/">
+<meta property="og:image" content="https://zaighum.co/logos/card-front.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Unit Converter &mdash; Free Tool | zaighum.co">
+<meta name="twitter:description" content="Convert length, weight, volume, temperature, area and land units — including marla, kanal and square feet.">
+<link rel="icon" href="data:,">
+<title>Unit Converter &mdash; Free Tool | zaighum.co</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/tools.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="name"><a href="/">Syed Zaighum Abbas Shah</a></div>
+  </header>
+
+  <p class="back"><a href="/tools/">&larr; All tools</a></p>
+  <h1>Unit Converter</h1>
+  <p class="lead">Convert length, weight, volume, temperature, area and land units — including marla, kanal and square feet.</p>
+      <div class="tool-note"><strong>Note:</strong> Land units use the standard Punjab measure: 1 marla = 272.25 sq ft, 1 kanal = 20 marla.</div>
+  <div class="tool">
+      <div class="tool-panel">
+        <h2>Convert units</h2>
+        <div class="field">
+          <label for="uc-value">Value</label>
+          <input type="number" id="uc-value" value="1" step="any">
+        </div>
+        <div class="field">
+          <label for="uc-category">Type</label>
+          <select id="uc-category"><option value="length" selected>Length</option><option value="weight">Weight</option><option value="volume">Volume</option><option value="temperature">Temperature</option><option value="area">Area</option><option value="land">Land (marla / kanal)</option></select>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="uc-from">From</label>
+            <select id="uc-from"></select>
+          </div>
+          <div class="field">
+            <label for="uc-to">To</label>
+            <select id="uc-to"></select>
+          </div>
+        </div>
+      </div>
+      <div class="result" id="uc-result"></div>
+      <div class="tool-actions">
+        <button class="btn btn-secondary" type="button" data-copy="uc-result">Copy result</button>
+        <button class="btn btn-secondary" type="button" data-download="uc-result" data-filename="unit-conversion.txt">Download result</button>
+        <button class="btn btn-secondary" type="button" data-clear-saved>Clear saved data</button>
+      </div>
+
+      <p class="save-note">Your entries are saved in this browser only &mdash; nothing is uploaded anywhere.</p>
+      <p class="privacy-note">Everything on this page runs in your browser. Your entries and files are never sent to any server.</p>
+  </div>
+
+  <footer>
+    <p>Syed Zaighum Abbas Shah &middot; Karachi, Pakistan &middot; <a href="mailto:zaighumx@gmail.com">zaighumx@gmail.com</a> &middot; <a href="/">zaighum.co</a></p>
+    <p>&copy; 2026 Syed Zaighum Abbas Shah</p>
+  </footer>
+</div>
+<script src="/tools/tools.js"></script>
+<script>
+
+function fmt(n){
+  if(!isFinite(n)) return '—';
+  var r = Math.round(n * 100) / 100;
+  return r.toLocaleString('en-US', {maximumFractionDigits: 2});
+}
+function money(n){ return 'Rs ' + fmt(n); }
+function num(id){ var v = parseFloat(document.getElementById(id).value); return isNaN(v) ? null : v; }
+function out(id, html){ document.getElementById(id).innerHTML = html; }
+
+var UNITS = {"length": [["m", "Metre (m)"], ["km", "Kilometre (km)"], ["cm", "Centimetre (cm)"], ["mm", "Millimetre (mm)"], ["mile", "Mile"], ["yard", "Yard"], ["foot", "Foot"], ["inch", "Inch"]], "weight": [["kg", "Kilogram (kg)"], ["g", "Gram (g)"], ["mg", "Milligram (mg)"], ["tonne", "Tonne"], ["lb", "Pound (lb)"], ["oz", "Ounce (oz)"]], "volume": [["L", "Litre (L)"], ["mL", "Millilitre (mL)"], ["m3", "Cubic metre (m&sup3;)"], ["usgal", "US gallon"], ["ukgal", "Imperial gallon"], ["cup", "Cup (US)"]], "temperature": [["C", "Celsius (&deg;C)"], ["F", "Fahrenheit (&deg;F)"], ["K", "Kelvin (K)"]], "area": [["sqm", "Square metre"], ["sqft", "Square foot"], ["sqyd", "Square yard"], ["acre", "Acre"], ["hectare", "Hectare"]], "land": [["marla", "Marla"], ["kanal", "Kanal"], ["sqft", "Square foot"], ["sqyd", "Square yard"], ["acre", "Acre"], ["sqm", "Square metre"], ["hectare", "Hectare"]]};
+var FACTORS = {
+  length: {m:1, km:1000, cm:0.01, mm:0.001, mile:1609.344, yard:0.9144, foot:0.3048, inch:0.0254},
+  weight: {kg:1, g:0.001, mg:0.000001, tonne:1000, lb:0.45359237, oz:0.028349523125},
+  volume: {L:1, mL:0.001, m3:1000, usgal:3.785411784, ukgal:4.54609, cup:0.2365882365},
+  area: {sqm:1, sqft:0.09290304, sqyd:0.83612736, acre:4046.8564224, hectare:10000},
+  land: {sqft:1, marla:272.25, kanal:5445, sqyd:9, acre:43560, sqm:10.763910416709722, hectare:107639.104167}
+};
+function populate(){
+  var cat = document.getElementById('uc-category').value;
+  var list = UNITS[cat] || [];
+  [['uc-from', 0], ['uc-to', 1]].forEach(function(pair){
+    var sel = document.getElementById(pair[0]);
+    var keep = sel.value;
+    sel.innerHTML = '';
+    list.forEach(function(u, i){
+      var o = document.createElement('option');
+      o.value = u[0]; o.textContent = u[1];
+      if(u[0] === keep || i === pair[1]) o.selected = true;
+      sel.appendChild(o);
+    });
+  });
+}
+function fmtNum(n){
+  if(!isFinite(n)) return '—';
+  var r = Math.round(n * 10000) / 10000;
+  return r.toLocaleString('en-US', {maximumFractionDigits: 4});
+}
+function run(){
+  var v = num('uc-value');
+  var cat = document.getElementById('uc-category').value;
+  var from = document.getElementById('uc-from').value;
+  var to = document.getElementById('uc-to').value;
+  if(v === null || !from || !to){ out('uc-result', 'Enter a value and pick the units.'); return; }
+  var res, label;
+  if(cat === 'temperature'){
+    var c = from === 'C' ? v : from === 'F' ? (v - 32) * 5 / 9 : v - 273.15;
+    res = to === 'C' ? c : to === 'F' ? c * 9 / 5 + 32 : c + 273.15;
+  } else {
+    res = v * FACTORS[cat][from] / FACTORS[cat][to];
+  }
+  var fromName = (UNITS[cat].find(function(u){ return u[0] === from; }) || [from, from])[1];
+  var toName = (UNITS[cat].find(function(u){ return u[0] === to; }) || [to, to])[1];
+  out('uc-result', '<p><span class="big">' + fmtNum(v) + ' ' + fromName.toLowerCase() + ' = ' + fmtNum(res) + ' ' + toName.toLowerCase() + '</span></p>');
+}
+document.getElementById('uc-category').addEventListener('change', function(){ populate(); run(); });
+document.querySelectorAll('input,select').forEach(function(el){ el.addEventListener('input', run); el.addEventListener('change', run); });
+populate();
+window.ZaighumTool = { run: run };
+run();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Split a PDF into separate files by page range.">
+<link rel="canonical" href="https://zaighum.co/tools/split-pdf/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="zaighum.co">
+<meta property="og:title" content="Split PDF — Free Tool | zaighum.co">
+<meta property="og:description" content="Split a PDF into separate files by page range.">
+<meta property="og:url" content="https://zaighum.co/tools/split-pdf/">
+<meta property="og:image" content="https://zaighum.co/logos/card-front.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Split PDF — Free Tool | zaighum.co">
+<meta name="twitter:description" content="Split a PDF into separate files by page range.">
+<link rel="icon" href="data:,">
+<title>Split PDF — Free Tool | zaighum.co</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/tools.css">
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="name"><a href="/">Syed Zaighum Abbas Shah</a></div>
+  </header>
+
+  <p class="back"><a href="/tools/">&larr; All tools</a></p>
+  <h1>Split PDF</h1>
+  <p class="lead">Split a PDF into separate files by page range.</p>
+  <div class="tool">
+    <div class="tool-panel">
+      <div class="field">
+        <label for="split-file">PDF file</label>
+        <input type="file" id="split-file" accept="application/pdf,.pdf">
+      </div>
+      <div class="field">
+        <label for="split-ranges">Page ranges <span class="hint">e.g. 1-2, 3-5 — each range becomes one file</span></label>
+        <input type="text" id="split-ranges" placeholder="1-2, 3-5">
+      </div>
+      <div class="tool-actions">
+        <button class="btn btn-primary" id="split-btn" type="button">Split PDF</button>
+        <button class="btn btn-secondary" id="split-download" type="button" disabled>Download split files (.zip)</button>
+      </div>
+    </div>
+    <div class="result" id="file-status"></div>
+    <div class="tool-actions">
+      <button class="btn btn-secondary" data-clear-saved type="button">Clear saved data</button>
+    </div>
+    <p class="save-note">Your entries are saved in this browser only — nothing is uploaded anywhere.</p>
+    <p class="privacy-note">Everything on this page runs in your browser. Your entries and files are never sent to any server.</p>
+  </div>
+
+  <footer>
+    <p>Syed Zaighum Abbas Shah &middot; Karachi, Pakistan &middot; <a href="mailto:zaighumx@gmail.com">zaighumx@gmail.com</a> &middot; <a href="/">zaighum.co</a></p>
+    <p>&copy; 2026 Syed Zaighum Abbas Shah</p>
+  </footer>
+</div>
+<script src="/tools/tools.js"></script>
+<script>
+(function () {
+  'use strict';
+  var pdfBytes = null;
+  var pageCount = 0;
+  var zipBlob = null;
+  var statusEl = document.getElementById('file-status');
+  var downloadBtn = document.getElementById('split-download');
+
+  function parseRanges(text) {
+    var ranges = [];
+    var parts = text.split(',');
+    for (var i = 0; i < parts.length; i++) {
+      var part = parts[i].trim();
+      if (!part) continue;
+      var m = part.match(/^(\d+)\s*-\s*(\d+)$/);
+      if (m) {
+        ranges.push([parseInt(m[1], 10), parseInt(m[2], 10)]);
+      } else if (/^\d+$/.test(part)) {
+        var n = parseInt(part, 10);
+        ranges.push([n, n]);
+      } else {
+        return null;
+      }
+    }
+    return ranges;
+  }
+
+  async function run() {
+    if (!pdfBytes) return;
+    var text = (document.getElementById('split-ranges').value || '').trim();
+    if (!text) {
+      statusEl.textContent = 'Loaded: ' + pageCount + (pageCount === 1 ? ' page' : ' pages') + ' — enter a page range to split.';
+      return;
+    }
+    if (!window.PDFLib || !window.JSZip) {
+      var missing = !window.PDFLib ? 'PDF-Lib' : 'JSZip';
+      statusEl.textContent = 'This tool needs the ' + missing + ' library, which did not load. Check your connection and reload.';
+      return;
+    }
+    var ranges = parseRanges(text);
+    if (!ranges || !ranges.length) {
+      statusEl.textContent = 'Check the page range — use e.g. 1-2, 3-5.';
+      return;
+    }
+    for (var i = 0; i < ranges.length; i++) {
+      var a = ranges[i][0], b = ranges[i][1];
+      if (a < 1 || b < a || b > pageCount) {
+        statusEl.textContent = 'Page range ' + a + '-' + b + ' is outside this PDF, which has ' + pageCount + (pageCount === 1 ? ' page' : ' pages') + '.';
+        return;
+      }
+    }
+    var src = await window.PDFLib.PDFDocument.load(pdfBytes);
+    var zip = new window.JSZip();
+    var totalPages = 0;
+    for (var j = 0; j < ranges.length; j++) {
+      var start = ranges[j][0], end = ranges[j][1];
+      var out = await window.PDFLib.PDFDocument.create();
+      var indices = [];
+      for (var p = start; p <= end; p++) { indices.push(p - 1); }
+      var pages = await out.copyPages(src, indices);
+      pages.forEach(function (pg) { out.addPage(pg); });
+      var bytes = await out.save();
+      zip.file('pages-' + start + '-' + end + '.pdf', bytes);
+      totalPages += (end - start + 1);
+    }
+    zipBlob = await zip.generateAsync({ type: 'blob' });
+    downloadBtn.disabled = false;
+    statusEl.textContent = 'Split into ' + ranges.length + (ranges.length === 1 ? ' file' : ' files') + ' with ' + totalPages + ' pages — ready to download as a .zip.';
+  }
+
+  async function handleFile(file) {
+    if (!window.PDFLib) {
+      statusEl.textContent = 'This tool needs the PDF-Lib library, which did not load. Check your connection and reload.';
+      return;
+    }
+    pdfBytes = await file.arrayBuffer();
+    var doc = await window.PDFLib.PDFDocument.load(pdfBytes);
+    pageCount = doc.getPageCount();
+    zipBlob = null;
+    downloadBtn.disabled = true;
+    await run();
+  }
+
+  document.getElementById('split-file').addEventListener('change', function (e) {
+    var f = e.target.files && e.target.files[0];
+    if (f) { handleFile(f); e.target.value = ''; }
+  });
+  document.getElementById('split-ranges').addEventListener('input', run);
+  document.getElementById('split-ranges').addEventListener('change', run);
+  document.getElementById('split-btn').addEventListener('click', run);
+  downloadBtn.addEventListener('click', function () {
+    if (zipBlob && window.ZaighumTools) {
+      window.ZaighumTools.downloadBlob(zipBlob, 'split-pdf.zip');
+    }
+  });
+
+  window.ZaighumTool = {
+    run: run,
+    handleFile: handleFile
+  };
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Make a QR code from text or a web address, and download it as an image.">
+<link rel="canonical" href="https://zaighum.co/tools/qr-code-generator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="zaighum.co">
+<meta property="og:title" content="QR Code Generator &mdash; Free Tool | zaighum.co">
+<meta property="og:description" content="Make a QR code from text or a web address, and download it as an image.">
+<meta property="og:url" content="https://zaighum.co/tools/qr-code-generator/">
+<meta property="og:image" content="https://zaighum.co/logos/card-front.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="QR Code Generator &mdash; Free Tool | zaighum.co">
+<meta name="twitter:description" content="Make a QR code from text or a web address, and download it as an image.">
+<link rel="icon" href="data:,">
+<title>QR Code Generator &mdash; Free Tool | zaighum.co</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/tools.css">
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="name"><a href="/">Syed Zaighum Abbas Shah</a></div>
+  </header>
+
+  <p class="back"><a href="/tools/">&larr; All tools</a></p>
+  <h1>QR Code Generator</h1>
+  <p class="lead">Make a QR code from text or a web address, and download it as an image.</p>
+  <div class="tool">
+      <div class="tool-panel">
+        <h2>Make a QR code</h2>
+        <div class="field">
+          <label for="qr-text">Text or web address</label>
+          <input type="text" id="qr-text" value="https://zaighum.co" placeholder="https://zaighum.co">
+        </div>
+        <div class="tool-actions">
+          <button class="btn btn-primary" type="button" id="qr-generate">Make QR code</button>
+          <button class="btn btn-secondary" type="button" id="qr-download">Download PNG</button>
+        </div>
+        <div id="qr-out" style="background:#fff;display:inline-block;padding:12px;border:1px solid var(--line);border-radius:8px"></div>
+      </div>
+      <div class="tool-actions">
+        <button class="btn btn-secondary" type="button" data-clear-saved>Clear saved data</button>
+      </div>
+
+      <p class="save-note">Your entries are saved in this browser only &mdash; nothing is uploaded anywhere.</p>
+      <p class="privacy-note">Everything on this page runs in your browser. Your entries and files are never sent to any server.</p>
+  </div>
+
+  <footer>
+    <p>Syed Zaighum Abbas Shah &middot; Karachi, Pakistan &middot; <a href="mailto:zaighumx@gmail.com">zaighumx@gmail.com</a> &middot; <a href="/">zaighum.co</a></p>
+    <p>&copy; 2026 Syed Zaighum Abbas Shah</p>
+  </footer>
+</div>
+<script src="/tools/tools.js"></script>
+<script>
+
+function run(){
+  var text = document.getElementById('qr-text').value.trim();
+  var box = document.getElementById('qr-out');
+  box.innerHTML = '';
+  if(!text){ return; }
+  if(typeof window.QRCode === 'undefined'){
+    box.textContent = 'The QR code library could not load. Check your connection and try again.';
+    return;
+  }
+  new QRCode(box, {text: text, width: 200, height: 200, correctLevel: QRCode.CorrectLevel.M});
+}
+document.getElementById('qr-generate').addEventListener('click', run);
+document.getElementById('qr-text').addEventListener('input', run);
+document.getElementById('qr-download').addEventListener('click', function(){
+  var box = document.getElementById('qr-out');
+  var canvas = box.querySelector('canvas');
+  var img = box.querySelector('img');
+  var url = null;
+  if(canvas) url = canvas.toDataURL('image/png');
+  else if(img) url = img.src;
+  if(!url) return;
+  var a = document.createElement('a');
+  a.href = url; a.download = 'qr-code.png';
+  document.body.appendChild(a); a.click(); a.remove();
+});
+window.ZaighumTool = { run: run };
+run();
+
+</script>
+</body>
+</html>

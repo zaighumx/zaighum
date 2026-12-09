@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Work out the price after a discount, and how much you save.">
+<link rel="canonical" href="https://zaighum.co/tools/discount-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="zaighum.co">
+<meta property="og:title" content="Discount Calculator &mdash; Free Tool | zaighum.co">
+<meta property="og:description" content="Work out the price after a discount, and how much you save.">
+<meta property="og:url" content="https://zaighum.co/tools/discount-calculator/">
+<meta property="og:image" content="https://zaighum.co/logos/card-front.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Discount Calculator &mdash; Free Tool | zaighum.co">
+<meta name="twitter:description" content="Work out the price after a discount, and how much you save.">
+<link rel="icon" href="data:,">
+<title>Discount Calculator &mdash; Free Tool | zaighum.co</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/tools.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="name"><a href="/">Syed Zaighum Abbas Shah</a></div>
+  </header>
+
+  <p class="back"><a href="/tools/">&larr; All tools</a></p>
+  <h1>Discount Calculator</h1>
+  <p class="lead">Work out the price after a discount, and how much you save.</p>
+  <div class="tool">
+      <div class="tool-panel">
+        <h2>Work out a discount</h2>
+        <div class="field">
+          <label for="disc-price">Price (Rs)</label>
+          <input type="number" id="disc-price" value="1000" min="0" step="any">
+        </div>
+        <div class="field">
+          <label for="disc-percent">Discount (%)</label>
+          <input type="number" id="disc-percent" value="20" min="0" max="100" step="any">
+        </div>
+      </div>
+      <div class="result" id="disc-result"></div>
+      <div class="tool-actions">
+        <button class="btn btn-secondary" type="button" data-copy="disc-result">Copy result</button>
+        <button class="btn btn-secondary" type="button" data-download="disc-result" data-filename="discount.txt">Download result</button>
+        <button class="btn btn-secondary" type="button" data-clear-saved>Clear saved data</button>
+      </div>
+
+      <p class="save-note">Your entries are saved in this browser only &mdash; nothing is uploaded anywhere.</p>
+      <p class="privacy-note">Everything on this page runs in your browser. Your entries and files are never sent to any server.</p>
+  </div>
+
+  <footer>
+    <p>Syed Zaighum Abbas Shah &middot; Karachi, Pakistan &middot; <a href="mailto:zaighumx@gmail.com">zaighumx@gmail.com</a> &middot; <a href="/">zaighum.co</a></p>
+    <p>&copy; 2026 Syed Zaighum Abbas Shah</p>
+  </footer>
+</div>
+<script src="/tools/tools.js"></script>
+<script>
+
+function fmt(n){
+  if(!isFinite(n)) return '—';
+  var r = Math.round(n * 100) / 100;
+  return r.toLocaleString('en-US', {maximumFractionDigits: 2});
+}
+function money(n){ return 'Rs ' + fmt(n); }
+function num(id){ var v = parseFloat(document.getElementById(id).value); return isNaN(v) ? null : v; }
+function out(id, html){ document.getElementById(id).innerHTML = html; }
+
+function run(){
+  var p = num('disc-price'), d = num('disc-percent');
+  if(p === null || d === null){ out('disc-result', 'Enter the price and the discount.'); return; }
+  var save = p * d / 100;
+  var after = p - save;
+  out('disc-result', '<p><span class="big">Price after discount: ' + money(after) + '</span></p><p>You save: ' + money(save) + ' (' + fmt(d) + '% off ' + money(p) + ').</p>');
+}
+document.querySelectorAll('input').forEach(function(el){ el.addEventListener('input', run); el.addEventListener('change', run); });
+window.ZaighumTool = { run: run };
+run();
+
+</script>
+</body>
+</html>

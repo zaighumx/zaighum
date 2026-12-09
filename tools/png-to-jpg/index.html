@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Turn a PNG image into a JPG file, on a white background.">
+<link rel="canonical" href="https://zaighum.co/tools/png-to-jpg/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="zaighum.co">
+<meta property="og:title" content="PNG to JPG — Free Tool | zaighum.co">
+<meta property="og:description" content="Turn a PNG image into a JPG file, on a white background.">
+<meta property="og:url" content="https://zaighum.co/tools/png-to-jpg/">
+<meta property="og:image" content="https://zaighum.co/logos/card-front.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PNG to JPG — Free Tool | zaighum.co">
+<meta name="twitter:description" content="Turn a PNG image into a JPG file, on a white background.">
+<link rel="icon" href="data:,">
+<title>PNG to JPG — Free Tool | zaighum.co</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/tools.css">
+
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="name"><a href="/">Syed Zaighum Abbas Shah</a></div>
+  </header>
+
+  <p class="back"><a href="/tools/">&larr; All tools</a></p>
+  <h1>PNG to JPG</h1>
+  <p class="lead">Turn a PNG image into a JPG file, on a white background.</p>
+
+  <div class="tool">
+    <div class="tool-panel">
+      <div class="field">
+        <label for="file-input">Choose a PNG image</label>
+        <input type="file" id="file-input" accept=".png,image/png,image/jpeg">
+      </div>
+      <p id="file-status" class="result"></p>
+      <canvas id="preview" class="preview" hidden></canvas>
+      <div class="tool-actions">
+        <button type="button" class="btn btn-primary" id="download-btn" disabled>Download JPG</button>
+    <button type="button" class="btn btn-secondary" data-clear-saved>Clear saved data</button>
+      </div>
+    </div>
+    <p class="save-note">Your entries are saved in this browser only — nothing is uploaded anywhere.</p>
+    <p class="privacy-note">Everything on this page runs in your browser. Your entries and files are never sent to any server.</p>
+  </div>
+
+  <footer>
+    <p>Syed Zaighum Abbas Shah &middot; Karachi, Pakistan &middot; <a href="mailto:zaighumx@gmail.com">zaighumx@gmail.com</a> &middot; <a href="/">zaighum.co</a></p>
+    <p>&copy; 2026 Syed Zaighum Abbas Shah</p>
+  </footer>
+</div>
+<script src="/tools/tools.js"></script>
+<script>
+function loadImageFromFile(file){return new Promise(function(resolve,reject){var reader=new FileReader();reader.onload=function(){var img=new Image();img.onload=function(){resolve(img);};img.onerror=function(){reject(new Error('Could not read that image.'));};img.src=reader.result;};reader.onerror=function(){reject(new Error('Could not read that file.'));};reader.readAsDataURL(file);});}
+function setStatus(msg){var el=document.getElementById('file-status');if(el){el.textContent=msg;}}
+function downloadCanvas(canvas,filename,type,quality){var a=document.createElement('a');a.href=canvas.toDataURL(type||'image/png',quality);a.download=filename;document.body.appendChild(a);a.click();a.remove();}
+var currentImage=null;
+function drawImage(){
+  var c=document.getElementById('preview');
+  c.width=currentImage.naturalWidth||currentImage.width;
+  c.height=currentImage.naturalHeight||currentImage.height;
+  var ctx=c.getContext('2d');
+  ctx.fillStyle='#ffffff';
+  ctx.fillRect(0,0,c.width,c.height);
+  ctx.drawImage(currentImage,0,0);
+  c.hidden=false;
+  document.getElementById('download-btn').disabled=false;
+  setStatus('JPG ready — '+c.width+' \u00d7 '+c.height+' pixels, on a white background. Download it below.');
+}
+async function handleFile(file){
+  if(!file){return;}
+  if(file.type&&file.type.indexOf('image/')!==0){setStatus('Please choose an image file.');return;}
+  try{
+    currentImage=await loadImageFromFile(file);
+    drawImage();
+  }catch(e){setStatus('Could not read that image. Try a different file.');}
+}
+document.getElementById('file-input').addEventListener('change',function(e){if(e.target.files&&e.target.files[0]){handleFile(e.target.files[0]);}});
+document.getElementById('download-btn').addEventListener('click',function(){downloadCanvas(document.getElementById('preview'),'converted.jpg','image/jpeg',0.92);});
+window.ZaighumTool={handleFile:handleFile,run:function(){if(currentImage){drawImage();}}};
+</script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Caption ideas for a photo or post, by mood and topic.">
+<link rel="canonical" href="https://zaighum.co/tools/instagram-caption-generator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="zaighum.co">
+<meta property="og:title" content="Caption Generator — Free Tool | zaighum.co">
+<meta property="og:description" content="Caption ideas for a photo or post, by mood and topic.">
+<meta property="og:url" content="https://zaighum.co/tools/instagram-caption-generator/">
+<meta property="og:image" content="https://zaighum.co/logos/card-front.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Caption Generator — Free Tool | zaighum.co">
+<meta name="twitter:description" content="Caption ideas for a photo or post, by mood and topic.">
+<link rel="icon" href="data:,">
+<title>Caption Generator — Free Tool | zaighum.co</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/tools.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="name"><a href="/">Syed Zaighum Abbas Shah</a></div>
+  </header>
+
+  <p class="back"><a href="/tools/">&larr; All tools</a></p>
+  <h1>Caption Generator</h1>
+  <p class="lead">Caption ideas for a photo or post, by mood and topic.</p>
+  <div class="tool-note"><strong>Note:</strong> Built from proven patterns — not AI.</div>
+  <div class="tool">
+    <div class="tool-panel">
+      <div class="field">
+        <label for="caption-topic">Photo topic</label>
+        <input type="text" id="caption-topic" placeholder="e.g. sunset, chai, cricket" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="caption-mood">Mood</label>
+        <select id="caption-mood">
+          <option value="happy">Happy</option>
+          <option value="calm">Calm</option>
+          <option value="funny">Funny</option>
+          <option value="proud">Proud</option>
+          <option value="grateful">Grateful</option>
+          <option value="motivated">Motivated</option>
+        </select>
+      </div>
+    </div>
+    <div class="result" id="caption-output"></div>
+    <div class="tool-actions">
+      <button class="btn btn-primary" type="button" data-copy="caption-output">Copy result</button>
+      <button class="btn btn-secondary" type="button" data-download="caption-output" data-filename="captions.txt">Download as text</button>
+      <button class="btn btn-secondary" type="button" data-clear-saved>Clear saved data</button>
+    </div>
+
+    <p class="save-note">Your entries are saved in this browser only — nothing is uploaded anywhere.</p>
+    <p class="privacy-note">Everything on this page runs in your browser. Your entries and files are never sent to any server.</p>
+  </div>
+
+  <footer>
+    <p>Syed Zaighum Abbas Shah &middot; Karachi, Pakistan &middot; <a href="mailto:zaighumx@gmail.com">zaighumx@gmail.com</a> &middot; <a href="/">zaighum.co</a></p>
+    <p>&copy; 2026 Syed Zaighum Abbas Shah</p>
+  </footer>
+</div>
+<script src="/tools/tools.js"></script>
+<script>
+(function(){
+'use strict';
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function cap(s){return s? s.charAt(0).toUpperCase()+s.slice(1):s;}
+function words(s){return String(s||'').trim().split(/\s+/).filter(Boolean);}
+var MOODS={
+happy:['All smiles and {t} today.','Good days start with {t}.','This is what happiness looks like — {t} and good company.','Some moments are made for {t}.','{T} days are the best days.','Keeping it simple: {t}, sunshine and a smile.'],
+calm:['Slow down. Breathe in. Enjoy the {t}.','Quiet moments, {t} and nowhere to rush to.','A little peace, found in {t}.','{T} has a way of slowing everything down.','Stillness suits {t}.','Let the {t} do the talking.'],
+funny:['Me: I will be serious today. Also me: {t}.','Nobody: … Absolutely nobody: … Me: {t}!','I came, I saw, I enjoyed the {t}.','Warning: excessive {t} may cause smiling.','Plot twist: the {t} was the best part.','{T}: 1, my plans: 0.'],
+proud:['Hard work, and here is the {t} to show for it.','This {t} did not happen by luck.','Small steps, big {t}.','Proud of this one — {t} done right.','Every bit of effort, right here in this {t}.','{T} — earned, not given.'],
+grateful:['Thankful for simple things — like {t}.','Grateful for this {t} and the people in it.','Some days, {t} is all you need to feel lucky.','Counting blessings: {t} is at the top of the list.','{T} reminds me how much there is to be thankful for.','A heart full of thanks, and a little {t}.'],
+motivated:['Start where you are. {T} starts here.','One step at a time — {t} is the goal.','{T} is not far off. Keep going.','Today is a good day to chase {t}.','No shortcuts, just {t} and steady work.','Dream it, then work for it — {t} is waiting.']
+};
+function run(){
+  var t=document.getElementById('caption-topic').value.trim();
+  var mood=document.getElementById('caption-mood').value;
+  var out=document.getElementById('caption-output');
+  if(!t){out.innerHTML='<p>Enter a photo topic and pick a mood to see caption ideas.</p>';return;}
+  var caps=(MOODS[mood]||MOODS.happy).map(function(c){
+    return c.replace(/\{t\}/g,esc(t)).replace(/\{T\}/g,esc(cap(t)));
+  });
+  out.innerHTML='<p><strong>Caption ideas:</strong></p><ol>'+
+    caps.map(function(c){return '<li>'+c+'</li>';}).join('')+'</ol>';
+}
+["caption-topic", "caption-mood"].forEach(function(id){var el=document.getElementById(id);if(el){el.addEventListener('input',run);el.addEventListener('change',run);}});
+window.ZaighumTool={run:run};
+run();
+})();
+
+</script>
+</body>
+</html>

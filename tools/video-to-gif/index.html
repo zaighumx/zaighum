@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Turn a short video clip into an animated GIF in your browser.">
+<link rel="canonical" href="https://zaighum.co/tools/video-to-gif/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="zaighum.co">
+<meta property="og:title" content="Video to GIF — Free Tool | zaighum.co">
+<meta property="og:description" content="Turn a short video clip into an animated GIF in your browser.">
+<meta property="og:url" content="https://zaighum.co/tools/video-to-gif/">
+<meta property="og:image" content="https://zaighum.co/logos/card-front.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Video to GIF — Free Tool | zaighum.co">
+<meta name="twitter:description" content="Turn a short video clip into an animated GIF in your browser.">
+<link rel="icon" href="data:,">
+<title>Video to GIF — Free Tool | zaighum.co</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/tools.css">
+<script src="https://cdn.jsdelivr.net/npm/gif.js@0.2.0/dist/gif.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="name"><a href="/">Syed Zaighum Abbas Shah</a></div>
+  </header>
+
+  <p class="back"><a href="/tools/">&larr; All tools</a></p>
+  <h1>Video to GIF</h1>
+  <p class="lead">Turn a short video clip into an animated GIF in your browser.</p>
+  <div class="tool-note"><strong>Note:</strong> Replaces MOV to MP4: video cannot be re-encoded to MP4 in a browser, so this makes a GIF instead.</div>
+  <div class="tool">
+    <div class="tool-panel">
+      <div class="field">
+        <label for="file-input">Choose a short video clip</label>
+        <input type="file" id="file-input" accept="video/*">
+      </div>
+      <p id="file-status" class="result"></p>
+      <video id="video" controls style="max-width:100%;display:none"></video>
+      <div class="field-row">
+        <div class="field">
+          <label for="frame-count">Frames to use</label>
+          <input type="number" id="frame-count" value="10" min="2" max="30">
+        </div>
+        <div class="field">
+          <label for="gif-width">GIF width (px)</label>
+          <input type="number" id="gif-width" value="320" min="64" max="800">
+        </div>
+      </div>
+      <div class="tool-actions">
+        <button type="button" class="btn btn-primary" id="convert-btn">Make GIF</button>
+      </div>
+      <div id="gif-result"></div>
+      <div class="tool-actions">
+    <button type="button" class="btn btn-secondary" data-clear-saved>Clear saved data</button>
+      </div>
+    </div>
+    <p class="save-note">Your entries are saved in this browser only — nothing is uploaded anywhere.</p>
+    <p class="privacy-note">Everything on this page runs in your browser. Your entries and files are never sent to any server.</p>
+  </div>
+
+  <footer>
+    <p>Syed Zaighum Abbas Shah &middot; Karachi, Pakistan &middot; <a href="mailto:zaighumx@gmail.com">zaighumx@gmail.com</a> &middot; <a href="/">zaighum.co</a></p>
+    <p>&copy; 2026 Syed Zaighum Abbas Shah</p>
+  </footer>
+</div>
+<script src="/tools/tools.js"></script>
+<script>
+function setStatus(msg){var el=document.getElementById('file-status');if(el){el.textContent=msg;}}
+function seekTo(video,time){return new Promise(function(resolve){function onSeeked(){video.removeEventListener('seeked',onSeeked);resolve();}video.addEventListener('seeked',onSeeked);video.currentTime=time;});}
+function formatBytes(n){if(!isFinite(n)){return 'Unknown';}var units=['bytes','KB','MB','GB'];var i=0;while(n>=1024&&i<units.length-1){n/=1024;i++;}return (i===0?Math.round(n):n.toFixed(1))+' '+units[i];}
+function formatTime(s){if(!isFinite(s)){return 'Unknown';}s=Math.round(s);var m=Math.floor(s/60);var r=s%60;return m+':'+(r<10?'0':'')+r;}
+function handleFile(file){
+  if(!file){return;}
+  if(file.type&&file.type.indexOf('video/')!==0){setStatus('Please choose a video file.');return;}
+  var video=document.getElementById('video');
+  video.src=URL.createObjectURL(file);
+  video.style.display='block';
+  video.addEventListener('loadedmetadata',function onMeta(){
+    video.removeEventListener('loadedmetadata',onMeta);
+    setStatus('Video loaded — '+formatTime(video.duration)+' long. Choose the frame count and width, then make the GIF.');
+  });
+  video.addEventListener('error',function(){setStatus('Could not load that video. Try a different file.');});
+}
+async function convertToGif(){
+  if(typeof window.GIF==='undefined'){
+    setStatus('This tool needs the gif.js library, which did not load. Check your connection and reload.');
+    return;
+  }
+  var video=document.getElementById('video');
+  if(!video.duration||!isFinite(video.duration)){setStatus('Load a video first.');return;}
+  var count=parseInt(document.getElementById('frame-count').value,10)||10;
+  if(count<2){count=2;}
+  if(count>30){count=30;}
+  var width=parseInt(document.getElementById('gif-width').value,10)||320;
+  if(width<64){width=64;}
+  if(width>800){width=800;}
+  var height=Math.max(1,Math.round(width*video.videoHeight/video.videoWidth));
+  var gif=new GIF({workers:2,quality:10,width:width,height:height,workerScript:'https://cdn.jsdelivr.net/npm/gif.js@0.2.0/dist/gif.worker.js'});
+  var canvas=document.createElement('canvas');
+  canvas.width=width;
+  canvas.height=height;
+  var ctx=canvas.getContext('2d');
+  setStatus('Building your GIF — this can take a little while for longer clips.');
+  for(var i=0;i<count;i++){
+    var t=video.duration*(i+0.5)/count;
+    await seekTo(video,t);
+    ctx.drawImage(video,0,0,width,height);
+    gif.addFrame(ctx,{copy:true,delay:Math.round(1000*video.duration/count)});
+  }
+  gif.on('finished',function(blob){
+    var url=URL.createObjectURL(blob);
+    var out=document.getElementById('gif-result');
+    out.innerHTML='';
+    var img=document.createElement('img');
+    img.src=url;
+    img.alt='Animated GIF made from your video';
+    img.style.maxWidth='100%';
+    img.style.display='block';
+    img.style.borderRadius='8px';
+    var link=document.createElement('a');
+    link.href=url;
+    link.download='clip.gif';
+    link.textContent='Download GIF';
+    link.className='btn btn-primary';
+    out.appendChild(img);
+    out.appendChild(link);
+    setStatus('GIF ready — download it below.');
+  });
+  gif.render();
+}
+document.getElementById('file-input').addEventListener('change',function(e){if(e.target.files&&e.target.files[0]){handleFile(e.target.files[0]);}});
+document.getElementById('convert-btn').addEventListener('click',convertToGif);
+window.ZaighumTool={handleFile:handleFile,run:function(){}};
+</script>
+</body>
+</html>

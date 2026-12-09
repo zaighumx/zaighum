@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Sharpen a photo with a real sharpening filter, then download it.">
+<link rel="canonical" href="https://zaighum.co/tools/sharpen-image/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="zaighum.co">
+<meta property="og:title" content="Sharpen Image — Free Tool | zaighum.co">
+<meta property="og:description" content="Sharpen a photo with a real sharpening filter, then download it.">
+<meta property="og:url" content="https://zaighum.co/tools/sharpen-image/">
+<meta property="og:image" content="https://zaighum.co/logos/card-front.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sharpen Image — Free Tool | zaighum.co">
+<meta name="twitter:description" content="Sharpen a photo with a real sharpening filter, then download it.">
+<link rel="icon" href="data:,">
+<title>Sharpen Image — Free Tool | zaighum.co</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/tools.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="name"><a href="/">Syed Zaighum Abbas Shah</a></div>
+  </header>
+
+  <p class="back"><a href="/tools/">&larr; All tools</a></p>
+  <h1>Sharpen Image</h1>
+  <p class="lead">Sharpen a photo with a real sharpening filter, then download it.</p>
+
+  <div class="tool">
+    <div class="tool-panel">
+      <div class="field">
+        <label for="sharpen-file">Choose a photo</label>
+        <input type="file" id="sharpen-file" accept="image/*">
+      </div>
+      <div class="field">
+        <label for="sharpen-strength">Strength: <span id="sharpen-value">50</span></label>
+        <input type="range" id="sharpen-strength" min="0" max="100" value="50">
+      </div>
+      <p id="file-status" class="muted">No photo loaded yet.</p>
+      <canvas id="preview" class="preview"></canvas>
+    </div>
+    <div class="tool-actions">
+      <button class="btn btn-primary" type="button" id="download-btn">Download PNG</button>
+      <button class="btn btn-secondary" type="button" data-clear-saved>Clear saved data</button>
+    </div>
+    <p class="save-note">Your entries are saved in this browser only — nothing is uploaded anywhere.</p>
+    <p class="privacy-note">Everything on this page runs in your browser. Your entries and files are never sent to any server.</p>
+  </div>
+
+  <footer>
+    <p>Syed Zaighum Abbas Shah &middot; Karachi, Pakistan &middot; <a href="mailto:zaighumx@gmail.com">zaighumx@gmail.com</a> &middot; <a href="/">zaighum.co</a></p>
+    <p>&copy; 2026 Syed Zaighum Abbas Shah</p>
+  </footer>
+</div>
+<script src="/tools/tools.js"></script>
+<script>
+
+var img = null, imgW = 0, imgH = 0;
+function loadImage(file) {
+  if (window.createImageBitmap) {
+    return window.createImageBitmap(file).catch(function () { return loadViaObjectURL(file); });
+  }
+  return loadViaObjectURL(file);
+}
+function loadViaObjectURL(file) {
+  return new Promise(function (resolve, reject) {
+    var url = URL.createObjectURL(file);
+    var im = new Image();
+    im.onload = function () { resolve(im); };
+    im.onerror = function () { reject(new Error('Could not read that image.')); };
+    im.src = url;
+  });
+}
+function setStatus(w, h) {
+  document.getElementById('file-status').textContent = 'Done \u2014 photo loaded, ' + w + ' \u00d7 ' + h + ' px';
+}
+function downloadCanvas(canvas, filename, type, quality) {
+  var a = document.createElement('a');
+  a.href = canvas.toDataURL(type || 'image/png', quality);
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
+
+function draw() {
+  var canvas = document.getElementById('preview');
+  var ctx = canvas.getContext('2d');
+  if (!img) return;
+  canvas.width = imgW;
+  canvas.height = imgH;
+  ctx.drawImage(img, 0, 0);
+  var strength = parseInt(document.getElementById('sharpen-strength').value, 10) || 0;
+  document.getElementById('sharpen-value').textContent = String(strength);
+  if (strength === 0) return;
+  var k = strength / 100;
+  var src = ctx.getImageData(0, 0, imgW, imgH);
+  var out = ctx.createImageData(imgW, imgH);
+  var d = src.data, o = out.data, w = imgW, h = imgH;
+  for (var y = 0; y < h; y++) {
+    for (var x = 0; x < w; x++) {
+      var i = (y * w + x) * 4;
+      if (x === 0 || y === 0 || x === w - 1 || y === h - 1) {
+        o[i] = d[i]; o[i + 1] = d[i + 1]; o[i + 2] = d[i + 2]; o[i + 3] = d[i + 3];
+        continue;
+      }
+      for (var c = 0; c < 3; c++) {
+        var v = d[i + c] * (1 + 4 * k)
+          - k * (d[i - 4 + c] + d[i + 4 + c] + d[i - w * 4 + c] + d[i + w * 4 + c]);
+        o[i + c] = v < 0 ? 0 : (v > 255 ? 255 : v);
+      }
+      o[i + 3] = d[i + 3];
+    }
+  }
+  ctx.putImageData(out, 0, 0);
+}
+function run() { draw(); }
+async function handleFile(file) {
+  if (!file) return;
+  try {
+    img = await loadImage(file);
+    imgW = img.naturalWidth || img.width;
+    imgH = img.naturalHeight || img.height;
+    setStatus(imgW, imgH);
+    draw();
+  } catch (e) {
+    document.getElementById('file-status').textContent = 'Could not read that image — please try another file.';
+  }
+}
+window.ZaighumTool = { run: run, handleFile: handleFile };
+document.getElementById('sharpen-file').addEventListener('change', function (e) { handleFile(e.target.files[0]); });
+document.getElementById('sharpen-strength').addEventListener('input', draw);
+document.getElementById('download-btn').addEventListener('click', function () {
+  if (!img) return;
+  downloadCanvas(document.getElementById('preview'), 'sharpened.png');
+});
+
+</script>
+</body>
+</html>

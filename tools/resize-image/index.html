@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Change a photo&#x27;s width and height by pixels or percentage, then download it.">
+<link rel="canonical" href="https://zaighum.co/tools/resize-image/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="zaighum.co">
+<meta property="og:title" content="Resize Image — Free Tool | zaighum.co">
+<meta property="og:description" content="Change a photo&#x27;s width and height by pixels or percentage, then download it.">
+<meta property="og:url" content="https://zaighum.co/tools/resize-image/">
+<meta property="og:image" content="https://zaighum.co/logos/card-front.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Resize Image — Free Tool | zaighum.co">
+<meta name="twitter:description" content="Change a photo&#x27;s width and height by pixels or percentage, then download it.">
+<link rel="icon" href="data:,">
+<title>Resize Image — Free Tool | zaighum.co</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/tools.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="name"><a href="/">Syed Zaighum Abbas Shah</a></div>
+  </header>
+
+  <p class="back"><a href="/tools/">&larr; All tools</a></p>
+  <h1>Resize Image</h1>
+  <p class="lead">Change a photo&#x27;s width and height by pixels or percentage, then download it.</p>
+
+  <div class="tool">
+    <div class="tool-panel">
+      <div class="field">
+        <label for="resize-file">Choose a photo</label>
+        <input type="file" id="resize-file" accept="image/*">
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="resize-width">New width (px)</label>
+          <input type="number" id="resize-width" min="1" max="8000">
+        </div>
+        <div class="field">
+          <label for="resize-height">New height (px)</label>
+          <input type="number" id="resize-height" min="1" max="8000">
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="resize-percent">Scale (%)</label>
+          <input type="number" id="resize-percent" value="100" min="1" max="500">
+        </div>
+        <div class="field">
+          <label for="resize-keep-aspect">Keep aspect ratio</label>
+          <input type="checkbox" id="resize-keep-aspect" checked>
+        </div>
+      </div>
+      <p id="file-status" class="muted">No photo loaded yet.</p>
+      <canvas id="preview" class="preview"></canvas>
+    </div>
+    <div class="tool-actions">
+      <button class="btn btn-primary" type="button" id="download-btn">Download PNG</button>
+      <button class="btn btn-secondary" type="button" data-clear-saved>Clear saved data</button>
+    </div>
+    <p class="save-note">Your entries are saved in this browser only — nothing is uploaded anywhere.</p>
+    <p class="privacy-note">Everything on this page runs in your browser. Your entries and files are never sent to any server.</p>
+  </div>
+
+  <footer>
+    <p>Syed Zaighum Abbas Shah &middot; Karachi, Pakistan &middot; <a href="mailto:zaighumx@gmail.com">zaighumx@gmail.com</a> &middot; <a href="/">zaighum.co</a></p>
+    <p>&copy; 2026 Syed Zaighum Abbas Shah</p>
+  </footer>
+</div>
+<script src="/tools/tools.js"></script>
+<script>
+
+var img = null, imgW = 0, imgH = 0;
+function loadImage(file) {
+  if (window.createImageBitmap) {
+    return window.createImageBitmap(file).catch(function () { return loadViaObjectURL(file); });
+  }
+  return loadViaObjectURL(file);
+}
+function loadViaObjectURL(file) {
+  return new Promise(function (resolve, reject) {
+    var url = URL.createObjectURL(file);
+    var im = new Image();
+    im.onload = function () { resolve(im); };
+    im.onerror = function () { reject(new Error('Could not read that image.')); };
+    im.src = url;
+  });
+}
+function setStatus(w, h) {
+  document.getElementById('file-status').textContent = 'Done \u2014 photo loaded, ' + w + ' \u00d7 ' + h + ' px';
+}
+function downloadCanvas(canvas, filename, type, quality) {
+  var a = document.createElement('a');
+  a.href = canvas.toDataURL(type || 'image/png', quality);
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
+
+function draw() {
+  var canvas = document.getElementById('preview');
+  if (!img) return;
+  var w = parseInt(document.getElementById('resize-width').value, 10);
+  var h = parseInt(document.getElementById('resize-height').value, 10);
+  if (!w || !h || w < 1 || h < 1) return;
+  canvas.width = w;
+  canvas.height = h;
+  canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+}
+function run() { draw(); }
+async function handleFile(file) {
+  if (!file) return;
+  try {
+    img = await loadImage(file);
+    imgW = img.naturalWidth || img.width;
+    imgH = img.naturalHeight || img.height;
+    document.getElementById('resize-width').value = String(imgW);
+    document.getElementById('resize-height').value = String(imgH);
+    document.getElementById('resize-percent').value = '100';
+    setStatus(imgW, imgH);
+    draw();
+  } catch (e) {
+    document.getElementById('file-status').textContent = 'Could not read that image — please try another file.';
+  }
+}
+window.ZaighumTool = { run: run, handleFile: handleFile };
+document.getElementById('resize-file').addEventListener('change', function (e) { handleFile(e.target.files[0]); });
+document.getElementById('resize-width').addEventListener('input', function () {
+  if (!img) return;
+  if (document.getElementById('resize-keep-aspect').checked) {
+    var w = parseInt(document.getElementById('resize-width').value, 10);
+    if (w) document.getElementById('resize-height').value = String(Math.max(1, Math.round(w * imgH / imgW)));
+  }
+  draw();
+});
+document.getElementById('resize-height').addEventListener('input', function () {
+  if (!img) return;
+  if (document.getElementById('resize-keep-aspect').checked) {
+    var h = parseInt(document.getElementById('resize-height').value, 10);
+    if (h) document.getElementById('resize-width').value = String(Math.max(1, Math.round(h * imgW / imgH)));
+  }
+  draw();
+});
+document.getElementById('resize-percent').addEventListener('input', function () {
+  if (!img) return;
+  var p = parseInt(document.getElementById('resize-percent').value, 10);
+  if (!p) return;
+  document.getElementById('resize-width').value = String(Math.max(1, Math.round(imgW * p / 100)));
+  document.getElementById('resize-height').value = String(Math.max(1, Math.round(imgH * p / 100)));
+  draw();
+});
+document.getElementById('download-btn').addEventListener('click', function () {
+  if (!img) return;
+  downloadCanvas(document.getElementById('preview'), 'resized.png');
+});
+
+</script>
+</body>
+</html>

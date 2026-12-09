@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Reword a sentence by swapping words for synonyms from a built-in list.">
+<link rel="canonical" href="https://zaighum.co/tools/paraphraser/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="zaighum.co">
+<meta property="og:title" content="Paraphraser — Free Tool | zaighum.co">
+<meta property="og:description" content="Reword a sentence by swapping words for synonyms from a built-in list.">
+<meta property="og:url" content="https://zaighum.co/tools/paraphraser/">
+<meta property="og:image" content="https://zaighum.co/logos/card-front.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Paraphraser — Free Tool | zaighum.co">
+<meta name="twitter:description" content="Reword a sentence by swapping words for synonyms from a built-in list.">
+<link rel="icon" href="data:,">
+<title>Paraphraser — Free Tool | zaighum.co</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/tools.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="name"><a href="/">Syed Zaighum Abbas Shah</a></div>
+  </header>
+
+  <p class="back"><a href="/tools/">&larr; All tools</a></p>
+  <h1>Paraphraser</h1>
+  <p class="lead">Reword a sentence by swapping words for synonyms from a built-in list.</p>
+  <div class="tool-note"><strong>Note:</strong> Word swaps only — it does not understand meaning like AI does.</div>
+  <div class="tool">
+    <div class="tool-panel">
+      <div class="field">
+        <label for="paraphrase-input">Your sentence</label>
+        <textarea id="paraphrase-input" placeholder="Type or paste a sentence here&hellip;"></textarea>
+      </div>
+    </div>
+    <div class="result" id="paraphrase-output" style="white-space:pre-wrap"></div>
+    <div class="tool-actions">
+      <button class="btn btn-secondary" type="button" data-copy="paraphrase-output">Copy result</button>
+      <button class="btn btn-secondary" type="button" data-download="paraphrase-output" data-filename="paraphrased.txt">Download .txt</button>
+      <button class="btn btn-secondary" type="button" data-clear-saved>Clear saved data</button>
+    </div>
+    <p class="save-note">Your entries are saved in this browser only — nothing is uploaded anywhere.</p>
+    <p class="privacy-note">Everything on this page runs in your browser. Your entries and files are never sent to any server.</p>
+  </div>
+
+  <footer>
+    <p>Syed Zaighum Abbas Shah &middot; Karachi, Pakistan &middot; <a href="mailto:zaighumx@gmail.com">zaighumx@gmail.com</a> &middot; <a href="/">zaighum.co</a></p>
+    <p>&copy; 2026 Syed Zaighum Abbas Shah</p>
+  </footer>
+</div>
+<script src="/tools/tools.js"></script>
+<script>
+var SYNONYMS = {"quick": "fast", "fast": "quick", "big": "large", "large": "big", "happy": "glad", "glad": "happy", "small": "little", "little": "small", "smart": "clever", "clever": "smart", "beautiful": "lovely", "lovely": "beautiful", "good": "great", "great": "good", "bad": "poor", "slow": "unhurried", "easy": "simple", "simple": "easy", "hard": "difficult", "difficult": "hard", "rich": "wealthy", "wealthy": "rich", "strong": "powerful", "powerful": "strong", "weak": "feeble", "bright": "shining", "dark": "dim", "hot": "warm", "warm": "hot", "cold": "chilly", "new": "fresh", "fresh": "new", "old": "ancient", "young": "youthful", "kind": "gentle", "gentle": "kind", "brave": "bold", "bold": "brave", "funny": "amusing", "sad": "unhappy", "angry": "furious", "tired": "weary", "busy": "occupied", "quiet": "silent", "silent": "quiet", "loud": "noisy", "clean": "spotless", "dirty": "filthy", "safe": "secure", "secure": "safe", "dangerous": "risky", "important": "vital", "interesting": "fascinating", "boring": "dull", "dull": "boring", "famous": "renowned", "cheap": "inexpensive", "expensive": "costly", "begin": "start", "start": "begin", "end": "finish", "finish": "end", "help": "assist", "show": "display", "tell": "inform", "ask": "request", "answer": "reply", "buy": "purchase", "sell": "offer", "give": "provide", "take": "grab", "make": "create", "find": "discover", "keep": "retain", "love": "adore", "like": "enjoy", "hate": "dislike", "want": "desire", "need": "require", "think": "believe", "know": "understand", "see": "observe", "hear": "listen", "speak": "talk", "walk": "stroll", "run": "sprint", "jump": "leap", "eat": "consume", "drink": "sip", "sleep": "rest", "work": "labour", "play": "frolic", "read": "peruse", "write": "compose", "learn": "study", "teach": "instruct", "open": "unlock", "close": "shut", "win": "triumph", "lose": "misplace", "laugh": "giggle", "cry": "weep", "smile": "grin", "shout": "yell", "listen": "hear", "watch": "observe", "wait": "pause", "remember": "recall", "forget": "overlook", "try": "attempt", "use": "utilise", "build": "construct", "break": "shatter", "change": "alter", "grow": "expand", "fall": "drop", "rise": "climb", "fly": "soar", "swim": "paddle", "drive": "steer", "cook": "prepare", "wash": "cleanse", "wear": "don", "carry": "transport", "bring": "fetch", "send": "dispatch", "meet": "encounter", "visit": "tour", "live": "reside", "stay": "remain", "leave": "depart", "arrive": "reach", "return": "come back", "follow": "pursue", "lead": "guide", "choose": "select", "decide": "determine", "agree": "consent", "enjoy": "relish", "prefer": "favour", "hope": "wish", "wish": "hope", "dream": "aspire", "plan": "arrange", "prepare": "ready", "explain": "clarify", "describe": "portray", "discuss": "debate", "suggest": "propose", "offer": "present", "accept": "approve", "refuse": "decline", "allow": "permit", "invite": "welcome", "join": "enter", "share": "divide", "save": "preserve", "spend": "expend", "pay": "settle", "earn": "gain"};
+function run() {
+  var text = document.getElementById('paraphrase-input').value;
+  var out = document.getElementById('paraphrase-output');
+  if (!text.trim()) { out.textContent = ''; return; }
+  var result = text.replace(/\b[a-zA-Z]+\b/g, function (word) {
+    var lower = word.toLowerCase();
+    var rep = SYNONYMS[lower];
+    if (!rep) return word;
+    if (word.charAt(0) === word.charAt(0).toUpperCase()) {
+      rep = rep.charAt(0).toUpperCase() + rep.slice(1);
+    }
+    return rep;
+  });
+  out.textContent = result;
+}
+window.ZaighumTool = { run: run };
+document.getElementById('paraphrase-input').addEventListener('input', run);
+run();
+
+</script>
+</body>
+</html>

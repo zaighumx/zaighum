@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Hashtags for a post from your topic — main tags, niche tags and local tags.">
+<link rel="canonical" href="https://zaighum.co/tools/hashtag-generator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="zaighum.co">
+<meta property="og:title" content="Hashtag Generator — Free Tool | zaighum.co">
+<meta property="og:description" content="Hashtags for a post from your topic — main tags, niche tags and local tags.">
+<meta property="og:url" content="https://zaighum.co/tools/hashtag-generator/">
+<meta property="og:image" content="https://zaighum.co/logos/card-front.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hashtag Generator — Free Tool | zaighum.co">
+<meta name="twitter:description" content="Hashtags for a post from your topic — main tags, niche tags and local tags.">
+<link rel="icon" href="data:,">
+<title>Hashtag Generator — Free Tool | zaighum.co</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/tools.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="name"><a href="/">Syed Zaighum Abbas Shah</a></div>
+  </header>
+
+  <p class="back"><a href="/tools/">&larr; All tools</a></p>
+  <h1>Hashtag Generator</h1>
+  <p class="lead">Hashtags for a post from your topic — main tags, niche tags and local tags.</p>
+  <div class="tool-note"><strong>Note:</strong> Built from proven patterns — not AI.</div>
+  <div class="tool">
+    <div class="tool-panel">
+      <div class="field">
+        <label for="hashtag-topic">Topic of your post</label>
+        <input type="text" id="hashtag-topic" placeholder="e.g. cricket, chai, Karachi food" autocomplete="off">
+        <span class="hint">One topic — the main thing your post is about.</span>
+      </div>
+    </div>
+    <div class="result" id="hashtag-output"></div>
+    <div class="tool-actions">
+      <button class="btn btn-primary" type="button" data-copy="hashtag-output">Copy result</button>
+      <button class="btn btn-secondary" type="button" data-download="hashtag-output" data-filename="hashtags.txt">Download as text</button>
+      <button class="btn btn-secondary" type="button" data-clear-saved>Clear saved data</button>
+    </div>
+
+    <p class="save-note">Your entries are saved in this browser only — nothing is uploaded anywhere.</p>
+    <p class="privacy-note">Everything on this page runs in your browser. Your entries and files are never sent to any server.</p>
+  </div>
+
+  <footer>
+    <p>Syed Zaighum Abbas Shah &middot; Karachi, Pakistan &middot; <a href="mailto:zaighumx@gmail.com">zaighumx@gmail.com</a> &middot; <a href="/">zaighum.co</a></p>
+    <p>&copy; 2026 Syed Zaighum Abbas Shah</p>
+  </footer>
+</div>
+<script src="/tools/tools.js"></script>
+<script>
+(function(){
+'use strict';
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function cap(s){return s? s.charAt(0).toUpperCase()+s.slice(1):s;}
+function words(s){return String(s||'').trim().split(/\s+/).filter(Boolean);}
+function run(){
+  var t=document.getElementById('hashtag-topic').value.trim();
+  var out=document.getElementById('hashtag-output');
+  if(!t){out.innerHTML='<p>Enter a topic to see hashtags for your post.</p>';return;}
+  var tag=t.toLowerCase().replace(/[^a-z0-9\s]/g,'').replace(/\s+/g,'');
+  if(!tag){out.innerHTML='<p>Use English letters and numbers for the topic.</p>';return;}
+  var main=['#'+tag,'#'+tag+'lovers','#'+tag+'daily','#'+tag+'life','#'+tag+'tips'];
+  var niche=['#'+tag+'ideas','#'+tag+'community','#'+tag+'forbeginners','#'+tag+'guide'];
+  var local=['#'+tag+'pakistan','#'+tag+'karachi','#pakistan','#karachi'];
+  function group(title,arr){return '<p><strong>'+title+'</strong><br>'+arr.map(esc).join(' ')+'</p>';}
+  out.innerHTML=group('Main tags',main)+group('Niche tags',niche)+group('Local tags',local);
+}
+["hashtag-topic"].forEach(function(id){var el=document.getElementById(id);if(el){el.addEventListener('input',run);el.addEventListener('change',run);}});
+window.ZaighumTool={run:run};
+run();
+})();
+
+</script>
+</body>
+</html>

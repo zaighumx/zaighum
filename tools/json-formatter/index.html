@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Format and check JSON — tidy it up or find the error.">
+<link rel="canonical" href="https://zaighum.co/tools/json-formatter/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="zaighum.co">
+<meta property="og:title" content="JSON Formatter — Free Tool | zaighum.co">
+<meta property="og:description" content="Format and check JSON — tidy it up or find the error.">
+<meta property="og:url" content="https://zaighum.co/tools/json-formatter/">
+<meta property="og:image" content="https://zaighum.co/logos/card-front.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="JSON Formatter — Free Tool | zaighum.co">
+<meta name="twitter:description" content="Format and check JSON — tidy it up or find the error.">
+<link rel="icon" href="data:,">
+<title>JSON Formatter — Free Tool | zaighum.co</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/tools.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="name"><a href="/">Syed Zaighum Abbas Shah</a></div>
+  </header>
+
+  <p class="back"><a href="/tools/">← All tools</a></p>
+  <h1>JSON Formatter</h1>
+  <p class="lead">Format and check JSON — tidy it up or find the error.</p>
+
+  <div class="tool">
+    <div class="tool-panel">
+      <div class="field">
+        <label for="json-input">Paste your JSON</label>
+        <textarea id="json-input" placeholder='{"a":1}' spellcheck="false"></textarea>
+      </div>
+      <div class="tool-actions" style="margin:0">
+        <button class="btn btn-primary" id="json-format-btn" type="button">Format</button>
+        <button class="btn btn-secondary" id="json-minify-btn" type="button">Minify</button>
+      </div>
+    </div>
+
+    <pre class="result" id="json-result" style="white-space:pre-wrap"></pre>
+
+    <div class="tool-actions">
+      <button class="btn btn-secondary" type="button" data-copy="json-result">Copy result</button>
+      <button class="btn btn-secondary" type="button" data-download="json-result" data-filename="formatted.json">Download .json</button>
+      <button class="btn btn-secondary" type="button" data-clear-saved>Clear saved data</button>
+    </div>
+
+    <p class="save-note">Your entries are saved in this browser only — nothing is uploaded anywhere.</p>
+    <p class="privacy-note">Everything on this page runs in your browser. Your entries and files are never sent to any server.</p>
+  </div>
+
+  <footer>
+    <p>Syed Zaighum Abbas Shah &middot; Karachi, Pakistan &middot; <a href="mailto:zaighumx@gmail.com">zaighumx@gmail.com</a> &middot; <a href="/">zaighum.co</a></p>
+    <p>&copy; 2026 Syed Zaighum Abbas Shah</p>
+  </footer>
+</div>
+<script src="/tools/tools.js"></script>
+<script>
+(function () {
+  'use strict';
+  var input = document.getElementById('json-input');
+  var out = document.getElementById('json-result');
+  var mode = 'pretty';
+
+  function errorPosition(text, err) {
+    var m = /position (\d+)/i.exec(err.message || '');
+    if (m) return parseInt(m[1], 10);
+    if (/end of JSON input/i.test(err.message || '')) return text.length;
+    if (/unexpected token/i.test(err.message || '')) {
+      var mm = /unexpected token (.)/i.exec(err.message || '');
+      if (mm) {
+        var idx = text.indexOf(mm[1]);
+        if (idx >= 0) return idx;
+      }
+    }
+    return null;
+  }
+
+  function run(newMode) {
+    if (newMode) mode = newMode;
+    var text = input.value;
+    if (!text.trim()) {
+      out.textContent = '';
+      return;
+    }
+    var parsed;
+    try {
+      parsed = JSON.parse(text);
+    } catch (e) {
+      var pos = errorPosition(text, e);
+      out.textContent = 'Error' + (pos !== null ? ' at position ' + pos : '') + ': ' + e.message;
+      return;
+    }
+    out.textContent = mode === 'compact' ? JSON.stringify(parsed) : JSON.stringify(parsed, null, 2);
+  }
+
+  input.addEventListener('input', function () { run('pretty'); });
+  document.getElementById('json-format-btn').addEventListener('click', function () { run('pretty'); });
+  document.getElementById('json-minify-btn').addEventListener('click', function () { run('compact'); });
+
+  window.ZaighumTool = { run: run };
+})();
+</script>
+</body>
+</html>

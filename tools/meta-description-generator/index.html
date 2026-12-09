@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="A meta description for a web page from your title and keywords, checked to fit the usual length.">
+<link rel="canonical" href="https://zaighum.co/tools/meta-description-generator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="zaighum.co">
+<meta property="og:title" content="Meta Description Generator — Free Tool | zaighum.co">
+<meta property="og:description" content="A meta description for a web page from your title and keywords, checked to fit the usual length.">
+<meta property="og:url" content="https://zaighum.co/tools/meta-description-generator/">
+<meta property="og:image" content="https://zaighum.co/logos/card-front.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Meta Description Generator — Free Tool | zaighum.co">
+<meta name="twitter:description" content="A meta description for a web page from your title and keywords, checked to fit the usual length.">
+<link rel="icon" href="data:,">
+<title>Meta Description Generator — Free Tool | zaighum.co</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/tools.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="name"><a href="/">Syed Zaighum Abbas Shah</a></div>
+  </header>
+
+  <p class="back"><a href="/tools/">&larr; All tools</a></p>
+  <h1>Meta Description Generator</h1>
+  <p class="lead">A meta description for a web page from your title and keywords, checked to fit the usual length.</p>
+  <div class="tool-note"><strong>Note:</strong> Built from proven patterns — not AI.</div>
+  <div class="tool">
+    <div class="tool-panel">
+      <div class="field">
+        <label for="meta-title">Page title</label>
+        <input type="text" id="meta-title" placeholder="e.g. Best Chai in Karachi" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="meta-keywords">Keywords</label>
+        <input type="text" id="meta-keywords" placeholder="e.g. chai, Karachi" autocomplete="off">
+        <span class="hint">Separate keywords with commas.</span>
+      </div>
+    </div>
+    <div class="result" id="meta-output"></div>
+    <p class="muted" id="meta-count"></p>
+    <div class="tool-actions">
+      <button class="btn btn-primary" type="button" data-copy="meta-output">Copy result</button>
+      <button class="btn btn-secondary" type="button" data-download="meta-output" data-filename="meta-description.txt">Download as text</button>
+      <button class="btn btn-secondary" type="button" data-clear-saved>Clear saved data</button>
+    </div>
+
+    <p class="save-note">Your entries are saved in this browser only — nothing is uploaded anywhere.</p>
+    <p class="privacy-note">Everything on this page runs in your browser. Your entries and files are never sent to any server.</p>
+  </div>
+
+  <footer>
+    <p>Syed Zaighum Abbas Shah &middot; Karachi, Pakistan &middot; <a href="mailto:zaighumx@gmail.com">zaighumx@gmail.com</a> &middot; <a href="/">zaighum.co</a></p>
+    <p>&copy; 2026 Syed Zaighum Abbas Shah</p>
+  </footer>
+</div>
+<script src="/tools/tools.js"></script>
+<script>
+(function(){
+'use strict';
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function cap(s){return s? s.charAt(0).toUpperCase()+s.slice(1):s;}
+function words(s){return String(s||'').trim().split(/\s+/).filter(Boolean);}
+function run(){
+  var title=document.getElementById('meta-title').value.trim();
+  var kws=document.getElementById('meta-keywords').value.split(',').map(function(k){return k.trim();}).filter(Boolean);
+  var out=document.getElementById('meta-output');
+  var count=document.getElementById('meta-count');
+  if(!title){out.innerHTML='<p>Enter a page title to see a meta description.</p>';count.textContent='';return;}
+  var desc=title;
+  if(kws.length){desc+=' — '+kws.join(', ')+'.';}
+  desc+=' Read more on zaighum.co.';
+  if(desc.length>160){
+    desc=desc.slice(0,157);
+    var cut=desc.lastIndexOf(' ');
+    if(cut>40){desc=desc.slice(0,cut);}
+    desc=desc.replace(/[\s.,\u2014-]+$/,'')+'.';
+  }
+  out.innerHTML='<p>'+esc(desc)+'</p>';
+  count.textContent='Length: '+desc.length+' characters (aim: 150–160).';
+}
+["meta-title", "meta-keywords"].forEach(function(id){var el=document.getElementById(id);if(el){el.addEventListener('input',run);el.addEventListener('change',run);}});
+window.ZaighumTool={run:run};
+run();
+})();
+
+</script>
+</body>
+</html>

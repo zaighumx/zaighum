@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Cuts text down by keeping the key sentences and dropping filler.">
+<link rel="canonical" href="https://zaighum.co/tools/text-shortener/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="zaighum.co">
+<meta property="og:title" content="Text Shortener — Free Tool | zaighum.co">
+<meta property="og:description" content="Cuts text down by keeping the key sentences and dropping filler.">
+<meta property="og:url" content="https://zaighum.co/tools/text-shortener/">
+<meta property="og:image" content="https://zaighum.co/logos/card-front.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Text Shortener — Free Tool | zaighum.co">
+<meta name="twitter:description" content="Cuts text down by keeping the key sentences and dropping filler.">
+<link rel="icon" href="data:,">
+<title>Text Shortener — Free Tool | zaighum.co</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/tools.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="name"><a href="/">Syed Zaighum Abbas Shah</a></div>
+  </header>
+
+  <p class="back"><a href="/tools/">&larr; All tools</a></p>
+  <h1>Text Shortener</h1>
+  <p class="lead">Cuts text down by keeping the key sentences and dropping filler.</p>
+  <div class="tool-note"><strong>Note:</strong> Extractive — not AI rewriting.</div>
+  <div class="tool">
+    <div class="tool-panel">
+      <div class="field">
+        <label for="shortener-input">Your text</label>
+        <textarea id="shortener-input" placeholder="Paste your text here&hellip;"></textarea>
+      </div>
+      <div class="field">
+        <label for="shortener-length">Target length (characters)</label>
+        <select id="shortener-length">
+          <option value="100" selected>About 100 characters</option>
+          <option value="200">About 200 characters</option>
+          <option value="300">About 300 characters</option>
+        </select>
+      </div>
+    </div>
+    <div class="result" id="shortener-output" style="white-space:pre-wrap"></div>
+    <div class="tool-actions">
+      <button class="btn btn-secondary" type="button" data-copy="shortener-output">Copy result</button>
+      <button class="btn btn-secondary" type="button" data-download="shortener-output" data-filename="shortened.txt">Download .txt</button>
+      <button class="btn btn-secondary" type="button" data-clear-saved>Clear saved data</button>
+    </div>
+    <p class="save-note">Your entries are saved in this browser only — nothing is uploaded anywhere.</p>
+    <p class="privacy-note">Everything on this page runs in your browser. Your entries and files are never sent to any server.</p>
+  </div>
+
+  <footer>
+    <p>Syed Zaighum Abbas Shah &middot; Karachi, Pakistan &middot; <a href="mailto:zaighumx@gmail.com">zaighumx@gmail.com</a> &middot; <a href="/">zaighum.co</a></p>
+    <p>&copy; 2026 Syed Zaighum Abbas Shah</p>
+  </footer>
+</div>
+<script src="/tools/tools.js"></script>
+<script>
+var STOPWORDS = ["a", "about", "after", "again", "all", "also", "an", "and", "any", "are", "as", "at", "be", "been", "before", "being", "between", "but", "by", "can", "could", "did", "do", "does", "during", "each", "few", "for", "from", "had", "has", "have", "he", "her", "here", "him", "his", "how", "i", "if", "in", "into", "is", "it", "its", "just", "may", "me", "might", "more", "most", "my", "no", "not", "of", "on", "once", "only", "or", "other", "our", "over", "she", "should", "so", "some", "such", "than", "that", "the", "their", "them", "then", "there", "these", "they", "this", "those", "through", "to", "under", "us", "very", "was", "we", "were", "what", "when", "where", "which", "who", "whom", "why", "will", "with", "would", "yes", "you", "your"];
+function splitSentences(text) {
+  var m = text.match(/[^.!?]+[.!?]+["')\]]*\s*/g);
+  if (!m) return text.trim() ? [text.trim()] : [];
+  return m.map(function (s) { return s.trim(); });
+}
+function scoreSentences(sentences) {
+  var freq = {};
+  sentences.forEach(function (s) {
+    s.toLowerCase().replace(/[^a-z\s]/g, ' ').split(/\s+/).forEach(function (w) {
+      if (w && STOPWORDS.indexOf(w) === -1) freq[w] = (freq[w] || 0) + 1;
+    });
+  });
+  return sentences.map(function (s) {
+    var score = 0;
+    s.toLowerCase().replace(/[^a-z\s]/g, ' ').split(/\s+/).forEach(function (w) {
+      if (w && STOPWORDS.indexOf(w) === -1) score += (freq[w] || 0);
+    });
+    return score;
+  });
+}
+
+function run() {
+  var text = document.getElementById('shortener-input').value;
+  var out = document.getElementById('shortener-output');
+  if (!text.trim()) { out.textContent = ''; return; }
+  var target = parseInt(document.getElementById('shortener-length').value, 10) || 100;
+  var sentences = splitSentences(text);
+  if (sentences.length === 0) { out.textContent = ''; return; }
+  var scores = scoreSentences(sentences);
+  var keep = [0];
+  var total = sentences[0].length;
+  var order = sentences.map(function (s, i) { return i; }).slice(1);
+  order.sort(function (a, b) { return scores[b] - scores[a] || a - b; });
+  order.forEach(function (i) {
+    if (total + 1 + sentences[i].length <= target) {
+      keep.push(i);
+      total += 1 + sentences[i].length;
+    }
+  });
+  keep.sort(function (a, b) { return a - b; });
+  out.textContent = keep.map(function (i) { return sentences[i]; }).join(' ');
+}
+window.ZaighumTool = { run: run };
+document.getElementById('shortener-input').addEventListener('input', run);
+document.getElementById('shortener-length').addEventListener('change', run);
+run();
+
+</script>
+</body>
+</html>

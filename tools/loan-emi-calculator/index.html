@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Work out the monthly instalment, total markup and total paid back on a loan.">
+<link rel="canonical" href="https://zaighum.co/tools/loan-emi-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="zaighum.co">
+<meta property="og:title" content="Loan / EMI Calculator — Free Tool | zaighum.co">
+<meta property="og:description" content="Work out the monthly instalment, total markup and total paid back on a loan.">
+<meta property="og:url" content="https://zaighum.co/tools/loan-emi-calculator/">
+<meta property="og:image" content="https://zaighum.co/logos/card-front.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Loan / EMI Calculator — Free Tool | zaighum.co">
+<meta name="twitter:description" content="Work out the monthly instalment, total markup and total paid back on a loan.">
+<link rel="icon" href="data:,">
+<title>Loan / EMI Calculator — Free Tool | zaighum.co</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/tools.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="name"><a href="/">Syed Zaighum Abbas Shah</a></div>
+  </header>
+
+  <p class="back"><a href="/tools/">&larr; All tools</a></p>
+  <h1>Loan / EMI Calculator</h1>
+  <p class="lead">Work out the monthly instalment, total markup and total paid back on a loan.</p>
+  <div class="tool">
+    <div class="tool-panel">
+      <div class="field">
+        <label for="loan-amount">Loan amount (Rs)</label>
+        <input type="number" id="loan-amount" min="0" step="any" placeholder="100000">
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="loan-rate">Yearly markup rate (%)</label>
+          <input type="number" id="loan-rate" min="0" step="any" placeholder="12">
+        </div>
+        <div class="field">
+          <label for="loan-years">Loan term (years)</label>
+          <input type="number" id="loan-years" min="0" step="any" placeholder="1">
+        </div>
+      </div>
+    </div>
+    <div class="result" id="emi-result"></div>
+    <div class="tool-actions">
+      <button class="btn btn-secondary" data-copy="emi-result" type="button">Copy result</button>
+      <button class="btn btn-secondary" data-download="emi-result" data-filename="emi-result.txt" type="button">Download result</button>
+      <button class="btn btn-secondary" data-clear-saved type="button">Clear saved data</button>
+    </div>
+    <p class="save-note">Your entries are saved in this browser only — nothing is uploaded anywhere.</p>
+    <p class="privacy-note">Everything on this page runs in your browser. Your entries and files are never sent to any server.</p>
+  </div>
+
+  <footer>
+    <p>Syed Zaighum Abbas Shah &middot; Karachi, Pakistan &middot; <a href="mailto:zaighumx@gmail.com">zaighumx@gmail.com</a> &middot; <a href="/">zaighum.co</a></p>
+    <p>&copy; 2026 Syed Zaighum Abbas Shah</p>
+  </footer>
+</div>
+<script src="/tools/tools.js"></script>
+<script>
+(function () {
+  'use strict';
+  function money(n) {
+    return 'Rs ' + Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  function num(id) {
+    var v = parseFloat(document.getElementById(id).value);
+    return isFinite(v) ? v : NaN;
+  }
+  function run() {
+    var out = document.getElementById('emi-result');
+    var P = num('loan-amount');
+    var yearly = num('loan-rate');
+    var years = num('loan-years');
+    if (!isFinite(P) || !isFinite(yearly) || !isFinite(years) || P <= 0 || years <= 0 || yearly < 0) {
+      out.innerHTML = '';
+      return;
+    }
+    var r = yearly / 12 / 100;
+    var n = Math.round(years * 12);
+    var emi;
+    if (r === 0) {
+      emi = P / n;
+    } else {
+      var f = Math.pow(1 + r, n);
+      emi = P * r * f / (f - 1);
+    }
+    var total = emi * n;
+    var markup = total - P;
+    out.innerHTML =
+      '<p>Monthly instalment (EMI): <span class="big">' + money(emi) + '</span></p>' +
+      '<p>Total markup: <strong>' + money(markup) + '</strong></p>' +
+      '<p>Total paid back: <strong>' + money(total) + '</strong></p>' +
+      '<p class="muted">Working: EMI = P &times; r &times; (1+r)<sup>n</sup> &divide; ((1+r)<sup>n</sup> &minus; 1), where P = ' + money(P) + ', r = ' + yearly + '% &divide; 12 &divide; 100 = ' + r.toFixed(6) + ' per month, n = ' + n + ' months. Total paid back = EMI &times; ' + n + '; total markup = total paid back &minus; loan amount.</p>';
+  }
+  ['loan-amount', 'loan-rate', 'loan-years'].forEach(function (id) {
+    var el = document.getElementById(id);
+    el.addEventListener('input', run);
+    el.addEventListener('change', run);
+  });
+  window.ZaighumTool = { run: run };
+})();
+</script>
+</body>
+</html>

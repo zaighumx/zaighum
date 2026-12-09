@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="An interactive colour wheel with matching-colour suggestions.">
+<link rel="canonical" href="https://zaighum.co/tools/colour-wheel/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="zaighum.co">
+<meta property="og:title" content="Colour Wheel — Free Tool | zaighum.co">
+<meta property="og:description" content="An interactive colour wheel with matching-colour suggestions.">
+<meta property="og:url" content="https://zaighum.co/tools/colour-wheel/">
+<meta property="og:image" content="https://zaighum.co/logos/card-front.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Colour Wheel — Free Tool | zaighum.co">
+<meta name="twitter:description" content="An interactive colour wheel with matching-colour suggestions.">
+<link rel="icon" href="data:,">
+<title>Colour Wheel — Free Tool | zaighum.co</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/tools.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="name"><a href="/">Syed Zaighum Abbas Shah</a></div>
+  </header>
+
+  <p class="back"><a href="/tools/">&larr; All tools</a></p>
+  <h1>Colour Wheel</h1>
+  <p class="lead">An interactive colour wheel with matching-colour suggestions.</p>
+  <div class="tool">
+    <div class="tool-panel">
+      <p class="hint muted">Tap the wheel to pick a colour, or drag the hue slider.</p>
+      <canvas class="preview" id="wheel-canvas" width="320" height="320"></canvas>
+      <div class="field" style="margin-top:14px">
+        <label for="wheel-hue">Hue: <span id="wheel-hue-label">0°</span></label>
+        <input type="range" id="wheel-hue" min="0" max="360" value="0">
+      </div>
+      <div class="tool-actions">
+        <button class="btn btn-primary" type="button" data-copy="wheel-out">Copy matching colours</button>
+        <button class="btn btn-secondary" type="button" data-clear-saved>Clear saved data</button>
+      </div>
+    </div>
+    <div class="result" id="wheel-out"></div>
+    <p class="save-note">Your entries are saved in this browser only — nothing is uploaded anywhere.</p>
+    <p class="privacy-note">Everything on this page runs in your browser. Your entries and files are never sent to any server.</p>
+  </div>
+
+  <footer>
+    <p>Syed Zaighum Abbas Shah &middot; Karachi, Pakistan &middot; <a href="mailto:zaighumx@gmail.com">zaighumx@gmail.com</a> &middot; <a href="/">zaighum.co</a></p>
+    <p>&copy; 2026 Syed Zaighum Abbas Shah</p>
+  </footer>
+</div>
+<script src="/tools/tools.js"></script>
+<script>
+(function () {
+  'use strict';
+  function hslToHex(h, s, l) {
+    h = ((h % 360) + 360) % 360;
+    s /= 100; l /= 100;
+    var c = (1 - Math.abs(2 * l - 1)) * s;
+    var x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+    var m = l - c / 2;
+    var r = 0, g = 0, b = 0;
+    if (h < 60) { r = c; g = x; }
+    else if (h < 120) { r = x; g = c; }
+    else if (h < 180) { g = c; b = x; }
+    else if (h < 240) { g = x; b = c; }
+    else if (h < 300) { r = x; b = c; }
+    else { r = c; b = x; }
+    function to(n) { return Math.round((n + m) * 255).toString(16).padStart(2, '0').toUpperCase(); }
+    return '#' + to(r) + to(g) + to(b);
+  }
+  function hslToRgb(h, s, l) {
+    h = ((h % 360) + 360) % 360; s /= 100; l /= 100;
+    var c = (1 - Math.abs(2 * l - 1)) * s;
+    var x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+    var m = l - c / 2;
+    var r = 0, g = 0, b = 0;
+    if (h < 60) { r = c; g = x; }
+    else if (h < 120) { r = x; g = c; }
+    else if (h < 180) { g = c; b = x; }
+    else if (h < 240) { g = x; b = c; }
+    else if (h < 300) { r = x; b = c; }
+    else { r = c; b = x; }
+    return [Math.round((r + m) * 255), Math.round((g + m) * 255), Math.round((b + m) * 255)];
+  }
+
+  var SIZE = 320, CENTER = 160, RADIUS = 156;
+
+  function drawWheel(hue) {
+    var canvas = document.getElementById('wheel-canvas');
+    var ctx = canvas.getContext('2d');
+    var img = ctx.createImageData(SIZE, SIZE);
+    var data = img.data;
+    for (var y = 0; y < SIZE; y++) {
+      for (var x = 0; x < SIZE; x++) {
+        var dx = x - CENTER, dy = y - CENTER;
+        var dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist > RADIUS) continue;
+        var angle = Math.atan2(dy, dx) * 180 / Math.PI;
+        if (angle < 0) angle += 360;
+        var sat = dist / RADIUS * 100;
+        var rgb = hslToRgb(angle, sat, 50);
+        var i = (y * SIZE + x) * 4;
+        data[i] = rgb[0]; data[i + 1] = rgb[1]; data[i + 2] = rgb[2]; data[i + 3] = 255;
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+    var rad = (hue - 90) * Math.PI / 180;
+    var mx = CENTER + Math.cos(rad) * RADIUS * 0.85;
+    var my = CENTER + Math.sin(rad) * RADIUS * 0.85;
+    ctx.beginPath();
+    ctx.arc(mx, my, 12, 0, Math.PI * 2);
+    ctx.fillStyle = hslToHex(hue, 100, 50);
+    ctx.fill();
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = '#ffffff';
+    ctx.stroke();
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = '#0f2236';
+    ctx.stroke();
+  }
+
+  function run() {
+    var hueEl = document.getElementById('wheel-hue');
+    var hue = parseInt(hueEl.value, 10);
+    if (isNaN(hue)) hue = 0;
+    hue = ((hue % 360) + 360) % 360;
+    document.getElementById('wheel-hue-label').textContent = hue + '°';
+    drawWheel(hue);
+    var selected = hslToHex(hue, 100, 50);
+    var opposite = hslToHex(hue + 180, 100, 50);
+    var tri1 = hslToHex(hue + 120, 100, 50);
+    var tri2 = hslToHex(hue + 240, 100, 50);
+    var near1 = hslToHex(hue - 30, 100, 50);
+    var near2 = hslToHex(hue + 30, 100, 50);
+    var groups = [
+      { name: 'Selected', codes: [selected] },
+      { name: 'Opposite', codes: [opposite] },
+      { name: 'Three-colour', codes: [tri1, tri2] },
+      { name: 'Nearby', codes: [near1, near2] }
+    ];
+    var html = '';
+    groups.forEach(function (g) {
+      html += '<h2>' + g.name + '</h2><div class="swatch-grid">';
+      g.codes.forEach(function (code) {
+        html += '<div class="swatch"><div class="col" style="background:' + code + '"></div><div class="hex">' + code + '</div></div>';
+      });
+      html += '</div>';
+    });
+    var out = document.getElementById('wheel-out');
+    out.innerHTML = html;
+    // Keep a plain-text copy of the codes in the element for copying.
+    out.setAttribute('data-codes', 'Selected: ' + selected + ' · Opposite: ' + opposite + ' · Three-colour: ' + tri1 + ', ' + tri2 + ' · Nearby: ' + near1 + ', ' + near2);
+  }
+
+  document.getElementById('wheel-hue').addEventListener('input', run);
+  document.getElementById('wheel-canvas').addEventListener('click', function (e) {
+    var canvas = document.getElementById('wheel-canvas');
+    var rect = canvas.getBoundingClientRect();
+    var x = (e.clientX - rect.left) * (canvas.width / rect.width) - CENTER;
+    var y = (e.clientY - rect.top) * (canvas.height / rect.height) - CENTER;
+    if (Math.sqrt(x * x + y * y) > RADIUS) return;
+    var angle = Math.atan2(y, x) * 180 / Math.PI;
+    if (angle < 0) angle += 360;
+    document.getElementById('wheel-hue').value = Math.round(angle);
+    run();
+  });
+  window.ZaighumTool = { run: run };
+})();
+</script>
+</body>
+</html>

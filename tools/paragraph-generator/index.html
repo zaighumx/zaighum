@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="A paragraph in the shape you need — introduction, argument or conclusion.">
+<link rel="canonical" href="https://zaighum.co/tools/paragraph-generator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="zaighum.co">
+<meta property="og:title" content="Paragraph Templates — Free Tool | zaighum.co">
+<meta property="og:description" content="A paragraph in the shape you need — introduction, argument or conclusion.">
+<meta property="og:url" content="https://zaighum.co/tools/paragraph-generator/">
+<meta property="og:image" content="https://zaighum.co/logos/card-front.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Paragraph Templates — Free Tool | zaighum.co">
+<meta name="twitter:description" content="A paragraph in the shape you need — introduction, argument or conclusion.">
+<link rel="icon" href="data:,">
+<title>Paragraph Templates — Free Tool | zaighum.co</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/tools.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="name"><a href="/">Syed Zaighum Abbas Shah</a></div>
+  </header>
+
+  <p class="back"><a href="/tools/">&larr; All tools</a></p>
+  <h1>Paragraph Templates</h1>
+  <p class="lead">A paragraph in the shape you need — introduction, argument or conclusion.</p>
+  <div class="tool-note"><strong>Note:</strong> Built from proven patterns — not AI.</div>
+  <div class="tool">
+    <div class="tool-panel">
+      <div class="field">
+        <label for="paragraph-type">Paragraph type</label>
+        <select id="paragraph-type">
+          <option value="introduction">Introduction</option>
+          <option value="argument">Argument</option>
+          <option value="conclusion">Conclusion</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="paragraph-topic">Topic</label>
+        <input type="text" id="paragraph-topic" placeholder="e.g. reading books" autocomplete="off">
+      </div>
+    </div>
+    <div class="result" id="paragraph-output"></div>
+    <div class="tool-actions">
+      <button class="btn btn-primary" type="button" data-copy="paragraph-output">Copy result</button>
+      <button class="btn btn-secondary" type="button" data-download="paragraph-output" data-filename="paragraph.txt">Download as text</button>
+      <button class="btn btn-secondary" type="button" data-clear-saved>Clear saved data</button>
+    </div>
+
+    <p class="save-note">Your entries are saved in this browser only — nothing is uploaded anywhere.</p>
+    <p class="privacy-note">Everything on this page runs in your browser. Your entries and files are never sent to any server.</p>
+  </div>
+
+  <footer>
+    <p>Syed Zaighum Abbas Shah &middot; Karachi, Pakistan &middot; <a href="mailto:zaighumx@gmail.com">zaighumx@gmail.com</a> &middot; <a href="/">zaighum.co</a></p>
+    <p>&copy; 2026 Syed Zaighum Abbas Shah</p>
+  </footer>
+</div>
+<script src="/tools/tools.js"></script>
+<script>
+(function(){
+'use strict';
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function cap(s){return s? s.charAt(0).toUpperCase()+s.slice(1):s;}
+function words(s){return String(s||'').trim().split(/\s+/).filter(Boolean);}
+var PATTERNS={
+introduction:[
+ '{T} is something most people have an opinion about, and for good reason. It touches everyday life in ways we often overlook, and understanding it properly is the first step to making sense of the bigger picture.',
+ 'When people talk about {t}, they usually start with the same question: why does it matter? The answer is simpler than it looks, and it begins with how {t} affects the choices we make every day.'
+],
+argument:[
+ 'The strongest case for taking {t} seriously is a practical one. When {t} is handled well, the results show up quickly — in better decisions, fewer mistakes and more confidence. That is why {t} deserves more attention than it usually gets.',
+ 'Some people say {t} is not worth the effort, but the evidence points the other way. Look at what happens when {t} is ignored: small problems grow, good chances are missed, and the cost of fixing things later is far higher than getting {t} right in the first place.'
+],
+conclusion:[
+ 'In the end, {t} comes down to one thing: the small choices we make add up. Get those right, and {t} stops being a problem and starts being a strength.',
+ 'To sum up, {t} matters more than it first appears. The main points are clear, the next step is simple, and anyone who starts working on {t} today will be glad they did.'
+]};
+function run(){
+  var type=document.getElementById('paragraph-type').value;
+  var t=document.getElementById('paragraph-topic').value.trim();
+  var out=document.getElementById('paragraph-output');
+  if(!t){out.innerHTML='<p>Pick a paragraph type and enter a topic to see a paragraph.</p>';return;}
+  var paras=(PATTERNS[type]||PATTERNS.introduction).map(function(p){
+    return p.replace(/\{t\}/g,esc(t)).replace(/\{T\}/g,esc(cap(t)));
+  });
+  out.innerHTML='<p><strong>'+esc(cap(type))+' paragraph — '+esc(cap(t))+':</strong></p><p>'+paras.join('</p><p><strong>Another way to say it:</strong><br>')+'</p>';
+}
+["paragraph-type", "paragraph-topic"].forEach(function(id){var el=document.getElementById(id);if(el){el.addEventListener('input',run);el.addEventListener('change',run);}});
+window.ZaighumTool={run:run};
+run();
+})();
+
+</script>
+</body>
+</html>

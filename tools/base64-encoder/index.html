@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Encode text to Base64, or decode Base64 back to text.">
+<link rel="canonical" href="https://zaighum.co/tools/base64-encoder/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="zaighum.co">
+<meta property="og:title" content="Base64 Encoder &amp; Decoder — Free Tool | zaighum.co">
+<meta property="og:description" content="Encode text to Base64, or decode Base64 back to text.">
+<meta property="og:url" content="https://zaighum.co/tools/base64-encoder/">
+<meta property="og:image" content="https://zaighum.co/logos/card-front.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Base64 Encoder &amp; Decoder — Free Tool | zaighum.co">
+<meta name="twitter:description" content="Encode text to Base64, or decode Base64 back to text.">
+<link rel="icon" href="data:,">
+<title>Base64 Encoder &amp; Decoder — Free Tool | zaighum.co</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/tools.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="name"><a href="/">Syed Zaighum Abbas Shah</a></div>
+  </header>
+  <p class="back"><a href="/tools/">&larr; All tools</a></p>
+  <h1>Base64 Encoder &amp; Decoder</h1>
+  <p class="lead">Encode text to Base64, or decode Base64 back to text.</p>
+  <div class="tool">
+    <div class="tool-panel">
+      <div class="field">
+        <label for="b64-direction">Direction</label>
+        <select id="b64-direction">
+          <option value="encode" selected>Encode to Base64</option>
+          <option value="decode">Decode from Base64</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="b64-input">Your text</label>
+        <textarea id="b64-input" placeholder="Hello"></textarea>
+      </div>
+    </div>
+    <div class="result" data-clearable="false">
+      <div class="field"><label for="b64-output">Result</label><textarea id="b64-output" readonly></textarea></div>
+    </div>
+    <div class="tool-actions">
+      <button class="btn btn-primary" type="button" data-copy="b64-output">Copy result</button>
+      <button class="btn btn-secondary" type="button" data-download="b64-output" data-filename="base64.txt">Download result</button>
+      <button class="btn btn-secondary" type="button" data-clear-saved>Clear saved data</button>
+    </div>
+    <p class="save-note">Your entries are saved in this browser only — nothing is uploaded anywhere.</p>
+    <p class="privacy-note">Everything on this page runs in your browser. Your entries and files are never sent to any server.</p>
+  </div>
+  <footer>
+    <p>Syed Zaighum Abbas Shah &middot; Karachi, Pakistan &middot; <a href="mailto:zaighumx@gmail.com">zaighumx@gmail.com</a> &middot; <a href="/">zaighum.co</a></p>
+    <p>&copy; 2026 Syed Zaighum Abbas Shah</p>
+  </footer>
+</div>
+<script src="/tools/tools.js"></script>
+<script>
+(function () {
+  'use strict';
+  function run() {
+    var t = document.getElementById('b64-input').value;
+    var dir = document.getElementById('b64-direction').value;
+    var out = '';
+    if (!t) out = '';
+    else if (dir === 'encode') {
+      try { out = btoa(unescape(encodeURIComponent(t))); } catch (e) { out = 'Could not encode that text.'; }
+    } else {
+      try { out = decodeURIComponent(escape(atob(t.replace(/\s/g, '')))); } catch (e) { out = 'Could not decode — check the Base64 text.'; }
+    }
+    document.getElementById('b64-output').value = out;
+  }
+  document.getElementById('b64-input').addEventListener('input', run);
+  document.getElementById('b64-direction').addEventListener('change', run);
+  window.ZaighumTool = { run: run };
+  run();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Lengthens short text by adding elaborating lines from templates.">
+<link rel="canonical" href="https://zaighum.co/tools/text-expander/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="zaighum.co">
+<meta property="og:title" content="Text Expander — Free Tool | zaighum.co">
+<meta property="og:description" content="Lengthens short text by adding elaborating lines from templates.">
+<meta property="og:url" content="https://zaighum.co/tools/text-expander/">
+<meta property="og:image" content="https://zaighum.co/logos/card-front.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Text Expander — Free Tool | zaighum.co">
+<meta name="twitter:description" content="Lengthens short text by adding elaborating lines from templates.">
+<link rel="icon" href="data:,">
+<title>Text Expander — Free Tool | zaighum.co</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/tools.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="name"><a href="/">Syed Zaighum Abbas Shah</a></div>
+  </header>
+
+  <p class="back"><a href="/tools/">&larr; All tools</a></p>
+  <h1>Text Expander</h1>
+  <p class="lead">Lengthens short text by adding elaborating lines from templates.</p>
+  <div class="tool-note"><strong>Note:</strong> Pattern-based — not AI.</div>
+  <div class="tool">
+    <div class="tool-panel">
+      <div class="field">
+        <label for="expander-input">Your short text</label>
+        <textarea id="expander-input" placeholder="Type a short sentence here&hellip;"></textarea>
+      </div>
+    </div>
+    <div class="result" id="expander-output" style="white-space:pre-wrap"></div>
+    <div class="tool-actions">
+      <button class="btn btn-secondary" type="button" data-copy="expander-output">Copy result</button>
+      <button class="btn btn-secondary" type="button" data-download="expander-output" data-filename="expanded.txt">Download .txt</button>
+      <button class="btn btn-secondary" type="button" data-clear-saved>Clear saved data</button>
+    </div>
+    <p class="save-note">Your entries are saved in this browser only — nothing is uploaded anywhere.</p>
+    <p class="privacy-note">Everything on this page runs in your browser. Your entries and files are never sent to any server.</p>
+  </div>
+
+  <footer>
+    <p>Syed Zaighum Abbas Shah &middot; Karachi, Pakistan &middot; <a href="mailto:zaighumx@gmail.com">zaighumx@gmail.com</a> &middot; <a href="/">zaighum.co</a></p>
+    <p>&copy; 2026 Syed Zaighum Abbas Shah</p>
+  </footer>
+</div>
+<script src="/tools/tools.js"></script>
+<script>
+
+function run() {
+  var text = document.getElementById('expander-input').value;
+  var out = document.getElementById('expander-output');
+  if (!text.trim()) { out.textContent = ''; return; }
+  var lines = [
+    text.trim(),
+    '',
+    'This matters because it affects daily life in a practical way.',
+    'For example, you can see it in homes, streets and workplaces across the country.',
+    'In short, it is a small detail that says something bigger about how people live.'
+  ];
+  out.textContent = lines.join('\n');
+}
+window.ZaighumTool = { run: run };
+document.getElementById('expander-input').addEventListener('input', run);
+run();
+
+</script>
+</body>
+</html>

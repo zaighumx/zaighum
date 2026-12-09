@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Estimate a home electricity bill from units used.">
+<link rel="canonical" href="https://zaighum.co/tools/electricity-bill-estimator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="zaighum.co">
+<meta property="og:title" content="Electricity Bill Estimator — Free Tool | zaighum.co">
+<meta property="og:description" content="Estimate a home electricity bill from units used.">
+<meta property="og:url" content="https://zaighum.co/tools/electricity-bill-estimator/">
+<meta property="og:image" content="https://zaighum.co/logos/card-front.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Electricity Bill Estimator — Free Tool | zaighum.co">
+<meta name="twitter:description" content="Estimate a home electricity bill from units used.">
+<link rel="icon" href="data:,">
+<title>Electricity Bill Estimator — Free Tool | zaighum.co</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/tools.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="name"><a href="/">Syed Zaighum Abbas Shah</a></div>
+  </header>
+
+  <p class="back"><a href="/tools/">&larr; All tools</a></p>
+  <h1>Electricity Bill Estimator</h1>
+  <p class="lead">Estimate a home electricity bill from units used.</p>
+  <div class="tool-note"><strong>Note:</strong> You enter the per-unit rates from your own bill — rates change often and differ by units used.</div>
+  <div class="tool">
+    <div class="tool-panel">
+      <div class="field-row">
+        <div class="field">
+          <label for="bill-units">Units used (kWh)</label>
+          <input type="number" id="bill-units" min="0" step="any" placeholder="200">
+        </div>
+        <div class="field">
+          <label for="bill-rate">Per-unit rate (Rs)</label>
+          <input type="number" id="bill-rate" min="0" step="any" placeholder="35">
+        </div>
+      </div>
+      <div class="field">
+        <label for="bill-fixed">Fixed charges (Rs) <span class="hint">from your bill — leave 0 if none</span></label>
+        <input type="number" id="bill-fixed" min="0" step="any" placeholder="0">
+      </div>
+    </div>
+    <div class="result" id="bill-result"></div>
+    <div class="tool-actions">
+      <button class="btn btn-secondary" data-copy="bill-result" type="button">Copy result</button>
+      <button class="btn btn-secondary" data-download="bill-result" data-filename="electricity-bill-result.txt" type="button">Download result</button>
+      <button class="btn btn-secondary" data-clear-saved type="button">Clear saved data</button>
+    </div>
+    <p class="save-note">Your entries are saved in this browser only — nothing is uploaded anywhere.</p>
+    <p class="privacy-note">Everything on this page runs in your browser. Your entries and files are never sent to any server.</p>
+  </div>
+
+  <footer>
+    <p>Syed Zaighum Abbas Shah &middot; Karachi, Pakistan &middot; <a href="mailto:zaighumx@gmail.com">zaighumx@gmail.com</a> &middot; <a href="/">zaighum.co</a></p>
+    <p>&copy; 2026 Syed Zaighum Abbas Shah</p>
+  </footer>
+</div>
+<script src="/tools/tools.js"></script>
+<script>
+(function () {
+  'use strict';
+  function money(n) {
+    return 'Rs ' + Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  function num(id) {
+    var v = parseFloat(document.getElementById(id).value);
+    return isFinite(v) ? v : NaN;
+  }
+  function run() {
+    var out = document.getElementById('bill-result');
+    var units = num('bill-units');
+    var rate = num('bill-rate');
+    var fixedRaw = num('bill-fixed');
+    var fixed = isFinite(fixedRaw) ? fixedRaw : 0;
+    if (!isFinite(units) || !isFinite(rate) || units < 0 || rate < 0 || fixed < 0) {
+      out.innerHTML = '';
+      return;
+    }
+    var energy = units * rate;
+    var total = energy + fixed;
+    out.innerHTML =
+      '<p>Energy charges: ' + units + ' units &times; ' + money(rate) + ' = <strong>' + money(energy) + '</strong></p>' +
+      '<p>Fixed charges: <strong>' + money(fixed) + '</strong></p>' +
+      '<p>Estimated bill: <span class="big">' + money(total) + '</span></p>' +
+      '<p class="muted">Working: estimated bill = (units used &times; per-unit rate) + fixed charges. Taxes, surcharges and slab differences on your actual bill are not included — use the rates printed on your own bill.</p>';
+  }
+  ['bill-units', 'bill-rate', 'bill-fixed'].forEach(function (id) {
+    var el = document.getElementById(id);
+    el.addEventListener('input', run);
+    el.addEventListener('change', run);
+  });
+  window.ZaighumTool = { run: run };
+})();
+</script>
+</body>
+</html>

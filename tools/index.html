@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="100 free tools that run in your browser — text, writing, photos, video, files, PDF, money and everyday tools. No sign-up, nothing uploaded anywhere.">
+<link rel="canonical" href="https://zaighum.co/tools/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="zaighum.co">
+<meta property="og:title" content="Free Tools — Syed Zaighum Abbas Shah">
+<meta property="og:description" content="100 free tools that run in your browser — text, writing, photos, video, files, PDF, money and everyday tools. No sign-up, nothing uploaded anywhere.">
+<meta property="og:url" content="https://zaighum.co/tools/">
+<meta property="og:image" content="https://zaighum.co/logos/card-front.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Tools — Syed Zaighum Abbas Shah">
+<meta name="twitter:description" content="100 free tools that run in your browser — text, writing, photos, video, files, PDF, money and everyday tools. No sign-up, nothing uploaded anywhere.">
+<link rel="icon" href="data:,">
+<title>Free Tools — Syed Zaighum Abbas Shah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f7f5; --surface:#ffffff; --surface-2:#eef1ee;
+  --ink:#0f2236; --ink-2:#334155; --muted:#64748b; --line:#dde3e0;
+  --accent:#0e6b5e; --accent-ink:#0a4f45; --accent-soft:#e6f2ef;
+  --gold:#b9975b; --navy:#0f2236; --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0a141f; --surface:#111e2e; --surface-2:#162638;
+    --ink:#e8eef4; --ink-2:#cbd5e1; --muted:#94a3b8; --line:#22344a;
+    --accent:#2dd4bf; --accent-ink:#5eead4; --accent-soft:#12312c;
+    --gold:#d4b78a; --navy:#0a141f;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:980px;margin:0 auto;padding:40px 20px 64px}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:16px}
+header .name{font-family:"IBM Plex Serif",Georgia,serif;font-size:20px;font-weight:700}
+header .name a{color:var(--ink)}
+h1{font-family:"IBM Plex Serif",Georgia,serif;font-size:32px;line-height:1.1;margin:28px 0 8px;letter-spacing:-.02em}
+.lead{font-size:16.5px;color:var(--ink-2);line-height:1.75;max-width:62ch;margin:0 0 8px}
+.tool-search{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px;margin:16px 0 4px}
+.tool-count{font-size:14px;color:var(--muted);margin:0 0 8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.cat{font-family:"IBM Plex Serif",Georgia,serif;font-size:22px;margin:32px 0 4px;letter-spacing:-.01em}
+.cat-sub{margin:0 0 4px;color:var(--muted);font-size:14.5px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.card:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 12px 28px rgba(15,34,54,.10)}
+a.card{display:block;color:var(--ink);text-decoration:none}
+.card h3{margin:0 0 6px;font-size:16px}
+.card p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+.privacy{margin-top:32px;font-size:14px;color:var(--muted);line-height:1.65;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+.no-results{color:var(--muted);padding:20px 0;display:none}
+footer{padding:20px 0 0;color:var(--muted);font-size:13px;line-height:1.6;border-top:1px solid var(--line);margin-top:36px}
+footer p{margin:0 0 4px}
+footer a{color:var(--muted);text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="name"><a href="/">Syed Zaighum Abbas Shah</a></div>
+  </header>
+
+  <h1>Free Tools</h1>
+  <p class="lead">100 free tools that run in your browser — text, writing, photos, video, files, PDF, money and everyday tools. No sign-up, no account, nothing to install.</p>
+  <input class="tool-search" id="tool-search" type="text" placeholder="Search tools — try &quot;loan&quot;, &quot;pdf&quot; or &quot;photo&quot;" aria-label="Search tools">
+  <p class="tool-count" id="tool-count">100 free tools</p>
+  <h2 class="cat" data-cat="Text Tools">Text Tools</h2>
+  <p class="cat-sub" data-cat="Text Tools">Count, change and shape plain text.</p>
+  <div class="grid">
+    <a class="card" href="/tools/font-generator/" data-name="font generator turn plain text into fancy unicode styles — bold, italic, script and more — and copy any style.">
+      <h3>Font Generator</h3>
+      <p>Turn plain text into fancy Unicode styles — bold, italic, script and more — and copy any style.</p>
+    </a>
+    <a class="card" href="/tools/emojis/" data-name="emoji picker search and copy emojis by name or feeling.">
+      <h3>Emoji Picker</h3>
+      <p>Search and copy emojis by name or feeling.</p>
+    </a>
+    <a class="card" href="/tools/symbols/" data-name="symbol picker find and copy symbols, arrows, stars, maths signs and more.">
+      <h3>Symbol Picker</h3>
+      <p>Find and copy symbols, arrows, stars, maths signs and more.</p>
+    </a>
+    <a class="card" href="/tools/word-counter/" data-name="word counter count words, characters, sentences and paragraphs, with reading time.">
+      <h3>Word Counter</h3>
+      <p>Count words, characters, sentences and paragraphs, with reading time.</p>
+    </a>
+    <a class="card" href="/tools/add-text-to-photo/" data-name="add text to photo put text on a photo: pick the words, size, colour and position, then download the result.">
+      <h3>Add Text to Photo</h3>
+      <p>Put text on a photo: pick the words, size, colour and position, then download the result.</p>
+    </a>
+    <a class="card" href="/tools/case-converter/" data-name="case converter change text to upper case, lower case, title case or sentence case.">
+      <h3>Case Converter</h3>
+      <p>Change text to UPPER CASE, lower case, Title Case or Sentence case.</p>
+    </a>
+    <a class="card" href="/tools/remove-duplicate-lines/" data-name="remove duplicate lines delete repeated lines from a list, keeping the first copy of each.">
+      <h3>Remove Duplicate Lines</h3>
+      <p>Delete repeated lines from a list, keeping the first copy of each.</p>
+    </a>
+    <a class="card" href="/tools/lorem-ipsum-generator/" data-name="lorem ipsum generator make filler text of any length for a draft or a design.">
+      <h3>Lorem Ipsum Generator</h3>
+      <p>Make filler text of any length for a draft or a design.</p>
+    </a>
+    <a class="card" href="/tools/morse-code-translator/" data-name="morse code translator turn text into morse code, or morse code back into text.">
+      <h3>Morse Code Translator</h3>
+      <p>Turn text into Morse code, or Morse code back into text.</p>
+    </a>
+    <a class="card" href="/tools/base64-encoder/" data-name="base64 encoder &amp; decoder encode text to base64, or decode base64 back to text.">
+      <h3>Base64 Encoder &amp; Decoder</h3>
+      <p>Encode text to Base64, or decode Base64 back to text.</p>
+    </a>
+    <a class="card" href="/tools/url-encoder/" data-name="url encoder &amp; decoder encode text for use in a web address, or decode it back.">
+      <h3>URL Encoder &amp; Decoder</h3>
+      <p>Encode text for use in a web address, or decode it back.</p>
+    </a>
+  </div>
+  <h2 class="cat" data-cat="Writing Generators">Writing Generators</h2>
+  <p class="cat-sub" data-cat="Writing Generators">Start a piece of writing from proven patterns — not AI.</p>
+  <div class="grid">
+    <a class="card" href="/tools/writing-helper/" data-name="writing helper start a piece of writing from proven templates — a formal email, a job application, a complaint, a request.">
+      <h3>Writing Helper</h3>
+      <p>Start a piece of writing from proven templates — a formal email, a job application, a complaint, a request.</p>
+    </a>
+    <a class="card" href="/tools/article-starter/" data-name="article starter a headline, an outline and opening lines for an article on your topic.">
+      <h3>Article Starter</h3>
+      <p>A headline, an outline and opening lines for an article on your topic.</p>
+    </a>
+    <a class="card" href="/tools/title-generator/" data-name="title generator title ideas for an article, video or post, built from proven headline patterns and your keywords.">
+      <h3>Title Generator</h3>
+      <p>Title ideas for an article, video or post, built from proven headline patterns and your keywords.</p>
+    </a>
+    <a class="card" href="/tools/idea-generator/" data-name="idea generator fresh ideas for posts, videos and projects from your topic.">
+      <h3>Idea Generator</h3>
+      <p>Fresh ideas for posts, videos and projects from your topic.</p>
+    </a>
+    <a class="card" href="/tools/keyword-generator/" data-name="keyword generator keyword ideas around your topic — main words, longer phrases and question forms.">
+      <h3>Keyword Generator</h3>
+      <p>Keyword ideas around your topic — main words, longer phrases and question forms.</p>
+    </a>
+    <a class="card" href="/tools/video-script-generator/" data-name="video script outline a script outline for a short video: hook, main points and closing.">
+      <h3>Video Script Outline</h3>
+      <p>A script outline for a short video: hook, main points and closing.</p>
+    </a>
+    <a class="card" href="/tools/story-starter/" data-name="story starter a story beginning from a character, a place and a problem — a prompt to write from.">
+      <h3>Story Starter</h3>
+      <p>A story beginning from a character, a place and a problem — a prompt to write from.</p>
+    </a>
+    <a class="card" href="/tools/ad-copy-generator/" data-name="ad copy templates headline and body text for an ad, built from your product details.">
+      <h3>Ad Copy Templates</h3>
+      <p>Headline and body text for an ad, built from your product details.</p>
+    </a>
+    <a class="card" href="/tools/social-media-bio-generator/" data-name="social media bio bio lines for a profile, in different styles — short, professional or friendly.">
+      <h3>Social Media Bio</h3>
+      <p>Bio lines for a profile, in different styles — short, professional or friendly.</p>
+    </a>
+    <a class="card" href="/tools/slogan-generator/" data-name="slogan generator short slogan ideas for a business or project, built from your words.">
+      <h3>Slogan Generator</h3>
+      <p>Short slogan ideas for a business or project, built from your words.</p>
+    </a>
+    <a class="card" href="/tools/business-name-generator/" data-name="business name ideas business name ideas built from your words and proven naming patterns.">
+      <h3>Business Name Ideas</h3>
+      <p>Business name ideas built from your words and proven naming patterns.</p>
+    </a>
+    <a class="card" href="/tools/hashtag-generator/" data-name="hashtag generator hashtags for a post from your topic — main tags, niche tags and local tags.">
+      <h3>Hashtag Generator</h3>
+      <p>Hashtags for a post from your topic — main tags, niche tags and local tags.</p>
+    </a>
+    <a class="card" href="/tools/product-description-generator/" data-name="product description a product description from your product details.">
+      <h3>Product Description</h3>
+      <p>A product description from your product details.</p>
+    </a>
+    <a class="card" href="/tools/instagram-caption-generator/" data-name="caption generator caption ideas for a photo or post, by mood and topic.">
+      <h3>Caption Generator</h3>
+      <p>Caption ideas for a photo or post, by mood and topic.</p>
+    </a>
+    <a class="card" href="/tools/outline-generator/" data-name="outline generator a structured outline for a page, article or talk from your topic.">
+      <h3>Outline Generator</h3>
+      <p>A structured outline for a page, article or talk from your topic.</p>
+    </a>
+    <a class="card" href="/tools/prompt-generator/" data-name="prompt builder build a clear, detailed prompt for an image or writing tool from your idea, step by step.">
+      <h3>Prompt Builder</h3>
+      <p>Build a clear, detailed prompt for an image or writing tool from your idea, step by step.</p>
+    </a>
+    <a class="card" href="/tools/paragraph-generator/" data-name="paragraph templates a paragraph in the shape you need — introduction, argument or conclusion.">
+      <h3>Paragraph Templates</h3>
+      <p>A paragraph in the shape you need — introduction, argument or conclusion.</p>
+    </a>
+    <a class="card" href="/tools/meta-description-generator/" data-name="meta description generator a meta description for a web page from your title and keywords, checked to fit the usual length.">
+      <h3>Meta Description Generator</h3>
+      <p>A meta description for a web page from your title and keywords, checked to fit the usual length.</p>
+    </a>
+    <a class="card" href="/tools/essay-writer/" data-name="essay outline an essay outline with an introduction, points and conclusion for your topic — a plan to write from.">
+      <h3>Essay Outline</h3>
+      <p>An essay outline with an introduction, points and conclusion for your topic — a plan to write from.</p>
+    </a>
+    <a class="card" href="/tools/email-writer/" data-name="email templates a ready-to-edit email — job application, request, complaint, follow-up.">
+      <h3>Email Templates</h3>
+      <p>A ready-to-edit email — job application, request, complaint, follow-up.</p>
+    </a>
+  </div>
+  <h2 class="cat" data-cat="Writing Editors">Writing Editors</h2>
+  <p class="cat-sub" data-cat="Writing Editors">Check and reshape text you already wrote — rule-based, not AI.</p>
+  <div class="grid">
+    <a class="card" href="/tools/grammar-checker/" data-name="grammar checker checks for common mistakes: double spaces, repeated words, common mix-ups and missing full stops.">
+      <h3>Grammar Checker</h3>
+      <p>Checks for common mistakes: double spaces, repeated words, common mix-ups and missing full stops.</p>
+    </a>
+    <a class="card" href="/tools/paraphraser/" data-name="paraphraser reword a sentence by swapping words for synonyms from a built-in list.">
+      <h3>Paraphraser</h3>
+      <p>Reword a sentence by swapping words for synonyms from a built-in list.</p>
+    </a>
+    <a class="card" href="/tools/summarizer/" data-name="summarizer shortens text by picking its most important sentences.">
+      <h3>Summarizer</h3>
+      <p>Shortens text by picking its most important sentences.</p>
+    </a>
+    <a class="card" href="/tools/text-shortener/" data-name="text shortener cuts text down by keeping the key sentences and dropping filler.">
+      <h3>Text Shortener</h3>
+      <p>Cuts text down by keeping the key sentences and dropping filler.</p>
+    </a>
+    <a class="card" href="/tools/text-expander/" data-name="text expander lengthens short text by adding elaborating lines from templates.">
+      <h3>Text Expander</h3>
+      <p>Lengthens short text by adding elaborating lines from templates.</p>
+    </a>
+    <a class="card" href="/tools/english-urdu-phrasebook/" data-name="english–urdu phrasebook common everyday phrases in english with their urdu translation, from a fixed phrasebook.">
+      <h3>English–Urdu Phrasebook</h3>
+      <p>Common everyday phrases in English with their Urdu translation, from a fixed phrasebook.</p>
+    </a>
+  </div>
+  <h2 class="cat" data-cat="Image Tools">Image Tools</h2>
+  <p class="cat-sub" data-cat="Image Tools">Fix, resize, convert and filter photos in your browser.</p>
+  <div class="grid">
+    <a class="card" href="/tools/profile-picture-maker/" data-name="profile picture maker crop a photo to a square or circle, add a background or border, and download it.">
+      <h3>Profile Picture Maker</h3>
+      <p>Crop a photo to a square or circle, add a background or border, and download it.</p>
+    </a>
+    <a class="card" href="/tools/sharpen-image/" data-name="sharpen image sharpen a photo with a real sharpening filter, then download it.">
+      <h3>Sharpen Image</h3>
+      <p>Sharpen a photo with a real sharpening filter, then download it.</p>
+    </a>
+    <a class="card" href="/tools/compress-image/" data-name="compress image make a photo file smaller by choosing quality and size, then download it.">
+      <h3>Compress Image</h3>
+      <p>Make a photo file smaller by choosing quality and size, then download it.</p>
+    </a>
+    <a class="card" href="/tools/rotate-image/" data-name="rotate image rotate a photo left or right, or flip it, then download it.">
+      <h3>Rotate Image</h3>
+      <p>Rotate a photo left or right, or flip it, then download it.</p>
+    </a>
+    <a class="card" href="/tools/resize-image/" data-name="resize image change a photo&#x27;s width and height by pixels or percentage, then download it.">
+      <h3>Resize Image</h3>
+      <p>Change a photo&#x27;s width and height by pixels or percentage, then download it.</p>
+    </a>
+    <a class="card" href="/tools/crop-image/" data-name="crop image cut a photo down to the part you want — drag to choose, then download it.">
+      <h3>Crop Image</h3>
+      <p>Cut a photo down to the part you want — drag to choose, then download it.</p>
+    </a>
+    <a class="card" href="/tools/jpg-to-png/" data-name="jpg to png turn a jpg photo into a png file.">
+      <h3>JPG to PNG</h3>
+      <p>Turn a JPG photo into a PNG file.</p>
+    </a>
+    <a class="card" href="/tools/png-to-jpg/" data-name="png to jpg turn a png image into a jpg file, on a white background.">
+      <h3>PNG to JPG</h3>
+      <p>Turn a PNG image into a JPG file, on a white background.</p>
+    </a>
+    <a class="card" href="/tools/palette-from-image/" data-name="colour palette from image pull the main colours out of a photo, with their hex codes to copy.">
+      <h3>Colour Palette from Image</h3>
+      <p>Pull the main colours out of a photo, with their hex codes to copy.</p>
+    </a>
+    <a class="card" href="/tools/svg-to-png/" data-name="svg to png turn an svg file into a png image at the size you choose.">
+      <h3>SVG to PNG</h3>
+      <p>Turn an SVG file into a PNG image at the size you choose.</p>
+    </a>
+    <a class="card" href="/tools/mirror-image/" data-name="mirror image flip a photo left-to-right or top-to-bottom, then download it.">
+      <h3>Mirror Image</h3>
+      <p>Flip a photo left-to-right or top-to-bottom, then download it.</p>
+    </a>
+    <a class="card" href="/tools/photo-filters/" data-name="photo filters apply real filters to a photo — black and white, sepia, warm, cool, blur and more — then download it.">
+      <h3>Photo Filters</h3>
+      <p>Apply real filters to a photo — black and white, sepia, warm, cool, blur and more — then download it.</p>
+    </a>
+    <a class="card" href="/tools/heic-to-jpg/" data-name="heic to jpg turn an iphone heic photo into a jpg, converted in your browser.">
+      <h3>HEIC to JPG</h3>
+      <p>Turn an iPhone HEIC photo into a JPG, converted in your browser.</p>
+    </a>
+  </div>
+  <h2 class="cat" data-cat="Video Tools">Video Tools</h2>
+  <p class="cat-sub" data-cat="Video Tools">Frames, clips and details from your videos — in your browser.</p>
+  <div class="grid">
+    <a class="card" href="/tools/video-frame-capture/" data-name="video frame capture pull still frames out of a video as jpg images.">
+      <h3>Video Frame Capture</h3>
+      <p>Pull still frames out of a video as JPG images.</p>
+    </a>
+    <a class="card" href="/tools/video-to-gif/" data-name="video to gif turn a short video clip into an animated gif in your browser.">
+      <h3>Video to GIF</h3>
+      <p>Turn a short video clip into an animated GIF in your browser.</p>
+    </a>
+    <a class="card" href="/tools/video-metadata/" data-name="video details read a video file&#x27;s length, size, resolution and type.">
+      <h3>Video Details</h3>
+      <p>Read a video file&#x27;s length, size, resolution and type.</p>
+    </a>
+    <a class="card" href="/tools/video-thumbnail-maker/" data-name="video thumbnail maker pick a moment in a video and save it as a poster image.">
+      <h3>Video Thumbnail Maker</h3>
+      <p>Pick a moment in a video and save it as a poster image.</p>
+    </a>
+    <a class="card" href="/tools/crop-video/" data-name="crop video cut a video down to a smaller frame and save it.">
+      <h3>Crop Video</h3>
+      <p>Cut a video down to a smaller frame and save it.</p>
+    </a>
+    <a class="card" href="/tools/trim-video/" data-name="trim video cut a video to a shorter clip and save it.">
+      <h3>Trim Video</h3>
+      <p>Cut a video to a shorter clip and save it.</p>
+    </a>
+  </div>
+  <h2 class="cat" data-cat="Design &amp; Colour">Design &amp; Colour</h2>
+  <p class="cat-sub" data-cat="Design &amp; Colour">Calendars, posters and colours.</p>
+  <div class="grid">
+    <a class="card" href="/tools/calendar-maker/" data-name="calendar maker make a monthly or yearly calendar to print or download as an image.">
+      <h3>Calendar Maker</h3>
+      <p>Make a monthly or yearly calendar to print or download as an image.</p>
+    </a>
+    <a class="card" href="/tools/colour-palette-generator/" data-name="colour palette generator colour palettes from a base colour — matching, opposite and three-colour sets — with hex codes to copy.">
+      <h3>Colour Palette Generator</h3>
+      <p>Colour palettes from a base colour — matching, opposite and three-colour sets — with hex codes to copy.</p>
+    </a>
+    <a class="card" href="/tools/poster-maker/" data-name="poster maker make a simple poster: pick a size and background, add a headline and text, and download it as a png.">
+      <h3>Poster Maker</h3>
+      <p>Make a simple poster: pick a size and background, add a headline and text, and download it as a PNG.</p>
+    </a>
+    <a class="card" href="/tools/colour-picker/" data-name="colour picker pick any colour and get its hex, rgb and hsl codes to copy.">
+      <h3>Colour Picker</h3>
+      <p>Pick any colour and get its HEX, RGB and HSL codes to copy.</p>
+    </a>
+    <a class="card" href="/tools/colour-wheel/" data-name="colour wheel an interactive colour wheel with matching-colour suggestions.">
+      <h3>Colour Wheel</h3>
+      <p>An interactive colour wheel with matching-colour suggestions.</p>
+    </a>
+    <a class="card" href="/tools/colour-codes/" data-name="colour code converter convert a colour between hex, rgb, hsl and cmyk.">
+      <h3>Colour Code Converter</h3>
+      <p>Convert a colour between HEX, RGB, HSL and CMYK.</p>
+    </a>
+  </div>
+  <h2 class="cat" data-cat="File Converters">File Converters</h2>
+  <p class="cat-sub" data-cat="File Converters">Turn files from one type into another — in your browser.</p>
+  <div class="grid">
+    <a class="card" href="/tools/jpg-to-pdf/" data-name="jpg to pdf turn one or more jpg photos into a pdf.">
+      <h3>JPG to PDF</h3>
+      <p>Turn one or more JPG photos into a PDF.</p>
+    </a>
+    <a class="card" href="/tools/png-to-pdf/" data-name="png to pdf turn one or more png images into a pdf.">
+      <h3>PNG to PDF</h3>
+      <p>Turn one or more PNG images into a PDF.</p>
+    </a>
+    <a class="card" href="/tools/pdf-to-jpg/" data-name="pdf to jpg turn pdf pages into jpg images.">
+      <h3>PDF to JPG</h3>
+      <p>Turn PDF pages into JPG images.</p>
+    </a>
+    <a class="card" href="/tools/pdf-text-extractor/" data-name="pdf text extractor read a pdf and pull out its text to copy or download.">
+      <h3>PDF Text Extractor</h3>
+      <p>Read a PDF and pull out its text to copy or download.</p>
+    </a>
+    <a class="card" href="/tools/excel-to-csv/" data-name="excel to csv turn an excel (.xlsx) file into a csv file.">
+      <h3>Excel to CSV</h3>
+      <p>Turn an Excel (.xlsx) file into a CSV file.</p>
+    </a>
+    <a class="card" href="/tools/word-to-pdf/" data-name="word to pdf turn a word (.docx) file into a pdf.">
+      <h3>Word to PDF</h3>
+      <p>Turn a Word (.docx) file into a PDF.</p>
+    </a>
+    <a class="card" href="/tools/powerpoint-text-extractor/" data-name="powerpoint text extractor pull the text out of a powerpoint (.pptx) file to copy or download.">
+      <h3>PowerPoint Text Extractor</h3>
+      <p>Pull the text out of a PowerPoint (.pptx) file to copy or download.</p>
+    </a>
+  </div>
+  <h2 class="cat" data-cat="PDF Tools">PDF Tools</h2>
+  <p class="cat-sub" data-cat="PDF Tools">Join, shrink and split PDF files.</p>
+  <div class="grid">
+    <a class="card" href="/tools/merge-pdf/" data-name="merge pdf join two or more pdf files into one.">
+      <h3>Merge PDF</h3>
+      <p>Join two or more PDF files into one.</p>
+    </a>
+    <a class="card" href="/tools/compress-pdf/" data-name="compress pdf re-save a pdf to make its file smaller.">
+      <h3>Compress PDF</h3>
+      <p>Re-save a PDF to make its file smaller.</p>
+    </a>
+    <a class="card" href="/tools/split-pdf/" data-name="split pdf split a pdf into separate files by page range.">
+      <h3>Split PDF</h3>
+      <p>Split a PDF into separate files by page range.</p>
+    </a>
+  </div>
+  <h2 class="cat" data-cat="Money &amp; Finance">Money &amp; Finance</h2>
+  <p class="cat-sub" data-cat="Money &amp; Finance">Loans, tax, Zakat, savings and everyday money maths for Pakistan.</p>
+  <div class="grid">
+    <a class="card" href="/tools/loan-emi-calculator/" data-name="loan / emi calculator work out the monthly instalment, total markup and total paid back on a loan.">
+      <h3>Loan / EMI Calculator</h3>
+      <p>Work out the monthly instalment, total markup and total paid back on a loan.</p>
+    </a>
+    <a class="card" href="/tools/zakat-calculator/" data-name="zakat calculator work out zakat at 2.5% on cash, gold, silver and trade goods.">
+      <h3>Zakat Calculator</h3>
+      <p>Work out Zakat at 2.5% on cash, gold, silver and trade goods.</p>
+    </a>
+    <a class="card" href="/tools/income-tax-calculator/" data-name="pakistan income tax calculator estimate income tax on a salary using the finance act 2025 slabs (tax year 2025-26).">
+      <h3>Pakistan Income Tax Calculator</h3>
+      <p>Estimate income tax on a salary using the Finance Act 2025 slabs (tax year 2025-26).</p>
+    </a>
+    <a class="card" href="/tools/compound-interest-calculator/" data-name="compound interest calculator see how savings grow with compound interest over time.">
+      <h3>Compound Interest Calculator</h3>
+      <p>See how savings grow with compound interest over time.</p>
+    </a>
+    <a class="card" href="/tools/savings-goal-calculator/" data-name="savings goal calculator how much to save each month to reach a goal by a date.">
+      <h3>Savings Goal Calculator</h3>
+      <p>How much to save each month to reach a goal by a date.</p>
+    </a>
+    <a class="card" href="/tools/salary-breakdown-calculator/" data-name="salary breakdown split a gross salary into basic pay, allowances, tax and take-home pay.">
+      <h3>Salary Breakdown</h3>
+      <p>Split a gross salary into basic pay, allowances, tax and take-home pay.</p>
+    </a>
+    <a class="card" href="/tools/gold-price-calculator/" data-name="gold price calculator gold price per tola, per gram and per 10 tola.">
+      <h3>Gold Price Calculator</h3>
+      <p>Gold price per tola, per gram and per 10 tola.</p>
+    </a>
+    <a class="card" href="/tools/electricity-bill-estimator/" data-name="electricity bill estimator estimate a home electricity bill from units used.">
+      <h3>Electricity Bill Estimator</h3>
+      <p>Estimate a home electricity bill from units used.</p>
+    </a>
+    <a class="card" href="/tools/percentage-calculator/" data-name="percentage calculator work out a percentage of a number, a percentage change, or what percentage one number is of another.">
+      <h3>Percentage Calculator</h3>
+      <p>Work out a percentage of a number, a percentage change, or what percentage one number is of another.</p>
+    </a>
+    <a class="card" href="/tools/currency-converter/" data-name="currency converter convert between currencies at a rate you enter.">
+      <h3>Currency Converter</h3>
+      <p>Convert between currencies at a rate you enter.</p>
+    </a>
+    <a class="card" href="/tools/simple-interest-calculator/" data-name="simple interest calculator work out simple interest on a deposit or loan.">
+      <h3>Simple Interest Calculator</h3>
+      <p>Work out simple interest on a deposit or loan.</p>
+    </a>
+    <a class="card" href="/tools/bank-profit-calculator/" data-name="bank profit calculator work out the profit on a bank deposit at a yearly rate you enter.">
+      <h3>Bank Profit Calculator</h3>
+      <p>Work out the profit on a bank deposit at a yearly rate you enter.</p>
+    </a>
+    <a class="card" href="/tools/discount-calculator/" data-name="discount calculator work out the price after a discount, and how much you save.">
+      <h3>Discount Calculator</h3>
+      <p>Work out the price after a discount, and how much you save.</p>
+    </a>
+    <a class="card" href="/tools/gst-calculator/" data-name="gst calculator add or remove sales tax from a price.">
+      <h3>GST Calculator</h3>
+      <p>Add or remove sales tax from a price.</p>
+    </a>
+  </div>
+  <h2 class="cat" data-cat="Everyday Tools">Everyday Tools</h2>
+  <p class="cat-sub" data-cat="Everyday Tools">Small tools for everyday jobs — dates, codes, passwords and more.</p>
+  <div class="grid">
+    <a class="card" href="/tools/age-calculator/" data-name="age calculator work out an age in years, months and days from a date of birth.">
+      <h3>Age Calculator</h3>
+      <p>Work out an age in years, months and days from a date of birth.</p>
+    </a>
+    <a class="card" href="/tools/date-difference-calculator/" data-name="date difference calculator how many days, weeks or months between two dates.">
+      <h3>Date Difference Calculator</h3>
+      <p>How many days, weeks or months between two dates.</p>
+    </a>
+    <a class="card" href="/tools/bmi-calculator/" data-name="bmi calculator work out body mass index from height and weight.">
+      <h3>BMI Calculator</h3>
+      <p>Work out Body Mass Index from height and weight.</p>
+    </a>
+    <a class="card" href="/tools/unit-converter/" data-name="unit converter convert length, weight, volume, temperature, area and land units — including marla, kanal and square feet.">
+      <h3>Unit Converter</h3>
+      <p>Convert length, weight, volume, temperature, area and land units — including marla, kanal and square feet.</p>
+    </a>
+    <a class="card" href="/tools/password-generator/" data-name="password generator make a strong random password of any length, with the characters you choose.">
+      <h3>Password Generator</h3>
+      <p>Make a strong random password of any length, with the characters you choose.</p>
+    </a>
+    <a class="card" href="/tools/qr-code-generator/" data-name="qr code generator make a qr code from text or a web address, and download it as an image.">
+      <h3>QR Code Generator</h3>
+      <p>Make a QR code from text or a web address, and download it as an image.</p>
+    </a>
+    <a class="card" href="/tools/uuid-generator/" data-name="uuid generator make one or many unique ids (uuid v4).">
+      <h3>UUID Generator</h3>
+      <p>Make one or many unique IDs (UUID v4).</p>
+    </a>
+    <a class="card" href="/tools/json-formatter/" data-name="json formatter format and check json — tidy it up or find the error.">
+      <h3>JSON Formatter</h3>
+      <p>Format and check JSON — tidy it up or find the error.</p>
+    </a>
+    <a class="card" href="/tools/stopwatch-timer/" data-name="stopwatch &amp; timer a stopwatch and a countdown timer in your browser.">
+      <h3>Stopwatch &amp; Timer</h3>
+      <p>A stopwatch and a countdown timer in your browser.</p>
+    </a>
+    <a class="card" href="/tools/bill-splitter/" data-name="bill splitter split a restaurant or household bill fairly between friends or family.">
+      <h3>Bill Splitter</h3>
+      <p>Split a restaurant or household bill fairly between friends or family.</p>
+    </a>
+    <a class="card" href="/tools/cgpa-calculator/" data-name="cgpa calculator work out a cgpa from courses, credit hours and grades.">
+      <h3>CGPA Calculator</h3>
+      <p>Work out a CGPA from courses, credit hours and grades.</p>
+    </a>
+    <a class="card" href="/tools/fuel-cost-calculator/" data-name="fuel cost calculator work out the fuel cost of a trip from distance, mileage and the petrol price you enter.">
+      <h3>Fuel Cost Calculator</h3>
+      <p>Work out the fuel cost of a trip from distance, mileage and the petrol price you enter.</p>
+    </a>
+    <a class="card" href="/tools/iban-validator/" data-name="iban validator (pakistan) check a pakistani iban&#x27;s format and check digits (mod-97).">
+      <h3>IBAN Validator (Pakistan)</h3>
+      <p>Check a Pakistani IBAN&#x27;s format and check digits (Mod-97).</p>
+    </a>
+    <a class="card" href="/tools/random-number-generator/" data-name="random number generator pick random numbers in a range, with or without repeats.">
+      <h3>Random Number Generator</h3>
+      <p>Pick random numbers in a range, with or without repeats.</p>
+    </a>
+  </div>
+  <p class="no-results" id="no-results">No tools match that search. Try a different word.</p>
+  <div class="privacy">Your privacy: every tool runs entirely in your browser. Your entries and files are saved only in your own browser (and only if the tool says so) — nothing is uploaded to any server, and nothing is sent anywhere.</div>
+
+  <footer>
+    <p>Syed Zaighum Abbas Shah &middot; Karachi, Pakistan &middot; <a href="mailto:zaighumx@gmail.com">zaighumx@gmail.com</a> &middot; <a href="/">zaighum.co</a></p>
+    <p>&copy; 2026 Syed Zaighum Abbas Shah</p>
+  </footer>
+</div>
+<script>
+(function(){
+  var input = document.getElementById('tool-search');
+  var count = document.getElementById('tool-count');
+  var none = document.getElementById('no-results');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('a.card'));
+  var heads = Array.prototype.slice.call(document.querySelectorAll('.cat, .cat-sub'));
+  input.addEventListener('input', function(){
+    var q = input.value.trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var hit = !q || card.getAttribute('data-name').indexOf(q) !== -1;
+      card.style.display = hit ? '' : 'none';
+      if (hit) shown++;
+    });
+    heads.forEach(function(h){
+      var grid = h.nextElementSibling;
+      while (grid && !grid.classList.contains('grid')) grid = grid.nextElementSibling;
+      var anyVisible = false;
+      if (grid) anyVisible = Array.prototype.slice.call(grid.querySelectorAll('a.card')).some(function(c){ return c.style.display !== 'none'; });
+      h.style.display = (!q || anyVisible) ? '' : 'none';
+    });
+    document.querySelectorAll('.grid').forEach(function(g){
+      var anyVisible = Array.prototype.slice.call(g.querySelectorAll('a.card')).some(function(c){ return c.style.display !== 'none'; });
+      g.style.display = (!q || anyVisible) ? '' : 'none';
+    });
+    count.textContent = q ? (shown + (shown === 1 ? ' tool' : ' tools') + ' found') : '100 free tools';
+    none.style.display = (q && shown === 0) ? '' : 'none';
+  });
+})();
+</script>
+</body>
+</html>

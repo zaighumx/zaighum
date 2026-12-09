@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="How much to save each month to reach a goal by a date.">
+<link rel="canonical" href="https://zaighum.co/tools/savings-goal-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="zaighum.co">
+<meta property="og:title" content="Savings Goal Calculator — Free Tool | zaighum.co">
+<meta property="og:description" content="How much to save each month to reach a goal by a date.">
+<meta property="og:url" content="https://zaighum.co/tools/savings-goal-calculator/">
+<meta property="og:image" content="https://zaighum.co/logos/card-front.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Savings Goal Calculator — Free Tool | zaighum.co">
+<meta name="twitter:description" content="How much to save each month to reach a goal by a date.">
+<link rel="icon" href="data:,">
+<title>Savings Goal Calculator — Free Tool | zaighum.co</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/tools.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="name"><a href="/">Syed Zaighum Abbas Shah</a></div>
+  </header>
+
+  <p class="back"><a href="/tools/">&larr; All tools</a></p>
+  <h1>Savings Goal Calculator</h1>
+  <p class="lead">How much to save each month to reach a goal by a date.</p>
+  <div class="tool">
+    <div class="tool-panel">
+      <div class="field-row">
+        <div class="field">
+          <label for="savings-goal">Goal amount (Rs)</label>
+          <input type="number" id="savings-goal" min="0" step="any" placeholder="120000">
+        </div>
+        <div class="field">
+          <label for="savings-months">Months to reach the goal</label>
+          <input type="number" id="savings-months" min="0" step="any" placeholder="12">
+        </div>
+      </div>
+      <div class="field">
+        <label for="savings-rate">Yearly profit rate (%) <span class="hint">optional — profit on your savings lowers the monthly amount</span></label>
+        <input type="number" id="savings-rate" min="0" step="any" placeholder="0">
+      </div>
+    </div>
+    <div class="result" id="savings-result"></div>
+    <div class="tool-actions">
+      <button class="btn btn-secondary" data-copy="savings-result" type="button">Copy result</button>
+      <button class="btn btn-secondary" data-download="savings-result" data-filename="savings-goal-result.txt" type="button">Download result</button>
+      <button class="btn btn-secondary" data-clear-saved type="button">Clear saved data</button>
+    </div>
+    <p class="save-note">Your entries are saved in this browser only — nothing is uploaded anywhere.</p>
+    <p class="privacy-note">Everything on this page runs in your browser. Your entries and files are never sent to any server.</p>
+  </div>
+
+  <footer>
+    <p>Syed Zaighum Abbas Shah &middot; Karachi, Pakistan &middot; <a href="mailto:zaighumx@gmail.com">zaighumx@gmail.com</a> &middot; <a href="/">zaighum.co</a></p>
+    <p>&copy; 2026 Syed Zaighum Abbas Shah</p>
+  </footer>
+</div>
+<script src="/tools/tools.js"></script>
+<script>
+(function () {
+  'use strict';
+  function money(n) {
+    return 'Rs ' + Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  function num(id) {
+    var v = parseFloat(document.getElementById(id).value);
+    return isFinite(v) ? v : NaN;
+  }
+  function run() {
+    var out = document.getElementById('savings-result');
+    var goal = num('savings-goal');
+    var months = num('savings-months');
+    var rateRaw = num('savings-rate');
+    var rate = isFinite(rateRaw) ? rateRaw : 0;
+    if (!isFinite(goal) || !isFinite(months) || goal <= 0 || months <= 0 || rate < 0) {
+      out.innerHTML = '';
+      return;
+    }
+    var n = Math.round(months);
+    var monthly, working;
+    if (rate === 0) {
+      monthly = goal / n;
+      working = 'Monthly saving = goal &divide; months = ' + money(goal) + ' &divide; ' + n + ' = ' + money(monthly) + ' per month.';
+    } else {
+      var i = rate / 12 / 100;
+      monthly = goal * i / (Math.pow(1 + i, n) - 1);
+      working = 'With a yearly profit rate of ' + rate + '%, the monthly saving uses the future-value-of-annuity formula: monthly = goal &times; i &divide; ((1+i)<sup>n</sup> &minus; 1), where i = ' + rate + '% &divide; 12 &divide; 100 = ' + i.toFixed(6) + ' per month and n = ' + n + ' months. Without profit it would be ' + money(goal / n) + ' per month.';
+    }
+    out.innerHTML =
+      '<p>Save <span class="big">' + money(monthly) + '</span> per month</p>' +
+      '<p>To reach <strong>' + money(goal) + '</strong> in <strong>' + n + ' months</strong></p>' +
+      '<p class="muted">Working: ' + working + '</p>';
+  }
+  ['savings-goal', 'savings-months', 'savings-rate'].forEach(function (id) {
+    var el = document.getElementById(id);
+    el.addEventListener('input', run);
+    el.addEventListener('change', run);
+  });
+  window.ZaighumTool = { run: run };
+})();
+</script>
+</body>
+</html>

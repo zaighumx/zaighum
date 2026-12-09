@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Keyword ideas around your topic — main words, longer phrases and question forms.">
+<link rel="canonical" href="https://zaighum.co/tools/keyword-generator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="zaighum.co">
+<meta property="og:title" content="Keyword Generator — Free Tool | zaighum.co">
+<meta property="og:description" content="Keyword ideas around your topic — main words, longer phrases and question forms.">
+<meta property="og:url" content="https://zaighum.co/tools/keyword-generator/">
+<meta property="og:image" content="https://zaighum.co/logos/card-front.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Keyword Generator — Free Tool | zaighum.co">
+<meta name="twitter:description" content="Keyword ideas around your topic — main words, longer phrases and question forms.">
+<link rel="icon" href="data:,">
+<title>Keyword Generator — Free Tool | zaighum.co</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/tools.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="name"><a href="/">Syed Zaighum Abbas Shah</a></div>
+  </header>
+
+  <p class="back"><a href="/tools/">&larr; All tools</a></p>
+  <h1>Keyword Generator</h1>
+  <p class="lead">Keyword ideas around your topic — main words, longer phrases and question forms.</p>
+  <div class="tool-note"><strong>Note:</strong> Built from proven patterns — not AI.</div>
+  <div class="tool">
+    <div class="tool-panel">
+      <h2>Your topic</h2>
+      <div class="field">
+        <label for="kw-topic">Topic</label>
+        <input type="text" id="kw-topic" placeholder="tea shop">
+      </div>
+      <button class="btn btn-primary" type="button" id="kw-generate">Generate keywords</button>
+    </div>
+    <div class="tool-panel">
+      <h2>Your result</h2>
+      <div class="result" id="kw-output"></div>
+    <div class="tool-actions">
+      <button class="btn btn-secondary" type="button" data-copy="kw-output">Copy</button>
+      <button class="btn btn-secondary" type="button" data-download="kw-output" data-filename="keyword-generator.txt">Download</button>
+      <button class="btn btn-secondary" type="button" data-clear-saved>Clear saved data</button>
+    </div>
+    </div>
+  </div>
+  <p class="save-note">Your entries are saved in this browser only — nothing is uploaded anywhere.</p>
+  <p class="privacy-note">Everything on this page runs in your browser. Your entries and files are never sent to any server.</p>
+  <footer>
+    <p>Syed Zaighum Abbas Shah &middot; Karachi, Pakistan &middot; <a href="mailto:zaighumx@gmail.com">zaighumx@gmail.com</a> &middot; <a href="/">zaighum.co</a></p>
+    <p>&copy; 2026 Syed Zaighum Abbas Shah</p>
+  </footer>
+</div>
+<script src="/tools/tools.js"></script>
+<script>
+(function () {
+  'use strict';
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function run() {
+    var out = document.getElementById('kw-output');
+    var topic = document.getElementById('kw-topic').value.trim();
+    if (!topic) {
+      out.innerHTML = '<p class="muted">Enter a topic above and your keyword ideas will appear here.</p>';
+      return;
+    }
+    var t = esc(topic);
+    var words = topic.split(/\s+/).filter(Boolean);
+    var first = words[0] || topic;
+    var f = esc(first);
+    function list(items) { return '<ul>' + items.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>'; }
+    var main = [t, f, t + ' guide', t + ' tips', t + ' ideas', 'best ' + t, t + ' for beginners', t + ' in Karachi'];
+    var phrases = [
+      'how to start a ' + t, 'how to open a ' + t, t + ' ideas for beginners',
+      'affordable ' + t, t + ' near me', 'best ' + t + ' for students',
+      t + ' step by step', 'how much does a ' + t + ' cost', t + ' checklist', 'how to improve a ' + t
+    ];
+    var questions = [
+      'What is a ' + t + '?', 'How does a ' + t + ' work?', 'Why visit a ' + t + '?',
+      'What is the best ' + t + '?', 'How to open a ' + t + '?', 'What do I need for a ' + t + '?',
+      'How much does a ' + t + ' cost?', 'Is a ' + t + ' worth it?'
+    ];
+    out.innerHTML = '<h3>Main keywords</h3>' + list(main)
+      + '<h3>Longer phrases</h3>' + list(phrases)
+      + '<h3>Question forms</h3>' + list(questions);
+  }
+  window.ZaighumTool = { run: run };
+  var el = document.getElementById('kw-topic');
+  el.addEventListener('input', run); el.addEventListener('change', run);
+  document.getElementById('kw-generate').addEventListener('click', run);
+  run();
+})();
+</script>
+</body>
+</html>

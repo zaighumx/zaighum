@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="A product description from your product details.">
+<link rel="canonical" href="https://zaighum.co/tools/product-description-generator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="zaighum.co">
+<meta property="og:title" content="Product Description — Free Tool | zaighum.co">
+<meta property="og:description" content="A product description from your product details.">
+<meta property="og:url" content="https://zaighum.co/tools/product-description-generator/">
+<meta property="og:image" content="https://zaighum.co/logos/card-front.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Product Description — Free Tool | zaighum.co">
+<meta name="twitter:description" content="A product description from your product details.">
+<link rel="icon" href="data:,">
+<title>Product Description — Free Tool | zaighum.co</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/tools.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="name"><a href="/">Syed Zaighum Abbas Shah</a></div>
+  </header>
+
+  <p class="back"><a href="/tools/">&larr; All tools</a></p>
+  <h1>Product Description</h1>
+  <p class="lead">A product description from your product details.</p>
+  <div class="tool-note"><strong>Note:</strong> Built from proven description patterns — not AI.</div>
+  <div class="tool">
+    <div class="tool-panel">
+      <div class="field">
+        <label for="product-name">Product name</label>
+        <input type="text" id="product-name" placeholder="e.g. Chai Maker" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="product-does">What does it do?</label>
+        <input type="text" id="product-does" placeholder="e.g. brews strong doodh patti in minutes" autocomplete="off">
+        <span class="hint">Start with a verb, e.g. &ldquo;brews&rdquo;, &ldquo;keeps&rdquo;, &ldquo;helps&rdquo;.</span>
+      </div>
+      <div class="field">
+        <label for="product-for">Who is it for?</label>
+        <input type="text" id="product-for" placeholder="e.g. busy chai lovers" autocomplete="off">
+      </div>
+    </div>
+    <div class="result" id="product-description-output"></div>
+    <div class="tool-actions">
+      <button class="btn btn-primary" type="button" data-copy="product-description-output">Copy result</button>
+      <button class="btn btn-secondary" type="button" data-download="product-description-output" data-filename="product-description.txt">Download as text</button>
+      <button class="btn btn-secondary" type="button" data-clear-saved>Clear saved data</button>
+    </div>
+
+    <p class="save-note">Your entries are saved in this browser only — nothing is uploaded anywhere.</p>
+    <p class="privacy-note">Everything on this page runs in your browser. Your entries and files are never sent to any server.</p>
+  </div>
+
+  <footer>
+    <p>Syed Zaighum Abbas Shah &middot; Karachi, Pakistan &middot; <a href="mailto:zaighumx@gmail.com">zaighumx@gmail.com</a> &middot; <a href="/">zaighum.co</a></p>
+    <p>&copy; 2026 Syed Zaighum Abbas Shah</p>
+  </footer>
+</div>
+<script src="/tools/tools.js"></script>
+<script>
+(function(){
+'use strict';
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function cap(s){return s? s.charAt(0).toUpperCase()+s.slice(1):s;}
+function words(s){return String(s||'').trim().split(/\s+/).filter(Boolean);}
+function run(){
+  var name=document.getElementById('product-name').value.trim();
+  var does=document.getElementById('product-does').value.trim();
+  var who=document.getElementById('product-for').value.trim();
+  var out=document.getElementById('product-description-output');
+  if(!name||!does||!who){out.innerHTML='<p>Fill in all three fields to see a product description.</p>';return;}
+  var n=esc(name), d=esc(does), w=esc(who);
+  var v=[
+    '<strong>Straight to the point:</strong><br>'+n+' is made for '+w+'. It '+d+' — simply, quickly and every time.',
+    '<strong>Problem and answer:</strong><br>Looking for something that '+d+'? '+n+' is built for '+w+', so you get what you need without the wait.',
+    '<strong>Who it is for:</strong><br>For '+w+', '+n+' '+d+'. No fuss, no waiting — just the result you wanted, whenever you need it.'
+  ];
+  out.innerHTML='<p>'+v.join('</p><p>')+'</p>';
+}
+["product-name", "product-does", "product-for"].forEach(function(id){var el=document.getElementById(id);if(el){el.addEventListener('input',run);el.addEventListener('change',run);}});
+window.ZaighumTool={run:run};
+run();
+})();
+
+</script>
+</body>
+</html>

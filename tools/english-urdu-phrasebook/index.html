@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Common everyday phrases in English with their Urdu translation, from a fixed phrasebook.">
+<link rel="canonical" href="https://zaighum.co/tools/english-urdu-phrasebook/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="zaighum.co">
+<meta property="og:title" content="English–Urdu Phrasebook — Free Tool | zaighum.co">
+<meta property="og:description" content="Common everyday phrases in English with their Urdu translation, from a fixed phrasebook.">
+<meta property="og:url" content="https://zaighum.co/tools/english-urdu-phrasebook/">
+<meta property="og:image" content="https://zaighum.co/logos/card-front.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="English–Urdu Phrasebook — Free Tool | zaighum.co">
+<meta name="twitter:description" content="Common everyday phrases in English with their Urdu translation, from a fixed phrasebook.">
+<link rel="icon" href="data:,">
+<title>English–Urdu Phrasebook — Free Tool | zaighum.co</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/tools.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="name"><a href="/">Syed Zaighum Abbas Shah</a></div>
+  </header>
+
+  <p class="back"><a href="/tools/">&larr; All tools</a></p>
+  <h1>English–Urdu Phrasebook</h1>
+  <p class="lead">Common everyday phrases in English with their Urdu translation, from a fixed phrasebook.</p>
+  <div class="tool-note"><strong>Note:</strong> Translates set phrases only — it cannot translate free text like an AI translator.</div>
+  <div class="tool">
+    <div class="tool-panel">
+      <div class="field">
+        <label for="phrasebook-search">Search phrases</label>
+        <input type="text" id="phrasebook-search" placeholder="Try &quot;Hello&quot;, &quot;bank&quot;, &quot;thank you&quot;&hellip;">
+      </div>
+      <div class="field">
+        <label for="phrasebook-category">Category</label>
+        <select id="phrasebook-category">
+          <option value="all" selected>All categories</option>
+          <option value="Greetings">Greetings</option>
+          <option value="Shopping">Shopping</option>
+          <option value="Directions">Directions</option>
+          <option value="Banking">Banking</option>
+          <option value="Health">Health</option>
+          <option value="Numbers">Numbers</option>
+        </select>
+      </div>
+    </div>
+    <div class="result" id="phrasebook-output"></div>
+    <div class="tool-actions">
+      <button class="btn btn-secondary" type="button" data-clear-saved>Clear saved data</button>
+    </div>
+    <p class="save-note">Your entries are saved in this browser only — nothing is uploaded anywhere.</p>
+    <p class="privacy-note">Everything on this page runs in your browser. Your entries and files are never sent to any server.</p>
+  </div>
+
+  <footer>
+    <p>Syed Zaighum Abbas Shah &middot; Karachi, Pakistan &middot; <a href="mailto:zaighumx@gmail.com">zaighumx@gmail.com</a> &middot; <a href="/">zaighum.co</a></p>
+    <p>&copy; 2026 Syed Zaighum Abbas Shah</p>
+  </footer>
+</div>
+<script src="/tools/tools.js"></script>
+<script>
+var PHRASES = [{"c": "Greetings", "en": "Hello", "ur": "السلام علیکم", "ro": "Assalam-o-Alaikum"}, {"c": "Greetings", "en": "Good morning", "ur": "صبح بخیر", "ro": "Subah bakhair"}, {"c": "Greetings", "en": "Good evening", "ur": "شام بخیر", "ro": "Shaam bakhair"}, {"c": "Greetings", "en": "How are you?", "ur": "آپ کیسے ہیں؟", "ro": "Aap kaise hain?"}, {"c": "Greetings", "en": "I am fine, thank you", "ur": "میں ٹھیک ہوں، شکریہ", "ro": "Main theek hoon, shukriya"}, {"c": "Greetings", "en": "What is your name?", "ur": "آپ کا نام کیا ہے؟", "ro": "Aap ka naam kya hai?"}, {"c": "Greetings", "en": "My name is Zaighum", "ur": "میرا نام ضیغم ہے", "ro": "Mera naam Zaighum hai"}, {"c": "Greetings", "en": "Nice to meet you", "ur": "آپ سے مل کر خوشی ہوئی", "ro": "Aap se mil kar khushi hui"}, {"c": "Greetings", "en": "Goodbye", "ur": "خدا حافظ", "ro": "Khuda Hafiz"}, {"c": "Greetings", "en": "Please", "ur": "براہ کرم", "ro": "Barah-e-karam"}, {"c": "Greetings", "en": "Thank you", "ur": "شکریہ", "ro": "Shukriya"}, {"c": "Greetings", "en": "Sorry / Excuse me", "ur": "معاف کیجیے", "ro": "Maaf kijiye"}, {"c": "Shopping", "en": "How much does this cost?", "ur": "یہ کتنے کا ہے؟", "ro": "Yeh kitne ka hai?"}, {"c": "Shopping", "en": "That is too expensive", "ur": "یہ بہت مہنگا ہے", "ro": "Yeh bohat mehanga hai"}, {"c": "Shopping", "en": "Can you lower the price?", "ur": "کیا آپ قیمت کم کر سکتے ہیں؟", "ro": "Kya aap qeemat kam kar sakte hain?"}, {"c": "Shopping", "en": "I want to buy this", "ur": "میں یہ خریدنا چاہتا ہوں", "ro": "Main yeh khareedna chahta hoon"}, {"c": "Shopping", "en": "Do you have change?", "ur": "کیا آپ کے پاس کھلے پیسے ہیں؟", "ro": "Kya aap ke paas khulle paise hain?"}, {"c": "Shopping", "en": "I am just looking", "ur": "میں صرف دیکھ رہا ہوں", "ro": "Main sirf dekh raha hoon"}, {"c": "Directions", "en": "Where is the bank?", "ur": "بینک کہاں ہے؟", "ro": "Bank kahan hai?"}, {"c": "Directions", "en": "Where is the hospital?", "ur": "اسپتال کہاں ہے؟", "ro": "Aspatal kahan hai?"}, {"c": "Directions", "en": "Turn left", "ur": "بائیں مڑیں", "ro": "Baayein murein"}, {"c": "Directions", "en": "Turn right", "ur": "دائیں مڑیں", "ro": "Daayein murein"}, {"c": "Directions", "en": "Go straight", "ur": "سیدھا جائیں", "ro": "Seedha jaayein"}, {"c": "Directions", "en": "How far is it?", "ur": "یہ کتنی دور ہے؟", "ro": "Yeh kitni door hai?"}, {"c": "Banking", "en": "I want to open an account", "ur": "میں اکاؤنٹ کھولنا چاہتا ہوں", "ro": "Main account kholna chahta hoon"}, {"c": "Banking", "en": "I want to deposit money", "ur": "میں پیسے جمع کرانا چاہتا ہوں", "ro": "Main paise jama karana chahta hoon"}, {"c": "Banking", "en": "I want to withdraw money", "ur": "میں پیسے نکالنا چاہتا ہوں", "ro": "Main paise nikaalna chahta hoon"}, {"c": "Banking", "en": "What is my balance?", "ur": "میرا بیلنس کیا ہے؟", "ro": "Mera balance kya hai?"}, {"c": "Banking", "en": "I have lost my card", "ur": "میرا کارڈ گم ہو گیا ہے", "ro": "Mera card gum ho gaya hai"}, {"c": "Banking", "en": "Please give me a cheque book", "ur": "براہ کرم مجھے چیک بک دیں", "ro": "Barah-e-karam mujhe cheque book dein"}, {"c": "Health", "en": "I am not feeling well", "ur": "میری طبیعت ٹھیک نہیں ہے", "ro": "Meri tabiyat theek nahi hai"}, {"c": "Health", "en": "I need a doctor", "ur": "مجھے ڈاکٹر کی ضرورت ہے", "ro": "Mujhe doctor ki zaroorat hai"}, {"c": "Health", "en": "I have a fever", "ur": "مجھے بخار ہے", "ro": "Mujhe bukhaar hai"}, {"c": "Health", "en": "Where is the pharmacy?", "ur": "دواخانہ کہاں ہے؟", "ro": "Dawakhana kahan hai?"}, {"c": "Numbers", "en": "One", "ur": "ایک", "ro": "Aik"}, {"c": "Numbers", "en": "Two", "ur": "دو", "ro": "Do"}, {"c": "Numbers", "en": "Three", "ur": "تین", "ro": "Teen"}, {"c": "Numbers", "en": "Ten", "ur": "دس", "ro": "Das"}, {"c": "Numbers", "en": "One hundred", "ur": "سو", "ro": "Sau"}, {"c": "Numbers", "en": "One thousand", "ur": "ہزار", "ro": "Hazaar"}];
+function run() {
+  var q = document.getElementById('phrasebook-search').value.trim().toLowerCase();
+  var cat = document.getElementById('phrasebook-category').value;
+  var out = document.getElementById('phrasebook-output');
+  var shown = PHRASES.filter(function (p) {
+    if (cat !== 'all' && p.c !== cat) return false;
+    if (!q) return true;
+    return p.en.toLowerCase().indexOf(q) !== -1 || p.ro.toLowerCase().indexOf(q) !== -1 || p.ur.indexOf(q) !== -1;
+  });
+  if (shown.length === 0) { out.textContent = 'No phrases match that search.'; return; }
+  out.innerHTML = shown.map(function (p) {
+    return '<p><strong>' + p.en + '</strong><br>' + p.ur + '<br><span class="muted">' + p.ro + '</span> <span class="muted">\u00b7 ' + p.c + '</span></p>';
+  }).join('');
+}
+window.ZaighumTool = { run: run };
+document.getElementById('phrasebook-search').addEventListener('input', run);
+document.getElementById('phrasebook-category').addEventListener('change', run);
+run();
+
+</script>
+</body>
+</html>

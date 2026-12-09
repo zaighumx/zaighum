@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Work out a CGPA from courses, credit hours and grades.">
+<link rel="canonical" href="https://zaighum.co/tools/cgpa-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="zaighum.co">
+<meta property="og:title" content="CGPA Calculator — Free Tool | zaighum.co">
+<meta property="og:description" content="Work out a CGPA from courses, credit hours and grades.">
+<meta property="og:url" content="https://zaighum.co/tools/cgpa-calculator/">
+<meta property="og:image" content="https://zaighum.co/logos/card-front.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CGPA Calculator — Free Tool | zaighum.co">
+<meta name="twitter:description" content="Work out a CGPA from courses, credit hours and grades.">
+<link rel="icon" href="data:,">
+<title>CGPA Calculator — Free Tool | zaighum.co</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/tools.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="name"><a href="/">Syed Zaighum Abbas Shah</a></div>
+  </header>
+
+  <p class="back"><a href="/tools/">← All tools</a></p>
+  <h1>CGPA Calculator</h1>
+  <p class="lead">Work out a CGPA from courses, credit hours and grades.</p>
+
+  <div class="tool">
+    <div class="tool-panel">
+      <div id="course-rows">
+        <div class="course-row" data-course-row="1">
+          <div class="field">
+            <label for="course-1-name">Course 1</label>
+            <input type="text" id="course-1-name" placeholder="Course name">
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="course-1-credits">Credit hours</label>
+              <input type="number" id="course-1-credits" min="0" step="any" placeholder="3">
+            </div>
+            <div class="field">
+              <label for="course-1-grade">Grade</label>
+              <select id="course-1-grade">
+                <option value="">Select grade</option>
+                <option value="A">A — 4.0</option>
+                <option value="A-">A- — 3.7</option>
+                <option value="B+">B+ — 3.3</option>
+                <option value="B">B — 3.0</option>
+                <option value="B-">B- — 2.7</option>
+                <option value="C+">C+ — 2.3</option>
+                <option value="C">C — 2.0</option>
+                <option value="C-">C- — 1.7</option>
+                <option value="D">D — 1.0</option>
+                <option value="F">F — 0</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="course-row" data-course-row="2">
+          <div class="field">
+            <label for="course-2-name">Course 2</label>
+            <input type="text" id="course-2-name" placeholder="Course name">
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="course-2-credits">Credit hours</label>
+              <input type="number" id="course-2-credits" min="0" step="any" placeholder="3">
+            </div>
+            <div class="field">
+              <label for="course-2-grade">Grade</label>
+              <select id="course-2-grade">
+                <option value="">Select grade</option>
+                <option value="A">A — 4.0</option>
+                <option value="A-">A- — 3.7</option>
+                <option value="B+">B+ — 3.3</option>
+                <option value="B">B — 3.0</option>
+                <option value="B-">B- — 2.7</option>
+                <option value="C+">C+ — 2.3</option>
+                <option value="C">C — 2.0</option>
+                <option value="C-">C- — 1.7</option>
+                <option value="D">D — 1.0</option>
+                <option value="F">F — 0</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="tool-actions" style="margin:0">
+        <button class="btn btn-secondary" id="cgpa-add-btn" type="button">Add course</button>
+      </div>
+    </div>
+
+    <div class="result" id="cgpa-result"></div>
+
+    <div class="tool-actions">
+      <button class="btn btn-secondary" type="button" data-copy="cgpa-result">Copy result</button>
+      <button class="btn btn-secondary" type="button" data-download="cgpa-result" data-filename="cgpa-result.txt">Download result</button>
+      <button class="btn btn-secondary" type="button" data-clear-saved>Clear saved data</button>
+    </div>
+
+    <p class="save-note">Your entries are saved in this browser only — nothing is uploaded anywhere.</p>
+    <p class="privacy-note">Everything on this page runs in your browser. Your entries and files are never sent to any server.</p>
+  </div>
+
+  <footer>
+    <p>Syed Zaighum Abbas Shah &middot; Karachi, Pakistan &middot; <a href="mailto:zaighumx@gmail.com">zaighumx@gmail.com</a> &middot; <a href="/">zaighum.co</a></p>
+    <p>&copy; 2026 Syed Zaighum Abbas Shah</p>
+  </footer>
+</div>
+<script src="/tools/tools.js"></script>
+<script>
+(function () {
+  'use strict';
+  var rowsWrap = document.getElementById('course-rows');
+  var out = document.getElementById('cgpa-result');
+  var GRADE_POINTS = { 'A': 4.0, 'A-': 3.7, 'B+': 3.3, 'B': 3.0, 'B-': 2.7, 'C+': 2.3, 'C': 2.0, 'C-': 1.7, 'D': 1.0, 'F': 0 };
+  var GRADE_OPTIONS = '<option value="">Select grade</option>' +
+    '<option value="A">A — 4.0</option><option value="A-">A- — 3.7</option>' +
+    '<option value="B+">B+ — 3.3</option><option value="B">B — 3.0</option>' +
+    '<option value="B-">B- — 2.7</option><option value="C+">C+ — 2.3</option>' +
+    '<option value="C">C — 2.0</option><option value="C-">C- — 1.7</option>' +
+    '<option value="D">D — 1.0</option><option value="F">F — 0</option>';
+  var rowCount = 2;
+
+  function bindRow(row) {
+    row.querySelectorAll('input,select').forEach(function (el) {
+      el.addEventListener('input', run);
+      el.addEventListener('change', run);
+    });
+  }
+
+  function run() {
+    var totalCredits = 0;
+    var totalPoints = 0;
+    var counted = 0;
+    rowsWrap.querySelectorAll('[data-course-row]').forEach(function (row) {
+      var n = row.getAttribute('data-course-row');
+      var credits = parseFloat(document.getElementById('course-' + n + '-credits').value);
+      var grade = document.getElementById('course-' + n + '-grade').value;
+      if (!isNaN(credits) && credits > 0 && GRADE_POINTS.hasOwnProperty(grade)) {
+        totalCredits += credits;
+        totalPoints += credits * GRADE_POINTS[grade];
+        counted++;
+      }
+    });
+    if (counted === 0) {
+      out.textContent = 'Add at least one course with credit hours and a grade.';
+      return;
+    }
+    var cgpa = totalPoints / totalCredits;
+    out.innerHTML = '<p style="margin:0 0 6px">CGPA: <span class="big">' + cgpa.toFixed(2) + '</span></p>' +
+      '<p style="margin:0">Total credit hours: ' + totalCredits + '<br>Courses counted: ' + counted + '</p>';
+  }
+
+  document.getElementById('cgpa-add-btn').addEventListener('click', function () {
+    rowCount++;
+    var row = document.createElement('div');
+    row.className = 'course-row';
+    row.setAttribute('data-course-row', String(rowCount));
+    row.innerHTML =
+      '<div class="field"><label for="course-' + rowCount + '-name">Course ' + rowCount + '</label>' +
+      '<input type="text" id="course-' + rowCount + '-name" placeholder="Course name"></div>' +
+      '<div class="field-row"><div class="field"><label for="course-' + rowCount + '-credits">Credit hours</label>' +
+      '<input type="number" id="course-' + rowCount + '-credits" min="0" step="any" placeholder="3"></div>' +
+      '<div class="field"><label for="course-' + rowCount + '-grade">Grade</label>' +
+      '<select id="course-' + rowCount + '-grade">' + GRADE_OPTIONS + '</select></div></div>';
+    rowsWrap.appendChild(row);
+    bindRow(row);
+    document.getElementById('course-' + rowCount + '-name').focus();
+  });
+
+  rowsWrap.querySelectorAll('[data-course-row]').forEach(bindRow);
+
+  window.ZaighumTool = { run: run };
+})();
+</script>
+</body>
+</html>

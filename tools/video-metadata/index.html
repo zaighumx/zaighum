@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Read a video file&#x27;s length, size, resolution and type.">
+<link rel="canonical" href="https://zaighum.co/tools/video-metadata/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="zaighum.co">
+<meta property="og:title" content="Video Details — Free Tool | zaighum.co">
+<meta property="og:description" content="Read a video file&#x27;s length, size, resolution and type.">
+<meta property="og:url" content="https://zaighum.co/tools/video-metadata/">
+<meta property="og:image" content="https://zaighum.co/logos/card-front.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Video Details — Free Tool | zaighum.co">
+<meta name="twitter:description" content="Read a video file&#x27;s length, size, resolution and type.">
+<link rel="icon" href="data:,">
+<title>Video Details — Free Tool | zaighum.co</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/tools.css">
+
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="name"><a href="/">Syed Zaighum Abbas Shah</a></div>
+  </header>
+
+  <p class="back"><a href="/tools/">&larr; All tools</a></p>
+  <h1>Video Details</h1>
+  <p class="lead">Read a video file&#x27;s length, size, resolution and type.</p>
+  <div class="tool-note"><strong>Note:</strong> Replaces MKV to MP4: video cannot be re-encoded to MP4 in a browser, so this reads the file's details instead.</div>
+  <div class="tool">
+    <div class="tool-panel">
+      <div class="field">
+        <label for="file-input">Choose a video</label>
+        <input type="file" id="file-input" accept="video/*">
+      </div>
+      <p id="file-status" class="result"></p>
+      <video id="video" style="display:none"></video>
+      <div id="details" class="result"></div>
+      <div class="tool-actions">
+    <button type="button" class="btn btn-secondary" data-clear-saved>Clear saved data</button>
+      </div>
+    </div>
+    <p class="save-note">Your entries are saved in this browser only — nothing is uploaded anywhere.</p>
+    <p class="privacy-note">Everything on this page runs in your browser. Your entries and files are never sent to any server.</p>
+  </div>
+
+  <footer>
+    <p>Syed Zaighum Abbas Shah &middot; Karachi, Pakistan &middot; <a href="mailto:zaighumx@gmail.com">zaighumx@gmail.com</a> &middot; <a href="/">zaighum.co</a></p>
+    <p>&copy; 2026 Syed Zaighum Abbas Shah</p>
+  </footer>
+</div>
+<script src="/tools/tools.js"></script>
+<script>
+function setStatus(msg){var el=document.getElementById('file-status');if(el){el.textContent=msg;}}
+function seekTo(video,time){return new Promise(function(resolve){function onSeeked(){video.removeEventListener('seeked',onSeeked);resolve();}video.addEventListener('seeked',onSeeked);video.currentTime=time;});}
+function formatBytes(n){if(!isFinite(n)){return 'Unknown';}var units=['bytes','KB','MB','GB'];var i=0;while(n>=1024&&i<units.length-1){n/=1024;i++;}return (i===0?Math.round(n):n.toFixed(1))+' '+units[i];}
+function formatTime(s){if(!isFinite(s)){return 'Unknown';}s=Math.round(s);var m=Math.floor(s/60);var r=s%60;return m+':'+(r<10?'0':'')+r;}
+function handleFile(file){
+  if(!file){return;}
+  if(file.type&&file.type.indexOf('video/')!==0){setStatus('Please choose a video file.');return;}
+  var video=document.getElementById('video');
+  video.src=URL.createObjectURL(file);
+  video.addEventListener('loadedmetadata',function onMeta(){
+    video.removeEventListener('loadedmetadata',onMeta);
+    var rows=[
+      ['File name',file.name],
+      ['File size',formatBytes(file.size)],
+      ['Type',file.type||'Unknown'],
+      ['Duration',formatTime(video.duration)],
+      ['Resolution',video.videoWidth+' \u00d7 '+video.videoHeight+' pixels']
+    ];
+    var out='<table class="out"><tbody>';
+    rows.forEach(function(r){out+='<tr><th>'+r[0]+'</th><td>'+r[1]+'</td></tr>';});
+    out+='</tbody></table>';
+    document.getElementById('details').innerHTML=out;
+    setStatus('Details read from your video — see the table below.');
+  });
+  video.addEventListener('error',function(){setStatus('Could not load that video. Try a different file.');});
+}
+document.getElementById('file-input').addEventListener('change',function(e){if(e.target.files&&e.target.files[0]){handleFile(e.target.files[0]);}});
+window.ZaighumTool={handleFile:handleFile,run:function(){}};
+</script>
+</body>
+</html>

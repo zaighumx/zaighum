@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Checks for common mistakes: double spaces, repeated words, common mix-ups and missing full stops.">
+<link rel="canonical" href="https://zaighum.co/tools/grammar-checker/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="zaighum.co">
+<meta property="og:title" content="Grammar Checker — Free Tool | zaighum.co">
+<meta property="og:description" content="Checks for common mistakes: double spaces, repeated words, common mix-ups and missing full stops.">
+<meta property="og:url" content="https://zaighum.co/tools/grammar-checker/">
+<meta property="og:image" content="https://zaighum.co/logos/card-front.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Grammar Checker — Free Tool | zaighum.co">
+<meta name="twitter:description" content="Checks for common mistakes: double spaces, repeated words, common mix-ups and missing full stops.">
+<link rel="icon" href="data:,">
+<title>Grammar Checker — Free Tool | zaighum.co</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/tools.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="name"><a href="/">Syed Zaighum Abbas Shah</a></div>
+  </header>
+
+  <p class="back"><a href="/tools/">&larr; All tools</a></p>
+  <h1>Grammar Checker</h1>
+  <p class="lead">Checks for common mistakes: double spaces, repeated words, common mix-ups and missing full stops.</p>
+  <div class="tool-note"><strong>Note:</strong> Rule-based checks only — not a full grammar engine.</div>
+  <div class="tool">
+    <div class="tool-panel">
+      <div class="field">
+        <label for="grammar-input">Your text</label>
+        <textarea id="grammar-input" placeholder="Type or paste your text here&hellip;"></textarea>
+      </div>
+    </div>
+    <div class="result" id="grammar-output" style="white-space:pre-wrap"></div>
+    <div class="tool-actions">
+      <button class="btn btn-secondary" type="button" data-copy="grammar-output">Copy results</button>
+      <button class="btn btn-secondary" type="button" data-clear-saved>Clear saved data</button>
+    </div>
+    <p class="save-note">Your entries are saved in this browser only — nothing is uploaded anywhere.</p>
+    <p class="privacy-note">Everything on this page runs in your browser. Your entries and files are never sent to any server.</p>
+  </div>
+
+  <footer>
+    <p>Syed Zaighum Abbas Shah &middot; Karachi, Pakistan &middot; <a href="mailto:zaighumx@gmail.com">zaighumx@gmail.com</a> &middot; <a href="/">zaighum.co</a></p>
+    <p>&copy; 2026 Syed Zaighum Abbas Shah</p>
+  </footer>
+</div>
+<script src="/tools/tools.js"></script>
+<script>
+
+function run() {
+  var text = document.getElementById('grammar-input').value;
+  var out = document.getElementById('grammar-output');
+  if (!text.trim()) { out.textContent = ''; return; }
+  var issues = [];
+  var lines = text.split('\n');
+  lines.forEach(function (line, idx) {
+    var n = idx + 1;
+    if (/  +/.test(line)) issues.push('Line ' + n + ': double space found.');
+    var rep = line.match(/\b(\w+)\s+\1\b/i);
+    if (rep) issues.push('Line ' + n + ': repeated word "' + rep[1] + '".');
+    if (/\btheir\s+(is|are|was|were|going|coming|has|have|had)\b/i.test(line)) issues.push('Line ' + n + ': their / there / they\u2019re mix-up \u2014 "their" shows possession; "they\u2019re" means "they are".');
+    if (/\byour\s+(going|coming|welcome|is|are|was|were|has|have)\b/i.test(line)) issues.push('Line ' + n + ': your / you\u2019re mix-up \u2014 "your" shows possession; "you\u2019re" means "you are".');
+    if (/\bits\s+(is|was|going|coming)\b/i.test(line)) issues.push('Line ' + n + ': its / it\u2019s mix-up \u2014 "its" shows possession; "it\u2019s" means "it is".');
+    if (/\bit\u2019s\s+(own|tail|colour|color|price|turn)\b/i.test(line)) issues.push('Line ' + n + ': its / it\u2019s mix-up \u2014 "its" shows possession; "it\u2019s" means "it is".');
+    if (/\bi\b/.test(line)) issues.push('Line ' + n + ': "i" should be capitalised as "I".');
+    var s = line.trim();
+    if (s && /^[a-z]/.test(s)) issues.push('Line ' + n + ': sentence starts with a lowercase letter.');
+  });
+  if (!/[.!?]$/.test(text.trim())) issues.push('Missing full stop at the end of the text.');
+  if (issues.length === 0) { out.textContent = 'No problems found by these checks.'; return; }
+  out.textContent = issues.length + (issues.length === 1 ? ' problem found:' : ' problems found:') + '\n' + issues.join('\n');
+}
+window.ZaighumTool = { run: run };
+document.getElementById('grammar-input').addEventListener('input', run);
+run();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Turn plain text into fancy Unicode styles — bold, italic, script and more — and copy any style.">
+<link rel="canonical" href="https://zaighum.co/tools/font-generator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="zaighum.co">
+<meta property="og:title" content="Font Generator — Free Tool | zaighum.co">
+<meta property="og:description" content="Turn plain text into fancy Unicode styles — bold, italic, script and more — and copy any style.">
+<meta property="og:url" content="https://zaighum.co/tools/font-generator/">
+<meta property="og:image" content="https://zaighum.co/logos/card-front.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Font Generator — Free Tool | zaighum.co">
+<meta name="twitter:description" content="Turn plain text into fancy Unicode styles — bold, italic, script and more — and copy any style.">
+<link rel="icon" href="data:,">
+<title>Font Generator — Free Tool | zaighum.co</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/tools.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="name"><a href="/">Syed Zaighum Abbas Shah</a></div>
+  </header>
+  <p class="back"><a href="/tools/">&larr; All tools</a></p>
+  <h1>Font Generator</h1>
+  <p class="lead">Turn plain text into fancy Unicode styles — bold, italic, script and more — and copy any style.</p>
+  <div class="tool">
+    <div class="tool-panel">
+      <div class="field">
+        <label for="input-text">Your text</label>
+        <textarea id="input-text" placeholder="Type something to style it">Hello world</textarea>
+      </div>
+    </div>
+    <div class="result" data-clearable="false"><strong>Bold</strong><pre id="font-bold"></pre><div class="tool-actions"><button class="btn btn-secondary" type="button" data-copy="font-bold">Copy Bold</button></div></div>
+    <div class="result" data-clearable="false"><strong>Italic</strong><pre id="font-italic"></pre><div class="tool-actions"><button class="btn btn-secondary" type="button" data-copy="font-italic">Copy Italic</button></div></div>
+    <div class="result" data-clearable="false"><strong>Bold Italic</strong><pre id="font-bold-italic"></pre><div class="tool-actions"><button class="btn btn-secondary" type="button" data-copy="font-bold-italic">Copy Bold Italic</button></div></div>
+    <div class="result" data-clearable="false"><strong>Monospace</strong><pre id="font-monospace"></pre><div class="tool-actions"><button class="btn btn-secondary" type="button" data-copy="font-monospace">Copy Monospace</button></div></div>
+    <div class="result" data-clearable="false"><strong>Script</strong><pre id="font-script"></pre><div class="tool-actions"><button class="btn btn-secondary" type="button" data-copy="font-script">Copy Script</button></div></div>
+    <div class="result" data-clearable="false"><strong>Bold Script</strong><pre id="font-bold-script"></pre><div class="tool-actions"><button class="btn btn-secondary" type="button" data-copy="font-bold-script">Copy Bold Script</button></div></div>
+    <div class="result" data-clearable="false"><strong>Sans</strong><pre id="font-sans"></pre><div class="tool-actions"><button class="btn btn-secondary" type="button" data-copy="font-sans">Copy Sans</button></div></div>
+    <div class="result" data-clearable="false"><strong>Sans Bold</strong><pre id="font-sans-bold"></pre><div class="tool-actions"><button class="btn btn-secondary" type="button" data-copy="font-sans-bold">Copy Sans Bold</button></div></div>
+    <div class="result" data-clearable="false"><strong>Double-Struck</strong><pre id="font-double-struck"></pre><div class="tool-actions"><button class="btn btn-secondary" type="button" data-copy="font-double-struck">Copy Double-Struck</button></div></div>
+    <div class="result" data-clearable="false"><strong>Circled</strong><pre id="font-circled"></pre><div class="tool-actions"><button class="btn btn-secondary" type="button" data-copy="font-circled">Copy Circled</button></div></div>
+    <div class="tool-actions">
+      <button class="btn btn-secondary" type="button" data-clear-saved>Clear saved data</button>
+    </div>
+    <p class="save-note">Your entries are saved in this browser only — nothing is uploaded anywhere.</p>
+    <p class="privacy-note">Everything on this page runs in your browser. Your entries and files are never sent to any server.</p>
+  </div>
+  <footer>
+    <p>Syed Zaighum Abbas Shah &middot; Karachi, Pakistan &middot; <a href="mailto:zaighumx@gmail.com">zaighumx@gmail.com</a> &middot; <a href="/">zaighum.co</a></p>
+    <p>&copy; 2026 Syed Zaighum Abbas Shah</p>
+  </footer>
+</div>
+<script src="/tools/tools.js"></script>
+<script>
+(function () {
+  'use strict';
+  function shift(text, cap, low, dig) {
+    var out = '';
+    for (var i = 0; i < text.length; i++) {
+      var c = text.codePointAt(i);
+      if (c > 0xFFFF) i++;
+      if (c >= 65 && c <= 90) out += String.fromCodePoint(cap + c - 65);
+      else if (c >= 97 && c <= 122) out += String.fromCodePoint(low + c - 97);
+      else if (dig !== null && c >= 48 && c <= 57) out += String.fromCodePoint(dig + c - 48);
+      else out += text[i];
+    }
+    return out;
+  }
+  var SCRIPT_CAPS = { B: '\u212C', E: '\u2130', F: '\u2131', H: '\u210B', I: '\u2110', L: '\u2112', M: '\u2133', R: '\u211B' };
+  function scriptStyle(text) {
+    var out = '';
+    for (var i = 0; i < text.length; i++) {
+      var ch = text[i], c = ch.charCodeAt(0);
+      if (c >= 65 && c <= 90) out += SCRIPT_CAPS[ch] || String.fromCodePoint(0x1D49C + c - 65);
+      else if (c >= 97 && c <= 122) out += String.fromCodePoint(0x1D4B6 + c - 97);
+      else out += ch;
+    }
+    return out;
+  }
+  function circled(text) {
+    var out = '';
+    for (var i = 0; i < text.length; i++) {
+      var ch = text[i], c = ch.charCodeAt(0);
+      if (c >= 65 && c <= 90) out += String.fromCodePoint(0x24B6 + c - 65);
+      else if (c >= 97 && c <= 122) out += String.fromCodePoint(0x24D0 + c - 97);
+      else if (c >= 49 && c <= 57) out += String.fromCodePoint(0x2460 + c - 49);
+      else if (c === 48) out += '\u24EA';
+      else out += ch;
+    }
+    return out;
+  }
+  var STYLES = [
+    ['font-bold', function (t) { return shift(t, 0x1D400, 0x1D41A, 0x1D7CE); }],
+    ['font-italic', function (t) { return shift(t, 0x1D434, 0x1D44E, null); }],
+    ['font-bold-italic', function (t) { return shift(t, 0x1D468, 0x1D482, null); }],
+    ['font-monospace', function (t) { return shift(t, 0x1D670, 0x1D68A, 0x1D7F6); }],
+    ['font-script', scriptStyle],
+    ['font-bold-script', function (t) { return shift(t, 0x1D4D0, 0x1D4EA, null); }],
+    ['font-sans', function (t) { return shift(t, 0x1D5A0, 0x1D5BA, 0x1D7E2); }],
+    ['font-sans-bold', function (t) { return shift(t, 0x1D5D4, 0x1D5EE, 0x1D7EC); }],
+    ['font-double-struck', function (t) { return shift(t, 0x1D538, 0x1D552, 0x1D7D8); }],
+    ['font-circled', circled]
+  ];
+  function run() {
+    var t = document.getElementById('input-text').value;
+    STYLES.forEach(function (s) {
+      document.getElementById(s[0]).textContent = s[1](t);
+    });
+  }
+  document.getElementById('input-text').addEventListener('input', run);
+  window.ZaighumTool = { run: run };
+  run();
+})();
+</script>
+</body>
+</html>

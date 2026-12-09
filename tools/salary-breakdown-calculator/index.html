@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Split a gross salary into basic pay, allowances, tax and take-home pay.">
+<link rel="canonical" href="https://zaighum.co/tools/salary-breakdown-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="zaighum.co">
+<meta property="og:title" content="Salary Breakdown — Free Tool | zaighum.co">
+<meta property="og:description" content="Split a gross salary into basic pay, allowances, tax and take-home pay.">
+<meta property="og:url" content="https://zaighum.co/tools/salary-breakdown-calculator/">
+<meta property="og:image" content="https://zaighum.co/logos/card-front.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Salary Breakdown — Free Tool | zaighum.co">
+<meta name="twitter:description" content="Split a gross salary into basic pay, allowances, tax and take-home pay.">
+<link rel="icon" href="data:,">
+<title>Salary Breakdown — Free Tool | zaighum.co</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/tools.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="name"><a href="/">Syed Zaighum Abbas Shah</a></div>
+  </header>
+
+  <p class="back"><a href="/tools/">&larr; All tools</a></p>
+  <h1>Salary Breakdown</h1>
+  <p class="lead">Split a gross salary into basic pay, allowances, tax and take-home pay.</p>
+  <div class="tool-note"><strong>Note:</strong> You enter the rates — tax uses the Finance Act 2025 slabs (see Income Tax Calculator).</div>
+  <div class="tool">
+    <div class="tool-panel">
+      <div class="field">
+        <label for="salary-gross">Gross monthly salary (Rs)</label>
+        <input type="number" id="salary-gross" min="0" step="any" placeholder="100000">
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="salary-basic-pct">Basic pay (%)</label>
+          <input type="number" id="salary-basic-pct" min="0" max="100" step="any" placeholder="60">
+        </div>
+        <div class="field">
+          <label for="salary-allowances-pct">Allowances (%)</label>
+          <input type="number" id="salary-allowances-pct" min="0" max="100" step="any" placeholder="40">
+        </div>
+      </div>
+      <div class="field">
+        <label for="salary-deductions">Other monthly deductions (Rs)</label>
+        <input type="number" id="salary-deductions" min="0" step="any" placeholder="0">
+      </div>
+    </div>
+    <div class="result" id="salary-result"></div>
+    <div class="tool-actions">
+      <button class="btn btn-secondary" data-copy="salary-result" type="button">Copy result</button>
+      <button class="btn btn-secondary" data-download="salary-result" data-filename="salary-breakdown-result.txt" type="button">Download result</button>
+      <button class="btn btn-secondary" data-clear-saved type="button">Clear saved data</button>
+    </div>
+    <p class="save-note">Your entries are saved in this browser only — nothing is uploaded anywhere.</p>
+    <p class="privacy-note">Everything on this page runs in your browser. Your entries and files are never sent to any server.</p>
+  </div>
+
+  <footer>
+    <p>Syed Zaighum Abbas Shah &middot; Karachi, Pakistan &middot; <a href="mailto:zaighumx@gmail.com">zaighumx@gmail.com</a> &middot; <a href="/">zaighum.co</a></p>
+    <p>&copy; 2026 Syed Zaighum Abbas Shah</p>
+  </footer>
+</div>
+<script src="/tools/tools.js"></script>
+<script>
+(function () {
+  'use strict';
+  function money(n) {
+    return 'Rs ' + Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  function num(id) {
+    var v = parseFloat(document.getElementById(id).value);
+    return isFinite(v) ? v : NaN;
+  }
+  function calcTax(annual) {
+    var tax;
+    if (annual <= 600000) tax = 0;
+    else if (annual <= 1200000) tax = 0.01 * (annual - 600000);
+    else if (annual <= 2200000) tax = 6000 + 0.11 * (annual - 1200000);
+    else if (annual <= 3200000) tax = 116000 + 0.23 * (annual - 2200000);
+    else if (annual <= 4100000) tax = 346000 + 0.30 * (annual - 3200000);
+    else tax = 616000 + 0.35 * (annual - 4100000);
+    if (annual > 10000000) tax *= 1.09;
+    return tax;
+  }
+  function run() {
+    var out = document.getElementById('salary-result');
+    var gross = num('salary-gross');
+    var basicPct = num('salary-basic-pct');
+    var allowPct = num('salary-allowances-pct');
+    var dedRaw = num('salary-deductions');
+    var deductions = isFinite(dedRaw) ? dedRaw : 0;
+    if (!isFinite(gross) || !isFinite(basicPct) || !isFinite(allowPct) || gross <= 0 || basicPct < 0 || allowPct < 0 || deductions < 0) {
+      out.innerHTML = '';
+      return;
+    }
+    var basic = gross * basicPct / 100;
+    var allowances = gross * allowPct / 100;
+    var annualTax = calcTax(gross * 12);
+    var monthlyTax = annualTax / 12;
+    var takeHome = gross - monthlyTax - deductions;
+    out.innerHTML =
+      '<table class="out"><tbody>' +
+      '<tr><td>Gross monthly salary</td><td class="num"><strong>' + money(gross) + '</strong></td></tr>' +
+      '<tr><td>Basic pay (' + basicPct + '%)</td><td class="num">' + money(basic) + '</td></tr>' +
+      '<tr><td>Allowances (' + allowPct + '%)</td><td class="num">' + money(allowances) + '</td></tr>' +
+      '<tr><td>Income tax (monthly)</td><td class="num">' + money(monthlyTax) + '</td></tr>' +
+      '<tr><td>Other deductions</td><td class="num">' + money(deductions) + '</td></tr>' +
+      '<tr><td><strong>Take-home pay</strong></td><td class="num"><span class="big">' + money(takeHome) + '</span></td></tr>' +
+      '</tbody></table>' +
+      '<p class="muted">Working: basic pay = gross &times; ' + basicPct + '%; allowances = gross &times; ' + allowPct + '%; income tax is worked out on the annual gross of ' + money(gross * 12) + ' using the Finance Act 2025 slabs — annual tax ' + money(annualTax) + ' &divide; 12 = ' + money(monthlyTax) + ' per month; take-home pay = gross &minus; tax &minus; deductions.</p>';
+  }
+  ['salary-gross', 'salary-basic-pct', 'salary-allowances-pct', 'salary-deductions'].forEach(function (id) {
+    var el = document.getElementById(id);
+    el.addEventListener('input', run);
+    el.addEventListener('change', run);
+  });
+  window.ZaighumTool = { run: run };
+})();
+</script>
+</body>
+</html>

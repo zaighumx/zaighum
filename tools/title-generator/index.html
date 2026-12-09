@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Title ideas for an article, video or post, built from proven headline patterns and your keywords.">
+<link rel="canonical" href="https://zaighum.co/tools/title-generator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="zaighum.co">
+<meta property="og:title" content="Title Generator — Free Tool | zaighum.co">
+<meta property="og:description" content="Title ideas for an article, video or post, built from proven headline patterns and your keywords.">
+<meta property="og:url" content="https://zaighum.co/tools/title-generator/">
+<meta property="og:image" content="https://zaighum.co/logos/card-front.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Title Generator — Free Tool | zaighum.co">
+<meta name="twitter:description" content="Title ideas for an article, video or post, built from proven headline patterns and your keywords.">
+<link rel="icon" href="data:,">
+<title>Title Generator — Free Tool | zaighum.co</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/tools.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="name"><a href="/">Syed Zaighum Abbas Shah</a></div>
+  </header>
+
+  <p class="back"><a href="/tools/">&larr; All tools</a></p>
+  <h1>Title Generator</h1>
+  <p class="lead">Title ideas for an article, video or post, built from proven headline patterns and your keywords.</p>
+  <div class="tool-note"><strong>Note:</strong> Built from proven patterns — not AI.</div>
+  <div class="tool">
+    <div class="tool-panel">
+      <h2>Your topic</h2>
+      <div class="field">
+        <label for="title-topic">Topic</label>
+        <input type="text" id="title-topic" placeholder="tea shop">
+      </div>
+      <div class="field">
+        <label for="title-keywords">Keywords <span class="hint">(optional, separated by commas)</span></label>
+        <input type="text" id="title-keywords" placeholder="chai, Karachi, small business">
+      </div>
+      <button class="btn btn-primary" type="button" id="title-generate">Generate titles</button>
+    </div>
+    <div class="tool-panel">
+      <h2>Your result</h2>
+      <div class="result" id="title-output"></div>
+    <div class="tool-actions">
+      <button class="btn btn-secondary" type="button" data-copy="title-output">Copy</button>
+      <button class="btn btn-secondary" type="button" data-download="title-output" data-filename="title-generator.txt">Download</button>
+      <button class="btn btn-secondary" type="button" data-clear-saved>Clear saved data</button>
+    </div>
+    </div>
+  </div>
+  <p class="save-note">Your entries are saved in this browser only — nothing is uploaded anywhere.</p>
+  <p class="privacy-note">Everything on this page runs in your browser. Your entries and files are never sent to any server.</p>
+  <footer>
+    <p>Syed Zaighum Abbas Shah &middot; Karachi, Pakistan &middot; <a href="mailto:zaighumx@gmail.com">zaighumx@gmail.com</a> &middot; <a href="/">zaighum.co</a></p>
+    <p>&copy; 2026 Syed Zaighum Abbas Shah</p>
+  </footer>
+</div>
+<script src="/tools/tools.js"></script>
+<script>
+(function () {
+  'use strict';
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+  function run() {
+    var out = document.getElementById('title-output');
+    var topic = document.getElementById('title-topic').value.trim();
+    if (!topic) {
+      out.innerHTML = '<p class="muted">Enter a topic above and your title ideas will appear here.</p>';
+      return;
+    }
+    var kws = document.getElementById('title-keywords').value.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+    var kw = kws[0] || topic;
+    var kw2 = kws[1] || kw;
+    var t = esc(topic), T = esc(cap(topic));
+    var k = esc(kw), K = esc(cap(kw)), k2 = esc(kw2);
+    var titles = [
+      'How to Start a ' + T,
+      '5 Ways to Make Your ' + T + ' Better',
+      'The Truth About ' + T,
+      T + ': A Beginner&apos;s Guide',
+      '7 ' + K + ' Tips for Your ' + T,
+      'Why ' + T + ' Matters More Than You Think',
+      T + ' Explained in Plain Words',
+      'The Complete Guide to ' + T,
+      k2 + ': What No One Tells You About ' + T,
+      '10 Questions About ' + T + ', Answered',
+      'How ' + k + ' can change your ' + t,
+      'The ' + T + ' Mistakes Everyone Makes'
+    ];
+    var html = '<ol>' + titles.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol>';
+    out.innerHTML = html;
+  }
+  window.ZaighumTool = { run: run };
+  ['title-topic', 'title-keywords'].forEach(function (id) {
+    var el = document.getElementById(id);
+    el.addEventListener('input', run); el.addEventListener('change', run);
+  });
+  document.getElementById('title-generate').addEventListener('click', run);
+  run();
+})();
+</script>
+</body>
+</html>

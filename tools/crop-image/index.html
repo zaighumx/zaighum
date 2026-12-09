@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Cut a photo down to the part you want — drag to choose, then download it.">
+<link rel="canonical" href="https://zaighum.co/tools/crop-image/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="zaighum.co">
+<meta property="og:title" content="Crop Image — Free Tool | zaighum.co">
+<meta property="og:description" content="Cut a photo down to the part you want — drag to choose, then download it.">
+<meta property="og:url" content="https://zaighum.co/tools/crop-image/">
+<meta property="og:image" content="https://zaighum.co/logos/card-front.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Crop Image — Free Tool | zaighum.co">
+<meta name="twitter:description" content="Cut a photo down to the part you want — drag to choose, then download it.">
+<link rel="icon" href="data:,">
+<title>Crop Image — Free Tool | zaighum.co</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/tools.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="name"><a href="/">Syed Zaighum Abbas Shah</a></div>
+  </header>
+
+  <p class="back"><a href="/tools/">&larr; All tools</a></p>
+  <h1>Crop Image</h1>
+  <p class="lead">Cut a photo down to the part you want — drag to choose, then download it.</p>
+
+  <div class="tool">
+    <div class="tool-panel">
+      <div class="field">
+        <label for="crop-file">Choose a photo</label>
+        <input type="file" id="crop-file" accept="image/*">
+      </div>
+      <div class="field">
+        <label for="crop-canvas">Drag on the photo to choose the crop area</label>
+        <canvas id="crop-canvas" class="preview"></canvas>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="crop-x">Left (px)</label>
+          <input type="number" id="crop-x" value="0" min="0">
+        </div>
+        <div class="field">
+          <label for="crop-y">Top (px)</label>
+          <input type="number" id="crop-y" value="0" min="0">
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="crop-width">Width (px)</label>
+          <input type="number" id="crop-width" value="0" min="1">
+        </div>
+        <div class="field">
+          <label for="crop-height">Height (px)</label>
+          <input type="number" id="crop-height" value="0" min="1">
+        </div>
+      </div>
+      <p id="file-status" class="muted">No photo loaded yet.</p>
+      <canvas id="preview" class="preview"></canvas>
+    </div>
+    <div class="tool-actions">
+      <button class="btn btn-primary" type="button" id="download-btn">Download cropped PNG</button>
+      <button class="btn btn-secondary" type="button" data-clear-saved>Clear saved data</button>
+    </div>
+    <p class="save-note">Your entries are saved in this browser only — nothing is uploaded anywhere.</p>
+    <p class="privacy-note">Everything on this page runs in your browser. Your entries and files are never sent to any server.</p>
+  </div>
+
+  <footer>
+    <p>Syed Zaighum Abbas Shah &middot; Karachi, Pakistan &middot; <a href="mailto:zaighumx@gmail.com">zaighumx@gmail.com</a> &middot; <a href="/">zaighum.co</a></p>
+    <p>&copy; 2026 Syed Zaighum Abbas Shah</p>
+  </footer>
+</div>
+<script src="/tools/tools.js"></script>
+<script>
+
+var img = null, imgW = 0, imgH = 0;
+function loadImage(file) {
+  if (window.createImageBitmap) {
+    return window.createImageBitmap(file).catch(function () { return loadViaObjectURL(file); });
+  }
+  return loadViaObjectURL(file);
+}
+function loadViaObjectURL(file) {
+  return new Promise(function (resolve, reject) {
+    var url = URL.createObjectURL(file);
+    var im = new Image();
+    im.onload = function () { resolve(im); };
+    im.onerror = function () { reject(new Error('Could not read that image.')); };
+    im.src = url;
+  });
+}
+function setStatus(w, h) {
+  document.getElementById('file-status').textContent = 'Done \u2014 photo loaded, ' + w + ' \u00d7 ' + h + ' px';
+}
+function downloadCanvas(canvas, filename, type, quality) {
+  var a = document.createElement('a');
+  a.href = canvas.toDataURL(type || 'image/png', quality);
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
+
+var sel = { x: 0, y: 0, w: 0, h: 0 };
+var dispScale = 1, dragging = false, dragStart = null;
+function clampSel() {
+  sel.x = Math.max(0, Math.min(sel.x, imgW - 1));
+  sel.y = Math.max(0, Math.min(sel.y, imgH - 1));
+  sel.w = Math.max(1, Math.min(sel.w, imgW - sel.x));
+  sel.h = Math.max(1, Math.min(sel.h, imgH - sel.y));
+}
+function syncInputs() {
+  document.getElementById('crop-x').value = String(sel.x);
+  document.getElementById('crop-y').value = String(sel.y);
+  document.getElementById('crop-width').value = String(sel.w);
+  document.getElementById('crop-height').value = String(sel.h);
+}
+function drawSelection() {
+  var canvas = document.getElementById('crop-canvas');
+  var ctx = canvas.getContext('2d');
+  if (!img) return;
+  dispScale = Math.min(1, 800 / imgW);
+  canvas.width = Math.max(1, Math.round(imgW * dispScale));
+  canvas.height = Math.max(1, Math.round(imgH * dispScale));
+  ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+  var rx = sel.x * dispScale, ry = sel.y * dispScale;
+  var rw = sel.w * dispScale, rh = sel.h * dispScale;
+  ctx.fillStyle = 'rgba(0,0,0,0.45)';
+  ctx.fillRect(0, 0, canvas.width, ry);
+  ctx.fillRect(0, ry + rh, canvas.width, canvas.height - ry - rh);
+  ctx.fillRect(0, ry, rx, rh);
+  ctx.fillRect(rx + rw, ry, canvas.width - rx - rw, rh);
+  ctx.strokeStyle = '#0e6b5e';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(rx, ry, rw, rh);
+}
+function drawCrop() {
+  var canvas = document.getElementById('preview');
+  if (!img || sel.w < 1 || sel.h < 1) return;
+  canvas.width = sel.w;
+  canvas.height = sel.h;
+  canvas.getContext('2d').drawImage(img, sel.x, sel.y, sel.w, sel.h, 0, 0, sel.w, sel.h);
+}
+function draw() { drawSelection(); drawCrop(); }
+function run() { draw(); }
+async function handleFile(file) {
+  if (!file) return;
+  try {
+    img = await loadImage(file);
+    imgW = img.naturalWidth || img.width;
+    imgH = img.naturalHeight || img.height;
+    sel = { x: 0, y: 0, w: imgW, h: imgH };
+    syncInputs();
+    setStatus(imgW, imgH);
+    draw();
+  } catch (e) {
+    document.getElementById('file-status').textContent = 'Could not read that image — please try another file.';
+  }
+}
+function canvasPos(e) {
+  var r = document.getElementById('crop-canvas').getBoundingClientRect();
+  return { x: Math.round((e.clientX - r.left) / dispScale), y: Math.round((e.clientY - r.top) / dispScale) };
+}
+window.ZaighumTool = { run: run, handleFile: handleFile };
+document.getElementById('crop-file').addEventListener('change', function (e) { handleFile(e.target.files[0]); });
+var cc = document.getElementById('crop-canvas');
+cc.addEventListener('pointerdown', function (e) {
+  if (!img) return;
+  dragging = true;
+  dragStart = canvasPos(e);
+  sel.x = dragStart.x; sel.y = dragStart.y; sel.w = 1; sel.h = 1;
+  cc.setPointerCapture(e.pointerId);
+  draw();
+});
+cc.addEventListener('pointermove', function (e) {
+  if (!dragging || !img) return;
+  var p = canvasPos(e);
+  sel.x = Math.min(dragStart.x, p.x);
+  sel.y = Math.min(dragStart.y, p.y);
+  sel.w = Math.max(1, Math.abs(p.x - dragStart.x));
+  sel.h = Math.max(1, Math.abs(p.y - dragStart.y));
+  clampSel();
+  syncInputs();
+  draw();
+});
+cc.addEventListener('pointerup', function () { dragging = false; draw(); });
+['crop-x', 'crop-y', 'crop-width', 'crop-height'].forEach(function (id) {
+  document.getElementById(id).addEventListener('input', function () {
+    if (!img) return;
+    sel.x = parseInt(document.getElementById('crop-x').value, 10) || 0;
+    sel.y = parseInt(document.getElementById('crop-y').value, 10) || 0;
+    sel.w = parseInt(document.getElementById('crop-width').value, 10) || 1;
+    sel.h = parseInt(document.getElementById('crop-height').value, 10) || 1;
+    clampSel();
+    draw();
+  });
+});
+document.getElementById('download-btn').addEventListener('click', function () {
+  if (!img) return;
+  downloadCanvas(document.getElementById('preview'), 'cropped.png');
+});
+
+</script>
+</body>
+</html>

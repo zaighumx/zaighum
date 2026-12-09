@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Cut a video down to a smaller frame and save it.">
+<link rel="canonical" href="https://zaighum.co/tools/crop-video/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="zaighum.co">
+<meta property="og:title" content="Crop Video — Free Tool | zaighum.co">
+<meta property="og:description" content="Cut a video down to a smaller frame and save it.">
+<meta property="og:url" content="https://zaighum.co/tools/crop-video/">
+<meta property="og:image" content="https://zaighum.co/logos/card-front.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Crop Video — Free Tool | zaighum.co">
+<meta name="twitter:description" content="Cut a video down to a smaller frame and save it.">
+<link rel="icon" href="data:,">
+<title>Crop Video — Free Tool | zaighum.co</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/tools.css">
+
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="name"><a href="/">Syed Zaighum Abbas Shah</a></div>
+  </header>
+
+  <p class="back"><a href="/tools/">&larr; All tools</a></p>
+  <h1>Crop Video</h1>
+  <p class="lead">Cut a video down to a smaller frame and save it.</p>
+  <div class="tool-note"><strong>Note:</strong> Re-records in your browser — the saved file is WebM video, not MP4.</div>
+  <div class="tool">
+    <div class="tool-panel">
+      <div class="field">
+        <label for="file-input">Choose a video</label>
+        <input type="file" id="file-input" accept="video/*">
+      </div>
+      <p id="file-status" class="result"></p>
+      <video id="video" controls style="max-width:100%;display:none"></video>
+      <div class="field">
+        <label for="crop-preset">Crop shape</label>
+        <select id="crop-preset">
+          <option value="square">Centre square</option>
+          <option value="wide">Wide (16:9)</option>
+          <option value="tall">Tall (4:3)</option>
+          <option value="custom">Custom (set the numbers below)</option>
+        </select>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="crop-x">Left (%)</label>
+          <input type="number" id="crop-x" value="10" min="0" max="90">
+        </div>
+        <div class="field">
+          <label for="crop-y">Top (%)</label>
+          <input type="number" id="crop-y" value="10" min="0" max="90">
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="crop-w">Width (%)</label>
+          <input type="number" id="crop-w" value="80" min="1" max="100">
+        </div>
+        <div class="field">
+          <label for="crop-h">Height (%)</label>
+          <input type="number" id="crop-h" value="80" min="1" max="100">
+        </div>
+      </div>
+      <div class="tool-actions">
+        <button type="button" class="btn btn-primary" id="record-btn">Record cropped video</button>
+      </div>
+      <video id="output-video" controls style="max-width:100%;display:none"></video>
+      <div class="tool-actions">
+        <a id="download-link" class="btn btn-primary" href="#" download="cropped.webm" hidden>Download cropped video (WebM)</a>
+    <button type="button" class="btn btn-secondary" data-clear-saved>Clear saved data</button>
+      </div>
+    </div>
+    <p class="save-note">Your entries are saved in this browser only — nothing is uploaded anywhere.</p>
+    <p class="privacy-note">Everything on this page runs in your browser. Your entries and files are never sent to any server.</p>
+  </div>
+
+  <footer>
+    <p>Syed Zaighum Abbas Shah &middot; Karachi, Pakistan &middot; <a href="mailto:zaighumx@gmail.com">zaighumx@gmail.com</a> &middot; <a href="/">zaighum.co</a></p>
+    <p>&copy; 2026 Syed Zaighum Abbas Shah</p>
+  </footer>
+</div>
+<script src="/tools/tools.js"></script>
+<script>
+function setStatus(msg){var el=document.getElementById('file-status');if(el){el.textContent=msg;}}
+function seekTo(video,time){return new Promise(function(resolve){function onSeeked(){video.removeEventListener('seeked',onSeeked);resolve();}video.addEventListener('seeked',onSeeked);video.currentTime=time;});}
+function formatBytes(n){if(!isFinite(n)){return 'Unknown';}var units=['bytes','KB','MB','GB'];var i=0;while(n>=1024&&i<units.length-1){n/=1024;i++;}return (i===0?Math.round(n):n.toFixed(1))+' '+units[i];}
+function formatTime(s){if(!isFinite(s)){return 'Unknown';}s=Math.round(s);var m=Math.floor(s/60);var r=s%60;return m+':'+(r<10?'0':'')+r;}
+function supported(){
+  return typeof window.MediaRecorder!=='undefined'&&!!document.createElement('canvas').captureStream;
+}
+function unsupportedMsg(){
+  setStatus('This browser cannot re-record video (MediaRecorder or canvas capture is not supported). Try a recent version of Chrome or Firefox.');
+}
+function run(){if(!supported()){unsupportedMsg();}}
+function setCrop(x,y,w,h){
+  document.getElementById('crop-x').value=x;
+  document.getElementById('crop-y').value=y;
+  document.getElementById('crop-w').value=w;
+  document.getElementById('crop-h').value=h;
+}
+function applyPreset(){
+  var video=document.getElementById('video');
+  var p=document.getElementById('crop-preset').value;
+  if(p==='square'&&video.videoWidth&&video.videoHeight){
+    var s=Math.min(video.videoWidth,video.videoHeight);
+    setCrop(Math.round((video.videoWidth-s)/2/video.videoWidth*100),Math.round((video.videoHeight-s)/2/video.videoHeight*100),Math.round(s/video.videoWidth*100),Math.round(s/video.videoHeight*100));
+  }else if(p==='square'){setCrop(10,10,80,80);}
+  else if(p==='wide'){setCrop(0,15,100,70);}
+  else if(p==='tall'){setCrop(10,0,80,100);}
+}
+function handleFile(file){
+  if(!file){return;}
+  if(file.type&&file.type.indexOf('video/')!==0){setStatus('Please choose a video file.');return;}
+  var video=document.getElementById('video');
+  video.src=URL.createObjectURL(file);
+  video.style.display='block';
+  video.addEventListener('loadedmetadata',function onMeta(){
+    video.removeEventListener('loadedmetadata',onMeta);
+    applyPreset();
+    if(supported()){setStatus('Video loaded — '+video.videoWidth+' \u00d7 '+video.videoHeight+' pixels. Set the crop area, then record. The saved file is WebM video, not MP4.');}
+    else{unsupportedMsg();}
+  });
+  video.addEventListener('error',function(){setStatus('Could not load that video. Try a different file.');});
+}
+async function recordCrop(){
+  if(!supported()){unsupportedMsg();return;}
+  var video=document.getElementById('video');
+  if(!video.duration||!isFinite(video.duration)){setStatus('Load a video first.');return;}
+  var vw=video.videoWidth,vh=video.videoHeight;
+  var x=Math.round(vw*(parseFloat(document.getElementById('crop-x').value)||0)/100);
+  var y=Math.round(vh*(parseFloat(document.getElementById('crop-y').value)||0)/100);
+  var w=Math.round(vw*(parseFloat(document.getElementById('crop-w').value)||100)/100);
+  var h=Math.round(vh*(parseFloat(document.getElementById('crop-h').value)||100)/100);
+  x=Math.max(0,Math.min(x,vw-1));
+  y=Math.max(0,Math.min(y,vh-1));
+  w=Math.max(1,Math.min(w,vw-x));
+  h=Math.max(1,Math.min(h,vh-y));
+  var canvas=document.createElement('canvas');
+  canvas.width=w;canvas.height=h;
+  var ctx=canvas.getContext('2d');
+  var stream=canvas.captureStream(30);
+  var mime='';
+  if(window.MediaRecorder.isTypeSupported&&window.MediaRecorder.isTypeSupported('video/webm;codecs=vp9')){mime='video/webm;codecs=vp9';}
+  else if(window.MediaRecorder.isTypeSupported&&window.MediaRecorder.isTypeSupported('video/webm')){mime='video/webm';}
+  var rec;
+  try{rec=mime?new MediaRecorder(stream,{mimeType:mime}):new MediaRecorder(stream);}
+  catch(e){setStatus('This browser could not start recording. Try a recent version of Chrome or Firefox.');return;}
+  var chunks=[];
+  rec.ondataavailable=function(e){if(e.data&&e.data.size){chunks.push(e.data);}};
+  var done=new Promise(function(resolve){rec.onstop=resolve;});
+  await seekTo(video,0);
+  setStatus('Recording the cropped video…');
+  try{await video.play();}catch(e){setStatus('Could not play that video.');return;}
+  rec.start();
+  (function draw(){
+    if(video.paused||video.ended){return;}
+    ctx.drawImage(video,x,y,w,h,0,0,w,h);
+    requestAnimationFrame(draw);
+  })();
+  await new Promise(function(resolve){
+    video.addEventListener('ended',resolve,{once:true});
+  });
+  if(rec.state!=='inactive'){rec.stop();}
+  await done;
+  video.pause();
+  var blob=new Blob(chunks,{type:'video/webm'});
+  var url=URL.createObjectURL(blob);
+  var out=document.getElementById('output-video');
+  out.src=url;
+  out.style.display='block';
+  var link=document.getElementById('download-link');
+  link.href=url;
+  link.hidden=false;
+  setStatus('Cropped video ready — '+w+' \u00d7 '+h+' pixels, saved as WebM video, not MP4. Download it below.');
+}
+document.getElementById('file-input').addEventListener('change',function(e){if(e.target.files&&e.target.files[0]){handleFile(e.target.files[0]);}});
+document.getElementById('crop-preset').addEventListener('change',applyPreset);
+document.getElementById('record-btn').addEventListener('click',recordCrop);
+window.ZaighumTool={handleFile:handleFile,run:run};
+</script>
+</body>
+</html>

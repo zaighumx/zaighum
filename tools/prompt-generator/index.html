@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Build a clear, detailed prompt for an image or writing tool from your idea, step by step.">
+<link rel="canonical" href="https://zaighum.co/tools/prompt-generator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="zaighum.co">
+<meta property="og:title" content="Prompt Builder — Free Tool | zaighum.co">
+<meta property="og:description" content="Build a clear, detailed prompt for an image or writing tool from your idea, step by step.">
+<meta property="og:url" content="https://zaighum.co/tools/prompt-generator/">
+<meta property="og:image" content="https://zaighum.co/logos/card-front.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Prompt Builder — Free Tool | zaighum.co">
+<meta name="twitter:description" content="Build a clear, detailed prompt for an image or writing tool from your idea, step by step.">
+<link rel="icon" href="data:,">
+<title>Prompt Builder — Free Tool | zaighum.co</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/tools.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="name"><a href="/">Syed Zaighum Abbas Shah</a></div>
+  </header>
+
+  <p class="back"><a href="/tools/">&larr; All tools</a></p>
+  <h1>Prompt Builder</h1>
+  <p class="lead">Build a clear, detailed prompt for an image or writing tool from your idea, step by step.</p>
+  <div class="tool-note"><strong>Note:</strong> A structured builder — not AI.</div>
+  <div class="tool">
+    <div class="tool-panel">
+      <div class="field">
+        <label for="prompt-idea">Your idea</label>
+        <textarea id="prompt-idea" placeholder="e.g. a chai stall at sunset"></textarea>
+        <span class="hint">Describe the scene or subject in your own words.</span>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="prompt-style">Style</label>
+          <select id="prompt-style">
+            <option value="photorealistic">Photorealistic</option>
+            <option value="illustration">Illustration</option>
+            <option value="watercolour">Watercolour</option>
+            <option value="vintage poster">Vintage poster</option>
+            <option value="minimal flat">Minimal flat</option>
+            <option value="cinematic">Cinematic</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="prompt-format">Format</label>
+          <select id="prompt-format">
+            <option value="square image">Square image</option>
+            <option value="wide banner">Wide banner</option>
+            <option value="portrait poster">Portrait poster</option>
+            <option value="short paragraph">Short paragraph</option>
+            <option value="social media post">Social media post</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="result" id="prompt-output"></div>
+    <div class="tool-actions">
+      <button class="btn btn-primary" type="button" data-copy="prompt-output">Copy result</button>
+      <button class="btn btn-secondary" type="button" data-download="prompt-output" data-filename="prompt.txt">Download as text</button>
+      <button class="btn btn-secondary" type="button" data-clear-saved>Clear saved data</button>
+    </div>
+
+    <p class="save-note">Your entries are saved in this browser only — nothing is uploaded anywhere.</p>
+    <p class="privacy-note">Everything on this page runs in your browser. Your entries and files are never sent to any server.</p>
+  </div>
+
+  <footer>
+    <p>Syed Zaighum Abbas Shah &middot; Karachi, Pakistan &middot; <a href="mailto:zaighumx@gmail.com">zaighumx@gmail.com</a> &middot; <a href="/">zaighum.co</a></p>
+    <p>&copy; 2026 Syed Zaighum Abbas Shah</p>
+  </footer>
+</div>
+<script src="/tools/tools.js"></script>
+<script>
+(function(){
+'use strict';
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function cap(s){return s? s.charAt(0).toUpperCase()+s.slice(1):s;}
+function words(s){return String(s||'').trim().split(/\s+/).filter(Boolean);}
+function run(){
+  var idea=document.getElementById('prompt-idea').value.trim();
+  var style=document.getElementById('prompt-style').value;
+  var format=document.getElementById('prompt-format').value;
+  var out=document.getElementById('prompt-output');
+  if(!idea){out.innerHTML='<p>Enter your idea to build a structured prompt.</p>';return;}
+  var i=esc(idea), s=esc(style), f=esc(format);
+  var html='<p><strong>Subject:</strong> '+i+'</p>'+
+    '<p><strong>Style:</strong> '+s+'</p>'+
+    '<p><strong>Details:</strong> Keep the focus on '+i+'; use natural light, clear composition and no clutter.</p>'+
+    '<p><strong>Format:</strong> '+f+'</p>'+
+    '<p><strong>Prompt to paste:</strong><br>Create a '+f+' of '+i+', in a '+s+' style. Keep the focus on '+i+', with natural light and a clear composition.</p>';
+  out.innerHTML=html;
+}
+["prompt-idea", "prompt-style", "prompt-format"].forEach(function(id){var el=document.getElementById(id);if(el){el.addEventListener('input',run);el.addEventListener('change',run);}});
+window.ZaighumTool={run:run};
+run();
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Delete repeated lines from a list, keeping the first copy of each.">
+<link rel="canonical" href="https://zaighum.co/tools/remove-duplicate-lines/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="zaighum.co">
+<meta property="og:title" content="Remove Duplicate Lines — Free Tool | zaighum.co">
+<meta property="og:description" content="Delete repeated lines from a list, keeping the first copy of each.">
+<meta property="og:url" content="https://zaighum.co/tools/remove-duplicate-lines/">
+<meta property="og:image" content="https://zaighum.co/logos/card-front.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Remove Duplicate Lines — Free Tool | zaighum.co">
+<meta name="twitter:description" content="Delete repeated lines from a list, keeping the first copy of each.">
+<link rel="icon" href="data:,">
+<title>Remove Duplicate Lines — Free Tool | zaighum.co</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/tools.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="name"><a href="/">Syed Zaighum Abbas Shah</a></div>
+  </header>
+  <p class="back"><a href="/tools/">&larr; All tools</a></p>
+  <h1>Remove Duplicate Lines</h1>
+  <p class="lead">Delete repeated lines from a list, keeping the first copy of each.</p>
+  <div class="tool">
+    <div class="tool-panel">
+      <div class="field">
+        <label for="input-text">Your lines <span class="hint">— one item per line</span></label>
+        <textarea id="input-text" placeholder="apple&#10;banana&#10;apple&#10;orange"></textarea>
+      </div>
+    </div>
+    <div class="result" data-clearable="false"><strong id="removed-count">0 duplicate lines removed</strong></div>
+    <div class="result" data-clearable="false">
+      <div class="field"><label for="output-text">Lines without duplicates</label><textarea id="output-text" readonly></textarea></div>
+    </div>
+    <div class="tool-actions">
+      <button class="btn btn-primary" type="button" data-copy="output-text">Copy result</button>
+      <button class="btn btn-secondary" type="button" data-download="output-text" data-filename="unique-lines.txt">Download result</button>
+      <button class="btn btn-secondary" type="button" data-clear-saved>Clear saved data</button>
+    </div>
+    <p class="save-note">Your entries are saved in this browser only — nothing is uploaded anywhere.</p>
+    <p class="privacy-note">Everything on this page runs in your browser. Your entries and files are never sent to any server.</p>
+  </div>
+  <footer>
+    <p>Syed Zaighum Abbas Shah &middot; Karachi, Pakistan &middot; <a href="mailto:zaighumx@gmail.com">zaighumx@gmail.com</a> &middot; <a href="/">zaighum.co</a></p>
+    <p>&copy; 2026 Syed Zaighum Abbas Shah</p>
+  </footer>
+</div>
+<script src="/tools/tools.js"></script>
+<script>
+(function () {
+  'use strict';
+  function run() {
+    var t = document.getElementById('input-text').value;
+    if (!t) {
+      document.getElementById('output-text').value = '';
+      document.getElementById('removed-count').textContent = '0 duplicate lines removed';
+      return;
+    }
+    var lines = t.split('\n');
+    var seen = {};
+    var out = [];
+    var removed = 0;
+    lines.forEach(function (l) {
+      if (Object.prototype.hasOwnProperty.call(seen, l)) removed++;
+      else { seen[l] = true; out.push(l); }
+    });
+    document.getElementById('output-text').value = out.join('\n');
+    document.getElementById('removed-count').textContent = removed + ' duplicate line' + (removed === 1 ? '' : 's') + ' removed';
+  }
+  document.getElementById('input-text').addEventListener('input', run);
+  window.ZaighumTool = { run: run };
+  run();
+})();
+</script>
+</body>
+</html>

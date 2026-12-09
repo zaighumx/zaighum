@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Work out a percentage of a number, a percentage change, or what percentage one number is of another.">
+<link rel="canonical" href="https://zaighum.co/tools/percentage-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="zaighum.co">
+<meta property="og:title" content="Percentage Calculator — Free Tool | zaighum.co">
+<meta property="og:description" content="Work out a percentage of a number, a percentage change, or what percentage one number is of another.">
+<meta property="og:url" content="https://zaighum.co/tools/percentage-calculator/">
+<meta property="og:image" content="https://zaighum.co/logos/card-front.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Percentage Calculator — Free Tool | zaighum.co">
+<meta name="twitter:description" content="Work out a percentage of a number, a percentage change, or what percentage one number is of another.">
+<link rel="icon" href="data:,">
+<title>Percentage Calculator — Free Tool | zaighum.co</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/tools.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="name"><a href="/">Syed Zaighum Abbas Shah</a></div>
+  </header>
+
+  <p class="back"><a href="/tools/">&larr; All tools</a></p>
+  <h1>Percentage Calculator</h1>
+  <p class="lead">Work out a percentage of a number, a percentage change, or what percentage one number is of another.</p>
+  <div class="tool">
+    <div class="tool-panel">
+      <div class="field">
+        <label for="pct-mode">What do you want to work out?</label>
+        <select id="pct-mode">
+          <option value="of">X% of Y</option>
+          <option value="is-what">X is what % of Y</option>
+          <option value="change">Percentage change from X to Y</option>
+        </select>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="pct-x">First number (X)</label>
+          <input type="number" id="pct-x" step="any" placeholder="15">
+        </div>
+        <div class="field">
+          <label for="pct-y">Second number (Y)</label>
+          <input type="number" id="pct-y" step="any" placeholder="200">
+        </div>
+      </div>
+    </div>
+    <div class="result" id="pct-result"></div>
+    <div class="tool-actions">
+      <button class="btn btn-secondary" data-copy="pct-result" type="button">Copy result</button>
+      <button class="btn btn-secondary" data-download="pct-result" data-filename="percentage-result.txt" type="button">Download result</button>
+      <button class="btn btn-secondary" data-clear-saved type="button">Clear saved data</button>
+    </div>
+    <p class="save-note">Your entries are saved in this browser only — nothing is uploaded anywhere.</p>
+    <p class="privacy-note">Everything on this page runs in your browser. Your entries and files are never sent to any server.</p>
+  </div>
+
+  <footer>
+    <p>Syed Zaighum Abbas Shah &middot; Karachi, Pakistan &middot; <a href="mailto:zaighumx@gmail.com">zaighumx@gmail.com</a> &middot; <a href="/">zaighum.co</a></p>
+    <p>&copy; 2026 Syed Zaighum Abbas Shah</p>
+  </footer>
+</div>
+<script src="/tools/tools.js"></script>
+<script>
+(function () {
+  'use strict';
+  function fmt(n) {
+    return Number(n).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+  }
+  function run() {
+    var out = document.getElementById('pct-result');
+    var mode = document.getElementById('pct-mode').value;
+    var x = parseFloat(document.getElementById('pct-x').value);
+    var y = parseFloat(document.getElementById('pct-y').value);
+    if (!isFinite(x) || !isFinite(y)) {
+      out.innerHTML = '';
+      return;
+    }
+    var html = '';
+    if (mode === 'of') {
+      var res = x / 100 * y;
+      html = '<p><span class="big">' + fmt(x) + '% of ' + fmt(y) + ' = ' + fmt(res) + '</span></p>' +
+        '<p class="muted">Working: ' + fmt(x) + ' &divide; 100 &times; ' + fmt(y) + ' = ' + fmt(res) + '.</p>';
+    } else if (mode === 'is-what') {
+      if (y === 0) {
+        html = '<p>Cannot work out a percentage of zero.</p>';
+      } else {
+        var pct = x / y * 100;
+        html = '<p><span class="big">' + fmt(x) + ' is ' + fmt(pct) + '% of ' + fmt(y) + '</span></p>' +
+          '<p class="muted">Working: ' + fmt(x) + ' &divide; ' + fmt(y) + ' &times; 100 = ' + fmt(pct) + '%.</p>';
+      }
+    } else {
+      if (x === 0) {
+        html = '<p>Cannot work out a percentage change from zero.</p>';
+      } else {
+        var change = (y - x) / Math.abs(x) * 100;
+        var word = change >= 0 ? 'increase' : 'decrease';
+        html = '<p><span class="big">' + fmt(change) + '% ' + word + '</span></p>' +
+          '<p>From ' + fmt(x) + ' to ' + fmt(y) + ' — a change of ' + fmt(y - x) + '.</p>' +
+          '<p class="muted">Working: (' + fmt(y) + ' &minus; ' + fmt(x) + ') &divide; ' + fmt(x) + ' &times; 100 = ' + fmt(change) + '%.</p>';
+      }
+    }
+    out.innerHTML = html;
+  }
+  ['pct-mode', 'pct-x', 'pct-y'].forEach(function (id) {
+    var el = document.getElementById(id);
+    el.addEventListener('input', run);
+    el.addEventListener('change', run);
+  });
+  window.ZaighumTool = { run: run };
+})();
+</script>
+</body>
+</html>

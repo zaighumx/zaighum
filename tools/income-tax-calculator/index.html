@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Estimate income tax on a salary using the Finance Act 2025 slabs (tax year 2025-26).">
+<link rel="canonical" href="https://zaighum.co/tools/income-tax-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="zaighum.co">
+<meta property="og:title" content="Pakistan Income Tax Calculator — Free Tool | zaighum.co">
+<meta property="og:description" content="Estimate income tax on a salary using the Finance Act 2025 slabs (tax year 2025-26).">
+<meta property="og:url" content="https://zaighum.co/tools/income-tax-calculator/">
+<meta property="og:image" content="https://zaighum.co/logos/card-front.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pakistan Income Tax Calculator — Free Tool | zaighum.co">
+<meta name="twitter:description" content="Estimate income tax on a salary using the Finance Act 2025 slabs (tax year 2025-26).">
+<link rel="icon" href="data:,">
+<title>Pakistan Income Tax Calculator — Free Tool | zaighum.co</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/tools.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="name"><a href="/">Syed Zaighum Abbas Shah</a></div>
+  </header>
+
+  <p class="back"><a href="/tools/">&larr; All tools</a></p>
+  <h1>Pakistan Income Tax Calculator</h1>
+  <p class="lead">Estimate income tax on a salary using the Finance Act 2025 slabs (tax year 2025-26).</p>
+  <div class="tool-note"><strong>Note:</strong> Slabs: up to Rs 600,000: 0%; 600,001–1,200,000: 1% of the excess; 1,200,001–2,200,000: Rs 6,000 + 11%; 2,200,001–3,200,000: Rs 116,000 + 23%; 3,200,001–4,100,000: Rs 346,000 + 30%; above 4,100,000: Rs 616,000 + 35%. Plus a 9% surcharge above Rs 10 million. Rates change every budget — check fbr.gov.pk. Applies where salary is more than 75% of taxable income.</div>
+  <div class="tool">
+    <div class="tool-panel">
+      <div class="field">
+        <label for="monthly-salary">Monthly salary (Rs)</label>
+        <input type="number" id="monthly-salary" min="0" step="any" placeholder="100000">
+      </div>
+      <h2>Slab table — Finance Act 2025 (tax year 2025-26)</h2>
+      <table class="out">
+        <thead><tr><th>Annual taxable income</th><th class="num">Tax</th></tr></thead>
+        <tbody>
+          <tr><td>Up to Rs 600,000</td><td class="num">0%</td></tr>
+          <tr><td>Rs 600,001 – Rs 1,200,000</td><td class="num">1% of the amount above Rs 600,000</td></tr>
+          <tr><td>Rs 1,200,001 – Rs 2,200,000</td><td class="num">Rs 6,000 + 11% of the amount above Rs 1,200,000</td></tr>
+          <tr><td>Rs 2,200,001 – Rs 3,200,000</td><td class="num">Rs 116,000 + 23% of the amount above Rs 2,200,000</td></tr>
+          <tr><td>Rs 3,200,001 – Rs 4,100,000</td><td class="num">Rs 346,000 + 30% of the amount above Rs 3,200,000</td></tr>
+          <tr><td>Above Rs 4,100,000</td><td class="num">Rs 616,000 + 35% of the amount above Rs 4,100,000</td></tr>
+          <tr><td>Annual income above Rs 10,000,000</td><td class="num">Plus a 9% surcharge on the tax</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="result" id="tax-result"></div>
+    <div class="tool-actions">
+      <button class="btn btn-secondary" data-copy="tax-result" type="button">Copy result</button>
+      <button class="btn btn-secondary" data-download="tax-result" data-filename="income-tax-result.txt" type="button">Download result</button>
+      <button class="btn btn-secondary" data-clear-saved type="button">Clear saved data</button>
+    </div>
+    <p class="save-note">Your entries are saved in this browser only — nothing is uploaded anywhere.</p>
+    <p class="privacy-note">Everything on this page runs in your browser. Your entries and files are never sent to any server.</p>
+  </div>
+
+  <footer>
+    <p>Syed Zaighum Abbas Shah &middot; Karachi, Pakistan &middot; <a href="mailto:zaighumx@gmail.com">zaighumx@gmail.com</a> &middot; <a href="/">zaighum.co</a></p>
+    <p>&copy; 2026 Syed Zaighum Abbas Shah</p>
+  </footer>
+</div>
+<script src="/tools/tools.js"></script>
+<script>
+(function () {
+  'use strict';
+  function money(n) {
+    return 'Rs ' + Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  function calcTax(annual) {
+    var tax, working;
+    if (annual <= 600000) {
+      tax = 0; working = 'Annual income of ' + money(annual) + ' is within the 0% slab (up to Rs 600,000).';
+    } else if (annual <= 1200000) {
+      tax = 0.01 * (annual - 600000);
+      working = '1% of the amount above Rs 600,000 = 1% &times; ' + money(annual - 600000) + ' = ' + money(tax) + '.';
+    } else if (annual <= 2200000) {
+      tax = 6000 + 0.11 * (annual - 1200000);
+      working = 'Rs 6,000 + 11% of the amount above Rs 1,200,000 = Rs 6,000 + 11% &times; ' + money(annual - 1200000) + ' = ' + money(tax) + '.';
+    } else if (annual <= 3200000) {
+      tax = 116000 + 0.23 * (annual - 2200000);
+      working = 'Rs 116,000 + 23% of the amount above Rs 2,200,000 = Rs 116,000 + 23% &times; ' + money(annual - 2200000) + ' = ' + money(tax) + '.';
+    } else if (annual <= 4100000) {
+      tax = 346000 + 0.30 * (annual - 3200000);
+      working = 'Rs 346,000 + 30% of the amount above Rs 3,200,000 = Rs 346,000 + 30% &times; ' + money(annual - 3200000) + ' = ' + money(tax) + '.';
+    } else {
+      tax = 616000 + 0.35 * (annual - 4100000);
+      working = 'Rs 616,000 + 35% of the amount above Rs 4,100,000 = Rs 616,000 + 35% &times; ' + money(annual - 4100000) + ' = ' + money(tax) + '.';
+    }
+    var surcharge = 0;
+    if (annual > 10000000) {
+      surcharge = tax * 0.09;
+      working += ' Plus a 9% surcharge on the tax = ' + money(surcharge) + '.';
+      tax += surcharge;
+    }
+    return { tax: tax, working: working };
+  }
+  function run() {
+    var out = document.getElementById('tax-result');
+    var monthly = parseFloat(document.getElementById('monthly-salary').value);
+    if (!isFinite(monthly) || monthly < 0) {
+      out.innerHTML = '';
+      return;
+    }
+    var annual = monthly * 12;
+    var r = calcTax(annual);
+    var effective = annual > 0 ? (r.tax / annual * 100) : 0;
+    out.innerHTML =
+      '<p>Annual income: <strong>' + money(annual) + '</strong> (monthly salary &times; 12)</p>' +
+      '<p>Annual tax: <span class="big">' + money(r.tax) + '</span></p>' +
+      '<p>Monthly tax: <strong>' + money(r.tax / 12) + '</strong></p>' +
+      '<p>Effective tax rate: <strong>' + effective.toFixed(2) + '%</strong> of annual income</p>' +
+      '<p class="muted">Working: ' + r.working + '</p>';
+  }
+  var el = document.getElementById('monthly-salary');
+  el.addEventListener('input', run);
+  el.addEventListener('change', run);
+  window.ZaighumTool = { run: run, calcTax: calcTax };
+})();
+</script>
+</body>
+</html>

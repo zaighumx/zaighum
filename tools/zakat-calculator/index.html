@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Work out Zakat at 2.5% on cash, gold, silver and trade goods.">
+<link rel="canonical" href="https://zaighum.co/tools/zakat-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="zaighum.co">
+<meta property="og:title" content="Zakat Calculator — Free Tool | zaighum.co">
+<meta property="og:description" content="Work out Zakat at 2.5% on cash, gold, silver and trade goods.">
+<meta property="og:url" content="https://zaighum.co/tools/zakat-calculator/">
+<meta property="og:image" content="https://zaighum.co/logos/card-front.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Zakat Calculator — Free Tool | zaighum.co">
+<meta name="twitter:description" content="Work out Zakat at 2.5% on cash, gold, silver and trade goods.">
+<link rel="icon" href="data:,">
+<title>Zakat Calculator — Free Tool | zaighum.co</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/tools.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="name"><a href="/">Syed Zaighum Abbas Shah</a></div>
+  </header>
+
+  <p class="back"><a href="/tools/">&larr; All tools</a></p>
+  <h1>Zakat Calculator</h1>
+  <p class="lead">Work out Zakat at 2.5% on cash, gold, silver and trade goods.</p>
+  <div class="tool-note"><strong>Note:</strong> Uses the nisab values you enter.</div>
+  <div class="tool">
+    <div class="tool-panel">
+      <div class="field-row">
+        <div class="field">
+          <label for="zakat-cash">Cash in hand and in bank (Rs)</label>
+          <input type="number" id="zakat-cash" min="0" step="any" placeholder="100000">
+        </div>
+        <div class="field">
+          <label for="zakat-gold">Gold value (Rs)</label>
+          <input type="number" id="zakat-gold" min="0" step="any" placeholder="0">
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="zakat-silver">Silver value (Rs)</label>
+          <input type="number" id="zakat-silver" min="0" step="any" placeholder="0">
+        </div>
+        <div class="field">
+          <label for="zakat-trade">Trade goods value (Rs)</label>
+          <input type="number" id="zakat-trade" min="0" step="any" placeholder="0">
+        </div>
+      </div>
+      <div class="field">
+        <label for="zakat-nisab">Nisab amount (Rs) <span class="hint">leave blank if you do not know it</span></label>
+        <input type="number" id="zakat-nisab" min="0" step="any" placeholder="">
+      </div>
+    </div>
+    <div class="result" id="zakat-result"></div>
+    <div class="tool-actions">
+      <button class="btn btn-secondary" data-copy="zakat-result" type="button">Copy result</button>
+      <button class="btn btn-secondary" data-download="zakat-result" data-filename="zakat-result.txt" type="button">Download result</button>
+      <button class="btn btn-secondary" data-clear-saved type="button">Clear saved data</button>
+    </div>
+    <p class="save-note">Your entries are saved in this browser only — nothing is uploaded anywhere.</p>
+    <p class="privacy-note">Everything on this page runs in your browser. Your entries and files are never sent to any server.</p>
+  </div>
+
+  <footer>
+    <p>Syed Zaighum Abbas Shah &middot; Karachi, Pakistan &middot; <a href="mailto:zaighumx@gmail.com">zaighumx@gmail.com</a> &middot; <a href="/">zaighum.co</a></p>
+    <p>&copy; 2026 Syed Zaighum Abbas Shah</p>
+  </footer>
+</div>
+<script src="/tools/tools.js"></script>
+<script>
+(function () {
+  'use strict';
+  function money(n) {
+    return 'Rs ' + Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  function num(id) {
+    var v = parseFloat(document.getElementById(id).value);
+    return isFinite(v) ? v : 0;
+  }
+  function run() {
+    var out = document.getElementById('zakat-result');
+    var cash = num('zakat-cash');
+    var gold = num('zakat-gold');
+    var silver = num('zakat-silver');
+    var trade = num('zakat-trade');
+    var nisabRaw = (document.getElementById('zakat-nisab').value || '').trim();
+    var nisab = parseFloat(nisabRaw);
+    var total = cash + gold + silver + trade;
+    if (total <= 0 && nisabRaw === '') {
+      out.innerHTML = '';
+      return;
+    }
+    var html = '<p>Total zakatable wealth: <strong>' + money(total) + '</strong> (cash ' + money(cash) + ' + gold ' + money(gold) + ' + silver ' + money(silver) + ' + trade goods ' + money(trade) + ')</p>';
+    if (nisabRaw === '' || !isFinite(nisab)) {
+      html += '<p>Zakat due (2.5%): <span class="big">' + money(total * 0.025) + '</span></p>';
+      html += '<p class="muted">Nisab not checked — enter a nisab value to check.</p>';
+    } else if (total >= nisab) {
+      html += '<p>Zakat due (2.5%): <span class="big">' + money(total * 0.025) + '</span></p>';
+      html += '<p class="muted">Your total of ' + money(total) + ' reaches the nisab of ' + money(nisab) + ', so Zakat is due. Working: Zakat = 2.5% &times; ' + money(total) + '.</p>';
+    } else {
+      html += '<p>Zakat due: <span class="big">' + money(0) + '</span></p>';
+      html += '<p class="muted">Your total of ' + money(total) + ' is below the nisab of ' + money(nisab) + ', so no Zakat is due.</p>';
+    }
+    out.innerHTML = html;
+  }
+  ['zakat-cash', 'zakat-gold', 'zakat-silver', 'zakat-trade', 'zakat-nisab'].forEach(function (id) {
+    var el = document.getElementById(id);
+    el.addEventListener('input', run);
+    el.addEventListener('change', run);
+  });
+  window.ZaighumTool = { run: run };
+})();
+</script>
+</body>
+</html>
