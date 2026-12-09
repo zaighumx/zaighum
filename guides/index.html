@@ -49,6 +49,7 @@ nav a:hover,nav a.active{color:var(--ink)}
 h1{font-family:"IBM Plex Serif",Georgia,serif;font-size:32px;line-height:1.1;margin:28px 0 8px;letter-spacing:-.02em}
 .lead{font-size:16.5px;color:var(--ink-2);line-height:1.75;max-width:62ch;margin:0 0 8px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.cat{font-family:"IBM Plex Serif",Georgia,serif;font-size:22px;margin:32px 0 4px;letter-spacing:-.01em}
 @media(max-width:640px){.grid{grid-template-columns:1fr}}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
 .card:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 12px 28px rgba(15,34,54,.10)}
@@ -79,30 +80,508 @@ footer a{color:var(--muted);text-decoration:underline}
   <h1>Guides</h1>
   <p class="lead">Plain-language guides on banking, money and staying safe — written for ordinary people in Pakistan, not for bankers.</p>
 
+  <h2 class="cat">Fraud &amp; scams</h2>
   <div class="grid">
     <a class="card" href="/guides/avoid-bank-fraud/">
       <h3>How to spot a bank scam call</h3>
       <p>The one rule that stops almost every fraud: your bank never asks for your OTP, PIN or password on a call.</p>
     </a>
-    <a class="card" href="/guides/raast/">
-      <h3>Raast: send money with just a mobile number</h3>
-      <p>What Raast is, how to set your Raast ID, and how to send money between banks in seconds.</p>
+    <a class="card" href="/guides/fake-bank-sms-whatsapp/">
+      <h3>Fake bank SMS and WhatsApp messages</h3>
+      <p>Spot fake bank SMS and WhatsApp messages before they cost you money.</p>
     </a>
-    <a class="card" href="/guides/before-taking-a-loan/">
-      <h3>Before you take a loan</h3>
-      <p>The Key Fact Statement, fixed vs floating markup, and the charges to check before you sign anything.</p>
+    <a class="card" href="/guides/atm-card-skimming/">
+      <h3>ATM skimming: how your card gets copied</h3>
+      <p>How skimmers copy your card at ATMs — and the checks that stop them.</p>
     </a>
+    <a class="card" href="/guides/fake-jobs-online-earning-scams/">
+      <h3>Fake jobs and online earning scams</h3>
+      <p>A real employer pays you — you never pay to be hired. Spot the fake offers.</p>
+    </a>
+    <a class="card" href="/guides/prize-lottery-scams/">
+      <h3>&rsquo;You won a prize&rsquo;: lottery and lucky-draw scams</h3>
+      <p>A prize that asks you to pay first is not a prize. Here is how the trick runs.</p>
+    </a>
+    <a class="card" href="/guides/fake-customer-care-numbers/">
+      <h3>Fake bank helpline numbers on Google</h3>
+      <p>The first helpline number in search results may be a scammer. Reach the real one.</p>
+    </a>
+    <a class="card" href="/guides/sim-swap-fraud/">
+      <h3>SIM swap fraud: when your number is stolen</h3>
+      <p>Your phone loses signal — and your bank codes are going to someone else.</p>
+    </a>
+    <a class="card" href="/guides/qr-code-payment-scams/">
+      <h3>QR code scams: when scanning costs you money</h3>
+      <p>Scanning a payment QR always pays — it never brings money in.</p>
+    </a>
+    <a class="card" href="/guides/olx-marketplace-scams/">
+      <h3>Buying and selling safely on OLX and Facebook</h3>
+      <p>Meet, check, then pay. The rules that keep OLX and Facebook deals safe.</p>
+    </a>
+    <a class="card" href="/guides/investment-whatsapp-groups/">
+      <h3>WhatsApp investment groups promising huge returns</h3>
+      <p>Guaranteed daily returns are a lie. Check the broker before you deposit.</p>
+    </a>
+    <a class="card" href="/guides/fake-loan-apps/">
+      <h3>Fake instant-loan apps</h3>
+      <p>A loan app that wants your contacts is not a lender — it is a trap.</p>
+    </a>
+    <a class="card" href="/guides/charity-donation-scams/">
+      <h3>Fake charity and donation scams</h3>
+      <p>Check the charity before you donate — a copied photo is not proof.</p>
+    </a>
+    <a class="card" href="/guides/identity-theft-cnic-misuse/">
+      <h3>Someone misused your CNIC: what to do</h3>
+      <p>A SIM or loan in your name that you never opened — here is what to do.</p>
+    </a>
+    <a class="card" href="/guides/phishing-email-links/">
+      <h3>Phishing emails and fake bank websites</h3>
+      <p>The link opens a page that looks exactly like your bank. It is not your bank.</p>
+    </a>
+    <a class="card" href="/guides/money-mule-offers/">
+      <h3>&rsquo;Let us use your account&rsquo;: money-mule offers</h3>
+      <p>Easy money for letting someone use your account — the account in your name takes the blame.</p>
+    </a>
+    <a class="card" href="/guides/pensioner-fraud-scams/">
+      <h3>Scams that target pensioners and elderly parents</h3>
+      <p>Pensioners are targeted because their payments are regular. Help them spot the tricks.</p>
+    </a>
+    <a class="card" href="/guides/report-fraud-where-how/">
+      <h3>Where and how to report fraud in Pakistan</h3>
+      <p>Block first, complain in writing, then report to the NCCIA on 1799.</p>
+    </a>
+  </div>
+  <h2 class="cat">Accounts &amp; banking basics</h2>
+  <div class="grid">
     <a class="card" href="/guides/opening-a-bank-account/">
       <h3>Opening a bank account</h3>
       <p>Which documents you need, current vs savings, and the low-paperwork Asaan account.</p>
     </a>
+    <a class="card" href="/guides/bank-charges-statement/">
+      <h3>Reading your bank statement</h3>
+      <p>How to read a statement, which charges are normal, and how to dispute a wrong deduction.</p>
+    </a>
+    <a class="card" href="/guides/current-vs-savings-account/">
+      <h3>Current account or savings account?</h3>
+      <p>Current or savings account — which pays profit, which faces Zakat, and which suits you.</p>
+    </a>
+    <a class="card" href="/guides/joint-account/">
+      <h3>Joint accounts: how they work</h3>
+      <p>Joint accounts: the operating instructions, and what happens when a holder dies.</p>
+    </a>
+    <a class="card" href="/guides/minor-child-account/">
+      <h3>Opening a bank account for your child</h3>
+      <p>A bank account for your child: the documents, the guardian&rsquo;s role, and age 18.</p>
+    </a>
+    <a class="card" href="/guides/dormant-account/">
+      <h3>Dormant accounts: how to reactivate yours</h3>
+      <p>Dormant after 12 months of no use: what stops, and how to reactivate it.</p>
+    </a>
+    <a class="card" href="/guides/account-closing/">
+      <h3>How to close a bank account properly</h3>
+      <p>Close a bank account properly: the checklist, the cost, and the closure letter.</p>
+    </a>
+    <a class="card" href="/guides/cheque-book-basics/">
+      <h3>Cheque book basics: writing, crossing, stopping</h3>
+      <p>Write, cross and stop a cheque correctly — and what happens if it bounces.</p>
+    </a>
+    <a class="card" href="/guides/pay-order-demand-draft/">
+      <h3>Pay order, demand draft, banker&rsquo;s cheque: the differences</h3>
+      <p>Pay order, demand draft or banker&rsquo;s cheque: what each one is and what it costs.</p>
+    </a>
+    <a class="card" href="/guides/debit-card-vs-atm-card/">
+      <h3>Your debit card: limits, charges, blocking it</h3>
+      <p>Debit card vs ATM card: limits, annual charges, and blocking a lost card.</p>
+    </a>
+    <a class="card" href="/guides/profit-rates-explained/">
+      <h3>How profit on a savings account is calculated</h3>
+      <p>How savings profit is worked out: average balance, minimum rate, tax, example.</p>
+    </a>
+    <a class="card" href="/guides/minimum-balance-penalties/">
+      <h3>Minimum balance and account maintenance charges</h3>
+      <p>No minimum balance on regular accounts — what the State Bank rule really says.</p>
+    </a>
+    <a class="card" href="/guides/iban-explained/">
+      <h3>What is an IBAN and where to find yours</h3>
+      <p>Your IBAN in 24 characters: what each part means and where to find it.</p>
+    </a>
+    <a class="card" href="/guides/bank-statement-request/">
+      <h3>Getting a bank statement for a visa or proof</h3>
+      <p>Bank statements: free e-statements, app downloads, and stamped copies for visas.</p>
+    </a>
+    <a class="card" href="/guides/change-mobile-number-bank/">
+      <h3>Updating your mobile number and address at the bank</h3>
+      <p>Update your bank mobile number and address: the branch route and the warnings.</p>
+    </a>
+    <a class="card" href="/guides/nominee-in-bank-account/">
+      <h3>Adding a nominee to your bank account</h3>
+      <p>Bank account nominees in Pakistan: what a nominee is, and what families need instead.</p>
+    </a>
+    <a class="card" href="/guides/locker-bank/">
+      <h3>Bank lockers: cost, rules, what to keep</h3>
+      <p>Bank lockers: annual rent by size, key deposit, and what belongs inside.</p>
+    </a>
+    <a class="card" href="/guides/senior-citizen-accounts/">
+      <h3>Bank accounts for senior citizens</h3>
+      <p>Senior citizen accounts: bank perks at 60, and Behbood at 12.96% a year.</p>
+    </a>
+  </div>
+  <h2 class="cat">Payments, Raast, wallets &amp; bills</h2>
+  <div class="grid">
+    <a class="card" href="/guides/raast/">
+      <h3>Raast: send money with just a mobile number</h3>
+      <p>What Raast is, how to set your Raast ID, and how to send money between banks in seconds.</p>
+    </a>
+    <a class="card" href="/guides/jazzcash-easypaisa-basics/">
+      <h3>Mobile wallets: JazzCash and easypaisa basics</h3>
+      <p>Open a wallet with your CNIC, know the levels and limits, and keep your PIN safe.</p>
+    </a>
+    <a class="card" href="/guides/wallet-to-bank-transfer/">
+      <h3>Moving money between your wallet and bank</h3>
+      <p>Raast is free, IBFT has a monthly free limit — pick the cheaper route before you send.</p>
+    </a>
+    <a class="card" href="/guides/utility-bills-online/">
+      <h3>Paying electricity, gas and water bills online</h3>
+      <p>Pay any utility bill from your phone with the right reference number, before the due date.</p>
+    </a>
+    <a class="card" href="/guides/qr-payments-shops/">
+      <h3>Paying at shops with QR codes</h3>
+      <p>Scan a Raast QR, check the shop name and amount, and confirm — it costs you nothing.</p>
+    </a>
+    <a class="card" href="/guides/international-remittance-receive/">
+      <h3>Receiving money from abroad</h3>
+      <p>Home remittances of USD 200 or more are free — into an account, wallet, or cash at a counter.</p>
+    </a>
+    <a class="card" href="/guides/send-money-abroad-rules/">
+      <h3>Sending money abroad: the rules for ordinary people</h3>
+      <p>Only banks and licensed exchange companies may send money out — and limits depend on purpose.</p>
+    </a>
+    <a class="card" href="/guides/debit-card-online-shopping/">
+      <h3>Using your debit card for online shopping, safely</h3>
+      <p>Enable e-commerce, use 3D Secure and OTP, and never share a code with anyone.</p>
+    </a>
+    <a class="card" href="/guides/bill-payment-failed/">
+      <h3>When a bill payment fails or is deducted twice</h3>
+      <p>Don&rsquo;t pay twice — save the evidence, complain in writing, and use the State Bank deadlines.</p>
+    </a>
+    <a class="card" href="/guides/mobile-topup-bundles/">
+      <h3>Mobile top-ups and bundles through your bank app</h3>
+      <p>Buy load or a bundle for any network from your app — and check offers inside the app first.</p>
+    </a>
+    <a class="card" href="/guides/school-fee-payments/">
+      <h3>Paying school and university fees online</h3>
+      <p>Pay fees by 1Bill, KuickPay or Raast QR — with a reference that ties payment to the student.</p>
+    </a>
+    <a class="card" href="/guides/rent-payment-bank/">
+      <h3>Paying rent through the bank: proof and record</h3>
+      <p>Pay rent by bank transfer, write the month in the remarks, and keep a receipt for every month.</p>
+    </a>
+    <a class="card" href="/guides/payment-reversal-wrong-transfer/">
+      <h3>Sent money to the wrong person: how to get it back</h3>
+      <p>Call your bank in the first hour, get a complaint number, and follow up in writing.</p>
+    </a>
+    <a class="card" href="/guides/pos-machine-payments/">
+      <h3>Paying by card at shops: POS machines and receipts</h3>
+      <p>Check the amount before your PIN, keep the slip, and never let a shop swipe twice.</p>
+    </a>
+    <a class="card" href="/guides/nfc-tap-to-pay/">
+      <h3>Tap to pay: NFC cards and phones</h3>
+      <p>Tap to pay skips the PIN up to Rs 3,000 — but a shop may still refuse a phone tap.</p>
+    </a>
+    <a class="card" href="/guides/apple-pay-pakistan/">
+      <h3>Apple Pay in Pakistan: how it works</h3>
+      <p>Apple Pay launched 8 Dec 2026 with six banks and wallets — add a card and tap to pay.</p>
+    </a>
+    <a class="card" href="/guides/standing-instructions-auto-debit/">
+      <h3>Standing instructions and auto-debit: set up and cancel</h3>
+      <p>Set a monthly payment once — and cancel it at least three business days before it runs.</p>
+    </a>
+  </div>
+  <h2 class="cat">Loans, credit cards &amp; borrowing</h2>
+  <div class="grid">
+    <a class="card" href="/guides/before-taking-a-loan/">
+      <h3>Before you take a loan</h3>
+      <p>The Key Fact Statement, fixed vs floating markup, and the charges to check before you sign anything.</p>
+    </a>
+    <a class="card" href="/guides/personal-loan-vs-credit-card/">
+      <h3>Personal loan or credit card: which costs less</h3>
+      <p>A personal loan or a card: which one costs less, and when each wins.</p>
+    </a>
+    <a class="card" href="/guides/credit-card-basics/">
+      <h3>Credit cards in Pakistan: how they really work</h3>
+      <p>How a credit card works: limits, the free period, markup and cash advances.</p>
+    </a>
+    <a class="card" href="/guides/credit-card-minimum-payment-trap/">
+      <h3>The minimum payment trap</h3>
+      <p>Why paying only the minimum keeps a card debt alive for years.</p>
+    </a>
+    <a class="card" href="/guides/car-financing-explained/">
+      <h3>Car financing: markup, down payment, insurance</h3>
+      <p>Down payment, KIBOR markup, insurance and the State Bank&rsquo;s car loan limits.</p>
+    </a>
+    <a class="card" href="/guides/home-loan-mortgage/">
+      <h3>Home loans in Pakistan: how they work</h3>
+      <p>The Apna Ghar scheme, market-rate home loans, and what a mortgage means.</p>
+    </a>
+    <a class="card" href="/guides/gold-loan/">
+      <h3>Loans against gold: what to know</h3>
+      <p>How banks value your gold, how much they lend, and what is at stake.</p>
+    </a>
+    <a class="card" href="/guides/salary-advance-loan/">
+      <h3>Salary advance and running finance</h3>
+      <p>Short salary advances versus salary loans and revolving running finance.</p>
+    </a>
+    <a class="card" href="/guides/islamic-vs-conventional-loan/">
+      <h3>Islamic vs conventional financing: the real differences</h3>
+      <p>Murabaha, Ijarah and Musharakah: what changes for the borrower, and what does not.</p>
+    </a>
+    <a class="card" href="/guides/loan-eligibility-check/">
+      <h3>Why banks reject loan applications</h3>
+      <p>The real reasons banks decline: debt burden, credit history, employer and documents.</p>
+    </a>
+    <a class="card" href="/guides/ecib-credit-history/">
+      <h3>Your eCIB credit history and why it matters</h3>
+      <p>What eCIB holds, how to see your record, and how long bad marks stay.</p>
+    </a>
+    <a class="card" href="/guides/loan-settlement-early-payoff/">
+      <h3>Paying off a loan early: benefits and charges</h3>
+      <p>The charges for settling early, the State Bank&rsquo;s cap, and how to check the maths.</p>
+    </a>
+    <a class="card" href="/guides/guarantor-loan-risks/">
+      <h3>Being a guarantor: what you are really signing</h3>
+      <p>A guarantor owes the full debt. The law, the risks, and how to get out.</p>
+    </a>
+    <a class="card" href="/guides/credit-card-charges-explained/">
+      <h3>Credit card charges: annual fee, markup, late fee</h3>
+      <p>Annual fee, markup, late fee, cash advances and foreign charges, line by line.</p>
+    </a>
+    <a class="card" href="/guides/buy-now-pay-later/">
+      <h3>Buy now, pay later in Pakistan: the catch</h3>
+      <p>Licensed BNPL apps, the real cost of instalments, and how to compare totals.</p>
+    </a>
+    <a class="card" href="/guides/loan-against-salary-account/">
+      <h3>Loans against your salary account and pension</h3>
+      <p>How banks lend against salary and pension, the limits, and the deduction risk.</p>
+    </a>
+    <a class="card" href="/guides/debt-trap-escape/">
+      <h3>Stuck in loan debt: a practical way out</h3>
+      <p>A practical way out of loan debt: list, stop, prioritise, restructure.</p>
+    </a>
+  </div>
+  <h2 class="cat">Saving, family money &amp; goals</h2>
+  <div class="grid">
     <a class="card" href="/guides/family-saving/">
       <h3>Saving as a family</h3>
       <p>Save first, spend later: a separate account, named goals, and an emergency fund that grows quietly.</p>
     </a>
-    <a class="card" href="/guides/bank-charges-statement/">
-      <h3>Reading your bank statement</h3>
-      <p>How to read a statement, which charges are normal, and how to dispute a wrong deduction.</p>
+    <a class="card" href="/guides/emergency-fund-how-much/">
+      <h3>How big should your emergency fund be?</h3>
+      <p>Work out your number in months of spending and build it step by step.</p>
+    </a>
+    <a class="card" href="/guides/saving-on-small-salary/">
+      <h3>Saving on a small salary</h3>
+      <p>Pay yourself first on payday and let small fixed amounts add up.</p>
+    </a>
+    <a class="card" href="/guides/school-fees-planning/">
+      <h3>Planning for school and university fees</h3>
+      <p>Add up the whole year&rsquo;s costs and save monthly for the big dates.</p>
+    </a>
+    <a class="card" href="/guides/eid-ramadan-budget/">
+      <h3>Budgeting for Eid and Ramadan without debt</h3>
+      <p>One list, one total, and saving started months before Ramadan.</p>
+    </a>
+    <a class="card" href="/guides/wedding-budget/">
+      <h3>Paying for a wedding without a loan</h3>
+      <p>Set the total first and let the budget decide the size of the event.</p>
+    </a>
+    <a class="card" href="/guides/gold-saving-pakistan/">
+      <h3>Buying gold to save: coins, bars, making charges</h3>
+      <p>Coins and bars keep your money in metal; jewellery making charges don&rsquo;t come back.</p>
+    </a>
+    <a class="card" href="/guides/committees-bc-explained/">
+      <h3>Committees (BC): how they work and the risks</h3>
+      <p>How the pot, the turns and the trust work — and where it goes wrong.</p>
+    </a>
+    <a class="card" href="/guides/pocket-money-children/">
+      <h3>Teaching children about money with pocket money</h3>
+      <p>A small fixed allowance and real choices teach more than lectures.</p>
+    </a>
+    <a class="card" href="/guides/family-budget-meeting/">
+      <h3>A monthly family budget that actually works</h3>
+      <p>Thirty minutes a month, same day, everyone heard, numbers agreed together.</p>
+    </a>
+    <a class="card" href="/guides/monthly-grocery-budget/">
+      <h3>Planning the monthly grocery budget</h3>
+      <p>A weekly split, a written list, and one big shop keep the bill down.</p>
+    </a>
+    <a class="card" href="/guides/saving-for-a-car/">
+      <h3>Saving for a car without a loan</h3>
+      <p>Save first, buy with cash, and budget for running the car too.</p>
+    </a>
+    <a class="card" href="/guides/house-down-payment-saving/">
+      <h3>Saving for a house down payment</h3>
+      <p>Know the real target, save monthly, and check the papers before paying.</p>
+    </a>
+    <a class="card" href="/guides/retirement-saving-early/">
+      <h3>Starting retirement saving in your 20s and 30s</h3>
+      <p>Small amounts started early, plus EOBI and the voluntary pension system.</p>
+    </a>
+    <a class="card" href="/guides/windfall-money-plan/">
+      <h3>What to do when you receive a lump sum</h3>
+      <p>Wait a month, settle obligations, then follow a simple order.</p>
+    </a>
+  </div>
+  <h2 class="cat">Digital safety, apps &amp; first-time users</h2>
+  <div class="grid">
+    <a class="card" href="/guides/banking-app-first-time/">
+      <h3>Using your bank&rsquo;s app for the first time</h3>
+      <p>Download, register and make your first transfer safely, step by step.</p>
+    </a>
+    <a class="card" href="/guides/strong-passwords-pin/">
+      <h3>Strong passwords and PINs you can actually remember</h3>
+      <p>Passwords and PINs that are hard to guess but easy for you to remember.</p>
+    </a>
+    <a class="card" href="/guides/two-factor-authentication/">
+      <h3>Two-factor authentication, explained simply</h3>
+      <p>What a second check on your login does, and why you should switch it on.</p>
+    </a>
+    <a class="card" href="/guides/public-wifi-banking/">
+      <h3>Banking on public WiFi: what is safe</h3>
+      <p>When free WiFi is fine for banking, and when to wait for mobile data.</p>
+    </a>
+    <a class="card" href="/guides/phone-lost-stolen/">
+      <h3>Your phone is lost or stolen: lock your money first</h3>
+      <p>Block your SIM, freeze your accounts and get your phone blocked, in order.</p>
+    </a>
+    <a class="card" href="/guides/sim-registration-pta/">
+      <h3>Checking your SIMs with PTA</h3>
+      <p>Check how many SIMs sit on your CNIC, and remove any that are not yours.</p>
+    </a>
+    <a class="card" href="/guides/app-permissions-check/">
+      <h3>App permissions: what a banking app should never ask</h3>
+      <p>What your banking app is allowed to ask for — and what should worry you.</p>
+    </a>
+    <a class="card" href="/guides/update-apps-why/">
+      <h3>Why updating your banking app matters</h3>
+      <p>Updates close security gaps. Here is how to keep your banking app current.</p>
+    </a>
+    <a class="card" href="/guides/elders-digital-banking/">
+      <h3>Helping your parents use digital banking safely</h3>
+      <p>Teach parents digital banking slowly, safely, and without taking over.</p>
+    </a>
+    <a class="card" href="/guides/fingerprint-face-unlock/">
+      <h3>Fingerprint and face unlock: safe or not?</h3>
+      <p>How fingerprint and face unlock work, and where they fall short.</p>
+    </a>
+    <a class="card" href="/guides/atm-safety-checklist/">
+      <h3>Staying safe at an ATM, day and night</h3>
+      <p>A short checklist for using an ATM safely, in daylight and after dark.</p>
+    </a>
+    <a class="card" href="/guides/sms-alerts-banking/">
+      <h3>SMS and email alerts: your early warning system</h3>
+      <p>Turn on alerts, read them properly, and act fast when one looks wrong.</p>
+    </a>
+    <a class="card" href="/guides/fake-apps-clone/">
+      <h3>Fake banking apps: how to spot a clone</h3>
+      <p>Spot a copycat banking app before you type your account details into it.</p>
+    </a>
+    <a class="card" href="/guides/internet-banking-vs-app/">
+      <h3>Internet banking vs mobile app: which to use</h3>
+      <p>The app or the website? What each one is better for.</p>
+    </a>
+  </div>
+  <h2 class="cat">Small business &amp; shop money</h2>
+  <div class="grid">
+    <a class="card" href="/guides/shop-daily-cash-record/">
+      <h3>A shop&rsquo;s daily cash record in five minutes</h3>
+      <p>Five minutes at closing: a daily cash record that shows where the shop&rsquo;s money went.</p>
+    </a>
+    <a class="card" href="/guides/business-account-vs-personal/">
+      <h3>Business account or personal account for your shop?</h3>
+      <p>Why a shop needs its own bank account, and what a sole proprietor needs to open one.</p>
+    </a>
+    <a class="card" href="/guides/pricing-your-product/">
+      <h3>Pricing your product so you actually earn</h3>
+      <p>Work out the true cost, add the shop&rsquo;s running costs, and set a price that leaves a profit.</p>
+    </a>
+    <a class="card" href="/guides/customer-udhaar-record/">
+      <h3>Keeping a record of customer udhaar</h3>
+      <p>One page per customer, a limit before giving credit, and a reminder the day payment is due.</p>
+    </a>
+    <a class="card" href="/guides/shop-monthly-profit/">
+      <h3>Working out your shop&rsquo;s real monthly profit</h3>
+      <p>Sales minus cost of goods sold minus expenses — with a stock count, so the answer is real.</p>
+    </a>
+    <a class="card" href="/guides/qr-payments-for-shop/">
+      <h3>Accepting QR payments at your shop</h3>
+      <p>A Raast QR at the counter lets customers pay from any bank app — no machine, almost no fee.</p>
+    </a>
+    <a class="card" href="/guides/small-business-loan-sme/">
+      <h3>Small business loans: what banks ask for</h3>
+      <p>What banks ask for, how to apply through SBP&rsquo;s SMEConnect portal, and what strengthens a case.</p>
+    </a>
+    <a class="card" href="/guides/tax-registration-shop/">
+      <h3>Registering your small business: NTN basics</h3>
+      <p>What an NTN is, how to register free on FBR&rsquo;s IRIS portal, and how it differs from sales tax.</p>
+    </a>
+    <a class="card" href="/guides/supplier-payments-record/">
+      <h3>Paying suppliers on time without cashflow trouble</h3>
+      <p>One line per supplier, pay on the agreed date, check the delivery first — and plan tight weeks.</p>
+    </a>
+    <a class="card" href="/guides/shop-emergency-fund/">
+      <h3>A cash cushion for your shop&rsquo;s slow months</h3>
+      <p>Set aside a small fixed amount each week until one month of fixed costs is safely covered.</p>
+    </a>
+    <a class="card" href="/guides/digital-khata-apps/">
+      <h3>Digital khata apps for shopkeepers</h3>
+      <p>What a digital khata does, which apps Pakistani shops use, and how to move off the paper register.</p>
+    </a>
+    <a class="card" href="/guides/home-business-money/">
+      <h3>Separating home money from business money</h3>
+      <p>Pay yourself a fixed amount, record every drawing, and let the shop&rsquo;s profit finally show.</p>
+    </a>
+  </div>
+  <h2 class="cat">Government, tax, Zakat &amp; pensions</h2>
+  <div class="grid">
+    <a class="card" href="/guides/filer-vs-nonfiler/">
+      <h3>Filer vs non-filer: what it costs you</h3>
+      <p>Why filers pay less tax on bank profit, withdrawals, property and vehicles — and how to join the list.</p>
+    </a>
+    <a class="card" href="/guides/income-tax-salary/">
+      <h3>Income tax on salary: how it is calculated</h3>
+      <p>The current salary tax slabs, how the progressive calculation works, and a worked example.</p>
+    </a>
+    <a class="card" href="/guides/ntn-registration/">
+      <h3>Getting an NTN and filing your first return</h3>
+      <p>Register on FBR&rsquo;s IRIS portal, get your NTN and file your first income tax return.</p>
+    </a>
+    <a class="card" href="/guides/zakat-deduction-ramadan/">
+      <h3>Zakat deduction from bank accounts on 1st Ramadan</h3>
+      <p>The nisab, the 2.5% bank deduction on 1 Ramadan, and how to file a CZ-50 exemption.</p>
+    </a>
+    <a class="card" href="/guides/eobi-pension/">
+      <h3>EOBI pension: who gets it and how to claim</h3>
+      <p>Who qualifies for the EOBI pension, how much it pays, and how to claim it on time.</p>
+    </a>
+    <a class="card" href="/guides/government-savings-schemes/">
+      <h3>Government savings schemes: Behbood, Defence, Regular Income</h3>
+      <p>Behbood, Defence Savings and Regular Income certificates compared: rates, terms and who can buy.</p>
+    </a>
+    <a class="card" href="/guides/prize-bonds/">
+      <h3>Prize bonds: how they work and the tax on winnings</h3>
+      <p>How prize bond draws work, the tax on winnings, and how to check and claim a prize.</p>
+    </a>
+    <a class="card" href="/guides/pension-account-bank/">
+      <h3>Pension accounts and pensioner benefits at banks</h3>
+      <p>How pensions are paid through banks, and the Pensioners Benefit Account and Behbood schemes.</p>
+    </a>
+    <a class="card" href="/guides/fbr-wealth-statement/">
+      <h3>The FBR wealth statement, explained simply</h3>
+      <p>What the wealth statement is, who must file it, and why it has to reconcile with your income.</p>
+    </a>
+    <a class="card" href="/guides/withholding-tax-bank/">
+      <h3>Withholding tax on bank transactions and profit</h3>
+      <p>The tax your bank deducts on profit, cash withdrawals and transfers — filer vs non-filer.</p>
     </a>
   </div>
 

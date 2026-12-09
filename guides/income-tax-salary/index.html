@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="How FBR taxes a salary in Pakistan: the current slabs, how the progressive calculation works, and a worked example for a monthly salary.">
+<link rel="canonical" href="https://zaighum.co/guides/income-tax-salary/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="zaighum.co">
+<meta property="og:title" content="Income tax on salary: how it is calculated — Syed Zaighum Abbas Shah">
+<meta property="og:description" content="How FBR taxes a salary in Pakistan: the current slabs, how the progressive calculation works, and a worked example for a monthly salary.">
+<meta property="og:url" content="https://zaighum.co/guides/income-tax-salary/">
+<meta property="og:image" content="https://zaighum.co/logos/card-front.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Income tax on salary: how it is calculated — Syed Zaighum Abbas Shah">
+<meta name="twitter:description" content="How FBR taxes a salary in Pakistan: the current slabs, how the progressive calculation works, and a worked example for a monthly salary.">
+<link rel="icon" href="data:,">
+<title>Income tax on salary: how it is calculated — Syed Zaighum Abbas Shah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f7f5; --surface:#ffffff; --surface-2:#eef1ee;
+  --ink:#0f2236; --ink-2:#334155; --muted:#64748b; --line:#dde3e0;
+  --accent:#0e6b5e; --accent-ink:#0a4f45; --accent-soft:#e6f2ef;
+  --gold:#b9975b; --navy:#0f2236; --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0a141f; --surface:#111e2e; --surface-2:#162638;
+    --ink:#e8eef4; --ink-2:#cbd5e1; --muted:#94a3b8; --line:#22344a;
+    --accent:#2dd4bf; --accent-ink:#5eead4; --accent-soft:#12312c;
+    --gold:#d4b78a; --navy:#0a141f;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:980px;margin:0 auto;padding:40px 20px 64px}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:16px}
+header .name{font-family:"IBM Plex Serif",Georgia,serif;font-size:20px;font-weight:700}
+header .name a{color:var(--ink)}
+nav{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+nav a{color:var(--muted)}
+nav a:hover,nav a.active{color:var(--ink)}
+h1{font-family:"IBM Plex Serif",Georgia,serif;font-size:32px;line-height:1.1;margin:28px 0 8px;letter-spacing:-.02em}
+.lead{font-size:16.5px;color:var(--ink-2);line-height:1.75;max-width:62ch;margin:0 0 8px}
+.back{margin:24px 0 0;font-size:14px;font-weight:600}
+.article h2{font-family:"IBM Plex Serif",Georgia,serif;font-size:21px;margin:28px 0 8px;letter-spacing:-.01em}
+.article p{font-size:16px;color:var(--ink-2);line-height:1.75;margin:0 0 14px;max-width:68ch}
+.article ul,.article ol{margin:0 0 14px;padding-left:22px;color:var(--ink-2);font-size:16px;line-height:1.75}
+.article li{margin-bottom:6px}
+.article strong{color:var(--ink)}
+.guide-cta{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin-top:28px}
+.guide-cta p{margin:0;font-size:15px;color:var(--ink-2);line-height:1.65}
+footer{padding:20px 0 0;color:var(--muted);font-size:13px;line-height:1.6;border-top:1px solid var(--line);margin-top:36px}
+footer p{margin:0 0 4px}
+footer a{color:var(--muted);text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="name"><a href="/">Syed Zaighum Abbas Shah</a></div>
+    <nav aria-label="Sections">
+      <a href="/#about">About</a>
+      <a href="/services">Services</a>
+      <a href="/guides" class="active">Guides</a>
+      <a href="/play">Play</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </header>
+
+  <p class="back"><a href="/guides/">&larr; All guides</a></p>
+  <h1>Income tax on salary: how it is calculated</h1>
+  <p class="lead">If you earn a salary in Pakistan, income tax is usually deducted from your pay every month by your employer. The amount is worked out from the slabs FBR sets each year in the budget — and the system is progressive, so only the part of your pay inside each slab is taxed at that slab’s rate.</p>
+  <article class="article">
+    <h2>The slabs for tax year 2025-26</h2>
+    <p>The tax year runs from 1 July 2025 to 30 June 2026. The slabs for salaried individuals, set by the Finance Act 2025, are:</p>
+    <ul>
+      <li><strong>Up to Rs 600,000 a year:</strong> 0% — no tax at all.</li>
+      <li><strong>Rs 600,001 to Rs 1,200,000:</strong> 1% of the amount above Rs 600,000.</li>
+      <li><strong>Rs 1,200,001 to Rs 2,200,000:</strong> Rs 6,000 plus 11% of the amount above Rs 1,200,000.</li>
+      <li><strong>Rs 2,200,001 to Rs 3,200,000:</strong> Rs 116,000 plus 23% of the amount above Rs 2,200,000.</li>
+      <li><strong>Rs 3,200,001 to Rs 4,100,000:</strong> Rs 346,000 plus 30% of the amount above Rs 3,200,000.</li>
+      <li><strong>Above Rs 4,100,000:</strong> Rs 616,000 plus 35% of the amount above Rs 4,100,000.</li>
+    </ul>
+    <p>The slabs change with almost every budget, so always check the current year’s figures before doing the sums.</p>
+    <h2>A worked example</h2>
+    <p>Take a salary of Rs 100,000 a month, or Rs 1,200,000 a year. The first Rs 600,000 is tax-free. The next Rs 600,000 is taxed at 1%, which is Rs 6,000 a year — about Rs 500 a month. That is the whole tax bill: the rate is never applied to the full salary, only to the part inside each slab.</p>
+    <p>At Rs 150,000 a month (Rs 1,800,000 a year), the calculation is Rs 6,000 on the first slab, plus 11% of the Rs 600,000 above Rs 1,200,000 — another Rs 66,000. Total tax: Rs 72,000 a year, or Rs 6,000 a month.</p>
+    <h2>How the deduction reaches your payslip</h2>
+    <p>Your employer works out the year’s tax from your expected annual salary and deducts one twelfth of it each month. If your salary changes during the year — a raise, a bonus, an allowance — the monthly deduction is adjusted so the total still matches the year’s tax. Keep the salary certificate the employer issues; you need it when you file your return.</p>
+    <h2>What counts as salary</h2>
+    <p>Taxable salary is more than the basic pay on your appointment letter. It generally includes allowances, bonuses and most cash benefits, while some items, such as the employer’s contribution to a recognised provident fund, are treated separately. If your payslip has a line you do not understand, ask your employer’s HR or payroll office what it is before assuming it is tax-free.</p>
+    <h2>Why filing still matters</h2>
+    <p>Even when the employer has deducted the right amount, filing your annual return puts your name on the Active Taxpayers List, which cuts the withholding tax on your bank profit, property and vehicle transactions. It also lets you claim back any tax deducted in excess.</p>
+  </article>
+  <div class="guide-cta">
+    <p>Want tax and banking explained in plain language for your own customers or team? See Banking &amp; finance explainers on the <a href="/services">Services</a> page.</p>
+  </div>
+
+  <footer>
+    <p>Syed Zaighum Abbas Shah &middot; Karachi, Pakistan &middot; <a href="mailto:zaighumx@gmail.com">zaighumx@gmail.com</a> &middot; <a href="/">zaighum.co</a></p>
+    <p>&copy; 2026 Syed Zaighum Abbas Shah</p>
+  </footer>
+</div>
+</body>
+</html>

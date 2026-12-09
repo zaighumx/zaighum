@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Fingerprint and face unlock are quick and hard to steal — but they are not magic, and the PIN behind them still matters.">
+<link rel="canonical" href="https://zaighum.co/guides/fingerprint-face-unlock/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="zaighum.co">
+<meta property="og:title" content="Fingerprint and face unlock: safe or not? — Syed Zaighum Abbas Shah">
+<meta property="og:description" content="Fingerprint and face unlock are quick and hard to steal — but they are not magic, and the PIN behind them still matters.">
+<meta property="og:url" content="https://zaighum.co/guides/fingerprint-face-unlock/">
+<meta property="og:image" content="https://zaighum.co/logos/card-front.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fingerprint and face unlock: safe or not? — Syed Zaighum Abbas Shah">
+<meta name="twitter:description" content="Fingerprint and face unlock are quick and hard to steal — but they are not magic, and the PIN behind them still matters.">
+<link rel="icon" href="data:,">
+<title>Fingerprint and face unlock: safe or not? — Syed Zaighum Abbas Shah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f7f5; --surface:#ffffff; --surface-2:#eef1ee;
+  --ink:#0f2236; --ink-2:#334155; --muted:#64748b; --line:#dde3e0;
+  --accent:#0e6b5e; --accent-ink:#0a4f45; --accent-soft:#e6f2ef;
+  --gold:#b9975b; --navy:#0f2236; --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0a141f; --surface:#111e2e; --surface-2:#162638;
+    --ink:#e8eef4; --ink-2:#cbd5e1; --muted:#94a3b8; --line:#22344a;
+    --accent:#2dd4bf; --accent-ink:#5eead4; --accent-soft:#12312c;
+    --gold:#d4b78a; --navy:#0a141f;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:980px;margin:0 auto;padding:40px 20px 64px}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:16px}
+header .name{font-family:"IBM Plex Serif",Georgia,serif;font-size:20px;font-weight:700}
+header .name a{color:var(--ink)}
+nav{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+nav a{color:var(--muted)}
+nav a:hover,nav a.active{color:var(--ink)}
+h1{font-family:"IBM Plex Serif",Georgia,serif;font-size:32px;line-height:1.1;margin:28px 0 8px;letter-spacing:-.02em}
+.lead{font-size:16.5px;color:var(--ink-2);line-height:1.75;max-width:62ch;margin:0 0 8px}
+.back{margin:24px 0 0;font-size:14px;font-weight:600}
+.article h2{font-family:"IBM Plex Serif",Georgia,serif;font-size:21px;margin:28px 0 8px;letter-spacing:-.01em}
+.article p{font-size:16px;color:var(--ink-2);line-height:1.75;margin:0 0 14px;max-width:68ch}
+.article ul,.article ol{margin:0 0 14px;padding-left:22px;color:var(--ink-2);font-size:16px;line-height:1.75}
+.article li{margin-bottom:6px}
+.article strong{color:var(--ink)}
+.guide-cta{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin-top:28px}
+.guide-cta p{margin:0;font-size:15px;color:var(--ink-2);line-height:1.65}
+footer{padding:20px 0 0;color:var(--muted);font-size:13px;line-height:1.6;border-top:1px solid var(--line);margin-top:36px}
+footer p{margin:0 0 4px}
+footer a{color:var(--muted);text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="name"><a href="/">Syed Zaighum Abbas Shah</a></div>
+    <nav aria-label="Sections">
+      <a href="/#about">About</a>
+      <a href="/services">Services</a>
+      <a href="/guides" class="active">Guides</a>
+      <a href="/play">Play</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </header>
+
+  <p class="back"><a href="/guides/">&larr; All guides</a></p>
+  <h1>Fingerprint and face unlock: safe or not?</h1>
+  <p class="lead">Unlocking your bank app with a finger or a glance feels like the future, and for most people it is a real improvement over typing a password in public. It is not perfect, though, and knowing its limits keeps it safe.</p>
+  <article class="article">
+    <h2>Why it helps</h2>
+    <p>A fingerprint or face cannot be watched over your shoulder, guessed, or read from a message. It also keeps you from typing a password where someone nearby might see it. For everyday use, it is quicker than a PIN and harder for a thief to copy than a password written on a slip of paper. It also means your password is typed less often, so fewer people ever get a chance to see it.</p>
+    <h2>How it works on your phone</h2>
+    <p>Your fingerprint or face data stays on your phone, locked inside a secure part of the device. The bank never receives a copy of your fingerprint. When you unlock the app, the phone simply tells the bank, in effect, that the right person is holding it.</p>
+    <h2>Where it falls short</h2>
+    <p>Basic face unlock on cheaper phones can be less reliable than a fingerprint, and in some cases can be fooled by a photograph. A fingerprint sensor is the safer of the two on most phones. And unlike a password, a fingerprint cannot be changed: if a copy of it were ever stolen, you cannot pick a new finger. That is a rare risk, but it is real.</p>
+    <h2>The PIN behind it still matters</h2>
+    <p>Every phone with fingerprint or face unlock also has a fallback PIN or pattern, and anyone who knows that fallback can get in. Keep that fallback strong and private, and never let someone watch you type it. A weak fallback undoes the whole benefit.</p>
+    <h2>When to switch it off</h2>
+    <p>Switch off face unlock if your phone’s version is the basic kind that works with a photo. Switch off fingerprint unlock for the banking app if you share the phone with others whose fingerprints are also saved on it — the app cannot tell your finger from theirs. And if you ever hand your phone to someone for a repair, remove banking logins first. If your fingerprint stops working well in cold weather or after manual work, clean the sensor and add the finger again rather than switching the lock off entirely.</p>
+  </article>
+  <div class="guide-cta">
+    <p>Want your team to use biometrics and PINs the right way? See <a href="/services">Cybersecurity basics for small teams</a> on the Services page.</p>
+  </div>
+
+  <footer>
+    <p>Syed Zaighum Abbas Shah &middot; Karachi, Pakistan &middot; <a href="mailto:zaighumx@gmail.com">zaighumx@gmail.com</a> &middot; <a href="/">zaighum.co</a></p>
+    <p>&copy; 2026 Syed Zaighum Abbas Shah</p>
+  </footer>
+</div>
+</body>
+</html>

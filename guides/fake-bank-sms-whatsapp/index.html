@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="How to tell a real bank message from a fake one, and what to do when a message about your account arrives.">
+<link rel="canonical" href="https://zaighum.co/guides/fake-bank-sms-whatsapp/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="zaighum.co">
+<meta property="og:title" content="Fake bank SMS and WhatsApp messages — Syed Zaighum Abbas Shah">
+<meta property="og:description" content="How to tell a real bank message from a fake one, and what to do when a message about your account arrives.">
+<meta property="og:url" content="https://zaighum.co/guides/fake-bank-sms-whatsapp/">
+<meta property="og:image" content="https://zaighum.co/logos/card-front.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fake bank SMS and WhatsApp messages — Syed Zaighum Abbas Shah">
+<meta name="twitter:description" content="How to tell a real bank message from a fake one, and what to do when a message about your account arrives.">
+<link rel="icon" href="data:,">
+<title>Fake bank SMS and WhatsApp messages — Syed Zaighum Abbas Shah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f7f5; --surface:#ffffff; --surface-2:#eef1ee;
+  --ink:#0f2236; --ink-2:#334155; --muted:#64748b; --line:#dde3e0;
+  --accent:#0e6b5e; --accent-ink:#0a4f45; --accent-soft:#e6f2ef;
+  --gold:#b9975b; --navy:#0f2236; --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0a141f; --surface:#111e2e; --surface-2:#162638;
+    --ink:#e8eef4; --ink-2:#cbd5e1; --muted:#94a3b8; --line:#22344a;
+    --accent:#2dd4bf; --accent-ink:#5eead4; --accent-soft:#12312c;
+    --gold:#d4b78a; --navy:#0a141f;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:980px;margin:0 auto;padding:40px 20px 64px}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:16px}
+header .name{font-family:"IBM Plex Serif",Georgia,serif;font-size:20px;font-weight:700}
+header .name a{color:var(--ink)}
+nav{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+nav a{color:var(--muted)}
+nav a:hover,nav a.active{color:var(--ink)}
+h1{font-family:"IBM Plex Serif",Georgia,serif;font-size:32px;line-height:1.1;margin:28px 0 8px;letter-spacing:-.02em}
+.lead{font-size:16.5px;color:var(--ink-2);line-height:1.75;max-width:62ch;margin:0 0 8px}
+.back{margin:24px 0 0;font-size:14px;font-weight:600}
+.article h2{font-family:"IBM Plex Serif",Georgia,serif;font-size:21px;margin:28px 0 8px;letter-spacing:-.01em}
+.article p{font-size:16px;color:var(--ink-2);line-height:1.75;margin:0 0 14px;max-width:68ch}
+.article ul,.article ol{margin:0 0 14px;padding-left:22px;color:var(--ink-2);font-size:16px;line-height:1.75}
+.article li{margin-bottom:6px}
+.article strong{color:var(--ink)}
+.guide-cta{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin-top:28px}
+.guide-cta p{margin:0;font-size:15px;color:var(--ink-2);line-height:1.65}
+footer{padding:20px 0 0;color:var(--muted);font-size:13px;line-height:1.6;border-top:1px solid var(--line);margin-top:36px}
+footer p{margin:0 0 4px}
+footer a{color:var(--muted);text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="name"><a href="/">Syed Zaighum Abbas Shah</a></div>
+    <nav aria-label="Sections">
+      <a href="/#about">About</a>
+      <a href="/services">Services</a>
+      <a href="/guides" class="active">Guides</a>
+      <a href="/play">Play</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </header>
+
+  <p class="back"><a href="/guides/">&larr; All guides</a></p>
+  <h1>Fake bank SMS and WhatsApp messages</h1>
+  <p class="lead">A message arrives saying your account will be blocked, money has been debited, or your card needs verification. It looks like it came from your bank. In most cases it did not — it came from a fraudster who wants your OTP, your PIN, or a payment.</p>
+  <article class="article">
+    <h2>How the trick works</h2>
+    <p>The message creates urgency: your account will be blocked in 30 minutes, a large amount has just been debited, or your card will stop working today. It asks you to call a number in the message, click a link, or reply with a code. The State Bank of Pakistan has warned that banks never ask for an OTP, PIN, password or card details over a phone call or text message — not for verification, not to unblock an account, not ever.</p>
+    <h2>What a real bank message looks like</h2>
+    <p>Real bank alerts arrive from the bank&rsquo;s official short SMS code, not from an ordinary 03xx mobile number. A bank alert from a personal mobile number is a scam, every time. Real alerts also never contain a link asking you to log in, and they never ask you to reply with a code. If a message claims money left your account, open your banking app yourself and check the balance there — never trust the SMS alone.</p>
+    <h2>WhatsApp makes it worse</h2>
+    <p>Banks do not send account warnings over WhatsApp. A WhatsApp message with a bank logo, a &ldquo;verification department&rdquo; name, or a link to a page that looks like your bank&rsquo;s login screen is a trap. The page records whatever you type. Never log in through a link in any message — type the bank&rsquo;s address yourself, or use the app you already have installed.</p>
+    <h2>The wrong-transfer trick</h2>
+    <p>Another version arrives as a message that looks like a wallet alert: money has arrived in your JazzCash or Easypaisa account. A minute later a worried caller says he sent it by mistake and asks you to send it back. The first message was typed by hand to look like an alert — no money ever arrived. Check your balance in the app itself before sending anything back to anyone.</p>
+    <h2>What to do when a message arrives</h2>
+    <ul>
+      <li>Stop. Do not call the number in the message and do not click any link in it.</li>
+      <li>Check your account in your own banking app, or call the helpline number printed on the back of your card.</li>
+      <li>Never read out an OTP or PIN to anyone, even if the caller knows your name or the last digits of your card.</li>
+      <li>Report the number to your mobile operator, and report the fraud to the National Cyber Crime Investigation Agency (NCCIA) on helpline 1799 or at complaint.nccia.gov.pk.</li>
+    </ul>
+  </article>
+  <div class="guide-cta">
+    <p>Want your team to spot these messages before anyone acts on them? See fraud &amp; phishing awareness training on the <a href="/services">Services</a> page.</p>
+  </div>
+
+  <footer>
+    <p>Syed Zaighum Abbas Shah &middot; Karachi, Pakistan &middot; <a href="mailto:zaighumx@gmail.com">zaighumx@gmail.com</a> &middot; <a href="/">zaighum.co</a></p>
+    <p>&copy; 2026 Syed Zaighum Abbas Shah</p>
+  </footer>
+</div>
+</body>
+</html>

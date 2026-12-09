@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="IBAN in Pakistan: the 24-character format, what each part means, where to find your IBAN, and when you actually need it.">
+<link rel="canonical" href="https://zaighum.co/guides/iban-explained/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="zaighum.co">
+<meta property="og:title" content="What is an IBAN and where to find yours — Syed Zaighum Abbas Shah">
+<meta property="og:description" content="IBAN in Pakistan: the 24-character format, what each part means, where to find your IBAN, and when you actually need it.">
+<meta property="og:url" content="https://zaighum.co/guides/iban-explained/">
+<meta property="og:image" content="https://zaighum.co/logos/card-front.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What is an IBAN and where to find yours — Syed Zaighum Abbas Shah">
+<meta name="twitter:description" content="IBAN in Pakistan: the 24-character format, what each part means, where to find your IBAN, and when you actually need it.">
+<link rel="icon" href="data:,">
+<title>What is an IBAN and where to find yours — Syed Zaighum Abbas Shah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f7f5; --surface:#ffffff; --surface-2:#eef1ee;
+  --ink:#0f2236; --ink-2:#334155; --muted:#64748b; --line:#dde3e0;
+  --accent:#0e6b5e; --accent-ink:#0a4f45; --accent-soft:#e6f2ef;
+  --gold:#b9975b; --navy:#0f2236; --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0a141f; --surface:#111e2e; --surface-2:#162638;
+    --ink:#e8eef4; --ink-2:#cbd5e1; --muted:#94a3b8; --line:#22344a;
+    --accent:#2dd4bf; --accent-ink:#5eead4; --accent-soft:#12312c;
+    --gold:#d4b78a; --navy:#0a141f;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:980px;margin:0 auto;padding:40px 20px 64px}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:16px}
+header .name{font-family:"IBM Plex Serif",Georgia,serif;font-size:20px;font-weight:700}
+header .name a{color:var(--ink)}
+nav{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+nav a{color:var(--muted)}
+nav a:hover,nav a.active{color:var(--ink)}
+h1{font-family:"IBM Plex Serif",Georgia,serif;font-size:32px;line-height:1.1;margin:28px 0 8px;letter-spacing:-.02em}
+.lead{font-size:16.5px;color:var(--ink-2);line-height:1.75;max-width:62ch;margin:0 0 8px}
+.back{margin:24px 0 0;font-size:14px;font-weight:600}
+.article h2{font-family:"IBM Plex Serif",Georgia,serif;font-size:21px;margin:28px 0 8px;letter-spacing:-.01em}
+.article p{font-size:16px;color:var(--ink-2);line-height:1.75;margin:0 0 14px;max-width:68ch}
+.article ul,.article ol{margin:0 0 14px;padding-left:22px;color:var(--ink-2);font-size:16px;line-height:1.75}
+.article li{margin-bottom:6px}
+.article strong{color:var(--ink)}
+.guide-cta{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin-top:28px}
+.guide-cta p{margin:0;font-size:15px;color:var(--ink-2);line-height:1.65}
+footer{padding:20px 0 0;color:var(--muted);font-size:13px;line-height:1.6;border-top:1px solid var(--line);margin-top:36px}
+footer p{margin:0 0 4px}
+footer a{color:var(--muted);text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="name"><a href="/">Syed Zaighum Abbas Shah</a></div>
+    <nav aria-label="Sections">
+      <a href="/#about">About</a>
+      <a href="/services">Services</a>
+      <a href="/guides" class="active">Guides</a>
+      <a href="/play">Play</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </header>
+
+  <p class="back"><a href="/guides/">&larr; All guides</a></p>
+  <h1>What is an IBAN and where to find yours</h1>
+  <p class="lead">An IBAN — International Bank Account Number — is your ordinary account number rewritten in one international format, so any bank in the world can read it. You need it whenever money comes from abroad, and you may be asked for it for large transfers inside Pakistan too.</p>
+  <article class="article">
+    <h2>The 24-character format</h2>
+    <p>A Pakistani IBAN always has 24 characters, made of four parts. It starts with <strong>PK</strong>, the country code for Pakistan. Then come two check digits, worked out by the bank from the rest of the number — they catch typing mistakes before the money moves. Then four letters identifying your bank, taken from the first four letters of its SWIFT code: HABB for HBL, MEZN for Meezan, UNIL for UBL, MUCB for MCB. Finally, your account number, padded with leading zeros to 16 digits.</p>
+    <p>An example of the pattern is PK36 SCBL 0000 0011 2345 6702 — an illustration of the format only, not a real account. Your own IBAN follows the same shape, with your bank&rsquo;s code and your account number in it.</p>
+    <h2>Where to find yours</h2>
+    <ul>
+      <li><strong>Your bank&rsquo;s mobile app or internet banking:</strong> open account details or account information — most apps show the IBAN with a copy button. Copy it rather than typing it.</li>
+      <li><strong>Your bank statement:</strong> the State Bank requires banks to show the IBAN on statements, usually near the top beside the account title.</li>
+      <li><strong>Your cheque book:</strong> some banks print the IBAN on it.</li>
+      <li><strong>Your bank&rsquo;s IBAN generator:</strong> several banks, including Meezan and Askari, offer an online tool that builds the IBAN from your account number and branch.</li>
+      <li><strong>Branch or helpline:</strong> works for every bank — ask for the IBAN in writing if you need it for an official form.</li>
+    </ul>
+    <p>Mobile wallets have IBANs too. In Easypaisa, for example, the IBAN sits under account settings and account information, and its bank code is TMFB.</p>
+    <h2>When you need it — and when you don&rsquo;t</h2>
+    <p>For money sent from abroad, the sender&rsquo;s bank will almost always ask for the IBAN. Inside Pakistan, you can usually use either the IBAN or the plain account number for a transfer — the IBAN is simply the safer option, because the check digits catch a mistyped digit before the money leaves.</p>
+    <p>For Raast transfers you do not need an IBAN at all: the other person&rsquo;s mobile number is enough. But keep your IBAN written down somewhere safe anyway — the day a relative abroad wants to send money, or a visa form asks for it, you will want it at hand.</p>
+    <h2>Keeping it safe</h2>
+    <p>An IBAN is not a password, and sharing it is how someone sends you money — it cannot be used on its own to take money out. Even so, share it only with people who are actually paying you, and never send it in reply to an unexpected message asking for your bank details. A bank will never ask for your IBAN by SMS or WhatsApp.</p>
+  </article>
+  <div class="guide-cta">
+    <p>Need banking explained in plain language for your own customers or team? See Banking &amp; finance explainers on the <a href="/services">Services</a> page.</p>
+  </div>
+
+  <footer>
+    <p>Syed Zaighum Abbas Shah &middot; Karachi, Pakistan &middot; <a href="mailto:zaighumx@gmail.com">zaighumx@gmail.com</a> &middot; <a href="/">zaighum.co</a></p>
+    <p>&copy; 2026 Syed Zaighum Abbas Shah</p>
+  </footer>
+</div>
+</body>
+</html>
