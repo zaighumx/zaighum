@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Play — Zaighum's Top 5 games, built properly: Flappy Zaighum, Job Hunt Snake, Karachi Quiz, Penalty Shootout and Teller Rush.">
+<meta name="description" content="Play — 100 games, built properly: the Top 5 flagships first (Flappy Zaighum, Job Hunt Snake, Karachi Quiz, Penalty Shootout and Teller Rush), then 95 more arcade, puzzle, reflex, board, quiz and word games.">
 <link rel="canonical" href="https://zaighum.co/play/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="zaighum.co">
-<meta property="og:title" content="Play — Zaighum's Top 5 — Zaighum">
-<meta property="og:description" content="Play — Zaighum's Top 5 games: Flappy Zaighum, Job Hunt Snake, Karachi Quiz, Penalty Shootout and Teller Rush.">
+<meta property="og:title" content="Play — 100 Games — Zaighum">
+<meta property="og:description" content="Play — 100 games: the Top 5 flagships plus 95 more arcade, puzzle, reflex, board, quiz and word games.">
 <meta property="og:url" content="https://zaighum.co/play/">
 <meta property="og:image" content="https://zaighum.co/logos/card-front.jpg">
 <link rel="icon" href="data:,">
-<title>Play — Zaighum's Top 5 — Zaighum</title>
+<title>Play — 100 Games — Zaighum</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
@@ -140,7 +140,7 @@ footer a{color:#e8eef4}
 
 <main>
   <h1>Play</h1>
-  <p class="lead"><b>Zaighum's Top 5</b> — five games, built properly: Flappy Zaighum over Karachi's skyline, Job Hunt Snake, Karachi Quiz, Penalty Shootout and Teller Rush. Pick one and play, right here.</p>
+  <p class="lead"><b>100 games</b> — the Top 5 flagships first (Flappy Zaighum over Karachi's skyline, Job Hunt Snake, Karachi Quiz, Penalty Shootout and Teller Rush), then 95 more arcade, puzzle, reflex, board, quiz and word games. Pick one and play, right here.</p>
 
   <div class="toolbar">
     <input class="search" id="search" type="search" placeholder="Search games…" aria-label="Search games">
@@ -188,6 +188,12 @@ footer a{color:#e8eef4}
 <script src="/game-quiz.js"></script>
 <script src="/game-shootout.js"></script>
 <script src="/game-teller.js"></script>
+<script src="/games-arcade.js"></script>
+<script src="/games-puzzle.js"></script>
+<script src="/games-reflex.js"></script>
+<script src="/games-board.js"></script>
+<script src="/games-trivia.js"></script>
+<script src="/games-word.js"></script>
 <script>
 (function(){
   "use strict";
@@ -245,8 +251,11 @@ footer a{color:#e8eef4}
       return;
     }
     grid.innerHTML = list.map(function(g){
+      var tile = TILE_IMAGES[g.id]
+        ? '<img class="tile" src="' + TILE_IMAGES[g.id] + '" alt="' + esc(g.name) + ' logo">'
+        : '<span class="tile" style="background:' + colorFor(g) + ';color:#fff;display:grid;place-items:center;font-weight:700;font-size:20px">' + esc(initials(g.name)) + '</span>';
       return '<button class="card" data-id="' + esc(g.id) + '">' +
-        '<img class="tile" src="' + (TILE_IMAGES[g.id] || '') + '" alt="' + esc(g.name) + ' logo">' +
+        tile +
         '<h3>' + esc(g.name) + '</h3>' +
         '<p>' + esc(g.desc || '') + '</p>' +
         '<span class="tag">' + esc(g.tag || '') + '</span>' +
