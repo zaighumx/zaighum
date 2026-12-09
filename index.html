@@ -148,6 +148,16 @@ body.drawer-open .drawer .nav a:nth-child(10){transition-delay:.46s}
 .socials a:hover{border-color:var(--accent);color:var(--accent)}
 .rail-top-right{display:flex;align-items:center;gap:14px}
 .clock-mini{font-size:12.5px;font-weight:500;letter-spacing:.02em;color:var(--muted);font-variant-numeric:tabular-nums}
+/* Wind circle — 3D rotating text ring, words about Zaighum */
+.wind-band{display:flex;justify-content:center;padding:26px 0 6px;perspective:900px;overflow:hidden}
+.wind-tilt{position:relative;width:320px;height:320px;transform:rotateX(18deg);transform-style:preserve-3d}
+.wind-ring{--r:150px;position:relative;width:320px;height:320px;animation:windSpin 48s linear infinite}
+.wind-ring span{position:absolute;left:50%;top:50%;font-family:"IBM Plex Serif",Georgia,serif;font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);white-space:nowrap;transform:translate(-50%,-50%) rotate(var(--a)) translateY(calc(var(--r) * -1))}
+.wind-ring span i{font-style:normal;color:var(--gold);margin-left:.55em}
+.wind-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:"IBM Plex Serif",Georgia,serif;font-size:46px;font-weight:700;color:var(--gold);line-height:1}
+@keyframes windSpin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){.wind-ring{animation:none}}
+@media(max-width:560px){.wind-tilt,.wind-ring{width:236px;height:236px}.wind-ring{--r:108px}.wind-ring span{font-size:11px}.wind-center{font-size:34px}}
 
 /* RIGHT COLUMN */
 .main{padding:48px 48px 64px 24px;min-width:0}
@@ -442,6 +452,13 @@ footer{padding:24px 0 0;color:var(--muted);font-size:13px;line-height:1.6;border
         <div class="stat"><b>Karachi</b><span>Based in Gulistan-e-Jauhar<br>Available to start promptly</span></div>
       </div>
     </section>
+
+    <div class="wind-band" aria-hidden="true">
+      <div class="wind-tilt">
+        <div class="wind-ring"><span style="--a:0deg">BANKING <i>&bull;</i></span><span style="--a:36deg">OPERATIONS <i>&bull;</i></span><span style="--a:72deg">COUNTER SERVICE <i>&bull;</i></span><span style="--a:108deg">CUSTOMER SERVICE <i>&bull;</i></span><span style="--a:144deg">PHONE BANKING <i>&bull;</i></span><span style="--a:180deg">ADMINISTRATION <i>&bull;</i></span><span style="--a:216deg">CREDIT ANALYST <i>&bull;</i></span><span style="--a:252deg">KARACHI <i>&bull;</i></span><span style="--a:288deg">BSBA <i>&bull;</i></span><span style="--a:324deg">FINANCE <i>&bull;</i></span></div>
+        <div class="wind-center">Z</div>
+      </div>
+    </div>
 
     <section id="roles">
       <div class="sec-head"><span class="sec-num">02</span><h2>What I'm looking for</h2></div>
