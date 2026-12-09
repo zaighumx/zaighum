@@ -426,12 +426,17 @@ footer a{color:var(--muted);text-decoration:underline}
 
     <section id="roles">
       <div class="sec-head"><span class="sec-num">02</span><h2>What I'm looking for</h2></div>
-      <p class="muted" style="margin-top:0">Entry-level roles at reputable banks and large organisations — where I can learn the process properly and grow.</p>
+      <p class="muted" style="margin-top:0">Entry-level and officer-track roles at reputable banks and large organisations — where I can learn the process properly and grow.</p>
       <div class="roles">
         <article class="role-card"><h3>Banking Operations</h3><p>Back-office processing, documentation, account opening support, clearing and day-to-day operational accuracy.</p></article>
         <article class="role-card"><h3>Counter Service / Teller</h3><p>Cash Officer and customer-facing counter roles — careful handling, clear communication, queue patience.</p></article>
         <article class="role-card"><h3>Phone Banking &amp; Customer Service</h3><p>Helping customers by phone and in person, resolving queries, and following up until the issue is closed.</p></article>
         <article class="role-card"><h3>Administration</h3><p>Office administration, records, data entry and coordination — organised, MS Office-proficient, detail-checked.</p></article>
+        <article class="role-card"><h3>Management Trainee Officer</h3><p>Structured trainee programmes at banks — rotating through operations, credit, trade and branch banking, and growing into an officer role.</p></article>
+        <article class="role-card"><h3>Banking Officer</h3><p>General banking officer roles — account operations, clearing, remittances and customer onboarding, handled accurately and on time.</p></article>
+        <article class="role-card"><h3>Credit Analyst</h3><p>Reading financial statements, assessing loan applications and preparing credit notes — the analysis side of lending.</p></article>
+        <article class="role-card"><h3>Trade Finance Officer</h3><p>Letters of credit, import and export documentation and foreign-exchange processing for business customers.</p></article>
+        <article class="role-card"><h3>Compliance &amp; AML Analyst</h3><p>KYC, transaction monitoring and anti-money-laundering checks — keeping the bank and its customers safe.</p></article>
       </div>
     </section>
 
@@ -635,7 +640,7 @@ footer a{color:var(--muted);text-decoration:underline}
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var el = document.getElementById('roleType');
   if(!el || reduceMotion) return;
-  var roles = ['Banking Operations', 'Counter Service', 'Phone Banking & Customer Service', 'Administration'];
+  var roles = ['Banking Operations', 'Counter Service', 'Phone Banking & Customer Service', 'Administration', 'Management Trainee Officer', 'Banking Officer', 'Credit Analyst'];
   var ri = 0, mode = 'erase';
   function tick(){
     if(document.hidden){ setTimeout(tick, 600); return; }
