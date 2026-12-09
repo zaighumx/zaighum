@@ -259,7 +259,6 @@ footer{padding:24px 0 0;color:var(--muted);font-size:13px;line-height:1.6;border
 .vcard-core{position:absolute;inset:0;border-radius:0;background:linear-gradient(90deg,#8a6d2f,#d4af37 25%,#f6e27a 50%,#d4af37 75%,#8a6d2f)}
 
 .vcard-face{position:absolute;inset:0;border-radius:0;overflow:hidden;border:2px solid var(--gold);box-shadow:0 14px 30px rgba(15,34,54,.16),0 0 14px rgba(185,151,91,.30);animation:vcard-glow 4s ease-in-out infinite}
-.vcard-face::before{content:"";position:absolute;top:0;left:0;width:14%;height:100%;background:linear-gradient(90deg,transparent,rgba(45,212,191,.55) 45%,rgba(255,255,255,.9) 50%,rgba(45,212,191,.55) 55%,transparent);transform:translateX(-120%);animation:vcard-scan 6s ease-in-out infinite;pointer-events:none}
 .vcard-face::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 26%,rgba(45,212,191,.20) 38%,rgba(255,255,255,.55) 50%,rgba(139,92,246,.20) 62%,transparent 74%);transform:translateX(-130%);animation:vcard-shine 4.5s ease-in-out infinite;pointer-events:none}
 .vcard-front{background:#fff;padding:0;transform:translateZ(6px)}.vcard-front-img{width:100%;height:100%;object-fit:cover;display:block}
 
@@ -279,7 +278,6 @@ footer{padding:24px 0 0;color:var(--muted);font-size:13px;line-height:1.6;border
 @keyframes vcard-spin{from{transform:rotateY(0) rotateX(0)}25%{transform:rotateY(90deg) rotateX(5deg)}50%{transform:rotateY(180deg) rotateX(0)}75%{transform:rotateY(270deg) rotateX(-5deg)}to{transform:rotateY(360deg) rotateX(0)}}
 @keyframes vcard-shine{0%{transform:translateX(-130%)}55%,100%{transform:translateX(130%)}}
 @keyframes vcard-glow{0%,100%{box-shadow:0 14px 30px rgba(15,34,54,.16),0 0 14px rgba(185,151,91,.30)}50%{box-shadow:0 28px 55px rgba(15,34,54,.22),0 0 36px rgba(185,151,91,.60)}}
-@keyframes vcard-scan{0%{transform:translateX(-120%);opacity:0}8%{opacity:1}42%{transform:translateX(760%);opacity:1}52%,100%{transform:translateX(760%);opacity:0}}
 @keyframes vcard-halo{from{opacity:.55;transform:scale(.96)}to{opacity:.95;transform:scale(1.05)}}
 @keyframes vcard-edgeflow-x{from{background-position-x:0}to{background-position-x:220px}}
 @keyframes vcard-edgeflow-y{from{background-position-y:0}to{background-position-y:220px}}
