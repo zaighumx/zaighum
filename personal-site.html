@@ -253,12 +253,14 @@ footer{padding:24px 0 0;color:var(--muted);font-size:13px;line-height:1.6;border
 .contact-card h3{font-family:"IBM Plex Serif",serif;font-size:19px;margin:0 0 4px}
 .contact-card p{margin:0;color:var(--muted);font-size:14px;line-height:1.55;max-width:52ch}
 .contact-card .btn{min-height:42px}
-.vcard-wrap{perspective:1800px;max-width:440px;margin:20px auto;animation:vcard-bob 4s ease-in-out infinite}
+.vcard-wrap{position:relative;perspective:1800px;max-width:440px;margin:20px auto;animation:vcard-bob 4s ease-in-out infinite}
+.vcard-wrap::before{content:"";position:absolute;inset:-24px -16px;z-index:-1;background:radial-gradient(ellipse at center,rgba(45,212,191,.30),rgba(45,212,191,.10) 45%,transparent 70%);filter:blur(12px);animation:vcard-halo 6s ease-in-out infinite alternate;pointer-events:none}
 .vcard-inner{position:relative;height:0;padding-top:63%;transform-style:preserve-3d;animation:vcard-spin 9s linear infinite}
 .vcard-core{position:absolute;inset:0;border-radius:0;background:linear-gradient(90deg,#8a6d2f,#d4af37 25%,#f6e27a 50%,#d4af37 75%,#8a6d2f)}
 
-.vcard-face{position:absolute;inset:0;border-radius:0;overflow:hidden;border:2px solid var(--gold);box-shadow:0 18px 40px rgba(15,34,54,.18),0 0 22px rgba(185,151,91,.35);animation:vcard-glow 3s ease-in-out infinite alternate}
-.vcard-face::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.45) 50%,transparent 68%);transform:translateX(-130%);animation:vcard-shine 3.2s ease-in-out infinite;pointer-events:none}
+.vcard-face{position:absolute;inset:0;border-radius:0;overflow:hidden;border:2px solid var(--gold);box-shadow:0 14px 30px rgba(15,34,54,.16),0 0 14px rgba(185,151,91,.30);animation:vcard-glow 4s ease-in-out infinite}
+.vcard-face::before{content:"";position:absolute;top:0;left:0;width:14%;height:100%;background:linear-gradient(90deg,transparent,rgba(45,212,191,.55) 45%,rgba(255,255,255,.9) 50%,rgba(45,212,191,.55) 55%,transparent);transform:translateX(-120%);animation:vcard-scan 6s ease-in-out infinite;pointer-events:none}
+.vcard-face::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 26%,rgba(45,212,191,.20) 38%,rgba(255,255,255,.55) 50%,rgba(139,92,246,.20) 62%,transparent 74%);transform:translateX(-130%);animation:vcard-shine 4.5s ease-in-out infinite;pointer-events:none}
 .vcard-front{background:#fff;padding:0;transform:translateZ(6px)}.vcard-front-img{width:100%;height:100%;object-fit:cover;display:block}
 
 
@@ -268,15 +270,19 @@ footer{padding:24px 0 0;color:var(--muted);font-size:13px;line-height:1.6;border
 
 .vcard-back{background:#ffffff;transform:rotateY(180deg) translateZ(6px);display:flex;align-items:center;justify-content:center;padding:20px}
 .vcard-logo{width:86%;max-width:360px;height:auto;display:block}
-.vcard-edge{position:absolute;border-radius:0;background:linear-gradient(90deg,#8a6d2f,#d4af37 25%,#f6e27a 50%,#d4af37 75%,#8a6d2f)}
+.vcard-edge{position:absolute;border-radius:0;background:repeating-linear-gradient(90deg,#8a6d2f 0,#d4af37 55px,#f6e27a 110px,#d4af37 165px,#8a6d2f 220px);animation:vcard-edgeflow-x 3s linear infinite}
 .vcard-edge-t{top:0;left:0;width:100%;height:12px;transform:translateY(-6px) rotateX(90deg)}
 .vcard-edge-b{bottom:0;left:0;width:100%;height:12px;transform:translateY(6px) rotateX(-90deg)}
-.vcard-edge-l{top:0;left:0;width:12px;height:100%;transform:translateX(-6px) rotateY(-90deg)}
-.vcard-edge-r{top:0;right:0;width:12px;height:100%;transform:translateX(6px) rotateY(90deg)}
+.vcard-edge-l{top:0;left:0;width:12px;height:100%;transform:translateX(-6px) rotateY(-90deg);background:repeating-linear-gradient(180deg,#8a6d2f 0,#d4af37 55px,#f6e27a 110px,#d4af37 165px,#8a6d2f 220px);animation:vcard-edgeflow-y 3s linear infinite}
+.vcard-edge-r{top:0;right:0;width:12px;height:100%;transform:translateX(6px) rotateY(90deg);background:repeating-linear-gradient(180deg,#8a6d2f 0,#d4af37 55px,#f6e27a 110px,#d4af37 165px,#8a6d2f 220px);animation:vcard-edgeflow-y 3s linear infinite}
 
 @keyframes vcard-spin{from{transform:rotateY(0) rotateX(0)}25%{transform:rotateY(90deg) rotateX(5deg)}50%{transform:rotateY(180deg) rotateX(0)}75%{transform:rotateY(270deg) rotateX(-5deg)}to{transform:rotateY(360deg) rotateX(0)}}
 @keyframes vcard-shine{0%{transform:translateX(-130%)}55%,100%{transform:translateX(130%)}}
-@keyframes vcard-glow{from{box-shadow:0 18px 40px rgba(15,34,54,.18),0 0 12px rgba(185,151,91,.25)}to{box-shadow:0 18px 40px rgba(15,34,54,.18),0 0 30px rgba(185,151,91,.55)}}
+@keyframes vcard-glow{0%,100%{box-shadow:0 14px 30px rgba(15,34,54,.16),0 0 14px rgba(185,151,91,.30)}50%{box-shadow:0 28px 55px rgba(15,34,54,.22),0 0 36px rgba(185,151,91,.60)}}
+@keyframes vcard-scan{0%{transform:translateX(-120%);opacity:0}8%{opacity:1}42%{transform:translateX(760%);opacity:1}52%,100%{transform:translateX(760%);opacity:0}}
+@keyframes vcard-halo{from{opacity:.55;transform:scale(.96)}to{opacity:.95;transform:scale(1.05)}}
+@keyframes vcard-edgeflow-x{from{background-position-x:0}to{background-position-x:220px}}
+@keyframes vcard-edgeflow-y{from{background-position-y:0}to{background-position-y:220px}}
 @keyframes vcard-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 
 
