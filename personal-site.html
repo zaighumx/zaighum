@@ -149,13 +149,9 @@ body.drawer-open .drawer .nav a:nth-child(10){transition-delay:.46s}
 .rail-top-right{display:flex;align-items:center;gap:14px}
 .clock-mini{font-size:12.5px;font-weight:500;letter-spacing:.02em;color:var(--muted);font-variant-numeric:tabular-nums}
 /* Wind circle — 3D rotating text ring, words about Zaighum */
-.wind-band{display:flex;justify-content:center;padding:26px 0 6px;perspective:1400px;overflow:hidden}
-.wind-tilt{position:relative;width:420px;height:420px;transform:rotateX(24deg);transform-style:preserve-3d}
-.wind-ring{--r:198px;position:relative;width:420px;height:420px;animation:windSpin 48s linear infinite}
-.wind-ring span{position:absolute;left:50%;top:50%;font-family:"IBM Plex Serif",Georgia,serif;font-size:20px;font-weight:500;color:var(--ink);white-space:nowrap;transform:translate(-50%,-50%) rotate(var(--a)) translateY(calc(var(--r) * -1))}
-@keyframes windSpin{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion: reduce){.wind-ring{animation:none}}
-@media(max-width:560px){.wind-tilt,.wind-ring{width:min(300px,88vw);height:min(300px,88vw)}.wind-ring{--r:calc(min(300px,88vw)/2 - 10px)}.wind-ring span{font-size:clamp(10px,3vw,12px)}}
+.wind-band{display:flex;justify-content:center;padding:26px 0 6px;overflow:hidden}
+#wind-webgl{display:block;width:100%;max-width:680px;height:clamp(300px,62vw,440px);cursor:grab}
+#wind-webgl:active{cursor:grabbing}
 
 /* RIGHT COLUMN */
 .main{padding:48px 48px 64px 24px;min-width:0}
@@ -452,9 +448,7 @@ footer{padding:24px 0 0;color:var(--muted);font-size:13px;line-height:1.6;border
     </section>
 
     <div class="wind-band" aria-hidden="true">
-      <div class="wind-tilt">
-        <div class="wind-ring"><span style="--a:13.1deg">Banking</span><span style="--a:43.0deg">Operations</span><span style="--a:83.5deg">Counter Service</span><span style="--a:133.2deg">Customer Service</span><span style="--a:181.8deg">Phone Banking</span><span style="--a:227.0deg">Administration</span><span style="--a:270.8deg">Credit Analyst</span><span style="--a:304.3deg">Karachi</span><span style="--a:325.8deg">BSBA</span><span style="--a:347.4deg">Finance</span></div>
-      </div>
+      <canvas id="wind-webgl"></canvas>
     </div>
 
     <section id="roles">
@@ -822,5 +816,9 @@ footer{padding:24px 0 0;color:var(--muted);font-size:13px;line-height:1.6;border
   setInterval(tick, 1000);
 })();
 </script>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.172.0/build/three.module.js","three-msdf-text-utils":"https://esm.sh/three-msdf-text-utils@1.1.7?external=three"}}
+</script>
+<script type="module" src="wind-circle.js"></script>
 </body>
 </html>
