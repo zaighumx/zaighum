@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/tools/tools.css">
-<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script src="qrcode.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -75,16 +75,28 @@ function run(){
     return;
   }
   try{
-    // qrcodejs only handles single-byte characters, so encode the text as
-    // UTF-8 first — otherwise Urdu, emoji and dashes like — make a blank code.
-    var encoded = unescape(encodeURIComponent(text));
-    new QRCode(box, {text: encoded, width: 200, height: 200, correctLevel: QRCode.CorrectLevel.M});
+    // The vendored qrcode.js handles UTF-8 itself (Urdu, dashes, emoji) —
+    // do not pre-encode the text: that double-encodes it.
+    new QRCode(box, {text: text, width: 200, height: 200, correctLevel: QRCode.CorrectLevel.M});
   }catch(e){
     if(err) err.textContent = 'Could not make a QR code for this text. Try shorter text.';
     else box.textContent = 'Could not make a QR code for this text. Try shorter text.';
     return;
   }
-  if(!box.querySelector('canvas') && !box.querySelector('img')){
+  // A blank canvas can exist even when generation failed, so check the
+  // code was actually drawn (dark modules present) instead of just existing.
+  var canvas = box.querySelector('canvas');
+  var drawn = false;
+  if(canvas){
+    try{
+      var ctx = canvas.getContext('2d');
+      var data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+      for(var i = 0; i < data.length; i += 4){ if(data[i] < 128 && data[i + 3] > 0){ drawn = true; break; } }
+    }catch(e){ drawn = !!box.querySelector('img'); }
+  } else {
+    drawn = !!box.querySelector('img');
+  }
+  if(!drawn){
     if(err) err.textContent = 'Could not make a QR code for this text. Try shorter text.';
     else box.textContent = 'Could not make a QR code for this text. Try shorter text.';
   }
