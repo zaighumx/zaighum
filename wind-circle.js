@@ -277,7 +277,7 @@ async function init() {
     const halfFov = THREE.MathUtils.degToRad(camera.fov / 2);
     const fitH = size.y / 2 / Math.tan(halfFov);
     const fitW = size.x / 2 / Math.tan(halfFov) / camera.aspect;
-    camera.position.z = Math.max(fitH, fitW) * 1.18;
+    camera.position.z = Math.max(fitH, fitW) * 1.08;
     camera.updateProjectionMatrix();
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(w, h, false);
