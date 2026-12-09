@@ -44,6 +44,7 @@
           <button class="btn btn-secondary" type="button" id="qr-download">Download PNG</button>
         </div>
         <div id="qr-out" style="background:#fff;display:inline-block;padding:12px;border:1px solid var(--line);border-radius:8px"></div>
+        <p id="qr-error" role="alert" style="color:#b3261e;margin:10px 0 0"></p>
       </div>
       <div class="tool-actions">
         <button class="btn btn-secondary" type="button" data-clear-saved>Clear saved data</button>
@@ -64,13 +65,29 @@
 function run(){
   var text = document.getElementById('qr-text').value.trim();
   var box = document.getElementById('qr-out');
+  var err = document.getElementById('qr-error');
   box.innerHTML = '';
+  if(err) err.textContent = '';
   if(!text){ return; }
   if(typeof window.QRCode === 'undefined'){
-    box.textContent = 'The QR code library could not load. Check your connection and try again.';
+    if(err) err.textContent = 'The QR code library could not load. Check your connection and try again.';
+    else box.textContent = 'The QR code library could not load. Check your connection and try again.';
     return;
   }
-  new QRCode(box, {text: text, width: 200, height: 200, correctLevel: QRCode.CorrectLevel.M});
+  try{
+    // qrcodejs only handles single-byte characters, so encode the text as
+    // UTF-8 first — otherwise Urdu, emoji and dashes like — make a blank code.
+    var encoded = unescape(encodeURIComponent(text));
+    new QRCode(box, {text: encoded, width: 200, height: 200, correctLevel: QRCode.CorrectLevel.M});
+  }catch(e){
+    if(err) err.textContent = 'Could not make a QR code for this text. Try shorter text.';
+    else box.textContent = 'Could not make a QR code for this text. Try shorter text.';
+    return;
+  }
+  if(!box.querySelector('canvas') && !box.querySelector('img')){
+    if(err) err.textContent = 'Could not make a QR code for this text. Try shorter text.';
+    else box.textContent = 'Could not make a QR code for this text. Try shorter text.';
+  }
 }
 document.getElementById('qr-generate').addEventListener('click', run);
 document.getElementById('qr-text').addEventListener('input', run);
