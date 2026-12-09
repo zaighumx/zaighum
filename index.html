@@ -87,6 +87,41 @@ h1{font-family:"IBM Plex Serif",Georgia,serif;font-size:30px;line-height:1.02;le
 .nav a:hover::before,.nav a.active::before{width:52px;background:var(--ink)}
 @media(max-width:900px){.nav a{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px}.nav a::before{display:none}}
 
+/* Drawer menu — hamburger opens a sliding panel */
+.menu-btn{position:fixed;top:18px;right:18px;z-index:80;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--surface);cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 20px rgba(15,34,54,.12);transition:transform .3s cubic-bezier(.22,.61,.36,1),background .25s,border-color .25s;padding:0}
+.menu-btn:hover{transform:scale(1.07);border-color:var(--accent)}
+.menu-btn span{display:block;width:20px;height:2px;background:var(--ink);border-radius:2px;margin:2.5px auto;transition:transform .45s cubic-bezier(.22,.61,.36,1),opacity .25s}
+body.drawer-open .menu-btn span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+body.drawer-open .menu-btn span:nth-child(2){opacity:0;transform:scaleX(.2)}
+body.drawer-open .menu-btn span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.drawer-backdrop{position:fixed;inset:0;z-index:70;background:rgba(10,20,31,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s linear .5s}
+body.drawer-open .drawer-backdrop{opacity:1;visibility:visible;transition:opacity .5s ease}
+.drawer{position:fixed;top:0;right:0;z-index:75;height:100dvh;width:min(400px,88vw);background:var(--surface);border-left:1px solid var(--line);box-shadow:-24px 0 60px rgba(15,34,54,.18);transform:translateX(105%);transition:transform .6s cubic-bezier(.22,.61,.36,1);display:flex;flex-direction:column;padding:88px 34px 32px;overflow-y:auto}
+body.drawer-open .drawer{transform:translateX(0)}
+.drawer-kicker{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}
+.drawer .nav{margin:0;display:flex;flex-direction:column;gap:2px}
+.drawer .nav a{display:flex;align-items:baseline;gap:14px;padding:9px 0;min-height:0;border:0;background:none;border-radius:0;font-family:"IBM Plex Serif",Georgia,serif;font-size:25px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--ink);opacity:0;transform:translateY(16px);transition:opacity .45s ease,transform .55s cubic-bezier(.22,.61,.36,1),color .2s,padding-left .3s cubic-bezier(.22,.61,.36,1)}
+.drawer .nav a::before{display:none}
+.drawer .nav a span{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:500;color:var(--gold);letter-spacing:.08em}
+.drawer .nav a:hover,.drawer .nav a.active{color:var(--accent);padding-left:8px}
+body.drawer-open .drawer .nav a{opacity:1;transform:translateY(0)}
+body.drawer-open .drawer .nav a:nth-child(1){transition-delay:.10s}
+body.drawer-open .drawer .nav a:nth-child(2){transition-delay:.14s}
+body.drawer-open .drawer .nav a:nth-child(3){transition-delay:.18s}
+body.drawer-open .drawer .nav a:nth-child(4){transition-delay:.22s}
+body.drawer-open .drawer .nav a:nth-child(5){transition-delay:.26s}
+body.drawer-open .drawer .nav a:nth-child(6){transition-delay:.30s}
+body.drawer-open .drawer .nav a:nth-child(7){transition-delay:.34s}
+body.drawer-open .drawer .nav a:nth-child(8){transition-delay:.38s}
+body.drawer-open .drawer .nav a:nth-child(9){transition-delay:.42s}
+.drawer-foot{margin-top:auto;padding-top:28px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:4px;font-size:14px}
+.drawer-foot a{color:var(--ink);font-weight:600}
+.drawer-foot span{color:var(--muted)}
+@media (prefers-reduced-motion: reduce){
+  .menu-btn,.menu-btn span,.drawer,.drawer-backdrop,.drawer .nav a{transition:none !important}
+  body.drawer-open .drawer .nav a{transition-delay:0s}
+}
+
 .rail-actions{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 18px;min-height:46px;border-radius:999px;font-weight:600;font-size:14.5px;border:1px solid transparent;text-decoration:none !important;cursor:pointer}
 .btn-primary{background:var(--navy);color:#fff !important;border-color:var(--navy)}
@@ -241,7 +276,6 @@ footer a{color:var(--muted);text-decoration:underline}
 .rail .role{animation:fadeUp .7s cubic-bezier(.22,.61,.36,1) .2s both}
 .rail .pitch{animation:fadeUp .7s cubic-bezier(.22,.61,.36,1) .26s both}
 .rail .domain-badge{animation:fadeUp .7s cubic-bezier(.22,.61,.36,1) .32s both,badgeFloat 6s ease-in-out 1.6s infinite}
-.rail .nav{animation:fadeUp .7s cubic-bezier(.22,.61,.36,1) .38s both}
 .rail .rail-actions{animation:fadeUp .7s cubic-bezier(.22,.61,.36,1) .44s both}
 .rail .rail-footer{animation:fadeUp .7s cubic-bezier(.22,.61,.36,1) .5s both}
 
@@ -311,6 +345,23 @@ footer a{color:var(--muted);text-decoration:underline}
 <body>
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+<button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
+<div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+<aside class="drawer" id="drawer" aria-label="Site menu">
+  <p class="drawer-kicker">Menu</p>
+  <nav class="nav" aria-label="Sections">
+    <a href="/#about" class="active"><span>01</span>About</a>
+    <a href="/#roles"><span>02</span>Target roles</a>
+    <a href="/#education"><span>03</span>Education</a>
+    <a href="/#certifications"><span>04</span>Certifications</a>
+    <a href="/#skills"><span>05</span>Skills</a>
+    <a href="/services"><span>06</span>Services</a>
+    <a href="/guides"><span>07</span>Guides</a>
+    <a href="/play"><span>08</span>Play</a>
+    <a href="/#contact"><span>09</span>Contact</a>
+  </nav>
+  <div class="drawer-foot"><a href="mailto:zaighumx@gmail.com">zaighumx@gmail.com</a><span>Karachi, Pakistan</span></div>
+</aside>
 <div class="shell">
 
   <!-- LEFT RAIL -->
@@ -327,18 +378,6 @@ footer a{color:var(--muted);text-decoration:underline}
       <p class="role">Banking graduate seeking <span class="role-type" id="roleType">operations, customer service &amp; administration roles</span></p>
       <p class="pitch">BSBA in Banking from Virtual University. I build trust at the counter and on the phone — accurate, patient, and process-driven.</p>
 
-
-      <nav class="nav" aria-label="Sections">
-        <a href="/#about" class="active">About</a>
-        <a href="/#roles">Target roles</a>
-        <a href="/#education">Education</a>
-        <a href="/#certifications">Certifications</a>
-        <a href="/#skills">Skills</a>
-        <a href="/services">Services</a>
-        <a href="/guides">Guides</a>
-        <a href="/play">Play</a>
-        <a href="/#contact">Contact</a>
-      </nav>
 
       <div class="rail-actions">
         <a class="btn btn-primary" href="ZaighumCV_0_q0s9.pdf" download="ZaighumCV_0_q0s9.pdf">↓ &nbsp;Download CV</a>
@@ -670,6 +709,41 @@ footer a{color:var(--muted);text-decoration:underline}
       confetti(120);
       showToast('Konami code accepted. You are officially hired — in this game.');
     }
+  });
+})();
+
+// Drawer menu — hamburger opens a sliding panel
+(function(){
+  var btn = document.getElementById('menuBtn');
+  var drawer = document.getElementById('drawer');
+  var backdrop = document.getElementById('drawerBackdrop');
+  if(!btn || !drawer) return;
+  var lastFocus = null;
+  function open(){
+    lastFocus = document.activeElement;
+    document.body.classList.add('drawer-open');
+    btn.setAttribute('aria-expanded','true');
+    btn.setAttribute('aria-label','Close menu');
+    document.documentElement.style.overflow = 'hidden';
+    var first = drawer.querySelector('.nav a');
+    if(first) first.focus();
+  }
+  function close(){
+    document.body.classList.remove('drawer-open');
+    btn.setAttribute('aria-expanded','false');
+    btn.setAttribute('aria-label','Open menu');
+    document.documentElement.style.overflow = '';
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  btn.addEventListener('click', function(){
+    if(document.body.classList.contains('drawer-open')) close(); else open();
+  });
+  backdrop.addEventListener('click', close);
+  drawer.querySelectorAll('.nav a').forEach(function(a){
+    a.addEventListener('click', close);
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && document.body.classList.contains('drawer-open')) close();
   });
 })();
 
