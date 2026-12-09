@@ -146,7 +146,8 @@ body.drawer-open .drawer .nav a:nth-child(10){transition-delay:.46s}
 .socials{display:flex;gap:10px;margin-top:16px}
 .socials a{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;color:var(--ink);font-size:13px;font-weight:700;text-decoration:none !important}
 .socials a:hover{border-color:var(--accent);color:var(--accent)}
-.clock-mini{margin-top:2px;font-family:"IBM Plex Mono",monospace;font-size:12.5px;font-weight:500;letter-spacing:.04em;color:var(--muted);font-variant-numeric:tabular-nums}
+.rail-top-right{display:flex;align-items:center;gap:14px}
+.clock-mini{font-size:12.5px;font-weight:500;letter-spacing:.02em;color:var(--muted);font-variant-numeric:tabular-nums}
 
 /* RIGHT COLUMN */
 .main{padding:48px 48px 64px 24px;min-width:0}
@@ -394,9 +395,11 @@ footer{padding:24px 0 0;color:var(--muted);font-size:13px;line-height:1.6;border
   <header class="rail">
     <div class="rail-top">
       <a class="rail-mark" href="/">zaighum.co</a>
-      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
+      <div class="rail-top-right">
+        <div class="clock-mini" aria-label="Current time in Karachi, Pakistan"><span id="pk-time">--:--:--</span> &middot; PKT</div>
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
+      </div>
     </div>
-    <div class="clock-mini" aria-label="Current time in Karachi, Pakistan"><span id="pk-time">--:--:--</span> &middot; PKT</div>
     <div>
       <div class="avatar-wrap">
         <span class="avatar-glow" aria-hidden="true"></span>
