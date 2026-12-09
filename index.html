@@ -88,12 +88,22 @@ h1{font-family:"IBM Plex Serif",Georgia,serif;font-size:30px;line-height:1.02;le
 @media(max-width:900px){.nav a{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px}.nav a::before{display:none}}
 
 /* Drawer menu — hamburger opens a sliding panel */
-.menu-btn{position:fixed;top:18px;right:18px;z-index:80;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--surface);cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 20px rgba(15,34,54,.12);transition:transform .3s cubic-bezier(.22,.61,.36,1),background .25s,border-color .25s;padding:0}
+.rail-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.rail-mark{font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--muted);text-decoration:none}
+.menu-btn{position:relative;flex-shrink:0;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--surface);cursor:pointer;box-shadow:0 4px 14px rgba(15,34,54,.10);transition:transform .3s cubic-bezier(.22,.61,.36,1),background .25s,border-color .25s;padding:0}
 .menu-btn:hover{transform:scale(1.07);border-color:var(--accent)}
-.menu-btn span{display:block;width:20px;height:2px;background:var(--ink);border-radius:2px;margin:2.5px auto;transition:transform .45s cubic-bezier(.22,.61,.36,1),opacity .25s}
-body.drawer-open .menu-btn span:nth-child(1){transform:translateY(7px) rotate(45deg)}
-body.drawer-open .menu-btn span:nth-child(2){opacity:0;transform:scaleX(.2)}
-body.drawer-open .menu-btn span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.menu-btn span{position:absolute;left:50%;top:50%;width:20px;height:2px;margin-left:-10px;margin-top:-1px;background:var(--ink);border-radius:2px;transition:transform .45s cubic-bezier(.22,.61,.36,1),opacity .25s}
+.menu-btn span:nth-child(1){transform:translateY(-7px)}
+.menu-btn span:nth-child(2){transform:translateY(0)}
+.menu-btn span:nth-child(3){transform:translateY(7px)}
+body.drawer-open .menu-btn span:nth-child(1){transform:translateY(0) rotate(45deg)}
+body.drawer-open .menu-btn span:nth-child(2){opacity:0;transform:translateY(0) scaleX(.2)}
+body.drawer-open .menu-btn span:nth-child(3){transform:translateY(0) rotate(-45deg)}
+.drawer-close{position:absolute;top:20px;right:20px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);cursor:pointer;padding:0;transition:transform .3s cubic-bezier(.22,.61,.36,1),border-color .25s}
+.drawer-close:hover{transform:scale(1.07);border-color:var(--accent)}
+.drawer-close span{position:absolute;left:50%;top:50%;width:18px;height:2px;margin-left:-9px;margin-top:-1px;background:var(--ink);border-radius:2px}
+.drawer-close span:nth-child(1){transform:rotate(45deg)}
+.drawer-close span:nth-child(2){transform:rotate(-45deg)}
 .drawer-backdrop{position:fixed;inset:0;z-index:70;background:rgba(10,20,31,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s linear .5s}
 body.drawer-open .drawer-backdrop{opacity:1;visibility:visible;transition:opacity .5s ease}
 .drawer{position:fixed;top:0;right:0;z-index:75;height:100dvh;width:min(400px,88vw);background:var(--surface);border-left:1px solid var(--line);box-shadow:-24px 0 60px rgba(15,34,54,.18);transform:translateX(105%);transition:transform .6s cubic-bezier(.22,.61,.36,1);display:flex;flex-direction:column;padding:88px 34px 32px;overflow-y:auto}
@@ -270,6 +280,7 @@ footer a{color:var(--muted);text-decoration:underline}
 @keyframes pulseDot{0%{box-shadow:0 0 0 0 rgba(217,119,6,.35)}70%{box-shadow:0 0 0 7px rgba(217,119,6,0)}100%{box-shadow:0 0 0 0 rgba(217,119,6,0)}}
 
 /* Hero entrance, staggered on load */
+.rail .rail-top{animation:fadeUp .7s cubic-bezier(.22,.61,.36,1) .08s both}
 .rail .avatar-wrap{animation:fadeUp .7s cubic-bezier(.22,.61,.36,1) both}
 .rail .eyebrow{animation:fadeUp .7s cubic-bezier(.22,.61,.36,1) .08s both}
 .rail h1{animation:fadeUp .7s cubic-bezier(.22,.61,.36,1) .14s both}
@@ -345,9 +356,9 @@ footer a{color:var(--muted);text-decoration:underline}
 <body>
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
-<button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
 <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
 <aside class="drawer" id="drawer" aria-label="Site menu">
+  <button class="drawer-close" id="drawerClose" aria-label="Close menu"><span></span><span></span></button>
   <p class="drawer-kicker">Menu</p>
   <nav class="nav" aria-label="Sections">
     <a href="/#about" class="active"><span>01</span>About</a>
@@ -366,6 +377,10 @@ footer a{color:var(--muted);text-decoration:underline}
 
   <!-- LEFT RAIL -->
   <header class="rail">
+    <div class="rail-top">
+      <a class="rail-mark" href="/">zaighum.co</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
+    </div>
     <div>
       <div class="avatar-wrap">
         <span class="avatar-glow" aria-hidden="true"></span>
@@ -738,6 +753,8 @@ footer a{color:var(--muted);text-decoration:underline}
   btn.addEventListener('click', function(){
     if(document.body.classList.contains('drawer-open')) close(); else open();
   });
+  var closeBtn = document.getElementById('drawerClose');
+  if(closeBtn) closeBtn.addEventListener('click', close);
   backdrop.addEventListener('click', close);
   drawer.querySelectorAll('.nav a').forEach(function(a){
     a.addEventListener('click', close);
