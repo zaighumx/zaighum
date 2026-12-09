@@ -117,7 +117,11 @@ function draw() {
   var bg = document.getElementById('profile-bg').value;
   var shape = document.getElementById('profile-shape').value;
   var border = document.getElementById('profile-border').value;
-  var bw = parseInt(document.getElementById('profile-border-width').value, 10) || 0;
+  var bwRaw = document.getElementById('profile-border-width').value;
+  var bw = parseInt(bwRaw, 10);
+  if (isNaN(bw)) bw = 0;
+  if (bw < 0) { bw = 0; document.getElementById('profile-border-width').value = '0'; }
+  if (bw > 40) { bw = 40; document.getElementById('profile-border-width').value = '40'; }
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, size, size);
   ctx.save();
@@ -162,7 +166,7 @@ document.getElementById('profile-file').addEventListener('change', function (e) 
   document.getElementById(id).addEventListener('change', draw);
 });
 document.getElementById('download-btn').addEventListener('click', function () {
-  if (!img) return;
+  if (!img) { document.getElementById('file-status').textContent = 'Choose a photo first, then download.'; return; }
   downloadCanvas(document.getElementById('preview'), 'profile-picture.png');
 });
 draw();

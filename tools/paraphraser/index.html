@@ -40,6 +40,7 @@
       </div>
     </div>
     <div class="result" id="paraphrase-output" style="white-space:pre-wrap"></div>
+    <p class="muted" id="paraphrase-note"></p>
     <div class="tool-actions">
       <button class="btn btn-secondary" type="button" data-copy="paraphrase-output">Copy result</button>
       <button class="btn btn-secondary" type="button" data-download="paraphrase-output" data-filename="paraphrased.txt">Download .txt</button>
@@ -60,7 +61,8 @@ var SYNONYMS = {"quick": "fast", "fast": "quick", "big": "large", "large": "big"
 function run() {
   var text = document.getElementById('paraphrase-input').value;
   var out = document.getElementById('paraphrase-output');
-  if (!text.trim()) { out.textContent = ''; return; }
+  var note = document.getElementById('paraphrase-note');
+  if (!text.trim()) { out.textContent = ''; note.textContent = ''; return; }
   var result = text.replace(/\b[a-zA-Z]+\b/g, function (word) {
     var lower = word.toLowerCase();
     var rep = SYNONYMS[lower];
@@ -71,6 +73,9 @@ function run() {
     return rep;
   });
   out.textContent = result;
+  note.textContent = (result === text)
+    ? 'No words in this text had a synonym in the built-in list, so nothing changed.'
+    : '';
 }
 window.ZaighumTool = { run: run };
 document.getElementById('paraphrase-input').addEventListener('input', run);

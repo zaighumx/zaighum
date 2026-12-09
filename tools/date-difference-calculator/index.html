@@ -83,7 +83,8 @@ function run(){
   var a = d1 < d2 ? d1 : d2, b = d1 < d2 ? d2 : d1;
   var months = (b.getFullYear() - a.getFullYear()) * 12 + (b.getMonth() - a.getMonth());
   if(b.getDate() < a.getDate()) months--;
-  out('dd-result', '<p><span class="big">' + fmt(days) + ' days</span></p><p>' + weeks + ' week' + (weeks === 1 ? '' : 's') + (rem ? ' and ' + rem + ' day' + (rem === 1 ? '' : 's') : '') + ' &middot; about ' + months + ' full month' + (months === 1 ? '' : 's') + '.</p>');
+  var orderNote = d2 < d1 ? '<p>The end date is before the start date, so this is the gap between the two dates.</p>' : '';
+  out('dd-result', '<p><span class="big">' + fmt(days) + ' days</span></p><p>' + weeks + ' week' + (weeks === 1 ? '' : 's') + (rem ? ' and ' + rem + ' day' + (rem === 1 ? '' : 's') : '') + ' &middot; about ' + months + ' full month' + (months === 1 ? '' : 's') + '.</p>' + orderNote);
 }
 document.querySelectorAll('input').forEach(function(el){ el.addEventListener('input', run); el.addEventListener('change', run); });
 window.ZaighumTool = { run: run };

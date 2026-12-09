@@ -75,8 +75,8 @@
       reading = m + ' minute' + (m === 1 ? '' : 's');
     }
     document.getElementById('word-count').textContent = String(words);
-    document.getElementById('char-count').textContent = String(t.length);
-    document.getElementById('char-no-spaces').textContent = String(t.replace(/\s/g, '').length);
+    document.getElementById('char-count').textContent = String(Array.from(t).length);
+    document.getElementById('char-no-spaces').textContent = String(Array.from(t.replace(/\s/g, '')).length);
     document.getElementById('sentence-count').textContent = String(sentences);
     document.getElementById('paragraph-count').textContent = String(paragraphs);
     document.getElementById('reading-time').textContent = reading;

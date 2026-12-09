@@ -105,15 +105,34 @@ function downloadCanvas(canvas, filename, type, quality) {
   a.remove();
 }
 
+function validDims() {
+  var w = parseInt(document.getElementById('resize-width').value, 10);
+  var h = parseInt(document.getElementById('resize-height').value, 10);
+  if (!w || !h || w < 1 || h < 1) return null;
+  if (w > 8000 || h > 8000) {
+    var s = 8000 / Math.max(w, h);
+    w = Math.max(1, Math.round(w * s));
+    h = Math.max(1, Math.round(h * s));
+    document.getElementById('resize-width').value = String(w);
+    document.getElementById('resize-height').value = String(h);
+    return { w: w, h: h, clamped: true };
+  }
+  return { w: w, h: h, clamped: false };
+}
 function draw() {
   var canvas = document.getElementById('preview');
   if (!img) return;
-  var w = parseInt(document.getElementById('resize-width').value, 10);
-  var h = parseInt(document.getElementById('resize-height').value, 10);
-  if (!w || !h || w < 1 || h < 1) return;
-  canvas.width = w;
-  canvas.height = h;
-  canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+  var d = validDims();
+  if (!d) {
+    document.getElementById('file-status').textContent = 'Enter a width and height of at least 1 px.';
+    return;
+  }
+  canvas.width = d.w;
+  canvas.height = d.h;
+  canvas.getContext('2d').drawImage(img, 0, 0, d.w, d.h);
+  document.getElementById('file-status').textContent = d.clamped
+    ? 'Width and height are limited to 8000 px.'
+    : 'Done \u2014 photo loaded, ' + imgW + ' \u00d7 ' + imgH + ' px';
 }
 function run() { draw(); }
 async function handleFile(file) {
@@ -152,13 +171,18 @@ document.getElementById('resize-height').addEventListener('input', function () {
 document.getElementById('resize-percent').addEventListener('input', function () {
   if (!img) return;
   var p = parseInt(document.getElementById('resize-percent').value, 10);
-  if (!p) return;
+  if (!p || p < 1) {
+    document.getElementById('file-status').textContent = 'Enter a scale of at least 1%.';
+    return;
+  }
+  if (p > 500) { p = 500; document.getElementById('resize-percent').value = '500'; }
   document.getElementById('resize-width').value = String(Math.max(1, Math.round(imgW * p / 100)));
   document.getElementById('resize-height').value = String(Math.max(1, Math.round(imgH * p / 100)));
   draw();
 });
 document.getElementById('download-btn').addEventListener('click', function () {
-  if (!img) return;
+  if (!img) { document.getElementById('file-status').textContent = 'Choose a photo first, then download.'; return; }
+  if (!validDims()) { document.getElementById('file-status').textContent = 'Enter a width and height of at least 1 px.'; return; }
   downloadCanvas(document.getElementById('preview'), 'resized.png');
 });
 

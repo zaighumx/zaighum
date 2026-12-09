@@ -83,7 +83,8 @@ function run(){
   if(next < now) next = new Date(now.getFullYear() + 1, dob.getMonth(), dob.getDate());
   var until = Math.ceil((next - now) / 86400000);
   var dateStr = next.toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'});
-  out('age-result', '<p><span class="big">' + years + ' years, ' + months + ' months, ' + days + ' days</span></p><p>Total days lived: ' + fmt(totalDays) + '.</p><p>Next birthday: ' + dateStr + ' (in ' + until + ' day' + (until === 1 ? '' : 's') + ').</p>');
+  function plural(n, word){ return n + ' ' + word + (n === 1 ? '' : 's'); }
+  out('age-result', '<p><span class="big">' + plural(years, 'year') + ', ' + plural(months, 'month') + ', ' + plural(days, 'day') + '</span></p><p>Total days lived: ' + fmt(totalDays) + '.</p><p>Next birthday: ' + dateStr + ' (in ' + until + ' day' + (until === 1 ? '' : 's') + ').</p>');
 }
 document.querySelectorAll('input').forEach(function(el){ el.addEventListener('input', run); el.addEventListener('change', run); });
 window.ZaighumTool = { run: run };

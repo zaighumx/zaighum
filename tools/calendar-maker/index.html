@@ -116,10 +116,14 @@
     var month = parseInt(monthEl.value, 10);
     if (!month || month < 1 || month > 12) month = now.getMonth() + 1;
     var year = parseInt(yearEl.value, 10);
-    if (!year || year < 1900 || year > 2100) year = now.getFullYear();
+    var yearNote = '';
+    if (!year || year < 1900 || year > 2100) {
+      yearNote = '<p class="muted">Year must be between 1900 and 2100 — showing ' + now.getFullYear() + ' instead.</p>';
+      year = now.getFullYear();
+    }
     var view = viewEl.value || 'monthly';
     var out = document.getElementById('calendar-out');
-    var html = '';
+    var html = yearNote;
     if (view === 'yearly') {
       var yearDays = 0;
       for (var m = 1; m <= 12; m++) yearDays += daysInMonth(year, m);

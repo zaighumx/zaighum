@@ -78,8 +78,9 @@ function out(id, html){ document.getElementById(id).innerHTML = html; }
 function run(){
   var d = num('bp-deposit'), r = num('bp-rate'), t = num('bp-years');
   if(d === null || r === null || t === null){ out('bp-result', 'Enter the deposit, profit rate and time.'); return; }
+  if(d < 0 || r < 0 || t < 0){ out('bp-result', 'Deposit, profit rate and time cannot be negative.'); return; }
   var p = d * r * t / 100;
-  out('bp-result', '<p><span class="big">Profit: ' + money(p) + '</span></p><p>Total at maturity: ' + money(d + p) + ' (' + money(d) + ' deposit + ' + money(p) + ' profit).</p>');
+  out('bp-result', '<p><span class="big">Profit: ' + money(p) + '</span></p><p>Total at maturity: ' + money(d + p) + ' (' + money(d) + ' deposit + ' + money(p) + ' profit).</p><p class="muted">This is a simple estimate at the rate you enter. Actual bank profit is usually worked out on your average balance and paid monthly, and tax may be deducted — check your bank&rsquo;s terms before relying on it.</p>');
 }
 document.querySelectorAll('input').forEach(function(el){ el.addEventListener('input', run); el.addEventListener('change', run); });
 window.ZaighumTool = { run: run };

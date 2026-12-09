@@ -63,6 +63,21 @@
 (function () {
   'use strict';
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function aAn(word) { return /^[aeiou]/i.test(word || '') ? 'an' : 'a'; }
+  // "how to open a bank account" -> "open a bank account" (the action part).
+  function howTo(topic) { var m = /^how to\s+(.+)$/i.exec(topic); return m ? m[1] : null; }
+  // "open a bank account" -> "opening a bank account" (for running text).
+  function gerund(phrase) {
+    var words = phrase.split(/\s+/);
+    var v = words[0] || '';
+    var g;
+    if (v.length <= 2) g = v + 'ing';
+    else if (/[^aeiou]e$/i.test(v) && !/ee$/i.test(v)) g = v.slice(0, -1) + 'ing';
+    else if (/^(run|swim|stop|drop|sit|shop|plan|get|put|cut|set|begin)$/i.test(v)) g = v + v.slice(-1) + 'ing';
+    else g = v + 'ing';
+    words[0] = g;
+    return words.join(' ');
+  }
   function run() {
     var out = document.getElementById('kw-output');
     var topic = document.getElementById('kw-topic').value.trim();
@@ -71,21 +86,39 @@
       return;
     }
     var t = esc(topic);
-    var words = topic.split(/\s+/).filter(Boolean);
+    var ht = howTo(topic);
+    var g = ht ? gerund(ht) : null;      // "opening a bank account in Pakistan"
+    var words = (ht || topic).split(/\s+/).filter(Boolean);
     var first = words[0] || topic;
     var f = esc(first);
+    var art = aAn(topic);
     function list(items) { return '<ul>' + items.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>'; }
     var main = [t, f, t + ' guide', t + ' tips', t + ' ideas', 'best ' + t, t + ' for beginners', t + ' in Karachi'];
-    var phrases = [
-      'how to start a ' + t, 'how to open a ' + t, t + ' ideas for beginners',
-      'affordable ' + t, t + ' near me', 'best ' + t + ' for students',
-      t + ' step by step', 'how much does a ' + t + ' cost', t + ' checklist', 'how to improve a ' + t
-    ];
-    var questions = [
-      'What is a ' + t + '?', 'How does a ' + t + ' work?', 'Why visit a ' + t + '?',
-      'What is the best ' + t + '?', 'How to open a ' + t + '?', 'What do I need for a ' + t + '?',
-      'How much does a ' + t + ' cost?', 'Is a ' + t + ' worth it?'
-    ];
+    var phrases, questions;
+    if (g) {
+      // A "how to ..." topic already starts with "how to" — do not stack
+      // another "how to ..." in front of it; use the action (gerund) form.
+      phrases = [
+        t, t + ' step by step', 'best ' + t, t + ' for beginners',
+        'easy ' + t, t + ' explained', t + ' checklist', 'common mistakes when ' + esc(g)
+      ];
+      questions = [
+        'What is ' + esc(g) + '?', 'How does ' + esc(g) + ' work?', 'Why learn ' + t + '?',
+        'What is the best way to ' + esc(ht) + '?', 'Where can I learn ' + t + '?', 'What do I need for ' + esc(g) + '?',
+        'How much does ' + esc(g) + ' cost?', 'Is ' + esc(g) + ' worth it?'
+      ];
+    } else {
+      phrases = [
+        'how to start ' + art + ' ' + t, 'how to open ' + art + ' ' + t, t + ' ideas for beginners',
+        'affordable ' + t, t + ' near me', 'best ' + t + ' for students',
+        t + ' step by step', 'how much does ' + art + ' ' + t + ' cost', t + ' checklist', 'how to improve ' + art + ' ' + t
+      ];
+      questions = [
+        'What is ' + art + ' ' + t + '?', 'How does ' + art + ' ' + t + ' work?', 'Why try ' + art + ' ' + t + '?',
+        'What is the best ' + t + '?', 'How to open ' + art + ' ' + t + '?', 'What do I need for ' + art + ' ' + t + '?',
+        'How much does ' + art + ' ' + t + ' cost?', 'Is ' + art + ' ' + t + ' worth it?'
+      ];
+    }
     out.innerHTML = '<h3>Main keywords</h3>' + list(main)
       + '<h3>Longer phrases</h3>' + list(phrases)
       + '<h3>Question forms</h3>' + list(questions);

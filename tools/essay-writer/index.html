@@ -71,9 +71,31 @@ function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').repl
 function cap(s){return s? s.charAt(0).toUpperCase()+s.slice(1):s;}
 function words(s){return String(s||'').trim().split(/\s+/).filter(Boolean);}
 var THESIS={
-argumentative:'{T} is worth defending, because it changes how people learn, work and live — and the case for it is stronger than the case against it.',
+argumentative:'{T} matters more than most people think — and the reasons are practical, not abstract. This essay makes the case for taking it seriously.',
 descriptive:'{T} is best understood by looking closely at what it really looks like, sounds like and feels like in everyday life.',
 narrative:'The story of {t} begins with a single moment that changed everything — and it is a story worth telling properly.'
+};
+var BODY_POINTS={
+argumentative:[
+  ['The first point: why {t} matters',['Start with the clearest example of {t} in everyday life.','Explain what that example shows about {t}.']],
+  ['The second point: the case in detail',['Give the strongest reason for your position on {t}.','Answer the most likely objection, and say why it falls short.']],
+  ['The third point: what {t} means for the future',['Look at where {t} is heading.','End the point with the strongest reason your reader should care.']]
+],
+descriptive:[
+  ['The first point: what {t} looks like',['Describe the scene of {t} as if the reader were standing there.','Pick the details that make {t} different from anything else.']],
+  ['The second point: what {t} sounds and feels like',['Describe the sounds, smells and atmosphere around {t}.','Show how those details make the reader feel part of it.']],
+  ['The third point: the detail that stays with you',['Zoom in on one small detail of {t} that sums it up.','Explain why that detail is the one the reader will remember.']]
+],
+narrative:[
+  ['The first point: how the story of {t} begins',['Set the scene — where and when it happened, and who was there.','Show the moment the story starts to move.']],
+  ['The second point: the turning point',['Describe the moment everything changed for {t}.','Show what the people involved did, and why it mattered.']],
+  ['The third point: what changed in the end',['Tell how {t} ended up, and what was different afterwards.','End the point with the feeling the reader should be left with.']]
+]
+};
+var CLOSING={
+argumentative:'Bring the three points together: restate the thesis about {t} in fresh words, and finish with one line the reader will remember.',
+descriptive:'Bring the description together: leave the reader with one vivid image of {t} that sums up the whole essay.',
+narrative:'Bring the story home: say what the story of {t} means, and finish with the line the reader will remember.'
 };
 function run(){
   var t=document.getElementById('essay-topic').value.trim();
@@ -82,17 +104,16 @@ function run(){
   if(!t){out.innerHTML='<p>Enter an essay topic and pick a type to see an outline to write from.</p>';return;}
   var T=esc(cap(t)), tt=esc(t);
   var thesis=(THESIS[type]||THESIS.argumentative).replace(/\{t\}/g,tt).replace(/\{T\}/g,T);
-  var points=[
-    ['The first point: why '+tt+' matters',['Start with the clearest example of '+tt+' in everyday life.','Explain what that example shows about '+tt+'.']],
-    ['The second point: a closer look at '+tt,['Describe one part of '+tt+' in detail.','Show how that detail connects to the main idea.']],
-    ['The third point: what '+tt+' means for the future',['Look at where '+tt+' is heading.','End the point with the strongest reason your reader should care.']]
-  ];
+  var points=(BODY_POINTS[type]||BODY_POINTS.argumentative).map(function(p){
+    return [p[0].replace(/\{t\}/g,tt),[p[1][0].replace(/\{t\}/g,tt),p[1][1].replace(/\{t\}/g,tt)]];
+  });
+  var closing=(CLOSING[type]||CLOSING.argumentative).replace(/\{t\}/g,tt);
   var html='<p><strong>Essay outline — '+T+' ('+esc(type)+')</strong></p>';
   html+='<p><strong>Introduction</strong><br>Open by introducing '+tt+', then state your thesis: '+thesis+'</p>';
   points.forEach(function(p,i){
     html+='<p><strong>Body point '+(i+1)+': '+esc(p[0])+'</strong><br>&bull; '+esc(p[1][0])+'<br>&bull; '+esc(p[1][1])+'</p>';
   });
-  html+='<p><strong>Conclusion</strong><br>Bring the three points together: restate the thesis about '+tt+' in fresh words, and finish with one line the reader will remember.</p>';
+  html+='<p><strong>Conclusion</strong><br>'+closing+'</p>';
   out.innerHTML=html;
 }
 ["essay-topic", "essay-type"].forEach(function(id){var el=document.getElementById(id);if(el){el.addEventListener('input',run);el.addEventListener('change',run);}});

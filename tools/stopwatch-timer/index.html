@@ -57,6 +57,7 @@
         <button class="btn btn-secondary" id="timer-pause" type="button">Pause</button>
         <button class="btn btn-secondary" id="timer-reset" type="button">Reset</button>
       </div>
+      <p id="timer-error" role="alert" style="color:#b3261e;margin:10px 0 0"></p>
     </div>
 
     <div class="tool-actions">
@@ -78,6 +79,7 @@
   'use strict';
   var swDisplay = document.getElementById('stopwatch-display');
   var timerDisplay = document.getElementById('timer-display');
+  var timerError = document.getElementById('timer-error');
   var minutesInput = document.getElementById('timer-minutes');
   var lapsList = document.getElementById('sw-laps');
 
@@ -155,7 +157,11 @@
       var mins = parseInt(minutesInput.value, 10);
       timerRemaining = isNaN(mins) || mins < 0 ? 0 : mins * 60;
     }
-    if (timerRemaining <= 0) return;
+    if (timerRemaining <= 0) {
+      timerError.textContent = 'Enter the minutes first (at least 1).';
+      return;
+    }
+    timerError.textContent = '';
     timerRunning = true;
     timerEndStamp = Date.now() + timerRemaining * 1000;
     timerInterval = setInterval(function () {
@@ -178,8 +184,10 @@
   document.getElementById('timer-reset').addEventListener('click', function () {
     timerRunning = false;
     clearInterval(timerInterval);
+    timerError.textContent = '';
     run();
   });
+  minutesInput.addEventListener('input', function () { timerError.textContent = ''; });
   minutesInput.addEventListener('input', run);
   minutesInput.addEventListener('change', run);
 

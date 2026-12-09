@@ -67,8 +67,8 @@ function run(){
   var t=document.getElementById('hashtag-topic').value.trim();
   var out=document.getElementById('hashtag-output');
   if(!t){out.innerHTML='<p>Enter a topic to see hashtags for your post.</p>';return;}
-  var tag=t.toLowerCase().replace(/[^a-z0-9\s]/g,'').replace(/\s+/g,'');
-  if(!tag){out.innerHTML='<p>Use English letters and numbers for the topic.</p>';return;}
+  var tag=t.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu,'').replace(/\s+/g,'');
+  if(!tag){out.innerHTML='<p>Use letters or numbers for the topic.</p>';return;}
   var main=['#'+tag,'#'+tag+'lovers','#'+tag+'daily','#'+tag+'life','#'+tag+'tips'];
   var niche=['#'+tag+'ideas','#'+tag+'community','#'+tag+'forbeginners','#'+tag+'guide'];
   var local=['#'+tag+'pakistan','#'+tag+'karachi','#pakistan','#karachi'];

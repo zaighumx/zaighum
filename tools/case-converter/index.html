@@ -73,7 +73,9 @@
 (function () {
   'use strict';
   function titleCase(t) {
-    return t.toLowerCase().replace(/\b[a-z]/g, function (c) { return c.toUpperCase(); });
+    // Capitalise the first letter of each word. A letter straight after an
+    // apostrophe (don't, it's) is inside the word, not the start of one.
+    return t.toLowerCase().replace(/(^|[\s\-"“‘(\[{/])([a-z])/g, function (m, p, c) { return p + c.toUpperCase(); });
   }
   function sentenceCase(t) {
     var s = t.toLowerCase();

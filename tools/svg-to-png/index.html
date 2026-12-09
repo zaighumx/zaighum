@@ -77,13 +77,19 @@
 function loadImageFromFile(file){return new Promise(function(resolve,reject){var reader=new FileReader();reader.onload=function(){var img=new Image();img.onload=function(){resolve(img);};img.onerror=function(){reject(new Error('Could not read that image.'));};img.src=reader.result;};reader.onerror=function(){reject(new Error('Could not read that file.'));};reader.readAsDataURL(file);});}
 function setStatus(msg){var el=document.getElementById('file-status');if(el){el.textContent=msg;}}
 function downloadCanvas(canvas,filename,type,quality){var a=document.createElement('a');a.href=canvas.toDataURL(type||'image/png',quality);a.download=filename;document.body.appendChild(a);a.click();a.remove();}
-function run(){
+function run(fromButton){
   var code=document.getElementById('svg-input').value.trim();
-  if(!code){return;}
+  if(!code){
+    if(fromButton){setStatus('Paste SVG code or choose an .svg file first.');}
+    return;
+  }
   var w=parseInt(document.getElementById('output-width').value,10)||512;
   var h=parseInt(document.getElementById('output-height').value,10)||512;
   if(w<1){w=1;}
   if(h<1){h=1;}
+  var clamped=false;
+  if(w>4096){w=4096;clamped=true;}
+  if(h>4096){h=4096;clamped=true;}
   var img=new Image();
   img.onload=function(){
     var c=document.getElementById('preview');
@@ -93,7 +99,7 @@ function run(){
     ctx.drawImage(img,0,0,w,h);
     c.hidden=false;
     document.getElementById('download-btn').disabled=false;
-    setStatus('PNG ready — '+w+' \u00d7 '+h+' pixels. Download it below.');
+    setStatus('PNG ready — '+w+' \u00d7 '+h+' pixels.'+(clamped?' Size limited to 4096 px.':'')+' Download it below.');
   };
   img.onerror=function(){setStatus('Could not render that SVG. Check the code and try again.');};
   img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(code);
@@ -109,7 +115,7 @@ function handleFile(file){
   reader.readAsText(file);
 }
 document.getElementById('file-input').addEventListener('change',function(e){if(e.target.files&&e.target.files[0]){handleFile(e.target.files[0]);}});
-document.getElementById('render-btn').addEventListener('click',run);
+document.getElementById('render-btn').addEventListener('click',function(){run(true);});
 document.getElementById('svg-input').addEventListener('input',run);
 document.getElementById('output-width').addEventListener('input',run);
 document.getElementById('output-height').addEventListener('input',run);

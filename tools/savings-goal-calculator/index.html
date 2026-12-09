@@ -76,15 +76,34 @@
   }
   function run() {
     var out = document.getElementById('savings-result');
-    var goal = num('savings-goal');
-    var months = num('savings-months');
-    var rateRaw = num('savings-rate');
-    var rate = isFinite(rateRaw) ? rateRaw : 0;
-    if (!isFinite(goal) || !isFinite(months) || goal <= 0 || months <= 0 || rate < 0) {
+    var goalRaw = document.getElementById('savings-goal').value.trim();
+    var monthsRaw = document.getElementById('savings-months').value.trim();
+    var rateRaw = document.getElementById('savings-rate').value.trim();
+    if (goalRaw === '' && monthsRaw === '' && rateRaw === '') {
       out.innerHTML = '';
       return;
     }
+    var goal = num('savings-goal');
+    var months = num('savings-months');
+    var rateRawNum = num('savings-rate');
+    var rate = isFinite(rateRawNum) ? rateRawNum : 0;
+    if (!isFinite(goal) || goal <= 0) {
+      out.innerHTML = '<p>Enter a goal amount above Rs 0.</p>';
+      return;
+    }
+    if (!isFinite(months) || months <= 0) {
+      out.innerHTML = '<p>Enter a number of months above 0.</p>';
+      return;
+    }
+    if (rate < 0) {
+      out.innerHTML = '<p>Enter a yearly profit rate of 0% or more.</p>';
+      return;
+    }
     var n = Math.round(months);
+    if (n < 1) {
+      out.innerHTML = '<p>Enter a number of months of 1 or more.</p>';
+      return;
+    }
     var monthly, working;
     if (rate === 0) {
       monthly = goal / n;
@@ -93,6 +112,10 @@
       var i = rate / 12 / 100;
       monthly = goal * i / (Math.pow(1 + i, n) - 1);
       working = 'With a yearly profit rate of ' + rate + '%, the monthly saving uses the future-value-of-annuity formula: monthly = goal &times; i &divide; ((1+i)<sup>n</sup> &minus; 1), where i = ' + rate + '% &divide; 12 &divide; 100 = ' + i.toFixed(6) + ' per month and n = ' + n + ' months. Without profit it would be ' + money(goal / n) + ' per month.';
+    }
+    if (!isFinite(monthly)) {
+      out.innerHTML = '<p>The numbers are too large to work out — try a smaller goal, fewer months or a lower rate.</p>';
+      return;
     }
     out.innerHTML =
       '<p>Save <span class="big">' + money(monthly) + '</span> per month</p>' +

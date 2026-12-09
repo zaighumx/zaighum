@@ -87,6 +87,8 @@ function run(){
   var from = document.getElementById('cc-from').value;
   var to = document.getElementById('cc-to').value;
   if(a === null || r === null){ out('cc-result', 'Enter an amount and a rate.'); return; }
+  if(a < 0 || r <= 0){ out('cc-result', 'Enter an amount of zero or more and a rate above zero.'); return; }
+  if(from === to){ out('cc-result', '<p><span class="big">' + fmt(a) + ' ' + to + '</span></p><p>' + fmt(a) + ' ' + from + ' is ' + fmt(a) + ' ' + to + ' — the same currency, so no conversion is needed.</p>'); return; }
   var c = a * r;
   out('cc-result', '<p><span class="big">' + fmt(c) + ' ' + to + '</span></p><p>' + fmt(a) + ' ' + from + ' at a rate of ' + fmt(r) + ' = ' + fmt(c) + ' ' + to + '.</p>');
 }

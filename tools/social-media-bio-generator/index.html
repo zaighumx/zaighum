@@ -71,6 +71,13 @@
 (function () {
   'use strict';
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  // "tea, books and cricket" — for use inside a sentence (not the "·" list).
+  function sentJoin(list) {
+    if (!list.length) return '';
+    if (list.length === 1) return list[0];
+    if (list.length === 2) return list[0] + ' and ' + list[1];
+    return list.slice(0, -1).join(', ') + ' and ' + list[list.length - 1];
+  }
   function run() {
     var out = document.getElementById('bio-output');
     var name = document.getElementById('bio-name').value.trim();
@@ -83,6 +90,7 @@
     var n = esc(name), r = esc(role);
     var i = interests.map(esc);
     var joined = i.join(' · ') || r;
+    var joinedSent = sentJoin(i) || r;
     var firstInterest = i[0] || 'learning new things';
     function section(title, lines) {
       return '<h3>' + title + '</h3><ol>' + lines.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol>';
@@ -92,11 +100,11 @@
       r + ' · ' + joined
     ])
     + section('Professional', [
-      n + ' — ' + r + ' based in Karachi. Interested in ' + joined + '.',
-      r + ' | Sharing what I learn about ' + joined + '.'
+      n + ' — ' + r + '. Interested in ' + joinedSent + '.',
+      r + ' | Sharing what I learn about ' + joinedSent + '.'
     ])
     + section('Friendly', [
-      'Hi, I&apos;m ' + n + '! I work in ' + r + ' and I love ' + firstInterest + '.',
+      'Hi, I&apos;m ' + n + '! I work as a ' + r + ' and I love ' + firstInterest + '.',
       n + ' here — ' + r + ' by day, ' + firstInterest + ' lover always.'
     ]);
     out.innerHTML = html;

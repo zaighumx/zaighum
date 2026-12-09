@@ -93,16 +93,36 @@
     var tipPct = parseFloat(tipEl.value) || 0;
     var servicePct = parseFloat(serviceEl.value) || 0;
     if (isNaN(total) || isNaN(people)) {
-      out.textContent = '';
+      // Nothing typed yet: stay blank. Something typed but incomplete:
+      // say what is missing instead of leaving a silent blank.
+      if (totalEl.value === '' && peopleEl.value === '' && tipEl.value === '' && serviceEl.value === '') { out.textContent = ''; return; }
+      out.textContent = 'Enter the bill total and the number of people.';
       return;
     }
     if (total < 0) { out.textContent = 'Enter a bill total of 0 or more.'; return; }
     if (people < 1) { out.textContent = 'Enter the number of people (at least 1).'; return; }
+    if (tipPct < 0) { out.textContent = 'Tip cannot be less than 0%.'; return; }
+    if (servicePct < 0) { out.textContent = 'Service charge cannot be less than 0%.'; return; }
     var tip = total * tipPct / 100;
     var service = total * servicePct / 100;
     var grand = total + tip + service;
-    var each = grand / people;
-    var html = '<p style="margin:0 0 6px">Each person pays <span class="big">' + money(each) + '</span></p>' +
+    // Split in whole paisa so the shares add up to the total exactly:
+    // rounding each share to 2 decimals can leave a paisa unaccounted for
+    // (e.g. Rs 1,000 between 3 people is not 3 x Rs 333.33).
+    var grandPaisa = Math.round(grand * 100);
+    var basePaisa = Math.floor(grandPaisa / people);
+    var extraPaisa = grandPaisa % people; // this many people pay one paisa more
+    function paisa(n) { return money(n / 100); }
+    var splitLine;
+    if (extraPaisa === 0) {
+      splitLine = '<p style="margin:0 0 6px">Each person pays <span class="big">' + paisa(basePaisa) + '</span></p>';
+    } else {
+      var high = paisa(basePaisa + 1), low = paisa(basePaisa);
+      splitLine = '<p style="margin:0 0 6px">' + extraPaisa + (extraPaisa === 1 ? ' person pays ' : ' people pay ') +
+        '<span class="big">' + high + '</span> and the other ' + (people - extraPaisa) +
+        (people - extraPaisa === 1 ? ' person pays ' : ' people pay ') + low + '</p>';
+    }
+    var html = splitLine +
       '<p style="margin:0">Bill total: ' + money(total) +
       '<br>Tip (' + tipPct + '%): ' + money(tip) +
       '<br>Service charge (' + servicePct + '%): ' + money(service) +

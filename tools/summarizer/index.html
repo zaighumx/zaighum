@@ -47,6 +47,7 @@
       </div>
     </div>
     <div class="result" id="summarizer-output" style="white-space:pre-wrap"></div>
+    <p class="muted" id="summarizer-note"></p>
     <div class="tool-actions">
       <button class="btn btn-secondary" type="button" data-copy="summarizer-output">Copy summary</button>
       <button class="btn btn-secondary" type="button" data-download="summarizer-output" data-filename="summary.txt">Download .txt</button>
@@ -65,7 +66,7 @@
 <script>
 var STOPWORDS = ["a", "about", "after", "again", "all", "also", "an", "and", "any", "are", "as", "at", "be", "been", "before", "being", "between", "but", "by", "can", "could", "did", "do", "does", "during", "each", "few", "for", "from", "had", "has", "have", "he", "her", "here", "him", "his", "how", "i", "if", "in", "into", "is", "it", "its", "just", "may", "me", "might", "more", "most", "my", "no", "not", "of", "on", "once", "only", "or", "other", "our", "over", "she", "should", "so", "some", "such", "than", "that", "the", "their", "them", "then", "there", "these", "they", "this", "those", "through", "to", "under", "us", "very", "was", "we", "were", "what", "when", "where", "which", "who", "whom", "why", "will", "with", "would", "yes", "you", "your"];
 function splitSentences(text) {
-  var m = text.match(/[^.!?]+[.!?]+["')\]]*\s*/g);
+  var m = text.match(/[^.!?۔؟]+[.!?۔؟]+["')\]]*\s*/g);
   if (!m) return text.trim() ? [text.trim()] : [];
   return m.map(function (s) { return s.trim(); });
 }
@@ -88,10 +89,16 @@ function scoreSentences(sentences) {
 function run() {
   var text = document.getElementById('summarizer-input').value;
   var out = document.getElementById('summarizer-output');
-  if (!text.trim()) { out.textContent = ''; return; }
+  var note = document.getElementById('summarizer-note');
+  if (!text.trim()) { out.textContent = ''; note.textContent = ''; return; }
   var n = parseInt(document.getElementById('summarizer-count').value, 10) || 2;
   var sentences = splitSentences(text);
-  if (sentences.length <= n) { out.textContent = sentences.join(' '); return; }
+  if (sentences.length <= n) {
+    out.textContent = sentences.join(' ');
+    note.textContent = 'Nothing to shorten — your text has only ' + sentences.length + (sentences.length === 1 ? ' sentence' : ' sentences') + ', and you asked to keep ' + n + '.';
+    return;
+  }
+  note.textContent = '';
   var scores = scoreSentences(sentences);
   var order = sentences.map(function (s, i) { return i; });
   order.sort(function (a, b) { return scores[b] - scores[a] || a - b; });

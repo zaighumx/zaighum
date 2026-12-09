@@ -105,7 +105,10 @@ function draw() {
   if (!img) return;
   var q = (parseInt(document.getElementById('compress-quality').value, 10) || 80) / 100;
   document.getElementById('compress-quality-value').textContent = String(Math.round(q * 100));
-  var maxW = parseInt(document.getElementById('compress-width').value, 10) || imgW;
+  var maxW = parseInt(document.getElementById('compress-width').value, 10);
+  if (!maxW || maxW < 1) maxW = imgW;
+  if (maxW < 50) { maxW = 50; document.getElementById('compress-width').value = '50'; }
+  if (maxW > 4000) { maxW = 4000; document.getElementById('compress-width').value = '4000'; }
   var scale = Math.min(1, maxW / imgW);
   var w = Math.max(1, Math.round(imgW * scale));
   var h = Math.max(1, Math.round(imgH * scale));
@@ -138,7 +141,7 @@ document.getElementById('compress-file').addEventListener('change', function (e)
 document.getElementById('compress-quality').addEventListener('input', draw);
 document.getElementById('compress-width').addEventListener('input', draw);
 document.getElementById('download-btn').addEventListener('click', function () {
-  if (!img) return;
+  if (!img) { document.getElementById('file-status').textContent = 'Choose a photo first, then download.'; return; }
   var q = (parseInt(document.getElementById('compress-quality').value, 10) || 80) / 100;
   downloadCanvas(document.getElementById('preview'), 'compressed.jpg', 'image/jpeg', q);
 });

@@ -63,7 +63,7 @@
         </div>
         <div class="field">
           <label for="wh-purpose">Purpose — what is this about?</label>
-          <input type="text" id="wh-purpose" placeholder="applying for the Teller role">
+          <input type="text" id="wh-purpose" placeholder="the Teller role">
         </div>
       </div>
       <div class="field">
@@ -100,13 +100,14 @@
       return 'Subject: ' + d.purpose + '\n\nDear ' + d.recipient + ',\n\nI hope you are well. I am writing to you about ' + d.purpose + '.\n\n' + d.detail + '\n\nThank you for your time. I look forward to hearing from you.\n\nKind regards,\n' + d.name;
     },
     'job-application': function (d) {
-      return 'Subject: Application — ' + d.purpose + '\n\nDear ' + d.recipient + ',\n\nI am writing to apply for the role described in ' + d.purpose + ' at ' + d.company + '.\n\n' + d.detail + '\n\nI would welcome the chance to discuss my application with you. My contact details are below.\n\nThank you for considering my application.\n\nYours sincerely,\n' + d.name;
+      var role = d.purpose.replace(/^applying for\s+/i, '');
+      return 'Subject: Application — ' + d.purpose + '\n\nDear ' + d.recipient + ',\n\nI am writing to apply for ' + role + ' at ' + d.company + '.\n\n' + d.detail + '\n\nI would welcome the chance to discuss my application with you.\n\nThank you for considering my application.\n\nYours sincerely,\n' + d.name;
     },
     'complaint': function (d) {
       return 'Subject: Complaint — ' + d.purpose + '\n\nDear ' + d.recipient + ',\n\nI am writing to raise a concern about ' + d.purpose + ' at ' + d.company + '.\n\n' + d.detail + '\n\nI would like this looked into, and I would appreciate a reply explaining what will be done.\n\nYours faithfully,\n' + d.name;
     },
     'request-letter': function (d) {
-      return 'Subject: Request — ' + d.purpose + '\n\nDear ' + d.recipient + ',\n\nI am writing to request help with ' + d.purpose + ' at ' + d.company + '.\n\n' + d.detail + '\n\nI would be grateful if you could let me know what is possible, and what you need from me.\n\nThank you.\n\nYours sincerely,\n' + d.name;
+      return 'Subject: Request — ' + d.purpose + '\n\nDear ' + d.recipient + ',\n\nI am writing about ' + d.purpose + ' at ' + d.company + '.\n\n' + d.detail + '\n\nI would like to ask for your help with this, and I would be grateful if you could let me know what is possible, and what you need from me.\n\nThank you.\n\nYours sincerely,\n' + d.name;
     },
     'follow-up': function (d) {
       return 'Subject: Following up — ' + d.purpose + '\n\nDear ' + d.recipient + ',\n\nI am following up on ' + d.purpose + ' with ' + d.company + '.\n\n' + d.detail + '\n\nI would be grateful for an update when you have a moment.\n\nKind regards,\n' + d.name;

@@ -81,8 +81,12 @@
     var rate = num('bill-rate');
     var fixedRaw = num('bill-fixed');
     var fixed = isFinite(fixedRaw) ? fixedRaw : 0;
-    if (!isFinite(units) || !isFinite(rate) || units < 0 || rate < 0 || fixed < 0) {
-      out.innerHTML = '';
+    if (!isFinite(units) || !isFinite(rate)) {
+      out.innerHTML = '<p>Enter the units used and the per-unit rate.</p>';
+      return;
+    }
+    if (units < 0 || rate < 0 || fixed < 0) {
+      out.innerHTML = '<p>Units, rate and fixed charges cannot be negative.</p>';
       return;
     }
     var energy = units * rate;

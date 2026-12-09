@@ -138,8 +138,15 @@
       statusEl.textContent = 'This tool needs the PDF-Lib library, which did not load. Check your connection and reload.';
       return;
     }
-    pdfBytes = await file.arrayBuffer();
-    var doc = await window.PDFLib.PDFDocument.load(pdfBytes);
+    var bytes = await file.arrayBuffer();
+    var doc;
+    try {
+      doc = await window.PDFLib.PDFDocument.load(bytes);
+    } catch (e) {
+      statusEl.textContent = '"' + file.name + '" is not a readable PDF file — choose a PDF file and try again.';
+      return;
+    }
+    pdfBytes = bytes;
     pageCount = doc.getPageCount();
     zipBlob = null;
     downloadBtn.disabled = true;

@@ -69,17 +69,102 @@
   var out = document.getElementById('json-result');
   var mode = 'pretty';
 
-  function errorPosition(text, err) {
-    var m = /position (\d+)/i.exec(err.message || '');
-    if (m) return parseInt(m[1], 10);
-    if (/end of JSON input/i.test(err.message || '')) return text.length;
-    if (/unexpected token/i.test(err.message || '')) {
-      var mm = /unexpected token (.)/i.exec(err.message || '');
-      if (mm) {
-        var idx = text.indexOf(mm[1]);
-        if (idx >= 0) return idx;
+  // Find where invalid JSON first breaks, with a small scanner of our own.
+  // JSON.parse error messages do not reliably carry a position (in some
+  // engines "Unexpected token 'x'" has none, and guessing from the token
+  // text can point at the wrong character, e.g. an apostrophe inside a
+  // string). Returns the 0-based index of the first bad character, or null.
+  function findErrorIndex(text) {
+    var i = 0, n = text.length;
+    function ws() { while (i < n && (text[i] === ' ' || text[i] === '\t' || text[i] === '\n' || text[i] === '\r')) i++; }
+    function parseValue() {
+      ws();
+      if (i >= n) return false;
+      var c = text[i];
+      if (c === '{') return parseObject();
+      if (c === '[') return parseArray();
+      if (c === '"') return parseString();
+      if (c === 't') return parseLiteral('true');
+      if (c === 'f') return parseLiteral('false');
+      if (c === 'n') return parseLiteral('null');
+      return parseNumber();
+    }
+    function parseLiteral(word) {
+      var k = 0;
+      while (k < word.length && i + k < n && text[i + k] === word[k]) k++;
+      i += k;
+      return k === word.length;
+    }
+    function parseNumber() {
+      var start = i;
+      if (text[i] === '-') i++;
+      if (text[i] === '0') i++;
+      else if (text[i] >= '1' && text[i] <= '9') { while (text[i] >= '0' && text[i] <= '9') i++; }
+      else return false;
+      if (text[i] === '.') {
+        i++;
+        if (!(text[i] >= '0' && text[i] <= '9')) return false;
+        while (text[i] >= '0' && text[i] <= '9') i++;
+      }
+      if (text[i] === 'e' || text[i] === 'E') {
+        i++;
+        if (text[i] === '+' || text[i] === '-') i++;
+        if (!(text[i] >= '0' && text[i] <= '9')) return false;
+        while (text[i] >= '0' && text[i] <= '9') i++;
+      }
+      return i > start;
+    }
+    function parseString() {
+      i++; // opening quote
+      while (i < n) {
+        var c = text[i];
+        if (c === '"') { i++; return true; }
+        if (c === '\\') {
+          i++;
+          var e = text[i];
+          if (e === '"' || e === '\\' || e === '/' || e === 'b' || e === 'f' || e === 'n' || e === 'r' || e === 't') { i++; continue; }
+          if (e === 'u' && /^[0-9a-fA-F]{4}$/.test(text.slice(i + 1, i + 5))) { i += 5; continue; }
+          return false;
+        }
+        if (c < ' ') return false; // raw control character in a string
+        i++;
+      }
+      return false; // unterminated string: i === n
+    }
+    function parseObject() {
+      i++; // {
+      ws();
+      if (text[i] === '}') { i++; return true; }
+      while (true) {
+        ws();
+        if (text[i] !== '"') return false;
+        if (!parseString()) return false;
+        ws();
+        if (text[i] !== ':') return false;
+        i++;
+        if (!parseValue()) return false;
+        ws();
+        if (text[i] === ',') { i++; continue; }
+        if (text[i] === '}') { i++; return true; }
+        return false;
       }
     }
+    function parseArray() {
+      i++; // [
+      ws();
+      if (text[i] === ']') { i++; return true; }
+      while (true) {
+        if (!parseValue()) return false;
+        ws();
+        if (text[i] === ',') { i++; continue; }
+        if (text[i] === ']') { i++; return true; }
+        return false;
+      }
+    }
+    ws();
+    if (!parseValue()) return i;
+    ws();
+    if (i < n) return i; // trailing characters after the value
     return null;
   }
 
@@ -87,14 +172,14 @@
     if (newMode) mode = newMode;
     var text = input.value;
     if (!text.trim()) {
-      out.textContent = '';
+      out.textContent = 'Paste some JSON first.';
       return;
     }
     var parsed;
     try {
       parsed = JSON.parse(text);
     } catch (e) {
-      var pos = errorPosition(text, e);
+      var pos = findErrorIndex(text);
       out.textContent = 'Error' + (pos !== null ? ' at position ' + pos : '') + ': ' + e.message;
       return;
     }

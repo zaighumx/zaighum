@@ -110,6 +110,13 @@ async function captureThumb(){
 document.getElementById('file-input').addEventListener('change',function(e){if(e.target.files&&e.target.files[0]){handleFile(e.target.files[0]);}});
 document.getElementById('thumb-time').addEventListener('input',updateLabel);
 document.getElementById('capture-btn').addEventListener('click',captureThumb);
+document.querySelector('[data-clear-saved]').addEventListener('click',function(){
+  var fi=document.getElementById('file-input'); if(fi){fi.value='';}
+  var v=document.getElementById('video'); if(v){v.pause(); v.removeAttribute('src'); v.style.display='none';}
+  var c=document.getElementById('preview');
+  if(c){var ctx=c.getContext('2d'); if(ctx){ctx.clearRect(0,0,c.width,c.height);} c.hidden=true;}
+  document.getElementById('download-btn').disabled=true;
+});
 document.getElementById('download-btn').addEventListener('click',function(){
   var c=document.getElementById('preview');
   var a=document.createElement('a');

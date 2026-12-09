@@ -74,6 +74,8 @@ function out(id, html){ document.getElementById(id).innerHTML = html; }
 function run(){
   var p = num('disc-price'), d = num('disc-percent');
   if(p === null || d === null){ out('disc-result', 'Enter the price and the discount.'); return; }
+  if(p < 0){ out('disc-result', 'The price cannot be negative.'); return; }
+  if(d < 0 || d > 100){ out('disc-result', 'Enter a discount between 0% and 100%.'); return; }
   var save = p * d / 100;
   var after = p - save;
   out('disc-result', '<p><span class="big">Price after discount: ' + money(after) + '</span></p><p>You save: ' + money(save) + ' (' + fmt(d) + '% off ' + money(p) + ').</p>');

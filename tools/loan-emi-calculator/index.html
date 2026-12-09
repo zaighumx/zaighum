@@ -76,15 +76,34 @@
   }
   function run() {
     var out = document.getElementById('emi-result');
+    var amountRaw = document.getElementById('loan-amount').value.trim();
+    var rateRaw = document.getElementById('loan-rate').value.trim();
+    var yearsRaw = document.getElementById('loan-years').value.trim();
+    if (amountRaw === '' && rateRaw === '' && yearsRaw === '') {
+      out.innerHTML = '';
+      return;
+    }
     var P = num('loan-amount');
     var yearly = num('loan-rate');
     var years = num('loan-years');
-    if (!isFinite(P) || !isFinite(yearly) || !isFinite(years) || P <= 0 || years <= 0 || yearly < 0) {
-      out.innerHTML = '';
+    if (!isFinite(P) || P <= 0) {
+      out.innerHTML = '<p>Enter a loan amount above Rs 0.</p>';
+      return;
+    }
+    if (!isFinite(yearly) || yearly < 0) {
+      out.innerHTML = '<p>Enter a yearly markup rate of 0% or more.</p>';
+      return;
+    }
+    if (!isFinite(years) || years <= 0) {
+      out.innerHTML = '<p>Enter a loan term above 0 years.</p>';
       return;
     }
     var r = yearly / 12 / 100;
     var n = Math.round(years * 12);
+    if (n < 1) {
+      out.innerHTML = '<p>Enter a loan term of at least 1 month.</p>';
+      return;
+    }
     var emi;
     if (r === 0) {
       emi = P / n;
@@ -94,6 +113,10 @@
     }
     var total = emi * n;
     var markup = total - P;
+    if (!isFinite(emi) || !isFinite(total) || !isFinite(markup)) {
+      out.innerHTML = '<p>The numbers are too large to work out — try a smaller amount, rate or term.</p>';
+      return;
+    }
     out.innerHTML =
       '<p>Monthly instalment (EMI): <span class="big">' + money(emi) + '</span></p>' +
       '<p>Total markup: <strong>' + money(markup) + '</strong></p>' +

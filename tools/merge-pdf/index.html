@@ -94,7 +94,13 @@
       return;
     }
     var bytes = await file.arrayBuffer();
-    var doc = await window.PDFLib.PDFDocument.load(bytes);
+    var doc;
+    try {
+      doc = await window.PDFLib.PDFDocument.load(bytes);
+    } catch (e) {
+      setStatus('"' + file.name + '" is not a readable PDF file — choose a PDF file and try again.');
+      return;
+    }
     files.push({ name: file.name, bytes: bytes, pages: doc.getPageCount() });
     mergedBlob = null;
     downloadBtn.disabled = true;

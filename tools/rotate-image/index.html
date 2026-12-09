@@ -129,7 +129,7 @@ document.getElementById('rotate-180').addEventListener('click', function () { ro
 document.getElementById('flip-h').addEventListener('click', function () { flipH = !flipH; draw(); });
 document.getElementById('flip-v').addEventListener('click', function () { flipV = !flipV; draw(); });
 document.getElementById('download-btn').addEventListener('click', function () {
-  if (!img) return;
+  if (!img) { document.getElementById('file-status').textContent = 'Choose a photo first, then download.'; return; }
   downloadCanvas(document.getElementById('preview'), 'rotated.png');
 });
 

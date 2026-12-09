@@ -87,15 +87,31 @@
   }
   function run() {
     var out = document.getElementById('zakat-result');
+    var cashRaw = document.getElementById('zakat-cash').value.trim();
+    var goldRaw = document.getElementById('zakat-gold').value.trim();
+    var silverRaw = document.getElementById('zakat-silver').value.trim();
+    var tradeRaw = document.getElementById('zakat-trade').value.trim();
+    var nisabRaw = (document.getElementById('zakat-nisab').value || '').trim();
+    if (cashRaw === '' && goldRaw === '' && silverRaw === '' && tradeRaw === '' && nisabRaw === '') {
+      out.innerHTML = '';
+      return;
+    }
     var cash = num('zakat-cash');
     var gold = num('zakat-gold');
     var silver = num('zakat-silver');
     var trade = num('zakat-trade');
-    var nisabRaw = (document.getElementById('zakat-nisab').value || '').trim();
     var nisab = parseFloat(nisabRaw);
+    if (cash < 0 || gold < 0 || silver < 0 || trade < 0) {
+      out.innerHTML = '<p>Enter amounts of Rs 0 or more — wealth cannot be negative.</p>';
+      return;
+    }
+    if (nisabRaw !== '' && (!isFinite(nisab) || nisab < 0)) {
+      out.innerHTML = '<p>Enter a nisab amount of Rs 0 or more.</p>';
+      return;
+    }
     var total = cash + gold + silver + trade;
-    if (total <= 0 && nisabRaw === '') {
-      out.innerHTML = '';
+    if (!isFinite(total)) {
+      out.innerHTML = '<p>The amounts are too large to work out — try smaller values.</p>';
       return;
     }
     var html = '<p>Total zakatable wealth: <strong>' + money(total) + '</strong> (cash ' + money(cash) + ' + gold ' + money(gold) + ' + silver ' + money(silver) + ' + trade goods ' + money(trade) + ')</p>';

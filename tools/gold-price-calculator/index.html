@@ -67,20 +67,34 @@
   }
   function run() {
     var out = document.getElementById('gold-result');
-    var rate = parseFloat(document.getElementById('gold-rate').value);
-    var weight = parseFloat(document.getElementById('gold-weight').value);
-    if (!isFinite(rate) || rate <= 0) {
+    var rateRaw = document.getElementById('gold-rate').value.trim();
+    var weightRaw = document.getElementById('gold-weight').value.trim();
+    if (rateRaw === '' && weightRaw === '') {
       out.innerHTML = '';
       return;
     }
+    var rate = parseFloat(document.getElementById('gold-rate').value);
+    var weight = parseFloat(document.getElementById('gold-weight').value);
+    if (!isFinite(rate) || rate <= 0) {
+      out.innerHTML = '<p>Enter a rate per tola above Rs 0.</p>';
+      return;
+    }
     var perGram = rate / 11.664;
+    if (!isFinite(perGram) || !isFinite(rate * 10)) {
+      out.innerHTML = '<p>The rate is too large to work out — try a smaller value.</p>';
+      return;
+    }
     var html =
       '<p>Price per tola: <span class="big">' + money(rate) + '</span></p>' +
       '<p>Price per gram: <strong>' + money(perGram) + '</strong></p>' +
       '<p>Price per 10 tola: <strong>' + money(rate * 10) + '</strong></p>' +
       '<p class="muted">Working: 1 tola = 11.664 g, so price per gram = ' + money(rate) + ' &divide; 11.664.</p>';
-    if (isFinite(weight) && weight > 0) {
+    if (isFinite(weight) && weight > 0 && isFinite(weight * perGram)) {
       html += '<p>Price for ' + weight + ' g: <strong>' + money(weight * perGram) + '</strong></p>';
+    } else if (isFinite(weight) && weight > 0) {
+      html += '<p class="muted">That weight is too large to work out — try a smaller weight.</p>';
+    } else if (isFinite(weight) && weight < 0) {
+      html += '<p class="muted">Weight must be 0 g or more — the negative weight was ignored.</p>';
     }
     out.innerHTML = html;
   }

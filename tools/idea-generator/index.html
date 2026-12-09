@@ -64,6 +64,20 @@
   'use strict';
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   function cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+  // "how to open a bank account" -> "open a bank account" (the action part).
+  function howTo(topic) { var m = /^how to\s+(.+)$/i.exec(topic); return m ? m[1] : null; }
+  // "open a bank account" -> "opening a bank account" (for running text).
+  function gerund(phrase) {
+    var words = phrase.split(/\s+/);
+    var v = words[0] || '';
+    var g;
+    if (v.length <= 2) g = v + 'ing';
+    else if (/[^aeiou]e$/i.test(v) && !/ee$/i.test(v)) g = v.slice(0, -1) + 'ing';
+    else if (/^(run|swim|stop|drop|sit|shop|plan|get|put|cut|set|begin)$/i.test(v)) g = v + v.slice(-1) + 'ing';
+    else g = v + 'ing';
+    words[0] = g;
+    return words.join(' ');
+  }
   function run() {
     var out = document.getElementById('idea-output');
     var topic = document.getElementById('idea-topic').value.trim();
@@ -72,19 +86,22 @@
       return;
     }
     var t = esc(topic), T = esc(cap(topic));
+    var ht = howTo(topic);
+    var g = ht ? gerund(ht) : null;      // "opening a bank account in Pakistan"
+    var x = g ? esc(g) : t;              // running-text form of the topic
     var ideas = [
-      ['A beginner&apos;s guide to ' + t, 'Explain ' + t + ' from zero, step by step, for someone who knows nothing about it.'],
-      ['5 mistakes to avoid with ' + t, 'The most common errors people make with ' + t + ', and how to avoid each one.'],
-      [T + ' vs the alternatives', 'Compare ' + t + ' with the other options, side by side, and help the reader choose.'],
-      ['A day in the life of ' + t, 'Follow one ordinary day, hour by hour, and show what ' + t + ' really looks like.'],
-      ['The history of ' + t, 'Where ' + t + ' came from, how it changed, and where it is heading.'],
-      [T + ' on a small budget', 'How to enjoy or start ' + t + ' without spending much money.'],
-      ['10 questions people ask about ' + t, 'Collect the questions everyone asks about ' + t + ' and answer each one plainly.'],
-      [T + ' for beginners: first steps', 'The first three things a beginner should do with ' + t + ', in order.'],
-      ['What I wish I knew before ' + t, 'The lessons you only learn after trying ' + t + ' — shared so others can skip the hard part.'],
-      ['A checklist for ' + t, 'A short checklist the reader can follow before, during and after ' + t + '.'],
-      [T + ': myths vs facts', 'Take the claims people repeat about ' + t + ' and sort them into myth and fact.'],
-      ['How ' + t + ' works, in plain words', 'Explain the moving parts of ' + t + ' so simply that anyone can follow.']
+      ['A beginner&apos;s guide to ' + x, 'Explain ' + x + ' from zero, step by step, for someone who knows nothing about it.'],
+      ['5 mistakes to avoid with ' + x, 'The most common errors people make with ' + x + ', and how to avoid each one.'],
+      [T + ' vs the alternatives', 'Compare ' + x + ' with the other options, side by side, and help the reader choose.'],
+      [g ? 'A day of ' + x + ' — hour by hour' : 'A day in the life of ' + t, 'Follow one ordinary day, hour by hour, and show what ' + x + ' really looks like.'],
+      ['The history of ' + x, 'Where ' + x + ' came from, how it changed, and where it is heading.'],
+      [T + ' on a small budget', g ? 'How to ' + esc(ht) + ' without spending much money.' : 'How to enjoy or start ' + t + ' without spending much money.'],
+      ['10 questions people ask about ' + x, 'Collect the questions everyone asks about ' + x + ' and answer each one plainly.'],
+      [T + ' for beginners: first steps', 'The first three things a beginner should do with ' + x + ', in order.'],
+      ['What I wish I knew before ' + x, 'The lessons you only learn after trying ' + x + ' — shared so others can skip the hard part.'],
+      ['A checklist for ' + x, 'A short checklist the reader can follow before, during and after ' + x + '.'],
+      [T + ': myths vs facts', 'Take the claims people repeat about ' + x + ' and sort them into myth and fact.'],
+      ['How ' + x + ' works, in plain words', 'Explain the moving parts of ' + x + ' so simply that anyone can follow.']
     ];
     var html = '<ol>' + ideas.map(function (i) { return '<li><strong>' + i[0] + '</strong> — ' + i[1] + '</li>'; }).join('') + '</ol>';
     out.innerHTML = html;

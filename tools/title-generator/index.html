@@ -68,6 +68,21 @@
   'use strict';
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   function cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+  function aAn(word) { return /^[aeiou]/i.test(word || '') ? 'an' : 'a'; }
+  // "how to open a bank account" -> "open a bank account" (the action part).
+  function howTo(topic) { var m = /^how to\s+(.+)$/i.exec(topic); return m ? m[1] : null; }
+  // "open a bank account" -> "opening a bank account" (for running text).
+  function gerund(phrase) {
+    var words = phrase.split(/\s+/);
+    var v = words[0] || '';
+    var g;
+    if (v.length <= 2) g = v + 'ing';
+    else if (/[^aeiou]e$/i.test(v) && !/ee$/i.test(v)) g = v.slice(0, -1) + 'ing';
+    else if (/^(run|swim|stop|drop|sit|shop|plan|get|put|cut|set|begin)$/i.test(v)) g = v + v.slice(-1) + 'ing';
+    else g = v + 'ing';
+    words[0] = g;
+    return words.join(' ');
+  }
   function run() {
     var out = document.getElementById('title-output');
     var topic = document.getElementById('title-topic').value.trim();
@@ -80,20 +95,43 @@
     var kw2 = kws[1] || kw;
     var t = esc(topic), T = esc(cap(topic));
     var k = esc(kw), K = esc(cap(kw)), k2 = esc(kw2);
-    var titles = [
-      'How to Start a ' + T,
-      '5 Ways to Make Your ' + T + ' Better',
-      'The Truth About ' + T,
-      T + ': A Beginner&apos;s Guide',
-      '7 ' + K + ' Tips for Your ' + T,
-      'Why ' + T + ' Matters More Than You Think',
-      T + ' Explained in Plain Words',
-      'The Complete Guide to ' + T,
-      k2 + ': What No One Tells You About ' + T,
-      '10 Questions About ' + T + ', Answered',
-      'How ' + k + ' can change your ' + t,
-      'The ' + T + ' Mistakes Everyone Makes'
-    ];
+    var ht = howTo(topic);
+    var g = ht ? gerund(ht) : null;      // "opening a bank account in Pakistan"
+    var G = g ? esc(cap(g)) : null;      // capitalised running-text form
+    var titles;
+    if (g) {
+      // A "how to ..." topic already is a how-to title — do not stack another
+      // "How to" in front of it; use the action (gerund) form instead.
+      titles = [
+        T + ': Step by Step',
+        '5 Ways to Get Better at ' + G,
+        'The Truth About ' + G,
+        T + ': A Beginner&apos;s Guide',
+        kws.length ? '7 ' + K + ' Tips for ' + G : '7 Tips for ' + G,
+        'Why ' + G + ' Matters More Than You Think',
+        G + ' Explained in Plain Words',
+        'The Complete Guide to ' + G,
+        kws.length ? k2 + ': What No One Tells You About ' + G : 'What No One Tells You About ' + G,
+        '10 Questions About ' + G + ', Answered',
+        'The ' + G + ' Checklist',
+        'Mistakes Everyone Makes When ' + G
+      ];
+    } else {
+      titles = [
+        'How to Start ' + aAn(topic) + ' ' + T,
+        '5 Ways to Make Your ' + T + ' Better',
+        'The Truth About ' + T,
+        T + ': A Beginner&apos;s Guide',
+        kws.length ? '7 ' + K + ' Tips for Your ' + T : '7 Tips for Your ' + T,
+        'Why ' + T + ' Matters More Than You Think',
+        T + ' Explained in Plain Words',
+        'The Complete Guide to ' + T,
+        kws.length ? k2 + ': What No One Tells You About ' + T : 'What No One Tells You About ' + T,
+        '10 Questions About ' + T + ', Answered',
+        kws.length ? 'How ' + k + ' can change your ' + t : 'How ' + T + ' Can Change Your Life',
+        'The ' + T + ' Mistakes Everyone Makes'
+      ];
+    }
     var html = '<ol>' + titles.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol>';
     out.innerHTML = html;
   }

@@ -84,6 +84,10 @@ function handleFile(file){
   video.addEventListener('error',function(){setStatus('Could not load that video. Try a different file.');});
 }
 document.getElementById('file-input').addEventListener('change',function(e){if(e.target.files&&e.target.files[0]){handleFile(e.target.files[0]);}});
+document.querySelector('[data-clear-saved]').addEventListener('click',function(){
+  var fi=document.getElementById('file-input'); if(fi){fi.value='';}
+  var v=document.getElementById('video'); if(v){v.pause(); v.removeAttribute('src'); v.style.display='none';}
+});
 window.ZaighumTool={handleFile:handleFile,run:function(){}};
 </script>
 </body>

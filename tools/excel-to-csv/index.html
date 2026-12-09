@@ -67,6 +67,7 @@
   var csvEl = document.getElementById('csv-out');
 
   async function handleFile(file) {
+    csvEl.value = ''; // never leave CSV from a previous file behind
     if (!window.XLSX) {
       statusEl.textContent = 'This tool needs the SheetJS library, which did not load. Check your connection and reload.';
       return;
@@ -78,13 +79,22 @@
     statusEl.textContent = 'Reading ' + file.name + '…';
     try {
       var data = await file.arrayBuffer();
+      // A .xlsx file is a zip archive: it must start with the PK signature.
+      // SheetJS silently "reads" plain text as a sheet, so without this check
+      // a renamed .txt file would "convert" into garbage CSV.
+      var bytes = new Uint8Array(data);
+      var isZip = bytes.length >= 4 && bytes[0] === 0x50 && bytes[1] === 0x4B &&
+        (bytes[2] === 0x03 || bytes[2] === 0x05) && (bytes[3] === 0x04 || bytes[3] === 0x06);
+      if (!isZip) throw new Error('not a .xlsx file');
       var workbook = XLSX.read(data, { type: 'array' });
       var firstSheet = workbook.SheetNames[0];
+      if (!firstSheet) throw new Error('no sheets in workbook');
       var csv = XLSX.utils.sheet_to_csv(workbook.Sheets[firstSheet]);
       csvEl.value = csv;
       var firstLine = (csv.split('\n')[0] || '').trim();
       statusEl.textContent = 'CSV ready — sheet "' + firstSheet + '" converted. First row: ' + firstLine;
     } catch (e) {
+      csvEl.value = '';
       statusEl.textContent = 'Could not read that file. Try another .xlsx file.';
     }
   }

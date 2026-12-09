@@ -67,8 +67,8 @@ function run(){
   var box = document.getElementById('qr-out');
   var err = document.getElementById('qr-error');
   box.innerHTML = '';
-  if(err) err.textContent = '';
   if(!text){ return; }
+  if(err) err.textContent = '';
   if(typeof window.QRCode === 'undefined'){
     if(err) err.textContent = 'The QR code library could not load. Check your connection and try again.';
     else box.textContent = 'The QR code library could not load. Check your connection and try again.';
@@ -110,7 +110,11 @@ document.getElementById('qr-download').addEventListener('click', function(){
   var url = null;
   if(canvas) url = canvas.toDataURL('image/png');
   else if(img) url = img.src;
-  if(!url) return;
+  if(!url){
+    var err = document.getElementById('qr-error');
+    if(err) err.textContent = 'Make a QR code first.';
+    return;
+  }
   var a = document.createElement('a');
   a.href = url; a.download = 'qr-code.png';
   document.body.appendChild(a); a.click(); a.remove();

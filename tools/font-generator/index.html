@@ -70,7 +70,7 @@
       if (c >= 65 && c <= 90) out += String.fromCodePoint(cap + c - 65);
       else if (c >= 97 && c <= 122) out += String.fromCodePoint(low + c - 97);
       else if (dig !== null && c >= 48 && c <= 57) out += String.fromCodePoint(dig + c - 48);
-      else out += text[i];
+      else out += String.fromCodePoint(c);
     }
     return out;
   }

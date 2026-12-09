@@ -114,7 +114,17 @@ function applyPreset(){
     var s=Math.min(video.videoWidth,video.videoHeight);
     setCrop(Math.round((video.videoWidth-s)/2/video.videoWidth*100),Math.round((video.videoHeight-s)/2/video.videoHeight*100),Math.round(s/video.videoWidth*100),Math.round(s/video.videoHeight*100));
   }else if(p==='square'){setCrop(10,10,80,80);}
+  else if(p==='wide'&&video.videoWidth&&video.videoHeight){
+    // 16:9 crop: full width, height = width * 9/16 (clamped to the frame).
+    var h=Math.min(video.videoHeight,Math.round(video.videoWidth*9/16));
+    setCrop(0,Math.round((video.videoHeight-h)/2/video.videoHeight*100),100,Math.round(h/video.videoHeight*100));
+  }
   else if(p==='wide'){setCrop(0,15,100,70);}
+  else if(p==='tall'&&video.videoWidth&&video.videoHeight){
+    // 4:3 crop: full height, width = height * 4/3 (clamped to the frame).
+    var w=Math.min(video.videoWidth,Math.round(video.videoHeight*4/3));
+    setCrop(Math.round((video.videoWidth-w)/2/video.videoWidth*100),0,Math.round(w/video.videoWidth*100),100);
+  }
   else if(p==='tall'){setCrop(10,0,80,100);}
 }
 function handleFile(file){
@@ -185,6 +195,12 @@ async function recordCrop(){
 document.getElementById('file-input').addEventListener('change',function(e){if(e.target.files&&e.target.files[0]){handleFile(e.target.files[0]);}});
 document.getElementById('crop-preset').addEventListener('change',applyPreset);
 document.getElementById('record-btn').addEventListener('click',recordCrop);
+document.querySelector('[data-clear-saved]').addEventListener('click',function(){
+  var fi=document.getElementById('file-input'); if(fi){fi.value='';}
+  var v=document.getElementById('video'); if(v){v.pause(); v.removeAttribute('src'); v.style.display='none';}
+  var out=document.getElementById('output-video'); if(out){out.pause(); out.removeAttribute('src'); out.style.display='none';}
+  var link=document.getElementById('download-link'); if(link){link.hidden=true; link.removeAttribute('href');}
+});
 window.ZaighumTool={handleFile:handleFile,run:run};
 </script>
 </body>

@@ -71,11 +71,11 @@ function run() {
     if (/\byour\s+(going|coming|welcome|is|are|was|were|has|have)\b/i.test(line)) issues.push('Line ' + n + ': your / you\u2019re mix-up \u2014 "your" shows possession; "you\u2019re" means "you are".');
     if (/\bits\s+(is|was|going|coming)\b/i.test(line)) issues.push('Line ' + n + ': its / it\u2019s mix-up \u2014 "its" shows possession; "it\u2019s" means "it is".');
     if (/\bit\u2019s\s+(own|tail|colour|color|price|turn)\b/i.test(line)) issues.push('Line ' + n + ': its / it\u2019s mix-up \u2014 "its" shows possession; "it\u2019s" means "it is".');
-    if (/\bi\b/.test(line)) issues.push('Line ' + n + ': "i" should be capitalised as "I".');
+    if (/\bi\b/.test(line.replace(/\bi\.e\./g, ''))) issues.push('Line ' + n + ': "i" should be capitalised as "I".');
     var s = line.trim();
     if (s && /^[a-z]/.test(s)) issues.push('Line ' + n + ': sentence starts with a lowercase letter.');
   });
-  if (!/[.!?]$/.test(text.trim())) issues.push('Missing full stop at the end of the text.');
+  if (!/[.!?…۔؟]$/.test(text.trim())) issues.push('Missing full stop at the end of the text.');
   if (issues.length === 0) { out.textContent = 'No problems found by these checks.'; return; }
   out.textContent = issues.length + (issues.length === 1 ? ' problem found:' : ' problems found:') + '\n' + issues.join('\n');
 }

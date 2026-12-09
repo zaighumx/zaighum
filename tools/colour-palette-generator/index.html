@@ -105,6 +105,14 @@
   function run() {
     var baseEl = document.getElementById('base-color');
     var hexEl = document.getElementById('base-hex');
+    // If the hex field holds something that is not a valid hex code, say so
+    // instead of silently showing another colour's palette.
+    var typed = (hexEl.value || '').trim();
+    if (typed && !validHex(typed.startsWith('#') ? typed : '#' + typed)) {
+      document.getElementById('palettes').innerHTML = '<p>Enter a 6-digit hex code, for example #FF0000.</p>';
+      document.getElementById('palettes-text').value = '';
+      return;
+    }
     var base = (baseEl.value || '#FF0000').toUpperCase();
     if (!validHex(base)) base = '#FF0000';
     hexEl.value = base;
@@ -144,7 +152,12 @@
     });
   }
 
-  document.getElementById('base-color').addEventListener('input', run);
+  document.getElementById('base-color').addEventListener('input', function () {
+    // The picker is the source of truth: sync the hex field so run() does not
+    // mistake a stale invalid entry for the current colour.
+    document.getElementById('base-hex').value = document.getElementById('base-color').value.toUpperCase();
+    run();
+  });
   document.getElementById('base-hex').addEventListener('change', function () {
     var v = document.getElementById('base-hex').value.trim();
     if (!v.startsWith('#')) v = '#' + v;

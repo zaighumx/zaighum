@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Estimate income tax on a salary using the Finance Act 2025 slabs (tax year 2025-26).">
+<meta name="description" content="Estimate income tax on a salary using the Finance Act 2026 slabs (tax year 2026-27).">
 <link rel="canonical" href="https://zaighum.co/tools/income-tax-calculator/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="zaighum.co">
 <meta property="og:title" content="Pakistan Income Tax Calculator — Free Tool | zaighum.co">
-<meta property="og:description" content="Estimate income tax on a salary using the Finance Act 2025 slabs (tax year 2025-26).">
+<meta property="og:description" content="Estimate income tax on a salary using the Finance Act 2026 slabs (tax year 2026-27).">
 <meta property="og:url" content="https://zaighum.co/tools/income-tax-calculator/">
 <meta property="og:image" content="https://zaighum.co/logos/card-front.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Pakistan Income Tax Calculator — Free Tool | zaighum.co">
-<meta name="twitter:description" content="Estimate income tax on a salary using the Finance Act 2025 slabs (tax year 2025-26).">
+<meta name="twitter:description" content="Estimate income tax on a salary using the Finance Act 2026 slabs (tax year 2026-27).">
 <link rel="icon" href="data:,">
 <title>Pakistan Income Tax Calculator — Free Tool | zaighum.co</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,25 +30,26 @@
 
   <p class="back"><a href="/tools/">&larr; All tools</a></p>
   <h1>Pakistan Income Tax Calculator</h1>
-  <p class="lead">Estimate income tax on a salary using the Finance Act 2025 slabs (tax year 2025-26).</p>
-  <div class="tool-note"><strong>Note:</strong> Slabs: up to Rs 600,000: 0%; 600,001–1,200,000: 1% of the excess; 1,200,001–2,200,000: Rs 6,000 + 11%; 2,200,001–3,200,000: Rs 116,000 + 23%; 3,200,001–4,100,000: Rs 346,000 + 30%; above 4,100,000: Rs 616,000 + 35%. Plus a 9% surcharge above Rs 10 million. Rates change every budget — check fbr.gov.pk. Applies where salary is more than 75% of taxable income.</div>
+  <p class="lead">Estimate income tax on a salary using the Finance Act 2026 slabs (tax year 2026-27).</p>
+  <div class="tool-note"><strong>Note:</strong> Slabs: up to Rs 600,000: 0%; 600,001–1,200,000: 1% of the excess; 1,200,001–2,200,000: Rs 6,000 + 11%; 2,200,001–3,200,000: Rs 116,000 + 20%; 3,200,001–4,100,000: Rs 316,000 + 25%; 4,100,001–5,600,000: Rs 541,000 + 29%; 5,600,001–7,000,000: Rs 976,000 + 32%; above 7,000,000: Rs 1,424,000 + 35%. The 9% surcharge on salaried income was abolished by the Finance Act 2026, so no surcharge is added. Rates change every budget — check fbr.gov.pk. Applies where salary is more than 75% of taxable income.</div>
   <div class="tool">
     <div class="tool-panel">
       <div class="field">
         <label for="monthly-salary">Monthly salary (Rs)</label>
         <input type="number" id="monthly-salary" min="0" step="any" placeholder="100000">
       </div>
-      <h2>Slab table — Finance Act 2025 (tax year 2025-26)</h2>
+      <h2>Slab table — Finance Act 2026 (tax year 2026-27)</h2>
       <table class="out">
         <thead><tr><th>Annual taxable income</th><th class="num">Tax</th></tr></thead>
         <tbody>
           <tr><td>Up to Rs 600,000</td><td class="num">0%</td></tr>
           <tr><td>Rs 600,001 – Rs 1,200,000</td><td class="num">1% of the amount above Rs 600,000</td></tr>
           <tr><td>Rs 1,200,001 – Rs 2,200,000</td><td class="num">Rs 6,000 + 11% of the amount above Rs 1,200,000</td></tr>
-          <tr><td>Rs 2,200,001 – Rs 3,200,000</td><td class="num">Rs 116,000 + 23% of the amount above Rs 2,200,000</td></tr>
-          <tr><td>Rs 3,200,001 – Rs 4,100,000</td><td class="num">Rs 346,000 + 30% of the amount above Rs 3,200,000</td></tr>
-          <tr><td>Above Rs 4,100,000</td><td class="num">Rs 616,000 + 35% of the amount above Rs 4,100,000</td></tr>
-          <tr><td>Annual income above Rs 10,000,000</td><td class="num">Plus a 9% surcharge on the tax</td></tr>
+          <tr><td>Rs 2,200,001 – Rs 3,200,000</td><td class="num">Rs 116,000 + 20% of the amount above Rs 2,200,000</td></tr>
+          <tr><td>Rs 3,200,001 – Rs 4,100,000</td><td class="num">Rs 316,000 + 25% of the amount above Rs 3,200,000</td></tr>
+          <tr><td>Rs 4,100,001 – Rs 5,600,000</td><td class="num">Rs 541,000 + 29% of the amount above Rs 4,100,000</td></tr>
+          <tr><td>Rs 5,600,001 – Rs 7,000,000</td><td class="num">Rs 976,000 + 32% of the amount above Rs 5,600,000</td></tr>
+          <tr><td>Above Rs 7,000,000</td><td class="num">Rs 1,424,000 + 35% of the amount above Rs 7,000,000</td></tr>
         </tbody>
       </table>
     </div>
@@ -85,31 +86,39 @@
       tax = 6000 + 0.11 * (annual - 1200000);
       working = 'Rs 6,000 + 11% of the amount above Rs 1,200,000 = Rs 6,000 + 11% &times; ' + money(annual - 1200000) + ' = ' + money(tax) + '.';
     } else if (annual <= 3200000) {
-      tax = 116000 + 0.23 * (annual - 2200000);
-      working = 'Rs 116,000 + 23% of the amount above Rs 2,200,000 = Rs 116,000 + 23% &times; ' + money(annual - 2200000) + ' = ' + money(tax) + '.';
+      tax = 116000 + 0.20 * (annual - 2200000);
+      working = 'Rs 116,000 + 20% of the amount above Rs 2,200,000 = Rs 116,000 + 20% &times; ' + money(annual - 2200000) + ' = ' + money(tax) + '.';
     } else if (annual <= 4100000) {
-      tax = 346000 + 0.30 * (annual - 3200000);
-      working = 'Rs 346,000 + 30% of the amount above Rs 3,200,000 = Rs 346,000 + 30% &times; ' + money(annual - 3200000) + ' = ' + money(tax) + '.';
+      tax = 316000 + 0.25 * (annual - 3200000);
+      working = 'Rs 316,000 + 25% of the amount above Rs 3,200,000 = Rs 316,000 + 25% &times; ' + money(annual - 3200000) + ' = ' + money(tax) + '.';
+    } else if (annual <= 5600000) {
+      tax = 541000 + 0.29 * (annual - 4100000);
+      working = 'Rs 541,000 + 29% of the amount above Rs 4,100,000 = Rs 541,000 + 29% &times; ' + money(annual - 4100000) + ' = ' + money(tax) + '.';
+    } else if (annual <= 7000000) {
+      tax = 976000 + 0.32 * (annual - 5600000);
+      working = 'Rs 976,000 + 32% of the amount above Rs 5,600,000 = Rs 976,000 + 32% &times; ' + money(annual - 5600000) + ' = ' + money(tax) + '.';
     } else {
-      tax = 616000 + 0.35 * (annual - 4100000);
-      working = 'Rs 616,000 + 35% of the amount above Rs 4,100,000 = Rs 616,000 + 35% &times; ' + money(annual - 4100000) + ' = ' + money(tax) + '.';
-    }
-    var surcharge = 0;
-    if (annual > 10000000) {
-      surcharge = tax * 0.09;
-      working += ' Plus a 9% surcharge on the tax = ' + money(surcharge) + '.';
-      tax += surcharge;
+      tax = 1424000 + 0.35 * (annual - 7000000);
+      working = 'Rs 1,424,000 + 35% of the amount above Rs 7,000,000 = Rs 1,424,000 + 35% &times; ' + money(annual - 7000000) + ' = ' + money(tax) + '.';
     }
     return { tax: tax, working: working };
   }
   function run() {
     var out = document.getElementById('tax-result');
     var monthly = parseFloat(document.getElementById('monthly-salary').value);
-    if (!isFinite(monthly) || monthly < 0) {
+    if (document.getElementById('monthly-salary').value.trim() === '') {
       out.innerHTML = '';
       return;
     }
+    if (!isFinite(monthly) || monthly < 0) {
+      out.innerHTML = '<p>Enter a monthly salary of Rs 0 or more.</p>';
+      return;
+    }
     var annual = monthly * 12;
+    if (!isFinite(annual)) {
+      out.innerHTML = '<p>The salary is too large to work out — try a smaller amount.</p>';
+      return;
+    }
     var r = calcTax(annual);
     var effective = annual > 0 ? (r.tax / annual * 100) : 0;
     out.innerHTML =

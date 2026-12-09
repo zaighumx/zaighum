@@ -81,7 +81,14 @@
       statusEl.textContent = 'This tool needs the PDF-Lib library, which did not load. Check your connection and reload.';
       return;
     }
-    var doc = await window.PDFLib.PDFDocument.load(originalBytes);
+    var doc;
+    try {
+      doc = await window.PDFLib.PDFDocument.load(originalBytes);
+    } catch (e) {
+      statusEl.textContent = 'That file is not a readable PDF file — choose a PDF file and try again.';
+      resultEl.innerHTML = '';
+      return;
+    }
     doc.setTitle('');
     doc.setAuthor('');
     doc.setSubject('');
@@ -91,15 +98,25 @@
     doc.setCreationDate(new Date(0));
     doc.setModificationDate(new Date(0));
     var bytes = await doc.save({ useObjectStreams: true });
-    compressedBlob = new Blob([bytes], { type: 'application/pdf' });
-    downloadBtn.disabled = false;
     var saved = originalSize - bytes.length;
     var pct = originalSize > 0 ? (saved / originalSize * 100) : 0;
+    if (bytes.length >= originalSize) {
+      compressedBlob = null;
+      downloadBtn.disabled = true;
+      statusEl.textContent = 'Could not make this file smaller — the re-saved file is ' + fmtSize(bytes.length) + ', larger than the original ' + fmtSize(originalSize) + '. The original is already the smaller file.';
+      resultEl.innerHTML =
+        '<p>Original size: <strong>' + fmtSize(originalSize) + '</strong></p>' +
+        '<p>Re-saved size: <strong>' + fmtSize(bytes.length) + '</strong></p>' +
+        '<p>Saved: <strong>0 B</strong> (0.0%) — nothing to download; keep the original file.</p>';
+      return;
+    }
+    compressedBlob = new Blob([bytes], { type: 'application/pdf' });
+    downloadBtn.disabled = false;
     statusEl.textContent = 'Compressed: ' + fmtSize(bytes.length) + ' (was ' + fmtSize(originalSize) + ')';
     resultEl.innerHTML =
       '<p>Original size: <strong>' + fmtSize(originalSize) + '</strong></p>' +
       '<p>Compressed size: <strong>' + fmtSize(bytes.length) + '</strong></p>' +
-      '<p>Saved: <strong>' + fmtSize(Math.max(saved, 0)) + '</strong> (' + pct.toFixed(1) + '%)</p>';
+      '<p>Saved: <strong>' + fmtSize(saved) + '</strong> (' + pct.toFixed(1) + '%)</p>';
   }
 
   async function handleFile(file) {

@@ -87,17 +87,36 @@
   }
   function run() {
     var out = document.getElementById('compound-result');
+    var principalRaw = document.getElementById('compound-principal').value.trim();
+    var rateRaw = document.getElementById('compound-rate').value.trim();
+    var yearsRaw = document.getElementById('compound-years').value.trim();
+    if (principalRaw === '' && rateRaw === '' && yearsRaw === '') {
+      out.innerHTML = '';
+      return;
+    }
     var P = num('compound-principal');
     var rate = num('compound-rate');
     var years = num('compound-years');
     var freq = parseInt(document.getElementById('compound-frequency').value, 10);
-    if (!isFinite(P) || !isFinite(rate) || !isFinite(years) || P <= 0 || years <= 0 || rate < 0 || !isFinite(freq)) {
-      out.innerHTML = '';
+    if (!isFinite(P) || P <= 0) {
+      out.innerHTML = '<p>Enter a principal amount above Rs 0.</p>';
+      return;
+    }
+    if (!isFinite(rate) || rate < 0) {
+      out.innerHTML = '<p>Enter a yearly rate of 0% or more.</p>';
+      return;
+    }
+    if (!isFinite(years) || years <= 0 || !isFinite(freq)) {
+      out.innerHTML = '<p>Enter a number of years above 0.</p>';
       return;
     }
     var r = rate / 100;
     var amount = P * Math.pow(1 + r / freq, freq * years);
     var interest = amount - P;
+    if (!isFinite(amount) || !isFinite(interest)) {
+      out.innerHTML = '<p>The numbers are too large to work out — try a smaller amount, rate or fewer years.</p>';
+      return;
+    }
     var freqName = document.getElementById('compound-frequency').selectedOptions[0].textContent;
     out.innerHTML =
       '<p>Final amount: <span class="big">' + money(amount) + '</span></p>' +

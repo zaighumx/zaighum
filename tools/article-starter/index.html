@@ -64,6 +64,20 @@
   'use strict';
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   function cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+  // "how to open a bank account" -> "open a bank account" (the action part).
+  function howTo(topic) { var m = /^how to\s+(.+)$/i.exec(topic); return m ? m[1] : null; }
+  // "open a bank account" -> "opening a bank account" (for running text).
+  function gerund(phrase) {
+    var words = phrase.split(/\s+/);
+    var v = words[0] || '';
+    var g;
+    if (v.length <= 2) g = v + 'ing';
+    else if (/[^aeiou]e$/i.test(v) && !/ee$/i.test(v)) g = v.slice(0, -1) + 'ing';
+    else if (/^(run|swim|stop|drop|sit|shop|plan|get|put|cut|set|begin)$/i.test(v)) g = v + v.slice(-1) + 'ing';
+    else g = v + 'ing';
+    words[0] = g;
+    return words.join(' ');
+  }
   function run() {
     var out = document.getElementById('as-output');
     var topic = document.getElementById('as-topic').value.trim();
@@ -73,23 +87,30 @@
     }
     var t = esc(topic);
     var T = esc(cap(topic));
-    var html = '<h3>Headline options</h3><ol>'
-      + '<li>How to Get Started with ' + T + '</li>'
-      + '<li>' + T + ': What You Need to Know First</li>'
-      + '<li>The Beginner&apos;s Guide to ' + T + '</li>'
-      + '</ol>'
+    var ht = howTo(topic);
+    var g = ht ? gerund(ht) : null;      // "opening a bank account in Pakistan"
+    var x = g ? esc(g) : t;              // running-text form of the topic
+    var X = g ? esc(cap(g)) : T;         // capitalised running-text form
+    var headlines = g
+      ? ['<li>' + T + ': A Step-by-Step Guide</li>'
+        + '<li>' + T + ': What You Need to Know First</li>'
+        + '<li>' + X + ' — A Beginner&apos;s Guide</li>']
+      : ['<li>How to Get Started with ' + T + '</li>'
+        + '<li>' + T + ': What You Need to Know First</li>'
+        + '<li>The Beginner&apos;s Guide to ' + T + '</li>'];
+    var html = '<h3>Headline options</h3><ol>' + headlines.join('') + '</ol>'
       + '<h3>Outline</h3><ol>'
-      + '<li><strong>Introduction:</strong> why ' + t + ' matters, and what this article will cover.</li>'
-      + '<li><strong>Point 1 — The basics:</strong> what ' + t + ' really means, in plain words.</li>'
-      + '<li><strong>Point 2 — The common mistakes:</strong> where people usually go wrong with ' + t + ', and how to avoid it.</li>'
-      + '<li><strong>Point 3 — The practical steps:</strong> what to do first, second and third with ' + t + '.</li>'
-      + '<li><strong>Conclusion:</strong> the one thing to remember about ' + t + ', and the next step to take.</li>'
+      + '<li><strong>Introduction:</strong> why ' + x + ' matters, and what this article will cover.</li>'
+      + '<li><strong>Point 1 — The basics:</strong> what ' + x + ' really means, in plain words.</li>'
+      + '<li><strong>Point 2 — The common mistakes:</strong> where people usually go wrong with ' + x + ', and how to avoid it.</li>'
+      + '<li><strong>Point 3 — The practical steps:</strong> what to do first, second and third with ' + x + '.</li>'
+      + '<li><strong>Conclusion:</strong> the one thing to remember about ' + x + ', and the next step to take.</li>'
       + '</ol>'
       + '<h3>Opening lines — pick one</h3><ol>'
-      + '<li>Most people get ' + t + ' wrong before they even start. Here is how to get it right.</li>'
-      + '<li>If ' + t + ' has ever confused you, you are not alone — and this article will clear it up.</li>'
+      + '<li>Most people get ' + x + ' wrong before they even start. Here is how to get it right.</li>'
+      + '<li>If ' + x + ' has ever confused you, you are not alone — and this article will clear it up.</li>'
       + '<li>' + T + ' sounds complicated. It is not, once you know the three things that matter.</li>'
-      + '<li>Ask ten people about ' + t + ' and you will get ten different answers. Here is the plain version.</li>'
+      + '<li>Ask ten people about ' + x + ' and you will get ten different answers. Here is the plain version.</li>'
       + '</ol>';
     out.innerHTML = html;
   }

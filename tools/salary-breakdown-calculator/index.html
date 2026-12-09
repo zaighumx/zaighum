@@ -31,7 +31,7 @@
   <p class="back"><a href="/tools/">&larr; All tools</a></p>
   <h1>Salary Breakdown</h1>
   <p class="lead">Split a gross salary into basic pay, allowances, tax and take-home pay.</p>
-  <div class="tool-note"><strong>Note:</strong> You enter the rates — tax uses the Finance Act 2025 slabs (see Income Tax Calculator).</div>
+  <div class="tool-note"><strong>Note:</strong> You enter the rates — tax uses the Finance Act 2026 slabs (see Income Tax Calculator).</div>
   <div class="tool">
     <div class="tool-panel">
       <div class="field">
@@ -84,21 +84,42 @@
     if (annual <= 600000) tax = 0;
     else if (annual <= 1200000) tax = 0.01 * (annual - 600000);
     else if (annual <= 2200000) tax = 6000 + 0.11 * (annual - 1200000);
-    else if (annual <= 3200000) tax = 116000 + 0.23 * (annual - 2200000);
-    else if (annual <= 4100000) tax = 346000 + 0.30 * (annual - 3200000);
-    else tax = 616000 + 0.35 * (annual - 4100000);
-    if (annual > 10000000) tax *= 1.09;
+    else if (annual <= 3200000) tax = 116000 + 0.20 * (annual - 2200000);
+    else if (annual <= 4100000) tax = 316000 + 0.25 * (annual - 3200000);
+    else if (annual <= 5600000) tax = 541000 + 0.29 * (annual - 4100000);
+    else if (annual <= 7000000) tax = 976000 + 0.32 * (annual - 5600000);
+    else tax = 1424000 + 0.35 * (annual - 7000000);
     return tax;
   }
   function run() {
     var out = document.getElementById('salary-result');
+    var grossRaw = document.getElementById('salary-gross').value.trim();
+    var basicRaw = document.getElementById('salary-basic-pct').value.trim();
+    var allowRaw = document.getElementById('salary-allowances-pct').value.trim();
+    var dedRaw = document.getElementById('salary-deductions').value.trim();
+    if (grossRaw === '' && basicRaw === '' && allowRaw === '' && dedRaw === '') {
+      out.innerHTML = '';
+      return;
+    }
     var gross = num('salary-gross');
     var basicPct = num('salary-basic-pct');
     var allowPct = num('salary-allowances-pct');
-    var dedRaw = num('salary-deductions');
-    var deductions = isFinite(dedRaw) ? dedRaw : 0;
-    if (!isFinite(gross) || !isFinite(basicPct) || !isFinite(allowPct) || gross <= 0 || basicPct < 0 || allowPct < 0 || deductions < 0) {
-      out.innerHTML = '';
+    var dedNum = num('salary-deductions');
+    var deductions = isFinite(dedNum) ? dedNum : 0;
+    if (!isFinite(gross) || gross <= 0) {
+      out.innerHTML = '<p>Enter a gross monthly salary above Rs 0.</p>';
+      return;
+    }
+    if (!isFinite(basicPct) || basicPct < 0) {
+      out.innerHTML = '<p>Enter a basic pay percentage of 0% or more.</p>';
+      return;
+    }
+    if (!isFinite(allowPct) || allowPct < 0) {
+      out.innerHTML = '<p>Enter an allowances percentage of 0% or more.</p>';
+      return;
+    }
+    if (deductions < 0) {
+      out.innerHTML = '<p>Enter other deductions of Rs 0 or more.</p>';
       return;
     }
     var basic = gross * basicPct / 100;
@@ -106,6 +127,18 @@
     var annualTax = calcTax(gross * 12);
     var monthlyTax = annualTax / 12;
     var takeHome = gross - monthlyTax - deductions;
+    if (!isFinite(basic) || !isFinite(allowances) || !isFinite(monthlyTax) || !isFinite(takeHome)) {
+      out.innerHTML = '<p>The numbers are too large to work out — try smaller values.</p>';
+      return;
+    }
+    var pctTotal = basicPct + allowPct;
+    var warnings = '';
+    if (pctTotal !== 100) {
+      warnings += '<p>Note: basic pay (' + basicPct + '%) + allowances (' + allowPct + '%) = ' + pctTotal + '% of the gross salary, not 100% — so basic pay + allowances (' + money(basic + allowances) + ') does not add up to the gross salary (' + money(gross) + '). Check the percentages.</p>';
+    }
+    if (takeHome < 0) {
+      warnings += '<p>Note: tax and deductions are more than the gross salary, so the take-home pay is negative — check the deductions.</p>';
+    }
     out.innerHTML =
       '<table class="out"><tbody>' +
       '<tr><td>Gross monthly salary</td><td class="num"><strong>' + money(gross) + '</strong></td></tr>' +
@@ -115,7 +148,8 @@
       '<tr><td>Other deductions</td><td class="num">' + money(deductions) + '</td></tr>' +
       '<tr><td><strong>Take-home pay</strong></td><td class="num"><span class="big">' + money(takeHome) + '</span></td></tr>' +
       '</tbody></table>' +
-      '<p class="muted">Working: basic pay = gross &times; ' + basicPct + '%; allowances = gross &times; ' + allowPct + '%; income tax is worked out on the annual gross of ' + money(gross * 12) + ' using the Finance Act 2025 slabs — annual tax ' + money(annualTax) + ' &divide; 12 = ' + money(monthlyTax) + ' per month; take-home pay = gross &minus; tax &minus; deductions.</p>';
+      warnings +
+      '<p class="muted">Working: basic pay = gross &times; ' + basicPct + '%; allowances = gross &times; ' + allowPct + '%; income tax is worked out on the annual gross of ' + money(gross * 12) + ' using the Finance Act 2026 slabs — annual tax ' + money(annualTax) + ' &divide; 12 = ' + money(monthlyTax) + ' per month; take-home pay = gross &minus; tax &minus; deductions.</p>';
   }
   ['salary-gross', 'salary-basic-pct', 'salary-allowances-pct', 'salary-deductions'].forEach(function (id) {
     var el = document.getElementById(id);

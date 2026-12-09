@@ -103,29 +103,58 @@
     downloadBtn.disabled = false;
   }
 
+  function clearPdf() {
+    pdfBlob = null;
+    downloadBtn.disabled = true;
+  }
+
+  // Returns 'ok' when the file was added, 'skip' when it is not a JPG,
+  // 'fail' when it could not be read. A rejected file never leaves a stale
+  // PDF behind when nothing valid has been chosen.
   async function handleFile(file) {
     if (!window.jspdf) {
       statusEl.textContent = 'This tool needs the jsPDF library, which did not load. Check your connection and reload.';
-      return;
+      if (!images.length) clearPdf();
+      return 'fail';
     }
     if (!file || !/\.jpe?g$/i.test(file.name || '') && file.type !== 'image/jpeg') {
       statusEl.textContent = 'Choose a JPG photo.';
-      return;
+      if (!images.length) clearPdf();
+      return 'skip';
     }
     statusEl.textContent = 'Reading ' + file.name + '…';
     try {
       var dataUrl = await readAsDataURL(file);
+      // Verify the bytes are really a readable image before counting the
+      // file: otherwise a corrupt file would be listed as a PDF page.
+      await loadImage(dataUrl);
       images.push({ name: file.name, dataUrl: dataUrl });
       await buildPdf();
+      return 'ok';
     } catch (e) {
       statusEl.textContent = 'Could not read that file. Try another JPG photo.';
+      if (!images.length) clearPdf();
+      return 'fail';
     }
   }
 
   document.getElementById('jpg-input').addEventListener('change', function (e) {
     var files = Array.prototype.slice.call(e.target.files || []);
+    // A new selection replaces the previous one: the files are not listed
+    // anywhere, so silently adding to them would surprise the user.
+    images = [];
+    clearPdf();
+    statusEl.textContent = files.length ? 'Reading ' + files[0].name + '…' : 'Choose JPG photos to begin.';
     (async function () {
-      for (var i = 0; i < files.length; i++) await handleFile(files[i]);
+      var skipped = 0;
+      for (var i = 0; i < files.length; i++) {
+        var r = await handleFile(files[i]);
+        if (r !== 'ok') skipped++;
+      }
+      if (images.length && skipped) {
+        var n = images.length;
+        statusEl.textContent = 'PDF ready — ' + n + (n === 1 ? ' page' : ' pages') + '. ' + skipped + (skipped === 1 ? ' file' : ' files') + ' skipped (not a readable JPG photo).';
+      }
     })();
   });
   downloadBtn.addEventListener('click', function () {

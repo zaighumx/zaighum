@@ -67,6 +67,7 @@
   var textEl = document.getElementById('pptx-text');
 
   async function handleFile(file) {
+    textEl.value = ''; // never leave text from a previous file behind
     if (!window.JSZip) {
       statusEl.textContent = 'This tool needs the JSZip library, which did not load. Check your connection and reload.';
       return;
@@ -94,7 +95,9 @@
       }
       var full = slides.map(function (s, idx) { return 'Slide ' + (idx + 1) + ':\n' + s; }).join('\n\n').trim();
       textEl.value = full;
-      if (!full) {
+      // A slide can exist with no text in it: "Slide 1:" alone is not text.
+      var hasText = slides.some(function (s) { return s.trim() !== ''; });
+      if (!hasText) {
         statusEl.textContent = 'No text found in this presentation.';
       } else {
         var firstText = slides[0] || '';

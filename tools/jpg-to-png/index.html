@@ -80,7 +80,7 @@ async function handleFile(file){
   }catch(e){setStatus('Could not read that image. Try a different file.');}
 }
 document.getElementById('file-input').addEventListener('change',function(e){if(e.target.files&&e.target.files[0]){handleFile(e.target.files[0]);}});
-document.getElementById('download-btn').addEventListener('click',function(){downloadCanvas(document.getElementById('preview'),'converted.png','image/png');});
+document.getElementById('download-btn').addEventListener('click',function(){if(!currentImage){return;}downloadCanvas(document.getElementById('preview'),'converted.png','image/png');});
 window.ZaighumTool={handleFile:handleFile,run:function(){if(currentImage){drawImage();}}};
 </script>
 </body>

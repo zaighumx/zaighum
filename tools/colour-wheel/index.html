@@ -110,7 +110,9 @@
       }
     }
     ctx.putImageData(img, 0, 0);
-    var rad = (hue - 90) * Math.PI / 180;
+    // Marker sits at the wheel angle for the selected hue: hue 0 (red) is at
+    // the right-hand side (east), where atan2 gives angle 0.
+    var rad = hue * Math.PI / 180;
     var mx = CENTER + Math.cos(rad) * RADIUS * 0.85;
     var my = CENTER + Math.sin(rad) * RADIUS * 0.85;
     ctx.beginPath();

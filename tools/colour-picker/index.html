@@ -130,6 +130,14 @@
 
   function run() {
     var colorEl = document.getElementById('picker-color');
+    var hexEl = document.getElementById('picker-hex');
+    // If the hex field holds something that is not a valid hex code, say so
+    // instead of silently resetting to red.
+    var typed = (hexEl.value || '').trim();
+    if (typed && !/^#[0-9A-Fa-f]{6}$/.test(typed.startsWith('#') ? typed : '#' + typed)) {
+      document.getElementById('color-out').textContent = 'Enter a 6-digit hex code, for example #FF0000.';
+      return;
+    }
     var hex = (colorEl.value || '#FF0000').toUpperCase();
     if (!/^#[0-9A-F]{6}$/.test(hex)) { colorEl.value = '#FF0000'; hex = '#FF0000'; }
     var r = parseInt(hex.slice(1, 3), 16);
@@ -148,6 +156,9 @@
       'HEX ' + hex + ' · RGB rgb(' + r + ', ' + g + ', ' + b + ') · HSL hsl(' + hsl[0] + ', ' + hsl[1] + '%, ' + hsl[2] + '%)';
   }
 
+  function syncHex() {
+    document.getElementById('picker-hex').value = document.getElementById('picker-color').value.toUpperCase();
+  }
   function setFromHex() {
     var v = document.getElementById('picker-hex').value.trim();
     if (!v.startsWith('#')) v = '#' + v;
@@ -159,6 +170,7 @@
     var g = clamp(document.getElementById('color-g').value, 0, 255);
     var b = clamp(document.getElementById('color-b').value, 0, 255);
     document.getElementById('picker-color').value = rgbToHex(r, g, b);
+    syncHex();
     run();
   }
   function setFromHsl() {
@@ -167,10 +179,14 @@
     var l = clamp(document.getElementById('color-l').value, 0, 100);
     var rgb = hslToRgb(h, s, l);
     document.getElementById('picker-color').value = rgbToHex(rgb[0], rgb[1], rgb[2]);
+    syncHex();
     run();
   }
 
-  document.getElementById('picker-color').addEventListener('input', run);
+  document.getElementById('picker-color').addEventListener('input', function () {
+    syncHex();
+    run();
+  });
   document.getElementById('picker-hex').addEventListener('change', setFromHex);
   ['color-r', 'color-g', 'color-b'].forEach(function (id) {
     document.getElementById(id).addEventListener('change', setFromRgb);

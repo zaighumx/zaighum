@@ -48,6 +48,7 @@
       </div>
     </div>
     <div class="result" id="shortener-output" style="white-space:pre-wrap"></div>
+    <p class="muted" id="shortener-note"></p>
     <div class="tool-actions">
       <button class="btn btn-secondary" type="button" data-copy="shortener-output">Copy result</button>
       <button class="btn btn-secondary" type="button" data-download="shortener-output" data-filename="shortened.txt">Download .txt</button>
@@ -66,7 +67,7 @@
 <script>
 var STOPWORDS = ["a", "about", "after", "again", "all", "also", "an", "and", "any", "are", "as", "at", "be", "been", "before", "being", "between", "but", "by", "can", "could", "did", "do", "does", "during", "each", "few", "for", "from", "had", "has", "have", "he", "her", "here", "him", "his", "how", "i", "if", "in", "into", "is", "it", "its", "just", "may", "me", "might", "more", "most", "my", "no", "not", "of", "on", "once", "only", "or", "other", "our", "over", "she", "should", "so", "some", "such", "than", "that", "the", "their", "them", "then", "there", "these", "they", "this", "those", "through", "to", "under", "us", "very", "was", "we", "were", "what", "when", "where", "which", "who", "whom", "why", "will", "with", "would", "yes", "you", "your"];
 function splitSentences(text) {
-  var m = text.match(/[^.!?]+[.!?]+["')\]]*\s*/g);
+  var m = text.match(/[^.!?۔؟]+[.!?۔؟]+["')\]]*\s*/g);
   if (!m) return text.trim() ? [text.trim()] : [];
   return m.map(function (s) { return s.trim(); });
 }
@@ -89,23 +90,35 @@ function scoreSentences(sentences) {
 function run() {
   var text = document.getElementById('shortener-input').value;
   var out = document.getElementById('shortener-output');
-  if (!text.trim()) { out.textContent = ''; return; }
+  var note = document.getElementById('shortener-note');
+  if (!text.trim()) { out.textContent = ''; note.textContent = ''; return; }
   var target = parseInt(document.getElementById('shortener-length').value, 10) || 100;
   var sentences = splitSentences(text);
-  if (sentences.length === 0) { out.textContent = ''; return; }
+  if (sentences.length === 0) { out.textContent = ''; note.textContent = ''; return; }
   var scores = scoreSentences(sentences);
-  var keep = [0];
-  var total = sentences[0].length;
-  var order = sentences.map(function (s, i) { return i; }).slice(1);
+  // Pick the highest-scoring sentences first, in order, until the target is
+  // reached. The first pick is always kept (even if it alone is longer than
+  // the target) so the result is never empty.
+  var order = sentences.map(function (s, i) { return i; });
   order.sort(function (a, b) { return scores[b] - scores[a] || a - b; });
+  var keep = [];
+  var total = 0;
   order.forEach(function (i) {
-    if (total + 1 + sentences[i].length <= target) {
+    var next = keep.length === 0 ? sentences[i].length : total + 1 + sentences[i].length;
+    if (keep.length === 0 || next <= target) {
       keep.push(i);
-      total += 1 + sentences[i].length;
+      total = next;
     }
   });
   keep.sort(function (a, b) { return a - b; });
   out.textContent = keep.map(function (i) { return sentences[i]; }).join(' ');
+  if (out.textContent === text.trim()) {
+    note.textContent = text.trim().length <= target
+      ? 'Nothing was cut — your text is already within the target length.'
+      : 'Nothing could be cut — this is a single sentence, so there is nothing to drop.';
+  } else {
+    note.textContent = '';
+  }
 }
 window.ZaighumTool = { run: run };
 document.getElementById('shortener-input').addEventListener('input', run);

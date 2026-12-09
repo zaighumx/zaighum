@@ -76,6 +76,15 @@ function run(){
   var out=document.getElementById('outline-output');
   if(!t){out.innerHTML='<p>Enter a topic to see a structured outline.</p>';return;}
   var T=esc(cap(t)), tt=esc(t);
+  var FRAMING={
+    article:{intro:'Open with a simple line: what '+tt+' is, and why the reader should care.',
+             close:'Sum up the main point about '+tt+' and give the reader one clear next step.'},
+    talk:{intro:'Open with a hook — a question, a short story or a surprising fact about '+tt+' — then tell the audience what they will take away.',
+          close:'End with one memorable line about '+tt+' and a clear call to action for the audience.'},
+    page:{intro:'Open with a short heading and one clear sentence: what '+tt+' is, and who this page is for.',
+          close:'Close with a short summary of '+tt+' and a link or button to the next step.'}
+  };
+  var frame=FRAMING[purpose]||FRAMING.article;
   var points=[
     ['What '+tt+' is — and what it is not',['A simple definition of '+tt,'The common misunderstandings about '+tt]],
     ['Why '+tt+' matters now',['Who '+tt+' affects, and how','What happens when '+tt+' is ignored']],
@@ -84,11 +93,11 @@ function run(){
     ['What to do next about '+tt,['One small step to start today','Where to learn more']]
   ];
   var html='<p><strong>Outline — '+T+' ('+esc(purpose)+')</strong></p>';
-  html+='<p><strong>Introduction</strong><br>Open with a simple line: what '+tt+' is, and why the reader should care.</p>';
+  html+='<p><strong>Introduction</strong><br>'+frame.intro+'</p>';
   points.forEach(function(p,i){
     html+='<p><strong>'+(i+1)+'. '+esc(p[0])+'</strong><br>&bull; '+esc(p[1][0])+'<br>&bull; '+esc(p[1][1])+'</p>';
   });
-  html+='<p><strong>Conclusion</strong><br>Sum up the main point about '+tt+' and give the reader one clear next step.</p>';
+  html+='<p><strong>Conclusion</strong><br>'+frame.close+'</p>';
   out.innerHTML=html;
 }
 ["outline-topic", "outline-purpose"].forEach(function(id){var el=document.getElementById(id);if(el){el.addEventListener('input',run);el.addEventListener('change',run);}});

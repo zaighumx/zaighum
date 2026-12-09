@@ -67,6 +67,7 @@
   var textEl = document.getElementById('pdf-text');
 
   async function handleFile(file) {
+    textEl.value = ''; // never leave text from a previous file behind
     if (!window.pdfjsLib) {
       statusEl.textContent = 'This tool needs the pdf.js library, which did not load. Check your connection and reload.';
       return;

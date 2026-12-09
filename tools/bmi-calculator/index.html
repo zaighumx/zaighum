@@ -73,7 +73,7 @@ function out(id, html){ document.getElementById(id).innerHTML = html; }
 
 function run(){
   var h = num('bmi-height'), w = num('bmi-weight');
-  if(h === null || w === null || h <= 0){ out('bmi-result', 'Enter your height and weight.'); return; }
+  if(h === null || w === null || h <= 0 || w <= 0){ out('bmi-result', 'Enter your height and weight.'); return; }
   var bmi = w / ((h / 100) * (h / 100));
   var cat = bmi < 18.5 ? 'Underweight' : bmi < 25 ? 'Healthy' : bmi < 30 ? 'Overweight' : 'Obese';
   var range = 'Healthy range: 18.5 &ndash; 24.9.';

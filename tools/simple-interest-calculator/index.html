@@ -78,6 +78,7 @@ function out(id, html){ document.getElementById(id).innerHTML = html; }
 function run(){
   var p = num('si-principal'), r = num('si-rate'), t = num('si-years');
   if(p === null || r === null || t === null){ out('si-result', 'Enter the principal, rate and time.'); return; }
+  if(p < 0 || r < 0 || t < 0){ out('si-result', 'Principal, rate and time cannot be negative.'); return; }
   var i = p * r * t / 100;
   out('si-result', '<p><span class="big">Interest: ' + money(i) + '</span></p><p>Total amount: ' + money(p + i) + ' (' + money(p) + ' principal + ' + money(i) + ' interest).</p>');
 }

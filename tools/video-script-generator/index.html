@@ -73,6 +73,20 @@
   'use strict';
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   function cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+  // "how to open a bank account" -> "open a bank account" (the action part).
+  function howTo(topic) { var m = /^how to\s+(.+)$/i.exec(topic); return m ? m[1] : null; }
+  // "open a bank account" -> "opening a bank account" (for running text).
+  function gerund(phrase) {
+    var words = phrase.split(/\s+/);
+    var v = words[0] || '';
+    var g;
+    if (v.length <= 2) g = v + 'ing';
+    else if (/[^aeiou]e$/i.test(v) && !/ee$/i.test(v)) g = v.slice(0, -1) + 'ing';
+    else if (/^(run|swim|stop|drop|sit|shop|plan|get|put|cut|set|begin)$/i.test(v)) g = v + v.slice(-1) + 'ing';
+    else g = v + 'ing';
+    words[0] = g;
+    return words.join(' ');
+  }
   function run() {
     var out = document.getElementById('vs-output');
     var topic = document.getElementById('vs-topic').value.trim();
@@ -82,19 +96,22 @@
     }
     var mins = parseInt(document.getElementById('vs-length').value, 10) || 3;
     var t = esc(topic), T = esc(cap(topic));
+    var ht = howTo(topic);
+    var g = ht ? gerund(ht) : null;      // "opening a bank account in Pakistan"
+    var x = g ? esc(g) : t;              // running-text form of the topic
     var html = '<p><strong>Topic:</strong> ' + t + ' &middot; <strong>Length:</strong> about ' + mins + ' minute' + (mins === 1 ? '' : 's') + '</p>'
       + '<h3>Hook — pick one opening</h3><ol>'
-      + '<li><strong>Question hook:</strong> &ldquo;Have you ever wondered why ' + t + ' works the way it does?&rdquo; Then promise the answer in this video.</li>'
-      + '<li><strong>Bold statement hook:</strong> &ldquo;Most people get ' + t + ' completely wrong.&rdquo; Then say what they get wrong.</li>'
-      + '<li><strong>Story hook:</strong> &ldquo;Last week, I walked into a ' + t + ' and noticed something strange.&rdquo; Then tell the short story.</li>'
+      + '<li><strong>Question hook:</strong> &ldquo;Have you ever wondered why ' + x + ' works the way it does?&rdquo; Then promise the answer in this video.</li>'
+      + '<li><strong>Bold statement hook:</strong> &ldquo;Most people get ' + x + ' completely wrong.&rdquo; Then say what they get wrong.</li>'
+      + '<li><strong>Story hook:</strong> &ldquo;Last week, something happened with ' + x + ' that I did not expect.&rdquo; Then tell the short story.</li>'
       + '</ol>'
       + '<h3>Main points</h3><ol>'
-      + '<li><strong>Point 1 — The basics:</strong> what ' + t + ' is, in plain words. Say it in one short sentence first, then explain.</li>'
-      + '<li><strong>Point 2 — The part people miss:</strong> the one thing about ' + t + ' that most people overlook, with a clear example.</li>'
-      + '<li><strong>Point 3 — What to do next:</strong> the practical step the viewer can take with ' + t + ' today.</li>'
+      + '<li><strong>Point 1 — The basics:</strong> what ' + x + ' is, in plain words. Say it in one short sentence first, then explain.</li>'
+      + '<li><strong>Point 2 — The part people miss:</strong> the one thing about ' + x + ' that most people overlook, with a clear example.</li>'
+      + '<li><strong>Point 3 — What to do next:</strong> the practical step the viewer can take with ' + x + ' today.</li>'
       + '</ol>'
       + '<h3>Closing and call to action</h3>'
-      + '<p>Sum up ' + t + ' in one sentence: the single idea you want the viewer to remember. Then ask them to try the step from Point 3, and to leave a comment about their own experience with ' + t + '.</p>'
+      + '<p>Sum up ' + x + ' in one sentence: the single idea you want the viewer to remember. Then ask them to try the step from Point 3, and to leave a comment about their own experience with ' + x + '.</p>'
       + '<p><strong>Suggested timing:</strong> hook — first 15 seconds; Point 1, 2 and 3 — the middle of the video; closing — the last 30 seconds.</p>';
     out.innerHTML = html;
   }

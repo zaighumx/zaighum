@@ -46,6 +46,7 @@
     </div>
     <div class="result" data-clearable="false">
       <div class="field"><label for="morse-output">Result</label><textarea id="morse-output" readonly></textarea></div>
+      <p class="muted" id="morse-note"></p>
     </div>
     <div class="tool-actions">
       <button class="btn btn-primary" type="button" data-copy="morse-output">Copy result</button>
@@ -79,19 +80,46 @@
   var DECODE = {};
   Object.keys(CODE).forEach(function (k) { DECODE[CODE[k]] = k; });
   function encode(t) {
-    return t.toUpperCase().split(/\s+/).filter(function (w) { return w.length > 0; }).map(function (word) {
-      return word.split('').map(function (ch) { return CODE[ch] || ''; }).filter(function (c) { return c; }).join(' ');
+    var dropped = [];
+    var text = t.toUpperCase().split(/\s+/).filter(function (w) { return w.length > 0; }).map(function (word) {
+      return word.split('').map(function (ch) {
+        if (CODE[ch]) return CODE[ch];
+        if (dropped.indexOf(ch) === -1) dropped.push(ch);
+        return '';
+      }).filter(function (c) { return c; }).join(' ');
     }).join(' / ');
+    return { text: text, dropped: dropped };
   }
   function decode(t) {
-    return t.trim().split(/\s*\/\s*/).map(function (word) {
-      return word.trim().split(/\s+/).map(function (c) { return DECODE[c] || ''; }).join('');
+    var unknown = [];
+    var text = t.trim().split(/\s*\/\s*/).map(function (word) {
+      return word.trim().split(/\s+/).map(function (c) {
+        if (!c) return '';
+        if (DECODE[c]) return DECODE[c];
+        if (unknown.indexOf(c) === -1) unknown.push(c);
+        return '';
+      }).join('');
     }).join(' ');
+    return { text: text, unknown: unknown };
   }
   function run() {
     var t = document.getElementById('morse-input').value;
     var dir = document.getElementById('morse-direction').value;
-    document.getElementById('morse-output').value = dir === 'morse-to-text' ? decode(t) : encode(t);
+    var note = '';
+    var out = '';
+    if (t) {
+      if (dir === 'morse-to-text') {
+        var d = decode(t);
+        out = d.text;
+        if (d.unknown.length) note = 'Some Morse groups were not recognised and were left out: ' + d.unknown.join(', ');
+      } else {
+        var e = encode(t);
+        out = e.text;
+        if (e.dropped.length) note = 'These characters have no Morse code and were left out: ' + e.dropped.join(' ');
+      }
+    }
+    document.getElementById('morse-output').value = out;
+    document.getElementById('morse-note').textContent = note;
   }
   document.getElementById('morse-input').addEventListener('input', run);
   document.getElementById('morse-direction').addEventListener('change', run);

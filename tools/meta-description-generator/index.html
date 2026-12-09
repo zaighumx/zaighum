@@ -76,15 +76,18 @@ function run(){
   if(!title){out.innerHTML='<p>Enter a page title to see a meta description.</p>';count.textContent='';return;}
   var desc=title;
   if(kws.length){desc+=' — '+kws.join(', ')+'.';}
-  desc+=' Read more on zaighum.co.';
+  else{desc+='.';}
+  var trimmed=false;
   if(desc.length>160){
     desc=desc.slice(0,157);
     var cut=desc.lastIndexOf(' ');
     if(cut>40){desc=desc.slice(0,cut);}
     desc=desc.replace(/[\s.,\u2014-]+$/,'')+'.';
+    trimmed=true;
   }
   out.innerHTML='<p>'+esc(desc)+'</p>';
-  count.textContent='Length: '+desc.length+' characters (aim: 150–160).';
+  var verdict=trimmed?'Trimmed to fit 160 characters.':(desc.length<120?'Too short — aim for 150–160 characters.':'Good length — fits the usual 150–160 character range.');
+  count.textContent='Length: '+desc.length+' characters. '+verdict;
 }
 ["meta-title", "meta-keywords"].forEach(function(id){var el=document.getElementById(id);if(el){el.addEventListener('input',run);el.addEventListener('change',run);}});
 window.ZaighumTool={run:run};

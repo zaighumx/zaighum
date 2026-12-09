@@ -80,6 +80,7 @@ function run(){
   var p = num('gst-price'), r = num('gst-rate');
   var mode = document.getElementById('gst-mode').value;
   if(p === null || r === null){ out('gst-result', 'Enter the price and the GST rate.'); return; }
+  if(p < 0 || r < 0){ out('gst-result', 'Price and GST rate cannot be negative.'); return; }
   if(mode === 'add'){
     var tax = p * r / 100;
     out('gst-result', '<p><span class="big">Total: ' + money(p + tax) + '</span></p><p>GST (' + fmt(r) + '%): ' + money(tax) + ' on a base price of ' + money(p) + '.</p>');

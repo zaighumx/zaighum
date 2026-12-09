@@ -63,17 +63,25 @@
   var downloadBtn = document.getElementById('docx-pdf-download');
   var pdfBlob = null;
 
+  function clearPdf() {
+    pdfBlob = null;
+    downloadBtn.disabled = true;
+  }
+
   async function handleFile(file) {
     if (!window.mammoth) {
       statusEl.textContent = 'This tool needs the mammoth library, which did not load. Check your connection and reload.';
+      clearPdf();
       return;
     }
     if (!window.jspdf) {
       statusEl.textContent = 'This tool needs the jsPDF library, which did not load. Check your connection and reload.';
+      clearPdf();
       return;
     }
     if (!file) {
       statusEl.textContent = 'Choose a Word file.';
+      clearPdf();
       return;
     }
     statusEl.textContent = 'Reading ' + file.name + '…';
@@ -83,6 +91,7 @@
       var text = (result.value || '').trim();
       if (!text) {
         statusEl.textContent = 'No text found in this Word file.';
+        clearPdf();
         return;
       }
       var jsPDF = window.jspdf.jsPDF;
@@ -109,6 +118,7 @@
       statusEl.textContent = 'PDF ready — ' + pages + (pages === 1 ? ' page' : ' pages') + '.';
       downloadBtn.disabled = false;
     } catch (e) {
+      clearPdf();
       statusEl.textContent = 'Could not read that file. Try another .docx file.';
     }
   }

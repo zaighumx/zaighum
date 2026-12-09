@@ -80,7 +80,7 @@
     var x = parseFloat(document.getElementById('pct-x').value);
     var y = parseFloat(document.getElementById('pct-y').value);
     if (!isFinite(x) || !isFinite(y)) {
-      out.innerHTML = '';
+      out.innerHTML = '<p>Enter both numbers.</p>';
       return;
     }
     var html = '';
@@ -104,7 +104,7 @@
         var word = change >= 0 ? 'increase' : 'decrease';
         html = '<p><span class="big">' + fmt(change) + '% ' + word + '</span></p>' +
           '<p>From ' + fmt(x) + ' to ' + fmt(y) + ' — a change of ' + fmt(y - x) + '.</p>' +
-          '<p class="muted">Working: (' + fmt(y) + ' &minus; ' + fmt(x) + ') &divide; ' + fmt(x) + ' &times; 100 = ' + fmt(change) + '%.</p>';
+          '<p class="muted">Working: (' + fmt(y) + ' &minus; ' + fmt(x) + ') &divide; ' + fmt(Math.abs(x)) + ' &times; 100 = ' + fmt(change) + '%. The starting value is taken as a positive size, so the sign of the answer shows the direction of the change.</p>';
       }
     }
     out.innerHTML = html;

@@ -142,6 +142,12 @@ async function trimClip(){
 }
 document.getElementById('file-input').addEventListener('change',function(e){if(e.target.files&&e.target.files[0]){handleFile(e.target.files[0]);}});
 document.getElementById('trim-btn').addEventListener('click',trimClip);
+document.querySelector('[data-clear-saved]').addEventListener('click',function(){
+  var fi=document.getElementById('file-input'); if(fi){fi.value='';}
+  var v=document.getElementById('video'); if(v){v.pause(); v.removeAttribute('src'); v.style.display='none';}
+  var out=document.getElementById('output-video'); if(out){out.pause(); out.removeAttribute('src'); out.style.display='none';}
+  var link=document.getElementById('download-link'); if(link){link.hidden=true; link.removeAttribute('href');}
+});
 window.ZaighumTool={handleFile:handleFile,run:run};
 </script>
 </body>

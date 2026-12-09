@@ -85,7 +85,10 @@
     var mileage = parseFloat(mileageEl.value);
     var price = parseFloat(priceEl.value);
     if (isNaN(distance) || isNaN(mileage) || isNaN(price)) {
-      out.textContent = '';
+      // Nothing typed yet: stay blank. Something typed but incomplete:
+      // say what is missing instead of leaving a silent blank.
+      if (distanceEl.value === '' && mileageEl.value === '' && priceEl.value === '') { out.textContent = ''; return; }
+      out.textContent = 'Enter the distance, mileage and petrol price.';
       return;
     }
     if (distance < 0 || price < 0) { out.textContent = 'Enter values of 0 or more.'; return; }

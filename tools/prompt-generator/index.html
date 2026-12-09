@@ -93,11 +93,20 @@ function run(){
   var out=document.getElementById('prompt-output');
   if(!idea){out.innerHTML='<p>Enter your idea to build a structured prompt.</p>';return;}
   var i=esc(idea), s=esc(style), f=esc(format);
+  var DETAILS={
+    'photorealistic':'natural light, sharp detail and realistic colours',
+    'illustration':'clean lines, bold shapes and a clear focal point',
+    'watercolour':'soft washes, gentle edges and light, airy colours',
+    'vintage poster':'bold lettering, retro colours and a classic poster feel',
+    'minimal flat':'simple flat shapes, plenty of empty space and one clear focal point',
+    'cinematic':'dramatic lighting, deep shadows and a film-like mood'
+  };
+  var d=DETAILS[style]||'natural light, clear composition and no clutter';
   var html='<p><strong>Subject:</strong> '+i+'</p>'+
     '<p><strong>Style:</strong> '+s+'</p>'+
-    '<p><strong>Details:</strong> Keep the focus on '+i+'; use natural light, clear composition and no clutter.</p>'+
+    '<p><strong>Details:</strong> Keep the focus on '+i+'; use '+d+'.</p>'+
     '<p><strong>Format:</strong> '+f+'</p>'+
-    '<p><strong>Prompt to paste:</strong><br>Create a '+f+' of '+i+', in a '+s+' style. Keep the focus on '+i+', with natural light and a clear composition.</p>';
+    '<p><strong>Prompt to paste:</strong><br>Create a '+f+' of '+i+', in a '+s+' style. Keep the focus on '+i+', with '+d+'.</p>';
   out.innerHTML=html;
 }
 ["prompt-idea", "prompt-style", "prompt-format"].forEach(function(id){var el=document.getElementById(id);if(el){el.addEventListener('input',run);el.addEventListener('change',run);}});
