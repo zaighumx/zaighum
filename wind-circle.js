@@ -15,33 +15,35 @@
 //    animation) and its commented-out gsap intro is left out;
 //  - the ink colour follows the site's light/dark theme (the demo is fixed
 //    #222, which would vanish in the site's dark mode);
-//  - his 10 words replace the demo's 10 words, repeated twice like the
-//    demo's data.js does.
+//  - the demo's words are kept as-is (his words were swapped in before;
+//    he said copy the demo exactly, so the original words are back);
 import * as THREE from 'three';
 import { MSDFTextGeometry, uniforms } from 'three-msdf-text-utils';
 
-// Demo's utils/data.js — his words, repeated twice like the demo repeats its 10.
+// Demo's utils/data.js, verbatim — the demo's own words, not his.
+// (His words were here before; he said copy the demo exactly, so the
+// demo's words go back in.)
 const DATA = [
-  { id: 1, title: 'Banking' },
-  { id: 2, title: 'Operations' },
-  { id: 3, title: 'Counter Service' },
-  { id: 4, title: 'Customer Service' },
-  { id: 5, title: 'Phone Banking' },
-  { id: 6, title: 'Administration' },
-  { id: 7, title: 'Credit Analyst' },
-  { id: 8, title: 'Karachi' },
-  { id: 9, title: 'BSBA' },
-  { id: 10, title: 'Finance' },
-  { id: 11, title: 'Banking' },
-  { id: 12, title: 'Operations' },
-  { id: 13, title: 'Counter Service' },
-  { id: 14, title: 'Customer Service' },
-  { id: 15, title: 'Phone Banking' },
-  { id: 16, title: 'Administration' },
-  { id: 17, title: 'Credit Analyst' },
-  { id: 18, title: 'Karachi' },
-  { id: 19, title: 'BSBA' },
-  { id: 20, title: 'Finance' },
+  { id: 1, title: 'Aurora' },
+  { id: 2, title: 'Bungalow' },
+  { id: 3, title: 'Chatoyant' },
+  { id: 4, title: 'Demure' },
+  { id: 5, title: 'Denouement' },
+  { id: 6, title: 'Felicity' },
+  { id: 7, title: 'Idyllic' },
+  { id: 8, title: 'Labyrinth' },
+  { id: 9, title: 'Lagoon' },
+  { id: 10, title: 'Lullaby' },
+  { id: 11, title: 'Aurora' },
+  { id: 12, title: 'Bungalow' },
+  { id: 13, title: 'Chatoyant' },
+  { id: 14, title: 'Demure' },
+  { id: 15, title: 'Denouement' },
+  { id: 16, title: 'Felicity' },
+  { id: 17, title: 'Idyllic' },
+  { id: 18, title: 'Labyrinth' },
+  { id: 19, title: 'Lagoon' },
+  { id: 20, title: 'Lullaby' },
 ];
 
 // Demo's utils/math.js lerp (gsap.utils.interpolate for numbers is this).
