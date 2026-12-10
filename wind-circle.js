@@ -324,7 +324,9 @@ class Gallery {
 
     this.group = new THREE.Group();
 
-    this.circleSpeed = 0.0007;
+    // The demo's value is 0.0007. Raised to 0.0028 (4x) on 10 Dec 2026 —
+    // he said the sensitivity was too low: a phone drag barely moved it.
+    this.circleSpeed = 0.0028;
     this.amplitude = 0.004;
 
     this.y = {
