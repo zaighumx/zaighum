@@ -622,6 +622,8 @@ class App {
     this.element.addEventListener('touchstart', this.onTouchDown, { passive: true });
     window.addEventListener('touchmove', this.onTouchMove, { passive: true });
     window.addEventListener('touchend', this.onTouchUp, { passive: true });
+    // If the phone interrupts a touch, end the drag instead of leaving it stuck.
+    window.addEventListener('touchcancel', this.onTouchUp, { passive: true });
     // Wheel over the ring spins it (demo behaviour); the page scrolls too.
     this.element.addEventListener('wheel', this.onWheel, { passive: true });
   }
