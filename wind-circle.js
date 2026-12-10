@@ -539,6 +539,15 @@ class App {
   constructor(element) {
     this.element = element;
     this.canvas = null;
+    // The demo binds these with the auto-bind package (AutoBind(this));
+    // same binding by hand, so the methods keep `this` when the browser
+    // calls them as event listeners. Without this, `this.canvas` is
+    // undefined inside the handlers and every drag silently does nothing.
+    this.onResize = this.onResize.bind(this);
+    this.onTouchDown = this.onTouchDown.bind(this);
+    this.onTouchMove = this.onTouchMove.bind(this);
+    this.onTouchUp = this.onTouchUp.bind(this);
+    this.onWheel = this.onWheel.bind(this);
     this.ready = this.init();
   }
 
