@@ -1,23 +1,53 @@
-// Wind circle — a faithful port of the Codrops 3D text circle demo
-// (davidfaure/3d-text-circle-animation-codrops, MIT) with Zaighum's own words.
-// Same ingredients as the demo: Three.js + three-msdf-text-utils, the demo's
-// Neuton MSDF font atlas, the demo's shaders and its circle trigonometry.
-// Adapted only where the demo's full-screen setup doesn't fit a homepage band:
-// the canvas lives in the band (not full-screen), it auto-rotates instead of
-// scrolling, drag spins it instead of the wheel, and the ink colour follows
-// the site's light/dark theme.
+// Wind circle — the Codrops 3D text circle demo
+// (davidfaure/3d-text-circle-animation-codrops, MIT), copied as-is.
+// The demo's own files, in one module: main.js (App) + components/canvas.js
+// + components/gallery.js + components/text.js + utils/data.js +
+// shaders/text-vertex.glsl + shaders/text-fragment.glsl. Nothing about how
+// the ring moves, bends or sits has been re-engineered.
+//
+// The only changes are where the demo's full-screen page setup cannot apply
+// to a homepage band:
+//  - the canvas is #wind-webgl inside .wind-band (not full-screen #webgl),
+//    so sizes come from the canvas element, not window.innerWidth/Height;
+//  - drag/wheel are scoped to the canvas (the page wheel still scrolls the
+//    page); drag is vertical, exactly like the demo;
+//  - the demo's lil-gui debug panel is left out (it is a dev tool, not the
+//    animation) and its commented-out gsap intro is left out;
+//  - the ink colour follows the site's light/dark theme (the demo is fixed
+//    #222, which would vanish in the site's dark mode);
+//  - his 10 words replace the demo's 10 words, repeated twice like the
+//    demo's data.js does.
 import * as THREE from 'three';
 import { MSDFTextGeometry, uniforms } from 'three-msdf-text-utils';
 
-// His words — repeated twice, exactly as the demo's data.js repeats its list.
-const WORDS = ['Banking', 'Operations', 'Counter Service', 'Customer Service', 'Phone Banking', 'Administration', 'Credit Analyst', 'Karachi', 'BSBA', 'Finance'];
-const DATA = [...WORDS, ...WORDS];
+// Demo's utils/data.js — his words, repeated twice like the demo repeats its 10.
+const DATA = [
+  { id: 1, title: 'Banking' },
+  { id: 2, title: 'Operations' },
+  { id: 3, title: 'Counter Service' },
+  { id: 4, title: 'Customer Service' },
+  { id: 5, title: 'Phone Banking' },
+  { id: 6, title: 'Administration' },
+  { id: 7, title: 'Credit Analyst' },
+  { id: 8, title: 'Karachi' },
+  { id: 9, title: 'BSBA' },
+  { id: 10, title: 'Finance' },
+  { id: 11, title: 'Banking' },
+  { id: 12, title: 'Operations' },
+  { id: 13, title: 'Counter Service' },
+  { id: 14, title: 'Customer Service' },
+  { id: 15, title: 'Phone Banking' },
+  { id: 16, title: 'Administration' },
+  { id: 17, title: 'Credit Analyst' },
+  { id: 18, title: 'Karachi' },
+  { id: 19, title: 'BSBA' },
+  { id: 20, title: 'Finance' },
+];
 
-const CIRCLE_SPEED = 0.0007; // demo value
-const AMPLITUDE = 0.004;     // demo value
-const SCALE = 0.008;         // demo value
+// Demo's utils/math.js lerp (gsap.utils.interpolate for numbers is this).
+const lerp = (p1, p2, t) => p1 + (p2 - p1) * t;
 
-// Demo's text-vertex.glsl, verbatim.
+// Demo's shaders/text-vertex.glsl, verbatim.
 const VERT = `// Attribute
 attribute vec2 layoutUv;
 
@@ -67,8 +97,8 @@ mat4 rotationMatrix(vec3 axis, float angle) {
 }
 
 vec3 rotate(vec3 v, vec3 axis, float angle) {
-\tmat4 m = rotationMatrix(axis, angle);
-\treturn (m * vec4(v, 1.0)).xyz;
+	mat4 m = rotationMatrix(axis, angle);
+	return (m * vec4(v, 1.0)).xyz;
 }
 
 void main() {
@@ -102,7 +132,7 @@ void main() {
     vViewPosition = -mvPosition.xyz;
 }`;
 
-// Demo's text-fragment.glsl, verbatim.
+// Demo's shaders/text-fragment.glsl, verbatim.
 const FRAG = `// Varyings
 varying vec2 vUv;
 
@@ -169,167 +199,433 @@ void main() {
     gl_FragColor = filledFragColor;
 }`;
 
-const lerp = (a, b, t) => a + (b - a) * t;
-
-// Site ink colour (--ink) as a 0..1 vector, so the ring follows light/dark mode.
+// Site ink colour (--ink) as a 0..1 vector, so the ring follows light/dark
+// mode. (The demo's value is fixed #222 / vec3(0.133); that is the only
+// value changed, because #222 is invisible on the site's dark background.)
 function inkVector() {
-  const raw = (getComputedStyle(document.documentElement).getPropertyValue('--ink') || '#0f2236').trim();
+  const raw = (getComputedStyle(document.documentElement).getPropertyValue('--ink') || '#222222').trim();
   const n = parseInt(raw.slice(1), 16);
   return new THREE.Vector3(((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255);
 }
 
-// One word on the circle — the demo's Text class, word string instead of {title}.
-class RingText {
-  constructor(word, group, index, length) {
-    this.word = word;
-    this.group = group;
+// Demo's components/text.js, verbatim except the font/atlas arrive loaded
+// (one shared load instead of one per word — same result) and the ink value.
+class Text {
+  constructor({ element, scene, sizes, index, circleSpeed, length, amplitude }) {
+    this.element = element;
+    this.scene = scene;
+    this.sizes = sizes;
     this.index = index;
-    this.numberOfText = length;
+    this.length = length;
+    this.circleSpeed = circleSpeed;
+    this.amplitude = amplitude;
+
+    this.scale = 0.008;
+    this.numberOfText = this.length;
     this.angleCalc = ((this.numberOfText / 10) * Math.PI) / this.numberOfText;
   }
 
   load(font, atlas) {
-    const geometry = new MSDFTextGeometry({ text: this.word, font });
+    const geometry = new MSDFTextGeometry({
+      text: this.element.title,
+      font,
+    });
+
     const material = new THREE.ShaderMaterial({
       side: THREE.DoubleSide,
       opacity: 0.5,
       transparent: true,
-      defines: { IS_SMALL: false },
-      extensions: { derivatives: true },
+      defines: {
+        IS_SMALL: false,
+      },
+      extensions: {
+        derivatives: true,
+      },
       uniforms: {
+        // custom
         uColorBlack: { value: inkVector() },
         uSpeed: { value: 0.0 },
-        uAmplitude: { value: AMPLITUDE },
+        uAmplitude: { value: this.amplitude },
+        // Common
         ...uniforms.common,
+        // Rendering
         ...uniforms.rendering,
+        // Strokes
         ...uniforms.strokes,
       },
       vertexShader: VERT,
       fragmentShader: FRAG,
     });
     material.uniforms.uMap.value = atlas;
+
     this.mesh = new THREE.Mesh(geometry, material);
     this.material = material;
-    this.group.add(this.mesh);
-    this.mesh.scale.set(SCALE, -SCALE, SCALE);
-    this.place(0);
+    this.scene.add(this.mesh);
+    this.createBounds({
+      sizes: this.sizes,
+    });
   }
 
-  // Demo's updateX/updateY/updateZ, combined: scroll is already × circleSpeed.
-  place(scroll) {
-    const a = this.index * this.angleCalc - scroll;
-    this.mesh.position.x = Math.cos(a);
-    this.mesh.position.y = Math.sin(a);
-    this.mesh.rotation.z = (this.index / this.numberOfText) * 2 * Math.PI - scroll;
+  createBounds({ sizes }) {
+    if (this.mesh) {
+      this.updateScale();
+      this.updateZ();
+      this.updateX();
+      this.updateY();
+    }
   }
 
-  update(scrollY, speed) {
-    if (!this.mesh) return;
-    this.material.uniforms.uSpeed.value = speed;
-    this.material.uniforms.uAmplitude.value = AMPLITUDE;
-    this.place(scrollY * CIRCLE_SPEED);
+  updateZ(z = 0) {
+    this.mesh.rotation.z = (this.index / this.numberOfText) * 2 * Math.PI - z;
+  }
+
+  updateX(x = 0) {
+    this.angleX = this.index * this.angleCalc - x;
+    this.mesh.position.x = Math.cos(this.angleX);
+  }
+
+  updateY(y = 0) {
+    this.angleY = this.index * this.angleCalc - y;
+    this.mesh.position.y = Math.sin(this.angleY);
+  }
+
+  updateScale() {
+    this.mesh.scale.set(this.scale, -this.scale, this.scale);
+  }
+
+  onResize(sizes) {
+    this.sizes = sizes;
+    this.createBounds({
+      sizes: this.sizes,
+    });
+  }
+
+  update(scroll, circleSpeed, speed, amplitude) {
+    this.circleSpeed = circleSpeed;
+    if (this.mesh) {
+      this.mesh.material.uniforms.uSpeed.value = speed;
+      this.mesh.material.uniforms.uAmplitude.value = amplitude;
+      this.updateY(scroll.y * this.circleSpeed);
+      this.updateX(scroll.y * this.circleSpeed);
+      this.updateZ(scroll.y * this.circleSpeed);
+    }
   }
 }
 
-async function init() {
-  const band = document.querySelector('.wind-band');
-  const canvas = document.getElementById('wind-webgl');
-  if (!band || !canvas) return;
+// Demo's components/gallery.js, verbatim (no lil-gui panel: dev tool only).
+class Gallery {
+  constructor({ renderer, scene, camera, sizes }) {
+    this.renderer = renderer;
+    this.scene = scene;
+    this.camera = camera;
+    this.sizes = sizes;
 
-  let renderer;
-  try {
-    renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-  } catch (e) {
-    band.style.display = 'none';
-    return;
+    this.group = new THREE.Group();
+
+    this.circleSpeed = 0.0007;
+    this.amplitude = 0.004;
+
+    this.y = {
+      current: 0,
+      target: 0,
+      lerp: 0.1,
+    };
+
+    this.scrollCurrent = {
+      y: 0,
+    };
+    this.scroll = {
+      y: 0,
+    };
+
+    this.speed = {
+      current: 0,
+      target: 0,
+      lerp: 0.1,
+    };
+
+    this.createGeometry();
+    this.createText();
+    this.show();
   }
 
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(75, 1, 0.1, 1000);
-  camera.position.z = 5;
-
-  const group = new THREE.Group();
-  scene.add(group);
-
-  // Demo's font atlas + layout data, vendored in the repo.
-  const [font, atlas] = await Promise.all([
-    fetch('Neuton-Regular-msdf.json').then((r) => r.json()),
-    new Promise((resolve, reject) => new THREE.TextureLoader().load('Neuton-Regular.png', resolve, undefined, reject)),
-  ]);
-
-  const texts = DATA.map((word, index) => {
-    const t = new RingText(word, group, index, DATA.length);
-    t.load(font, atlas);
-    return t;
-  });
-
-  // Frame the ring: fit the group's bounding box into view, then centre it.
-  const box = new THREE.Box3().setFromObject(group);
-  const size = box.getSize(new THREE.Vector3());
-  const center = box.getCenter(new THREE.Vector3());
-  group.position.x = -center.x;
-  group.position.y = -center.y;
-
-  function fitCamera() {
-    const w = canvas.clientWidth || 1;
-    const h = canvas.clientHeight || 1;
-    camera.aspect = w / h;
-    const halfFov = THREE.MathUtils.degToRad(camera.fov / 2);
-    const fitH = size.y / 2 / Math.tan(halfFov);
-    const fitW = size.x / 2 / Math.tan(halfFov) / camera.aspect;
-    camera.position.z = Math.max(fitH, fitW) * 1.08;
-    camera.updateProjectionMatrix();
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.setSize(w, h, false);
+  createGeometry() {
+    // The demo creates this geometry and never uses it.
+    this.geometry = new THREE.BoxGeometry(1, 1, 20, 20);
   }
-  fitCamera();
-  new ResizeObserver(fitCamera).observe(band);
 
-  // Ink colour follows the site's light/dark theme.
-  const applyInk = () => {
-    const v = inkVector();
-    texts.forEach((t) => t.material && t.material.uniforms.uColorBlack.value.copy(v));
-  };
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyInk);
-
-  // Motion: the demo's scroll value, but driven by steady auto-rotation
-  // (a full turn in ~48s) instead of the page wheel — the wheel stays the
-  // page's. Dragging the ring spins it by hand and pauses the auto-spin.
-  const y = { current: 0, target: 0, lerp: 0.1 };
-  const speed = { current: 0, target: 0, lerp: 0.1 };
-  const AUTO_PER_FRAME = (2 * Math.PI / CIRCLE_SPEED) / (48 * 60);
-  let dragging = false;
-  let dragStartX = 0;
-  let dragBase = 0;
-
-  canvas.style.touchAction = 'pan-y';
-  canvas.addEventListener('pointerdown', (e) => {
-    dragging = true;
-    dragStartX = e.clientX;
-    dragBase = y.target;
-    canvas.setPointerCapture(e.pointerId);
-  });
-  canvas.addEventListener('pointermove', (e) => {
-    if (!dragging) return;
-    y.target = dragBase + (e.clientX - dragStartX) * 2;
-  });
-  const endDrag = () => { dragging = false; };
-  canvas.addEventListener('pointerup', endDrag);
-  canvas.addEventListener('pointercancel', endDrag);
-
-  function frame() {
-    if (!dragging) y.target += AUTO_PER_FRAME;
-    y.current = lerp(y.current, y.target, y.lerp);
-    speed.target = (y.target - y.current) * 0.001;
-    speed.current = lerp(speed.current, speed.target, speed.lerp);
-    texts.forEach((t) => t.update(y.current, speed.current));
-    renderer.render(scene, camera);
-    requestAnimationFrame(frame);
+  createText() {
+    this.texts = DATA.map((element, index) => {
+      return new Text({
+        element,
+        scene: this.group,
+        sizes: this.sizes,
+        length: DATA.length,
+        circleSpeed: this.circleSpeed,
+        amplitude: this.amplitude,
+        index,
+      });
+    });
   }
-  frame();
+
+  show() {
+    this.scene.add(this.group);
+  }
+
+  onTouchDown({ y }) {
+    this.scrollCurrent.y = this.scroll.y;
+  }
+
+  onTouchMove({ y }) {
+    const yDistance = y.start - y.end;
+
+    this.y.target = this.scrollCurrent.y - yDistance;
+  }
+
+  onTouchUp({ y }) {}
+
+  onWheel({ pixelY }) {
+    this.y.target -= pixelY;
+  }
+
+  onResize({ sizes }) {
+    this.sizes = sizes;
+
+    this.texts.forEach((text) => text.onResize(sizes));
+  }
+
+  update(time) {
+    this.y.current = lerp(this.y.current, this.y.target, this.y.lerp);
+
+    this.scroll.y = this.y.current;
+
+    this.speed.target = (this.y.target - this.y.current) * 0.001;
+    this.speed.current = lerp(
+      this.speed.current,
+      this.speed.target,
+      this.speed.lerp
+    );
+
+    this.texts.map((text) =>
+      text.update(
+        this.scroll,
+        this.circleSpeed,
+        this.speed.current,
+        this.amplitude
+      )
+    );
+  }
 }
 
-init().catch(() => {
-  const band = document.querySelector('.wind-band');
-  if (band) band.style.display = 'none';
-});
+// Demo's components/canvas.js, verbatim except the canvas is the band's
+// #wind-webgl (sized by CSS) instead of the demo's full-screen #webgl.
+class Canvas {
+  constructor(element) {
+    this.element = element;
+    this.time = 0;
+
+    this.y = {
+      start: 0,
+      distance: 0,
+      end: 0,
+    };
+
+    this.createScene();
+    this.createCamera();
+    this.createRenderer();
+    this.onResize();
+    this.createGallery();
+  }
+
+  createScene() {
+    this.scene = new THREE.Scene();
+  }
+
+  createCamera() {
+    this.camera = new THREE.PerspectiveCamera(
+      75,
+      this.element.clientWidth / Math.max(this.element.clientHeight, 1),
+      0.1,
+      1000
+    );
+    this.camera.position.z = 5;
+  }
+
+  createRenderer() {
+    this.renderer = new THREE.WebGLRenderer({
+      canvas: this.element,
+      alpha: true,
+      antialias: true,
+    });
+    this.renderer.setPixelRatio(window.devicePixelRatio);
+    this.renderer.setSize(this.element.clientWidth, this.element.clientHeight, false);
+  }
+
+  createGallery() {
+    this.gallery = new Gallery({
+      renderer: this.renderer,
+      scene: this.scene,
+      camera: this.camera,
+      sizes: this.sizes,
+    });
+  }
+
+  onTouchDown(event) {
+    this.isDown = true;
+    this.y.start = event.touches ? event.touches[0].clientY : event.clientY;
+
+    if (this.gallery) this.gallery.onTouchDown({ y: this.y.start });
+  }
+
+  onTouchMove(event) {
+    if (!this.isDown) return;
+
+    this.y.end = event.touches ? event.touches[0].clientY : event.clientY;
+
+    if (this.gallery) this.gallery.onTouchMove({ y: this.y });
+  }
+
+  onTouchUp(event) {
+    this.isDown = false;
+
+    this.y.end = event.changedTouches
+      ? event.changedTouches[0].clientY
+      : event.clientY;
+
+    if (this.gallery) this.gallery.onTouchUp({ y: this.y });
+  }
+
+  onWheel(event) {
+    if (this.gallery) this.gallery.onWheel(event);
+  }
+
+  onResize() {
+    const w = this.element.clientWidth || 1;
+    const h = this.element.clientHeight || 1;
+    this.camera.aspect = w / h;
+    this.camera.updateProjectionMatrix();
+
+    this.renderer.setSize(w, h, false);
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+    const fov = this.camera.fov * (Math.PI / 180);
+    const height = 2 * Math.tan(fov / 2) * this.camera.position.z;
+    const width = height * this.camera.aspect;
+
+    this.sizes = {
+      width,
+      height,
+    };
+
+    if (this.gallery)
+      this.gallery.onResize({
+        sizes: this.sizes,
+      });
+  }
+
+  update() {
+    if (this.gallery) this.gallery.update();
+
+    this.renderer.render(this.scene, this.camera);
+  }
+}
+
+// Demo's src/main.js (App), verbatim except the listeners are scoped to the
+// canvas: on a full-screen demo page the window IS the canvas; on this site
+// window-level drag would fight page scrolling and selection.
+class App {
+  constructor(element) {
+    this.element = element;
+    this.canvas = null;
+    this.ready = this.init();
+  }
+
+  async init() {
+    const band = this.element.closest('.wind-band');
+
+    // The demo's font atlas + layout data, vendored in the repo.
+    const [font, atlas] = await Promise.all([
+      fetch('Neuton-Regular-msdf.json').then((r) => r.json()),
+      new Promise((resolve, reject) => new THREE.TextureLoader().load('Neuton-Regular.png', resolve, undefined, reject)),
+    ]);
+
+    this.canvas = new Canvas(this.element);
+
+    // Load every word's mesh (the demo loads font+atlas per word; same result).
+    this.canvas.gallery.texts.forEach((text) => text.load(font, atlas));
+
+    // Ink colour follows the site's light/dark theme.
+    const applyInk = () => {
+      const v = inkVector();
+      this.canvas.gallery.texts.forEach((t) => t.material && t.material.uniforms.uColorBlack.value.copy(v));
+    };
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyInk);
+
+    this.update();
+    this.onResize();
+    this.addEventListeners();
+
+    if (band) new ResizeObserver(() => this.onResize()).observe(band);
+  }
+
+  update() {
+    this.canvas.update();
+    requestAnimationFrame(this.update.bind(this));
+  }
+
+  onResize() {
+    window.requestAnimationFrame(() => {
+      if (this.canvas && this.canvas.onResize) {
+        this.canvas.onResize();
+      }
+    });
+  }
+
+  onTouchDown(event) {
+    event.stopPropagation();
+    if (this.canvas && this.canvas.onTouchDown) {
+      this.canvas.onTouchDown(event);
+    }
+  }
+
+  onTouchMove(event) {
+    event.stopPropagation();
+    if (this.canvas && this.canvas.onTouchMove) {
+      this.canvas.onTouchMove(event);
+    }
+  }
+
+  onTouchUp(event) {
+    event.stopPropagation();
+
+    if (this.canvas && this.canvas.onTouchUp) {
+      this.canvas.onTouchUp(event);
+    }
+  }
+
+  onWheel(event) {
+    // The demo normalises the wheel event; a plain wheel event carries the
+    // same pixelY the demo's Gallery.onWheel reads. Passive: the page still
+    // scrolls while the ring spins, as the demo's scroll-to-spin intends.
+    if (this.canvas && this.canvas.onWheel) {
+      this.canvas.onWheel(event);
+    }
+  }
+
+  addEventListeners() {
+    window.addEventListener('resize', this.onResize, { passive: true });
+    this.element.addEventListener('mousedown', this.onTouchDown, { passive: true });
+    window.addEventListener('mouseup', this.onTouchUp, { passive: true });
+    window.addEventListener('pointermove', this.onTouchMove, { passive: true });
+    this.element.addEventListener('touchstart', this.onTouchDown, { passive: true });
+    window.addEventListener('touchmove', this.onTouchMove, { passive: true });
+    window.addEventListener('touchend', this.onTouchUp, { passive: true });
+    // Wheel over the ring spins it (demo behaviour); the page scrolls too.
+    this.element.addEventListener('wheel', this.onWheel, { passive: true });
+  }
+}
+
+const canvas = document.getElementById('wind-webgl');
+if (canvas) {
+  new App(canvas);
+}
