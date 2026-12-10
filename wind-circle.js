@@ -3,7 +3,10 @@
 // The demo's own files, in one module: main.js (App) + components/canvas.js
 // + components/gallery.js + components/text.js + utils/data.js +
 // shaders/text-vertex.glsl + shaders/text-fragment.glsl. Nothing about how
-// the ring moves, bends or sits has been re-engineered.
+// the ring moves, bends or sits has been re-engineered — except three
+// deliberate departures (see the list below), all measured from the live
+// demo itself on 10 Dec 2026: the speed, the camera distance, and a slow
+// drift the live page has but the repo code does not.
 //
 // The only changes are where the demo's full-screen page setup cannot apply
 // to a homepage band:
@@ -17,6 +20,13 @@
 //    #222, which would vanish in the site's dark mode);
 //  - the demo's words are kept as-is (his words were swapped in before;
 //    he said copy the demo exactly, so the original words are back);
+//  - three deliberate departures from the repo, all from the live demo
+//    itself (device-browser study + deep research, 10 Dec 2026):
+//    circleSpeed 0.0028 not 0.0007 (he chose to keep the 4x speed),
+//    camera z=3 not 5 (on the live demo the ring is 130-145% of the
+//    viewport width, cropped at the edges — z=5 left a small contained
+//    circle in the band), and a slow clockwise drift of ~0.0002 rad/frame
+//    (the live demo drifts on its own; the repo code has no drift).
 import * as THREE from 'three';
 import { MSDFTextGeometry, uniforms } from 'three-msdf-text-utils';
 
@@ -302,14 +312,17 @@ class Text {
     });
   }
 
-  update(scroll, circleSpeed, speed, amplitude) {
+  update(scroll, circleSpeed, speed, amplitude, drift = 0) {
     this.circleSpeed = circleSpeed;
     if (this.mesh) {
       this.mesh.material.uniforms.uSpeed.value = speed;
       this.mesh.material.uniforms.uAmplitude.value = amplitude;
-      this.updateY(scroll.y * this.circleSpeed);
-      this.updateX(scroll.y * this.circleSpeed);
-      this.updateZ(scroll.y * this.circleSpeed);
+      // The drift is the live demo's own slow spin, subtracted like the
+      // scroll angle so the ring turns clockwise on its own.
+      const angle = scroll.y * this.circleSpeed - drift;
+      this.updateY(angle);
+      this.updateX(angle);
+      this.updateZ(angle);
     }
   }
 }
@@ -326,8 +339,18 @@ class Gallery {
 
     // The demo's value is 0.0007. Raised to 0.0028 (4x) on 10 Dec 2026 —
     // he said the sensitivity was too low: a phone drag barely moved it.
+    // He chose to KEEP the 4x speed on 10 Dec 2026 13:17 PKT, even after
+    // the research showed the original is that slow by design.
     this.circleSpeed = 0.0028;
     this.amplitude = 0.004;
+
+    // The deployed demo drifts slowly on its own even untouched (live
+    // study, 10 Dec 2026: a few degrees in 5s, clearly visible over a
+    // minute). The repo code has no such drift, but the live page does,
+    // so the ring gets the same slow drift here: ~0.0002 rad/frame,
+    // clockwise, kept separate from the scroll value so it never bends
+    // the letters (the live demo's slow drift shows no bend either).
+    this.drift = 0;
 
     this.y = {
       current: 0,
@@ -410,12 +433,15 @@ class Gallery {
       this.speed.lerp
     );
 
+    this.drift += 0.0002;
+
     this.texts.map((text) =>
       text.update(
         this.scroll,
         this.circleSpeed,
         this.speed.current,
-        this.amplitude
+        this.amplitude,
+        this.drift
       )
     );
   }
@@ -452,7 +478,12 @@ class Canvas {
       0.1,
       1000
     );
-    this.camera.position.z = 5;
+    // The demo's z=5 fits the whole ring inside a full-screen page. On
+    // the live demo the ring is much bigger than the screen — 130-145% of
+    // the viewport width, cropped at the edges (device-browser study,
+    // 10 Dec 2026). z=3 brings the ring to ~the full band width, bleeding
+    // at the edges like the original, instead of a small contained circle.
+    this.camera.position.z = 3;
   }
 
   createRenderer() {
