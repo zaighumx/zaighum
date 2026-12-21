@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="What KIBOR is, why floating-rate loans move with it, and how a change reaches your monthly instalment.">
+<link rel="canonical" href="https://zaighum.co/guides/kibor-explained-simply/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="zaighum.co">
+<meta property="og:title" content="KIBOR explained simply — Syed Zaighum Abbas Shah">
+<meta property="og:description" content="What KIBOR is, why floating-rate loans move with it, and how a change reaches your monthly instalment.">
+<meta property="og:url" content="https://zaighum.co/guides/kibor-explained-simply/">
+<meta property="og:image" content="https://zaighum.co/logos/card-front.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="KIBOR explained simply — Syed Zaighum Abbas Shah">
+<meta name="twitter:description" content="What KIBOR is, why floating-rate loans move with it, and how a change reaches your monthly instalment.">
+<link rel="icon" href="data:,">
+<title>KIBOR explained simply — Syed Zaighum Abbas Shah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f7f5; --surface:#ffffff; --surface-2:#eef1ee;
+  --ink:#0f2236; --ink-2:#334155; --muted:#64748b; --line:#dde3e0;
+  --accent:#0e6b5e; --accent-ink:#0a4f45; --accent-soft:#e6f2ef;
+  --gold:#b9975b; --navy:#0f2236; --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0a141f; --surface:#111e2e; --surface-2:#162638;
+    --ink:#e8eef4; --ink-2:#cbd5e1; --muted:#94a3b8; --line:#22344a;
+    --accent:#2dd4bf; --accent-ink:#5eead4; --accent-soft:#12312c;
+    --gold:#d4b78a; --navy:#0a141f;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:980px;margin:0 auto;padding:40px 20px 64px}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:16px}
+header .name{font-family:"IBM Plex Serif",Georgia,serif;font-size:20px;font-weight:700}
+header .name a{color:var(--ink)}
+h1{font-family:"IBM Plex Serif",Georgia,serif;font-size:32px;line-height:1.1;margin:28px 0 8px;letter-spacing:-.02em}
+.lead{font-size:16.5px;color:var(--ink-2);line-height:1.75;max-width:62ch;margin:0 0 8px}
+.back{margin:24px 0 0;font-size:14px;font-weight:600}
+.article h2{font-family:"IBM Plex Serif",Georgia,serif;font-size:21px;margin:28px 0 8px;letter-spacing:-.01em}
+.article p{font-size:16px;color:var(--ink-2);line-height:1.75;margin:0 0 14px;max-width:68ch}
+.article ul,.article ol{margin:0 0 14px;padding-left:22px;color:var(--ink-2);font-size:16px;line-height:1.75}
+.article li{margin-bottom:6px}
+.article strong{color:var(--ink)}
+.guide-cta{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin-top:28px}
+.guide-cta p{margin:0;font-size:15px;color:var(--ink-2);line-height:1.65}
+footer{padding:20px 0 0;color:var(--muted);font-size:13px;line-height:1.6;border-top:1px solid var(--line);margin-top:36px}
+footer p{margin:0 0 4px}
+footer a{color:var(--muted);text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+</style>
+<style>.guide-hero{margin:20px 0 8px}.guide-hero img,.guide-diagram img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line)}.guide-diagram{margin:24px 0}.article table{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:15px}.article th,.article td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}.article th{background:var(--surface-2);color:var(--ink)}.article td{color:var(--ink-2)}@media(max-width:640px){.article table{font-size:13.5px}.article th,.article td{padding:7px 8px}}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="name"><a href="/">Syed Zaighum Abbas Shah</a></div>
+  </header>
+
+  <p class="back"><a href="/guides/">&larr; All guides</a></p>
+  <h1>KIBOR explained simply</h1>
+  <p class="lead">KIBOR sounds technical, but it affects ordinary borrowers directly. When it moves, a floating-rate instalment can move with it, sometimes months after you have forgotten the term was in your agreement.</p>
+  <figure class="guide-hero"><img src="/guides/kibor-explained-simply/hero.svg" alt="KIBOR explained simply — illustrated guide header" width="1200" height="630"></figure>
+  <article class="article">
+<h2>The basics first</h2><p>KIBOR stands for Karachi Interbank Offered Rate. It is a benchmark rate at which banks lend to each other, and many loans are priced as KIBOR plus a margin agreed with the customer. Your margin may stay as written while the KIBOR part changes at reset dates stated in the agreement, so the effective rate is not locked unless the product is fixed.</p><h2>Steps worth following</h2><ol><li>Find the pricing line in your offer letter and note the benchmark, margin and reset frequency.</li><li>Ask which KIBOR tenor is used and on what date each reset is calculated.</li><li>Ask the bank to show an instalment example if the benchmark rises or falls.</li><li>Keep the amortisation schedule and compare it after every rate revision notice.</li></ol><h2>Where the money leaks</h2><ul><li>A rising benchmark can increase the instalment or extend the repayment period, depending on the contract.</li><li>A falling benchmark should also be passed on under the agreed formula.</li><li>The margin reflects risk and product type, so two borrowers may not get the same spread.</li><li>Processing and other charges are separate from the benchmark movement.</li></ul><h2>Mistakes that hurt borrowers</h2><ul><li>Thinking the first instalment will stay unchanged on a floating loan.</li><li>Checking only KIBOR headlines without knowing your own margin and reset date.</li><li>Ignoring a revision letter until the higher amount is debited.</li></ul><h2>Questions people ask</h2><p><strong>Does KIBOR affect a fixed-rate loan?</strong> No. A truly fixed rate stays as agreed for the stated period, although other charges in the contract still apply.</p><p><strong>Can I ask for a lower margin later?</strong> You can ask, especially if your repayment record and income have improved, but the bank is not bound to agree.</p><h2>A closer look</h2><p>A useful habit is to keep a small note with your loan file recording the benchmark, margin, reset dates and current effective rate. When a revision letter arrives, compare the new rate with that note instead of relying on memory or social media headlines about rates. If the change does not match the formula in your agreement, ask the bank for a written calculation. Borrowers sometimes celebrate when policy rates fall and then feel cheated when their instalment does not fall immediately; the reset date usually explains the gap. Knowing your own reset cycle removes that confusion. It also helps you budget ahead, because you can see which months may bring a revised instalment and keep a cushion ready rather than being surprised by a debit.</p><h2>How a KIBOR move reaches your pocket</h2>
+<p>A floating-rate agreement normally contains three moving parts: the benchmark, the bank's margin above it, and the reset timetable. If your pricing is written as KIBOR plus a margin, a change in KIBOR does not alter the margin, but it does alter the combined rate at the next reset. The bank may then raise the instalment, keep the instalment and extend the remaining term, or apply another method stated in your agreement. Which method applies matters greatly: extending the term can make the monthly debit look unchanged while quietly adding months of markup.</p>
+<p>Reset frequency also creates a lag. A borrower whose rate resets every few months may not feel a market change immediately, while another borrower at the same bank could be revised sooner because the loan started on a different date. That is why comparing your instalment with a friend's instalment, without knowing both reset dates and margins, tells you very little.</p>
+<h2>Illustrative reset calculation</h2>
+<p>Imagine an outstanding balance of Rs 1,000,000 and, purely for illustration, a combined annual rate that rises from 18 percent to 20 percent at a reset. On a simple annual view, markup on that balance rises from Rs 180,000 to Rs 200,000 a year, a difference of Rs 20,000, or roughly Rs 1,667 a month before the balance falls. A real amortising loan recalculates across a declining balance, so the bank's revised schedule is the authoritative figure. The point of the illustration is scale: a two-percentage-point move on a seven-figure balance is not a rounding error, and your budget should be tested against it before signing.</p>
+<table><thead><tr><th>Item in your file</th><th>Why it matters</th></tr></thead><tbody>
+<tr><td>Benchmark tenor named in the agreement</td><td>Different tenors can move differently; headlines may quote another one</td></tr>
+<tr><td>Margin above KIBOR</td><td>This is the bank-specific part you can compare between offers</td></tr>
+<tr><td>Reset dates</td><td>They tell you when a market move can change your debit</td></tr>
+<tr><td>Revision method</td><td>Instalment change and term extension have different total costs</td></tr>
+</tbody></table>
+<h2>Checking a revision notice</h2>
+<ol><li>Compare the new benchmark figure with the formula and reset date in your agreement.</li><li>Confirm the margin is unchanged unless a separate written revision was agreed.</li><li>Ask for the revised amortisation schedule showing instalment, remaining term and total still payable.</li><li>If the numbers do not reconcile, request a written calculation through the branch or official complaint channel rather than arguing from a news headline.</li></ol>
+<p>Keep revision letters with the original offer. If you later transfer the loan, restructure it or dispute a debit, that paper trail shows exactly how the rate travelled over time.</p>
+<h2>More questions answered</h2>
+<h3>Should I wait for KIBOR to fall before borrowing?</h3>
+<p>Timing the benchmark is speculation. If the purchase is necessary and the instalment survives a stress test at a higher rate, waiting has its own cost. If the purchase is optional and today's instalment already strains income, delay is a budgeting decision, not a market prediction.</p>
+<h3>Why did my instalment not fall when news said rates dropped?</h3>
+<p>Your reset date may not have arrived, the relevant tenor may have moved less than the headline, or the bank may have adjusted term instead of instalment. The revision schedule, not the news, explains your loan.</p>
+<h2>A budget cushion for reset months</h2><p>Because resets arrive on known dates, you can prepare for them like seasonal bills. In the month before a reset, avoid new commitments until the revised instalment is known, and keep the possible increase in a separate savings pocket rather than spending the old, lower payment's headroom. If the rate falls instead, that cushion becomes extra principal repayment or emergency savings. Borrowers who plan around reset dates experience floating rates as manageable variation; borrowers who spend to the limit of the starting instalment experience the same movement as a crisis.</p>
+<h2>Before you decide</h2><p>Before signing a floating loan, make sure a higher instalment would still fit your monthly budget. That stress test matters more than predicting where KIBOR goes next. For related reading, see <a href="/guides/before-taking-a-loan/">before taking a loan</a> and <a href="/guides/profit-rates-explained/">profit rates explained</a>.</p>
+    <figure class="guide-diagram"><img src="/guides/kibor-explained-simply/diagram.svg" alt="Step-by-step diagram for KIBOR explained simply" width="1200" height="340" loading="lazy"></figure>
+    <h2>Related guides</h2>
+    <ul><li><a href="/guides/before-taking-a-loan/">Before you take a loan</a></li><li><a href="/guides/profit-rates-explained/">How profit on a savings account is calculated</a></li><li><a href="/guides/loan-eligibility-check/">Why banks reject loan applications</a></li></ul>
+  </article>
+
+  <footer>
+    <p>Syed Zaighum Abbas Shah &middot; Karachi, Pakistan &middot; <a href="mailto:me@zaighum.co">me@zaighum.co</a> &middot; <a href="/">zaighum.co</a></p>
+    <p>&copy; 2026 Syed Zaighum Abbas Shah</p>
+  </footer>
+</div>
+</body>
+</html>
