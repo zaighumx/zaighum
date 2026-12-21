@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="100 free tools that run in your browser — text, writing, photos, video, files, PDF, money and everyday tools. No sign-up, nothing uploaded anywhere.">
+<meta name="description" content="Free tools that run in your browser — text, writing, photos, video, files, PDF, money and everyday tools. No sign-up, nothing uploaded anywhere.">
 <link rel="canonical" href="https://zaighum.co/tools/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="zaighum.co">
 <meta property="og:title" content="Free Tools — Syed Zaighum Abbas Shah">
-<meta property="og:description" content="100 free tools that run in your browser — text, writing, photos, video, files, PDF, money and everyday tools. No sign-up, nothing uploaded anywhere.">
+<meta property="og:description" content="Free tools that run in your browser — text, writing, photos, video, files, PDF, money and everyday tools. No sign-up, nothing uploaded anywhere.">
 <meta property="og:url" content="https://zaighum.co/tools/">
 <meta property="og:image" content="https://zaighum.co/logos/card-front.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Free Tools — Syed Zaighum Abbas Shah">
-<meta name="twitter:description" content="100 free tools that run in your browser — text, writing, photos, video, files, PDF, money and everyday tools. No sign-up, nothing uploaded anywhere.">
+<meta name="twitter:description" content="Free tools that run in your browser — text, writing, photos, video, files, PDF, money and everyday tools. No sign-up, nothing uploaded anywhere.">
 <link rel="icon" href="data:,">
 <title>Free Tools — Syed Zaighum Abbas Shah</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -71,9 +71,9 @@ footer a{color:var(--muted);text-decoration:underline}
   </header>
 
   <h1>Free Tools</h1>
-  <p class="lead">100 free tools that run in your browser — text, writing, photos, video, files, PDF, money and everyday tools. No sign-up, no account, nothing to install.</p>
+  <p class="lead">Free tools that run in your browser — text, writing, photos, video, files, PDF, money and everyday tools. No sign-up, no account, nothing to install.</p>
   <input class="tool-search" id="tool-search" type="text" placeholder="Search tools — try &quot;loan&quot;, &quot;pdf&quot; or &quot;photo&quot;" aria-label="Search tools">
-  <p class="tool-count" id="tool-count">100 free tools</p>
+  <p class="tool-count" id="tool-count"></p>
   <h2 class="cat" data-cat="Text Tools">Text Tools</h2>
   <p class="cat-sub" data-cat="Text Tools">Count, change and shape plain text.</p>
   <div class="grid">
@@ -548,7 +548,7 @@ footer a{color:var(--muted);text-decoration:underline}
       var anyVisible = Array.prototype.slice.call(g.querySelectorAll('a.card')).some(function(c){ return c.style.display !== 'none'; });
       g.style.display = (!q || anyVisible) ? '' : 'none';
     });
-    count.textContent = q ? (shown + (shown === 1 ? ' tool' : ' tools') + ' found') : '100 free tools';
+    count.textContent = q ? (shown + (shown === 1 ? ' tool' : ' tools') + ' found') : '';
     none.style.display = (q && shown === 0) ? '' : 'none';
   });
 })();
