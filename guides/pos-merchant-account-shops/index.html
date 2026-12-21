@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="How card machines and merchant accounts work for a shop, charges to ask about, and daily settlement checks.">
+<link rel="canonical" href="https://zaighum.co/guides/pos-merchant-account-shops/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="zaighum.co">
+<meta property="og:title" content="POS and merchant accounts for shops — Syed Zaighum Abbas Shah">
+<meta property="og:description" content="How card machines and merchant accounts work for a shop, charges to ask about, and daily settlement checks.">
+<meta property="og:url" content="https://zaighum.co/guides/pos-merchant-account-shops/">
+<meta property="og:image" content="https://zaighum.co/logos/card-front.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="POS and merchant accounts for shops — Syed Zaighum Abbas Shah">
+<meta name="twitter:description" content="How card machines and merchant accounts work for a shop, charges to ask about, and daily settlement checks.">
+<link rel="icon" href="data:,">
+<title>POS and merchant accounts for shops — Syed Zaighum Abbas Shah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f7f5; --surface:#ffffff; --surface-2:#eef1ee;
+  --ink:#0f2236; --ink-2:#334155; --muted:#64748b; --line:#dde3e0;
+  --accent:#0e6b5e; --accent-ink:#0a4f45; --accent-soft:#e6f2ef;
+  --gold:#b9975b; --navy:#0f2236; --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0a141f; --surface:#111e2e; --surface-2:#162638;
+    --ink:#e8eef4; --ink-2:#cbd5e1; --muted:#94a3b8; --line:#22344a;
+    --accent:#2dd4bf; --accent-ink:#5eead4; --accent-soft:#12312c;
+    --gold:#d4b78a; --navy:#0a141f;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:980px;margin:0 auto;padding:40px 20px 64px}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:16px}
+header .name{font-family:"IBM Plex Serif",Georgia,serif;font-size:20px;font-weight:700}
+header .name a{color:var(--ink)}
+h1{font-family:"IBM Plex Serif",Georgia,serif;font-size:32px;line-height:1.1;margin:28px 0 8px;letter-spacing:-.02em}
+.lead{font-size:16.5px;color:var(--ink-2);line-height:1.75;max-width:62ch;margin:0 0 8px}
+.back{margin:24px 0 0;font-size:14px;font-weight:600}
+.article h2{font-family:"IBM Plex Serif",Georgia,serif;font-size:21px;margin:28px 0 8px;letter-spacing:-.01em}
+.article p{font-size:16px;color:var(--ink-2);line-height:1.75;margin:0 0 14px;max-width:68ch}
+.article ul,.article ol{margin:0 0 14px;padding-left:22px;color:var(--ink-2);font-size:16px;line-height:1.75}
+.article li{margin-bottom:6px}
+.article strong{color:var(--ink)}
+.guide-cta{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin-top:28px}
+.guide-cta p{margin:0;font-size:15px;color:var(--ink-2);line-height:1.65}
+footer{padding:20px 0 0;color:var(--muted);font-size:13px;line-height:1.6;border-top:1px solid var(--line);margin-top:36px}
+footer p{margin:0 0 4px}
+footer a{color:var(--muted);text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+</style>
+<style>.guide-hero{margin:20px 0 8px}.guide-hero img,.guide-diagram img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line)}.guide-diagram{margin:24px 0}.article table{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:15px}.article th,.article td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}.article th{background:var(--surface-2);color:var(--ink)}.article td{color:var(--ink-2)}@media(max-width:640px){.article table{font-size:13.5px}.article th,.article td{padding:7px 8px}}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="name"><a href="/">Syed Zaighum Abbas Shah</a></div>
+  </header>
+
+  <p class="back"><a href="/guides/">&larr; All guides</a></p>
+  <h1>POS and merchant accounts for shops</h1>
+  <p class="lead">A card machine at the counter can win sales from customers who carry no cash. It also creates a new money stream to reconcile: sales, bank charges and settlement into your account must agree every day.</p>
+  <figure class="guide-hero"><img src="/guides/pos-merchant-account-shops/hero.svg" alt="POS and merchant accounts for shops — illustrated guide header" width="1200" height="630"></figure>
+  <article class="article">
+<p>With a merchant account, the bank or payment company processes card payments for your shop and settles the money into your bank account, usually after deducting its charges. The machine may be rented, bought or provided under conditions, and settlement timing and charges differ by provider. Get every charge in writing before signing.</p><h2>Why this matters</h2><p>Treat the machine's daily report as part of your cash record. Match card sales to settlement credits, keep charge slips or digital records for disputed payments, and train staff never to refund a card sale in cash. A customer dispute handled with records is a nuisance; without records it is a loss.</p><h2>Steps that keep you safe</h2><ol><li>Compare providers on total charges, machine cost and settlement timing.</li><li>Confirm the merchant account settles into your own business bank account.</li><li>Train staff on sale, void and refund steps before the machine goes live.</li><li>Match the daily machine report to bank credits and note differences.</li><li>Keep transaction records for the period your bank and tax adviser suggest.</li></ol><p>Keep the merchant agreement, charge schedule, machine details and settlement account confirmation with your shop records. Each day, file the POS batch report, note voids and refunds, and match net settlements to bank credits after charges. Record which staff member handled a disputed transaction and retain customer receipts or terminal slips according to your bank's guidance. Daily reconciliation is much easier than explaining a month of card sales, cash refunds and missing settlements from memory.</p><h2>Common mistakes</h2><ul><li>Signing for a machine without asking the full charge schedule.</li><li>Refunding card payments in cash from the till.</li><li>Letting card settlements pile up unchecked for weeks.</li><li>Sharing the merchant login or machine PIN with every staff member.</li></ul><p>Cash refunds for card sales break the audit trail and can hide staff errors or theft. A machine accepted without understanding rental, transaction and settlement charges may also turn small sales into poor value. Train staff on voids and refunds through the terminal, restrict the merchant login and PIN, and investigate settlement differences promptly. Compare providers on the total amount reaching your bank and the speed of settlement, not on the machine offer alone.</p><p>Display card acceptance clearly at the counter and make sure staff know what to do when a transaction is declined or the connection fails. Never write down a customer's full card number to process later; follow the provider's procedure for interrupted sales and keep the terminal receipt.</p><h2>How a card sale travels to your account</h2>
+<p>When a customer pays by card, the machine seeks authorisation from the customer's bank, the transaction is captured for settlement, and the acquiring bank or payment company later credits your account after deducting its charges. Each stage can fail or differ: a declined authorisation means no sale, a captured transaction should appear in the settlement report, and the bank credit should equal captured sales minus agreed charges and any adjustments. Understanding that chain tells you where to look when money is short. Compare the machine's end-of-day total, the settlement report and the bank credit as three separate records, because agreement between any two does not prove the third.</p>
+<p>Settlement timing shapes cash flow. Card sales are not cash in the till, and rent or supplier payments due before settlement need other funds. Ask exactly when settlement lands, how weekends and holidays affect it, and whether different card types settle at different speeds or charges.</p>
+<h2>Questions to settle before signing</h2>
+<ul>
+<li>Merchant discount or service charge for each card type, stated in the agreement and Schedule of Charges.</li>
+<li>Machine rental, installation, paper rolls, maintenance and replacement charges, including who pays for damage.</li>
+<li>Settlement cycle, cut-off time and the report format you will receive for reconciliation.</li>
+<li>Chargeback process: how disputes are notified, what evidence you must produce and within what period.</li>
+<li>Contract length, exit charges and what happens to the machine and data on termination.</li>
+<li>Whether the same arrangement covers QR or wallet payments, and at what separate charge.</li>
+</ul>
+<h2>Illustrative settlement reconciliation</h2>
+<p>Suppose a shop captures card sales of an illustrative Rs 250,000 in a day, and the settlement report shows charges of Rs 4,000 with one refund of Rs 6,000 processed. The expected credit is Rs 240,000, and the bank statement should show that figure with a reference you can tie to the report. If Rs 232,000 arrives instead, the Rs 8,000 gap needs a named reason, such as a chargeback or an additional fee, obtained from the provider in writing. Shops that check only that some money arrived leak small differences daily, and small daily leaks compound into a serious annual sum.</p>
+<table><thead><tr><th>Record</th><th>Checked against</th><th>Difference usually means</th></tr></thead><tbody>
+<tr><td>Machine day total</td><td>Sales register card column</td><td>Missed entry, void or refund not recorded</td></tr>
+<tr><td>Settlement report</td><td>Machine total</td><td>Charges, refunds or chargebacks applied</td></tr>
+<tr><td>Bank credit</td><td>Settlement report net</td><td>Timing cut-off or an unexplained deduction to query</td></tr>
+</tbody></table>
+<h2>Counter discipline and fraud care</h2>
+<p>Train staff to keep the card in the customer's sight, never write down card numbers, and match refund transactions to the original sale. Watch for customers asking to split a payment oddly, use several cards for one purchase, or take goods before authorisation completes. Keep machine receipts and settlement reports for the period your provider and tax adviser recommend, since chargebacks can arrive well after the sale. If the machine is stolen or tampered with, inform the provider immediately through official numbers. Review the merchant statement monthly for charge changes, and renegotiate or compare providers when your card volume grows, using your actual settlement reports as evidence.</p>
+<p><strong>Should I add a surcharge for card payments?</strong> Only if your merchant agreement and current rules permit it, and disclosed to customers before payment. Many shops instead price generally and treat card charges as a cost of winning cashless sales.</p><h2>Questions people ask</h2><p><strong>What is a chargeback?</strong> It is a card payment reversed through the customer's bank after a dispute. Good records and prompt replies help you respond.</p><p><strong>Should a small shop take cards at all?</strong> Compare the charge cost with sales you would otherwise lose, and with the safety of holding less cash. Numbers, not fashion, should decide.</p><p>Related reading: <a href="/guides/pos-machine-payments/">pos machine payments</a>, <a href="/guides/qr-payments-for-shop/">qr payments for shop</a>.</p>
+    <figure class="guide-diagram"><img src="/guides/pos-merchant-account-shops/diagram.svg" alt="Step-by-step diagram for POS and merchant accounts for shops" width="1200" height="340" loading="lazy"></figure>
+    <h2>Related guides</h2>
+    <ul><li><a href="/guides/pos-machine-payments/">Paying by card at shops: POS machines and receipts</a></li><li><a href="/guides/qr-payments-for-shop/">Accepting QR payments at your shop</a></li><li><a href="/guides/shop-daily-cash-record/">A shop&#x27;s daily cash record in five minutes</a></li></ul>
+  </article>
+
+  <footer>
+    <p>Syed Zaighum Abbas Shah &middot; Karachi, Pakistan &middot; <a href="mailto:me@zaighum.co">me@zaighum.co</a> &middot; <a href="/">zaighum.co</a></p>
+    <p>&copy; 2026 Syed Zaighum Abbas Shah</p>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Why Raast transfers can hit daily or per-transaction limits, where those limits come from, and what to do instead of retrying blindly.">
+<link rel="canonical" href="https://zaighum.co/guides/raast-limits-explained/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="zaighum.co">
+<meta property="og:title" content="Raast limits explained: why a transfer is sometimes refused — Syed Zaighum Abbas Shah">
+<meta property="og:description" content="Why Raast transfers can hit daily or per-transaction limits, where those limits come from, and what to do instead of retrying blindly.">
+<meta property="og:url" content="https://zaighum.co/guides/raast-limits-explained/">
+<meta property="og:image" content="https://zaighum.co/logos/card-front.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Raast limits explained: why a transfer is sometimes refused — Syed Zaighum Abbas Shah">
+<meta name="twitter:description" content="Why Raast transfers can hit daily or per-transaction limits, where those limits come from, and what to do instead of retrying blindly.">
+<link rel="icon" href="data:,">
+<title>Raast limits explained: why a transfer is sometimes refused — Syed Zaighum Abbas Shah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f7f5; --surface:#ffffff; --surface-2:#eef1ee;
+  --ink:#0f2236; --ink-2:#334155; --muted:#64748b; --line:#dde3e0;
+  --accent:#0e6b5e; --accent-ink:#0a4f45; --accent-soft:#e6f2ef;
+  --gold:#b9975b; --navy:#0f2236; --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0a141f; --surface:#111e2e; --surface-2:#162638;
+    --ink:#e8eef4; --ink-2:#cbd5e1; --muted:#94a3b8; --line:#22344a;
+    --accent:#2dd4bf; --accent-ink:#5eead4; --accent-soft:#12312c;
+    --gold:#d4b78a; --navy:#0a141f;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:980px;margin:0 auto;padding:40px 20px 64px}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:16px}
+header .name{font-family:"IBM Plex Serif",Georgia,serif;font-size:20px;font-weight:700}
+header .name a{color:var(--ink)}
+h1{font-family:"IBM Plex Serif",Georgia,serif;font-size:32px;line-height:1.1;margin:28px 0 8px;letter-spacing:-.02em}
+.lead{font-size:16.5px;color:var(--ink-2);line-height:1.75;max-width:62ch;margin:0 0 8px}
+.back{margin:24px 0 0;font-size:14px;font-weight:600}
+.article h2{font-family:"IBM Plex Serif",Georgia,serif;font-size:21px;margin:28px 0 8px;letter-spacing:-.01em}
+.article p{font-size:16px;color:var(--ink-2);line-height:1.75;margin:0 0 14px;max-width:68ch}
+.article ul,.article ol{margin:0 0 14px;padding-left:22px;color:var(--ink-2);font-size:16px;line-height:1.75}
+.article li{margin-bottom:6px}
+.article strong{color:var(--ink)}
+.guide-cta{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin-top:28px}
+.guide-cta p{margin:0;font-size:15px;color:var(--ink-2);line-height:1.65}
+footer{padding:20px 0 0;color:var(--muted);font-size:13px;line-height:1.6;border-top:1px solid var(--line);margin-top:36px}
+footer p{margin:0 0 4px}
+footer a{color:var(--muted);text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+</style>
+<style>.guide-hero{margin:20px 0 8px}.guide-hero img,.guide-diagram img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line)}.guide-diagram{margin:24px 0}.article table{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:15px}.article th,.article td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}.article th{background:var(--surface-2);color:var(--ink)}.article td{color:var(--ink-2)}@media(max-width:640px){.article table{font-size:13.5px}.article th,.article td{padding:7px 8px}}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="name"><a href="/">Syed Zaighum Abbas Shah</a></div>
+  </header>
+
+  <p class="back"><a href="/guides/">&larr; All guides</a></p>
+  <h1>Raast limits explained: why a transfer is sometimes refused</h1>
+  <p class="lead">Your transfer was refused even though the balance was there. Before you assume the system is broken, consider limits: Raast payments pass through several layers of caps, and any one of them can stop a payment that looks perfectly normal.</p>
+  <figure class="guide-hero"><img src="/guides/raast-limits-explained/hero.svg" alt="Raast limits explained: why a transfer is sometimes refused — illustrated guide header" width="1200" height="630"></figure>
+  <article class="article">
+<h2>Limits come from more than one place</h2><p>A Raast payment is checked against limits set at different levels. The payment system itself has rules for how the service operates. Your bank or wallet provider sets limits for its own customers, often based on the type of account you hold and how fully it is verified. Your own app may also let you set a personal daily cap for safety. On top of that, a basic wallet account and a full bank account are not treated the same, so two people sending the same amount can get different results. This is why advice from a friend — it worked for me — proves very little about your account.</p><h2>Why limits exist at all</h2><p>Limits are partly about fraud control. If a phone is stolen or an account is taken over, a cap slows down how much can leave before the owner notices. They also help providers manage risk on accounts opened with limited verification. That does not make a refused urgent payment any less frustrating, but it does mean the fix is usually administrative — verify more fully, raise a limit through your provider, or use another channel — rather than retrying the same payment again and again and hoping. Repeated failed attempts can also trigger security checks that make the next attempt harder.</p><h2>Step by step</h2><ol><li>Read the refusal message carefully and note exactly what it says; screenshot it for your records, hiding any sensitive details before sharing it with anyone.</li><li>Open the limits or transaction settings section in your official bank or wallet app to see the caps that apply to your account. If the app does not show them, check the provider's official website or ask through its official helpline.</li><li>Check whether you already sent money today — a daily cap counts everything, including payments you made hours earlier and forgot.</li><li>If the amount is above a per-transaction cap, ask your provider about raising it or about which channel they recommend for larger transfers, such as a branch visit or another transfer type in the app.</li><li>If your account is a basic or partially verified wallet, ask what full verification requires and whether it changes your limits. Requirements vary by provider, so rely on official guidance.</li><li>Once you know the actual cap, plan the payment around it instead of guessing.</li></ol><h2>Common mistakes</h2><ul><li><strong>Splitting without thinking.</strong> Sending many smaller payments to dodge a cap can look suspicious to monitoring systems and may still hit the daily total.</li><li><strong>Trusting old screenshots.</strong> Limits change; a figure in a forwarded message may be outdated or for a different account type.</li><li><strong>Asking an agent to bypass limits.</strong> No shop agent can override your provider's caps, and anyone claiming otherwise is a risk.</li><li><strong>Retrying at midnight assumptions.</strong> How and when a daily limit resets depends on the provider; check rather than assume.</li></ul><h2>Questions people ask</h2><p><strong>Are Raast limits the same for every bank?</strong> No. System rules are common, but each bank and wallet provider sets customer limits by account type and verification level, so check your own provider's official information.</p><p><strong>Can I raise my limit?</strong> Often yes, through fuller verification or a request in the app or branch, but the process and any charges vary — ask your provider directly.</p><p><strong>A payment failed but money left my account. What now?</strong> Do not resend immediately. Save the reference, check your history, and follow the reversal guidance in <a href="/guides/bill-payment-failed/">bill payment failed</a> and your provider's complaint process.</p>
+<h2>Work out which limit actually stopped you</h2>
+<p>A refusal message is more useful when you read it literally. A message about a single transaction points to a per-payment cap. A message about the day points to everything you have already sent since the limit period began. A message about your account type suggests verification level is the constraint, and no amount of retrying will change it that evening. Keep a short note of the exact wording, the amount attempted and the time, because a helpline agent can do far more with those three facts than with a general complaint that Raast is not working. Also check the receiving side: an incoming limit or a wallet that is not fully verified can cause trouble even when your own sending limit is fine.</p>
+<table><thead><tr><th>What you see</th><th>Likely layer</th><th>Sensible next move</th></tr></thead><tbody>
+<tr><td>Amount too large for one payment</td><td>Per-transaction cap</td><td>Ask your provider about a higher cap or another channel</td></tr>
+<tr><td>Daily limit reached</td><td>Everything sent in the period</td><td>Review today's history before trying again</td></tr>
+<tr><td>Upgrade or verify account</td><td>Verification level</td><td>Complete verification through official steps</td></tr>
+<tr><td>Receiver cannot accept</td><td>Receiving account limits</td><td>Receiver checks their own account status</td></tr>
+</tbody></table>
+<h2>Planning a larger payment without drama</h2>
+<p>Take an illustrative case: you must pay Rs 180,000 towards a family obligation and your app refuses the full amount. Guessing and splitting it into many pieces on the spot is the worst response, because the daily total may still block you and a burst of similar payments can trigger security review. Instead, check the limits shown for your account, ask your bank which channel it recommends for that size of transfer, and agree the method and timing with the receiver in advance. A branch-assisted transfer or an IBAN-based payment may suit a large, formal amount better anyway, since the record shows full account details. Where a fee applies to the alternative channel, it will be stated in your bank's Schedule of Charges or on the confirmation screen; compare that stated figure rather than relying on what a colleague paid last year.</p>
+<h2>Questions that come up after a refusal</h2>
+<p><strong>Does receiving money count towards my sending limit?</strong> Sending and receiving are usually treated separately, but the receiving account can have its own incoming restrictions, especially for basic wallets. If a sender says their payment was refused, both sides may need to check.</p>
+<p><strong>Will waiting until tomorrow always fix it?</strong> Only if the block was a daily cap and the period has reset under your provider's rules. A per-transaction cap or an unverified account will refuse the same amount tomorrow as well.</p>
+<p><strong>Can I set my own lower limit?</strong> Some apps let customers reduce daily caps for safety, which is worth doing if you rarely send large amounts. Look in transaction or security settings, and remember you set it before blaming the bank during an emergency.</p>
+<p>For choosing between transfer methods when one rail is capped, compare the options in <a href="/guides/ibft-vs-raast-vs-wallet-transfer/">IBFT, Raast and wallet transfers</a>.</p>
+<p>Related reading: <a href="/guides/raast/">raast</a>, <a href="/guides/wallet-to-bank-transfer/">wallet to bank transfer</a>.</p>
+    <figure class="guide-diagram"><img src="/guides/raast-limits-explained/diagram.svg" alt="Step-by-step diagram for Raast limits explained: why a transfer is sometimes refused" width="1200" height="340" loading="lazy"></figure>
+    <h2>Related guides</h2>
+    <ul><li><a href="/guides/raast/">Raast: send money with just a mobile number</a></li><li><a href="/guides/wallet-to-bank-transfer/">Moving money between your wallet and bank</a></li><li><a href="/guides/bank-charges-statement/">Reading your bank statement</a></li></ul>
+  </article>
+
+  <footer>
+    <p>Syed Zaighum Abbas Shah &middot; Karachi, Pakistan &middot; <a href="mailto:me@zaighum.co">me@zaighum.co</a> &middot; <a href="/">zaighum.co</a></p>
+    <p>&copy; 2026 Syed Zaighum Abbas Shah</p>
+  </footer>
+</div>
+</body>
+</html>

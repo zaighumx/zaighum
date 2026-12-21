@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Accepting QR payments for freelance work and home businesses: displaying your code, confirming receipt, and keeping records.">
+<link rel="canonical" href="https://zaighum.co/guides/qr-payments-freelancers-home-business/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="zaighum.co">
+<meta property="og:title" content="QR payments for freelancers and home businesses — Syed Zaighum Abbas Shah">
+<meta property="og:description" content="Accepting QR payments for freelance work and home businesses: displaying your code, confirming receipt, and keeping records.">
+<meta property="og:url" content="https://zaighum.co/guides/qr-payments-freelancers-home-business/">
+<meta property="og:image" content="https://zaighum.co/logos/card-front.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="QR payments for freelancers and home businesses — Syed Zaighum Abbas Shah">
+<meta name="twitter:description" content="Accepting QR payments for freelance work and home businesses: displaying your code, confirming receipt, and keeping records.">
+<link rel="icon" href="data:,">
+<title>QR payments for freelancers and home businesses — Syed Zaighum Abbas Shah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f7f5; --surface:#ffffff; --surface-2:#eef1ee;
+  --ink:#0f2236; --ink-2:#334155; --muted:#64748b; --line:#dde3e0;
+  --accent:#0e6b5e; --accent-ink:#0a4f45; --accent-soft:#e6f2ef;
+  --gold:#b9975b; --navy:#0f2236; --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0a141f; --surface:#111e2e; --surface-2:#162638;
+    --ink:#e8eef4; --ink-2:#cbd5e1; --muted:#94a3b8; --line:#22344a;
+    --accent:#2dd4bf; --accent-ink:#5eead4; --accent-soft:#12312c;
+    --gold:#d4b78a; --navy:#0a141f;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:980px;margin:0 auto;padding:40px 20px 64px}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:16px}
+header .name{font-family:"IBM Plex Serif",Georgia,serif;font-size:20px;font-weight:700}
+header .name a{color:var(--ink)}
+h1{font-family:"IBM Plex Serif",Georgia,serif;font-size:32px;line-height:1.1;margin:28px 0 8px;letter-spacing:-.02em}
+.lead{font-size:16.5px;color:var(--ink-2);line-height:1.75;max-width:62ch;margin:0 0 8px}
+.back{margin:24px 0 0;font-size:14px;font-weight:600}
+.article h2{font-family:"IBM Plex Serif",Georgia,serif;font-size:21px;margin:28px 0 8px;letter-spacing:-.01em}
+.article p{font-size:16px;color:var(--ink-2);line-height:1.75;margin:0 0 14px;max-width:68ch}
+.article ul,.article ol{margin:0 0 14px;padding-left:22px;color:var(--ink-2);font-size:16px;line-height:1.75}
+.article li{margin-bottom:6px}
+.article strong{color:var(--ink)}
+.guide-cta{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin-top:28px}
+.guide-cta p{margin:0;font-size:15px;color:var(--ink-2);line-height:1.65}
+footer{padding:20px 0 0;color:var(--muted);font-size:13px;line-height:1.6;border-top:1px solid var(--line);margin-top:36px}
+footer p{margin:0 0 4px}
+footer a{color:var(--muted);text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+</style>
+<style>.guide-hero{margin:20px 0 8px}.guide-hero img,.guide-diagram img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line)}.guide-diagram{margin:24px 0}.article table{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:15px}.article th,.article td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}.article th{background:var(--surface-2);color:var(--ink)}.article td{color:var(--ink-2)}@media(max-width:640px){.article table{font-size:13.5px}.article th,.article td{padding:7px 8px}}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="name"><a href="/">Syed Zaighum Abbas Shah</a></div>
+  </header>
+
+  <p class="back"><a href="/guides/">&larr; All guides</a></p>
+  <h1>QR payments for freelancers and home businesses</h1>
+  <p class="lead">A printed QR code on your desk or a code image in a chat can turn your phone into a till. For freelancers and home businesses, QR acceptance is cheap and professional — provided you confirm every payment yourself and keep records like a business, not a hobby.</p>
+  <figure class="guide-hero"><img src="/guides/qr-payments-freelancers-home-business/hero.svg" alt="QR payments for freelancers and home businesses — illustrated guide header" width="1200" height="630"></figure>
+  <article class="article">
+<h2>Setting up to accept QR payments</h2><p>Your bank or wallet app can usually generate a personal or merchant QR linked to your account. Where providers offer merchant options, they may include features like payment notifications, settlement to a bank account and sales records; terms, limits and any charges vary and change, so compare official provider information before choosing. Generate the code inside your official app, print or save it clearly, and test it with a small payment from a family member to confirm the title customers see is your name or business name exactly as you want it displayed.</p><h2>Confirming and recording each sale</h2><p>The golden rule: a customer's screenshot is not payment. Confirm the credit in your own app or notification before handing over goods or delivering files. Screenshots can be old, edited or from a payment that later failed. For each sale, record the date, customer, item or service, amount and reference in a simple register or spreadsheet; those records support everything from pricing decisions to tax filing. For larger orders, consider asking for an advance through the same channel, agreed in writing in chat, so both sides share the same understanding before work begins.</p><h2>Step by step</h2><ol><li>Generate your QR inside your official bank or wallet app and check the title it displays.</li><li>Test with a small payment and confirm the money lands in the intended account.</li><li>Display the printed code where customers pay, or share the code image in chat for remote orders, keeping it unchanged and legible.</li><li>For each sale, wait for confirmation on your own phone before delivering goods or files.</li><li>Record date, customer, item, amount and reference in your sales register the same day.</li><li>Reconcile the register with your account history weekly and investigate differences while they are fresh.</li></ol><h2>Common mistakes</h2><ul><li><strong>Trusting customer screenshots.</strong> Only your own confirmation counts.</li><li><strong>Using a personal code with a confusing title.</strong> Customers hesitate when the name does not match the business.</li><li><strong>No sales record.</strong> Memory cannot reconstruct a month of small payments.</li><li><strong>Mixing business and personal money.</strong> A dedicated account or wallet makes records and tax far easier.</li></ul><h2>Questions people ask</h2><p><strong>Do I need a merchant account or is a personal QR enough?</strong> It depends on your volume and provider rules. Ask providers about merchant options, limits and charges officially, and choose based on your actual sales pattern.</p><p><strong>A customer says they paid but nothing arrived. What now?</strong> Ask for the transaction reference and check your history; if it is really absent, the customer should query their provider with that reference.</p><p><strong>How do I avoid QR scams as a seller?</strong> Read <a href="/guides/qr-code-payment-scams/">QR code payment scams</a> and never scan a customer's code to receive money — receiving never requires scanning and entering a PIN.</p>
+<h2>Personal QR or merchant setup?</h2>
+<p>A personal QR linked to your wallet or account is quick to generate and fine for occasional sales. A merchant arrangement, where your provider offers one, may add payment notifications, settlement into a bank account, transaction reports and higher limits, sometimes with charges or conditions attached. The right choice depends on volume: a home baker taking a few orders a week needs simplicity and reliable confirmation, while a freelancer billing several clients monthly benefits from records that separate work income from household money. Compare official provider information on limits, settlement timing and any charges before deciding, and revisit the choice when your volume changes. Whatever you choose, the title customers see should be the name they expect — your name or your business name — because a mismatch makes careful customers hesitate and careless ones pay the wrong code.</p>
+<table><thead><tr><th>Need</th><th>Personal QR</th><th>Merchant setup</th></tr></thead><tbody>
+<tr><td>Occasional small sales</td><td>Usually enough</td><td>May be more than needed</td></tr>
+<tr><td>Regular client billing</td><td>Workable with your own register</td><td>Reports help reconciliation</td></tr>
+<tr><td>Higher incoming amounts</td><td>Check account limits</td><td>Ask about merchant limits</td></tr>
+<tr><td>Separating business money</td><td>Use a dedicated account</td><td>Settlement to business account</td></tr>
+</tbody></table>
+<h2>An illustrative order, paid and recorded</h2>
+<p>Suppose a customer orders goods worth Rs 4,500, as an illustration, and pays by scanning your code. You wait for the credit confirmation on your own phone, check the amount, and only then pack the order. In your register you write the date, customer name, item, amount and reference. At week's end, you compare the register total with credits in the account; a difference means a missing entry or a payment that never landed, and you investigate while memories are fresh. That weekly habit is what turns QR acceptance from a convenience into a business system, and it produces exactly the records you will want for pricing decisions and tax filing. If a customer insists they paid but nothing appears, ask for their reference and check again before dispatch — a screenshot alone never releases goods.</p>
+<h2>Display, tampering and remote orders</h2>
+<ul>
+<li>Print the code clearly, test the printed copy yourself, and replace it if it fades or tears.</li>
+<li>Check displayed codes regularly; a sticker placed over yours by someone else redirects payments.</li>
+<li>For remote orders, send the code image through your usual business chat and confirm the title with the customer.</li>
+<li>Never scan a customer's code to receive payment, and never enter your PIN to accept money.</li>
+<li>Keep business receipts and the register together, backed up, month by month.</li>
+</ul>
+<p>Shop-focused detail sits in <a href="/guides/qr-payments-shops/">QR payments for shops</a>, and the money-management side in <a href="/guides/home-business-money/">home business money</a>.</p>
+<h2>Pricing, advances and partial payments</h2>
+<p>QR acceptance works best when the commercial terms are agreed before money moves. State the total price, any delivery charge, and whether an advance is required, in the same chat where you send the code. For custom or large orders, an advance through QR with a clear note protects you from materials bought for a customer who disappears, while the balance on completion protects the customer. Record advances and balances as separate register entries tied to the same order, so the final total reconciles. If a customer overpays by mistake, refund the difference through a traceable transfer with a note, rather than cash adjustments nobody can later prove.</p>
+<p>Review your payment records monthly alongside your prices. If most customers pay instantly by QR, your pricing and ordering process are working; repeated partial payments and chases signal terms that need tightening.</p>
+<p>Related reading: <a href="/guides/qr-payments-shops/">qr payments shops</a>, <a href="/guides/home-business-money/">home business money</a>.</p>
+    <figure class="guide-diagram"><img src="/guides/qr-payments-freelancers-home-business/diagram.svg" alt="Step-by-step diagram for QR payments for freelancers and home businesses" width="1200" height="340" loading="lazy"></figure>
+    <h2>Related guides</h2>
+    <ul><li><a href="/guides/qr-payments-shops/">Paying at shops with QR codes</a></li><li><a href="/guides/home-business-money/">Separating home money from business money</a></li><li><a href="/guides/digital-khata-apps/">Digital khata apps for shopkeepers</a></li></ul>
+  </article>
+
+  <footer>
+    <p>Syed Zaighum Abbas Shah &middot; Karachi, Pakistan &middot; <a href="mailto:me@zaighum.co">me@zaighum.co</a> &middot; <a href="/">zaighum.co</a></p>
+    <p>&copy; 2026 Syed Zaighum Abbas Shah</p>
+  </footer>
+</div>
+</body>
+</html>

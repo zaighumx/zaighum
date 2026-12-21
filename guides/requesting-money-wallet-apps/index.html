@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="How payment requests work, when to use them, and how to tell a real request from a scam that looks like one.">
+<link rel="canonical" href="https://zaighum.co/guides/requesting-money-wallet-apps/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="zaighum.co">
+<meta property="og:title" content="Requesting money through wallet and banking apps — Syed Zaighum Abbas Shah">
+<meta property="og:description" content="How payment requests work, when to use them, and how to tell a real request from a scam that looks like one.">
+<meta property="og:url" content="https://zaighum.co/guides/requesting-money-wallet-apps/">
+<meta property="og:image" content="https://zaighum.co/logos/card-front.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Requesting money through wallet and banking apps — Syed Zaighum Abbas Shah">
+<meta name="twitter:description" content="How payment requests work, when to use them, and how to tell a real request from a scam that looks like one.">
+<link rel="icon" href="data:,">
+<title>Requesting money through wallet and banking apps — Syed Zaighum Abbas Shah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f7f5; --surface:#ffffff; --surface-2:#eef1ee;
+  --ink:#0f2236; --ink-2:#334155; --muted:#64748b; --line:#dde3e0;
+  --accent:#0e6b5e; --accent-ink:#0a4f45; --accent-soft:#e6f2ef;
+  --gold:#b9975b; --navy:#0f2236; --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0a141f; --surface:#111e2e; --surface-2:#162638;
+    --ink:#e8eef4; --ink-2:#cbd5e1; --muted:#94a3b8; --line:#22344a;
+    --accent:#2dd4bf; --accent-ink:#5eead4; --accent-soft:#12312c;
+    --gold:#d4b78a; --navy:#0a141f;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:980px;margin:0 auto;padding:40px 20px 64px}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:16px}
+header .name{font-family:"IBM Plex Serif",Georgia,serif;font-size:20px;font-weight:700}
+header .name a{color:var(--ink)}
+h1{font-family:"IBM Plex Serif",Georgia,serif;font-size:32px;line-height:1.1;margin:28px 0 8px;letter-spacing:-.02em}
+.lead{font-size:16.5px;color:var(--ink-2);line-height:1.75;max-width:62ch;margin:0 0 8px}
+.back{margin:24px 0 0;font-size:14px;font-weight:600}
+.article h2{font-family:"IBM Plex Serif",Georgia,serif;font-size:21px;margin:28px 0 8px;letter-spacing:-.01em}
+.article p{font-size:16px;color:var(--ink-2);line-height:1.75;margin:0 0 14px;max-width:68ch}
+.article ul,.article ol{margin:0 0 14px;padding-left:22px;color:var(--ink-2);font-size:16px;line-height:1.75}
+.article li{margin-bottom:6px}
+.article strong{color:var(--ink)}
+.guide-cta{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin-top:28px}
+.guide-cta p{margin:0;font-size:15px;color:var(--ink-2);line-height:1.65}
+footer{padding:20px 0 0;color:var(--muted);font-size:13px;line-height:1.6;border-top:1px solid var(--line);margin-top:36px}
+footer p{margin:0 0 4px}
+footer a{color:var(--muted);text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+</style>
+<style>.guide-hero{margin:20px 0 8px}.guide-hero img,.guide-diagram img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line)}.guide-diagram{margin:24px 0}.article table{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:15px}.article th,.article td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}.article th{background:var(--surface-2);color:var(--ink)}.article td{color:var(--ink-2)}@media(max-width:640px){.article table{font-size:13.5px}.article th,.article td{padding:7px 8px}}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="name"><a href="/">Syed Zaighum Abbas Shah</a></div>
+  </header>
+
+  <p class="back"><a href="/guides/">&larr; All guides</a></p>
+  <h1>Requesting money through wallet and banking apps</h1>
+  <p class="lead">A payment request flips the usual flow: instead of the sender typing your number, you send them a ready-made request for an exact amount. Used well it removes errors; misunderstood, it is also a shape that scams like to copy.</p>
+  <figure class="guide-hero"><img src="/guides/requesting-money-wallet-apps/hero.svg" alt="Requesting money through wallet and banking apps — illustrated guide header" width="1200" height="630"></figure>
+  <article class="article">
+<h2>What a request actually does</h2><p>In apps that offer it, you enter the other person's number or select a contact, type the amount and a note, and they receive a request they can approve or decline. Approving sends the money from their account to yours with the details already filled in, which prevents wrong-number and wrong-amount mistakes. Nothing moves until the other person approves with their own PIN or biometric check. Features, naming and availability vary by provider and change over time, so explore your official app's payments section rather than assuming a friend's app works like yours.</p><h2>The scam that wears a request's clothes</h2><p>Fraudsters exploit the fact that requests arrive looking official. The dangerous version is a call or message claiming a request is actually a refund, a prize or a verification — and that entering your PIN will bring money in. It will not: approving a request sends money out. Read every request screen as a payment you are making, because that is what it is. If you were not expecting a request, decline it and contact the supposed sender through a number you already trust. No bank, wallet provider or marketplace needs you to approve a request to receive money you are owed.</p><h2>Step by step</h2><ol><li>Open your official app and find the request option in payments; if your provider does not offer it, share your Raast ID or number instead.</li><li>Select the person from contacts or enter their number carefully, then check the title shown.</li><li>Enter the exact amount and a note that explains what it is for, so the receiver recognises it instantly.</li><li>Send the request and tell the person through your normal chat that it is coming, especially for larger amounts.</li><li>When they approve, confirm the money arrived in your history before considering the matter closed.</li><li>If a request expires or is declined, talk to the person rather than sending repeated requests.</li></ol><h2>Common mistakes</h2><ul><li><strong>Approving an unexpected request.</strong> Treat it like a stranger asking for cash, because functionally it is.</li><li><strong>Believing a request brings money in.</strong> Approving sends money out; receiving never requires your PIN.</li><li><strong>Vague notes.</strong> Payment explains nothing; name the bill, item or occasion.</li><li><strong>Requesting from the wrong contact.</strong> Check the title, especially with similar names.</li></ul><h2>Questions people ask</h2><p><strong>Can someone take money from me just by sending a request?</strong> No. Money moves only if you approve with your PIN or biometric check, which is why you must read the screen before approving anything.</p><p><strong>What if I approved a scam request?</strong> Contact your provider immediately through official channels, save the transaction details, and follow <a href="/guides/report-fraud-where-how/">report fraud: where and how</a>.</p><p><strong>Why use requests instead of sharing my number?</strong> The amount and destination are pre-filled, reducing typos — useful for bills, sales and group splits.</p>
+<h2>When a request is better than sharing your number</h2>
+<p>Sharing a number invites two classic errors: the payer mistypes a digit, or sends the wrong amount from memory. A request removes both, because the destination and amount arrive pre-filled and the payer only checks and approves. That makes requests ideal for a shopkeeper collecting from regular customers, a freelancer billing a client, or the organiser of a group gift collecting fixed contributions. It is less suited to open-ended situations where the payer should decide the amount, such as a donation, and it can feel abrupt if sent without warning to someone who was not expecting it. A short message first — I am sending a request for the electricity share — turns a surprising notification into an expected one.</p>
+<table><thead><tr><th>Situation</th><th>Request or number?</th><th>Reason</th></tr></thead><tbody>
+<tr><td>Exact bill share</td><td>Request</td><td>Amount pre-filled, no arithmetic</td></tr>
+<tr><td>Freelance invoice</td><td>Request with clear note</td><td>Matches your invoice record</td></tr>
+<tr><td>Family support</td><td>Either, by habit</td><td>Comfort matters more than format</td></tr>
+<tr><td>Donation</td><td>Share details instead</td><td>Donor chooses the amount</td></tr>
+<tr><td>Stranger buying from you</td><td>Request, then verify credit</td><td>Confirmation in your own history</td></tr>
+</tbody></table>
+<h2>Reading a request you receive</h2>
+<p>Treat an incoming request exactly like a payment screen, because approving it is a payment. Check who sent it, the amount, and the note, and ask whether you were expecting it. An illustrative trap: a caller claiming to be from a marketplace says your refund is ready and a request will arrive that you must approve to receive it. Approving sends your money to the caller. The same trick is dressed up as prize money, account verification, or a buyer paying you for an item you listed. The rule that defeats every version is simple — money coming to you never requires your PIN, your approval of a request, or a code read over the phone. Decline unexpected requests and contact the supposed sender on a number you already trust.</p>
+<h2>Keeping requests tidy</h2>
+<ul>
+<li>Write notes a stranger could understand: what, for whom, and which month or invoice.</li>
+<li>Cancel or let expire requests that were sent in error, and tell the person so they do not approve a stale one.</li>
+<li>Do not send repeated requests as reminders within the same day; one polite message works better.</li>
+<li>Confirm the credit in your history after approval, especially before handing over goods.</li>
+<li>Check whether your provider charges for this feature in its official fee information, rather than assuming.</li>
+</ul>
+<p>Used this way, requests reduce both errors and embarrassment. The related habit of settling shared costs on the spot is covered in <a href="/guides/splitting-bills-wallet-apps/">splitting bills with wallet apps</a>.</p>
+<h2>Requests in small business</h2>
+<p>For a freelancer or home seller, a request with a clear note functions like a mini-invoice: amount, purpose and destination arrive together, and the approval creates a matching credit in your history. Pair it with a simple register entry so each credit can be tied to a client and a job. Agree payment timing before starting work, and send the request when the agreed stage is complete rather than days later from memory. If a client says they approved but nothing arrived, ask for their reference and check your history before redoing anything. Clear requests, sent promptly and recorded properly, make a small business look organised because it is organised.</p>
+<p>Watch expiry behaviour too: if your provider expires unapproved requests, tell the payer the timeframe so a late approval does not confuse either side's records.</p>
+<p>Related reading: <a href="/guides/raast/">raast</a>, <a href="/guides/avoid-bank-fraud/">avoid bank fraud</a>.</p>
+    <figure class="guide-diagram"><img src="/guides/requesting-money-wallet-apps/diagram.svg" alt="Step-by-step diagram for Requesting money through wallet and banking apps" width="1200" height="340" loading="lazy"></figure>
+    <h2>Related guides</h2>
+    <ul><li><a href="/guides/raast/">Raast: send money with just a mobile number</a></li><li><a href="/guides/avoid-bank-fraud/">How to spot a bank scam call</a></li><li><a href="/guides/fake-customer-care-numbers/">Fake bank helpline numbers on Google</a></li></ul>
+  </article>
+
+  <footer>
+    <p>Syed Zaighum Abbas Shah &middot; Karachi, Pakistan &middot; <a href="mailto:me@zaighum.co">me@zaighum.co</a> &middot; <a href="/">zaighum.co</a></p>
+    <p>&copy; 2026 Syed Zaighum Abbas Shah</p>
+  </footer>
+</div>
+</body>
+</html>
