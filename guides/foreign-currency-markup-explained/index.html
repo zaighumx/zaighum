@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Why a foreign purchase costs more rupees than the exchange rate suggests, and how to estimate the real cost before you pay.">
+<link rel="canonical" href="https://zaighum.co/guides/foreign-currency-markup-explained/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="zaighum.co">
+<meta property="og:title" content="Foreign currency markup on card payments — Syed Zaighum Abbas Shah">
+<meta property="og:description" content="Why a foreign purchase costs more rupees than the exchange rate suggests, and how to estimate the real cost before you pay.">
+<meta property="og:url" content="https://zaighum.co/guides/foreign-currency-markup-explained/">
+<meta property="og:image" content="https://zaighum.co/logos/card-front.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Foreign currency markup on card payments — Syed Zaighum Abbas Shah">
+<meta name="twitter:description" content="Why a foreign purchase costs more rupees than the exchange rate suggests, and how to estimate the real cost before you pay.">
+<link rel="icon" href="data:,">
+<title>Foreign currency markup on card payments — Syed Zaighum Abbas Shah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f7f5; --surface:#ffffff; --surface-2:#eef1ee;
+  --ink:#0f2236; --ink-2:#334155; --muted:#64748b; --line:#dde3e0;
+  --accent:#0e6b5e; --accent-ink:#0a4f45; --accent-soft:#e6f2ef;
+  --gold:#b9975b; --navy:#0f2236; --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0a141f; --surface:#111e2e; --surface-2:#162638;
+    --ink:#e8eef4; --ink-2:#cbd5e1; --muted:#94a3b8; --line:#22344a;
+    --accent:#2dd4bf; --accent-ink:#5eead4; --accent-soft:#12312c;
+    --gold:#d4b78a; --navy:#0a141f;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:980px;margin:0 auto;padding:40px 20px 64px}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:16px}
+header .name{font-family:"IBM Plex Serif",Georgia,serif;font-size:20px;font-weight:700}
+header .name a{color:var(--ink)}
+h1{font-family:"IBM Plex Serif",Georgia,serif;font-size:32px;line-height:1.1;margin:28px 0 8px;letter-spacing:-.02em}
+.lead{font-size:16.5px;color:var(--ink-2);line-height:1.75;max-width:62ch;margin:0 0 8px}
+.back{margin:24px 0 0;font-size:14px;font-weight:600}
+.article h2{font-family:"IBM Plex Serif",Georgia,serif;font-size:21px;margin:28px 0 8px;letter-spacing:-.01em}
+.article p{font-size:16px;color:var(--ink-2);line-height:1.75;margin:0 0 14px;max-width:68ch}
+.article ul,.article ol{margin:0 0 14px;padding-left:22px;color:var(--ink-2);font-size:16px;line-height:1.75}
+.article li{margin-bottom:6px}
+.article strong{color:var(--ink)}
+.guide-cta{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin-top:28px}
+.guide-cta p{margin:0;font-size:15px;color:var(--ink-2);line-height:1.65}
+footer{padding:20px 0 0;color:var(--muted);font-size:13px;line-height:1.6;border-top:1px solid var(--line);margin-top:36px}
+footer p{margin:0 0 4px}
+footer a{color:var(--muted);text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+</style>
+<style>.guide-hero{margin:20px 0 8px}.guide-hero img,.guide-diagram img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line)}.guide-diagram{margin:24px 0}.article table{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:15px}.article th,.article td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}.article th{background:var(--surface-2);color:var(--ink)}.article td{color:var(--ink-2)}@media(max-width:640px){.article table{font-size:13.5px}.article th,.article td{padding:7px 8px}}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="name"><a href="/">Syed Zaighum Abbas Shah</a></div>
+  </header>
+
+  <p class="back"><a href="/guides/">&larr; All guides</a></p>
+  <h1>Foreign currency markup on card payments</h1>
+  <p class="lead">The price on a foreign website is not the amount that leaves your account. Conversion markup and charges sit between the two — here is how to see them coming.</p>
+  <figure class="guide-hero"><img src="/guides/foreign-currency-markup-explained/hero.svg" alt="Foreign currency markup on card payments — illustrated guide header" width="1200" height="630"></figure>
+  <article class="article">
+<h2>What it is and why it matters</h2><p>When you pay in dollars, pounds or another currency with a Pakistani card, the amount is converted into rupees before it hits your account or statement. The conversion uses a rate set through the card scheme and your bank, and banks generally add a foreign currency markup — a percentage on top — plus sometimes a separate international transaction charge. The exact markup and charges vary by bank and card type and are listed in the Schedule of Charges. The result is that the rupee amount is always higher than a quick internet exchange-rate calculation suggests.</p><h2>What to check first</h2><ul><li><strong>Two layers of cost</strong> — the conversion rate itself, then the bank's markup and any transaction charge on top.</li><li><strong>Rate timing</strong> — the rate applied may be from the processing date, not the moment you clicked pay, so amounts can shift slightly.</li><li><strong>Refunds convert back</strong> — a foreign refund is converted again, so you may not receive the exact rupees you paid.</li><li><strong>Compare before travel</strong> — markup differences between cards matter more on large spending than annual fee differences.</li></ul><h2>Step by step</h2><ol><li>Check your bank's Schedule of Charges for the foreign currency markup and international transaction charges on your card.</li><li>Before a large foreign payment, estimate the rupee cost including markup, not just the headline rate.</li><li>Keep alerts on and compare the charged amount with your estimate.</li><li>If a terminal abroad offers to charge you in rupees, understand that its conversion may cost more; compare carefully.</li><li>Review the statement after travel to see total conversion costs and learn for next time.</li></ol><h2>Common mistakes</h2><ul><li>Budgeting a trip using an internet exchange rate with no markup added.</li><li>Choosing to pay in rupees at a foreign terminal without checking the rate being offered.</li><li>Expecting a foreign refund to return the exact rupee amount originally charged.</li><li>Comparing cards only on annual fee while ignoring markup on heavy foreign spending.</li></ul><h2>Questions people ask</h2><p><strong>Where can I see my bank's markup?</strong> In the Schedule of Charges for your card, and reflected in the converted amount on your statement.</p><p><strong>Why did the amount change between purchase and statement?</strong> Conversion may use the rate on the processing date, which can differ from the purchase moment.</p><p><strong>Is cash exchange always cheaper than card?</strong> Not always — it depends on the exchange rate, markup and charges on both sides. Compare the full cost.</p><p>The markup percentage and any separate international transaction charge on foreign spending are set for your exact card variant, so find both in your bank's Schedule of Charges before estimating what a purchase abroad will really cost. Related reading: <a href="/guides/bank-charges-statement/">bank charges statement</a> and <a href="/guides/send-money-abroad-rules/">send money abroad rules</a>.</p>
+<h2>The three layers inside one foreign debit</h2>
+<p>When a foreign purchase appears on your statement in rupees, up to three things have happened to the original price. First, the scheme converts the foreign amount using its own exchange rate for that day. Second, your bank may add a foreign transaction markup, expressed as a percentage, under its Schedule of Charges. Third, taxes or duties that apply to the transaction under current rules may be added where relevant. Because the layers are combined into one debit, customers often compare the result with the open-market rate they saw online and conclude they were overcharged. Sometimes they were, by a markup they never read; often they are simply seeing conversion plus a disclosed markup doing exactly what the terms said.</p>
+<table><thead><tr><th>Layer</th><th>Who sets it</th><th>Where to verify</th></tr></thead><tbody>
+<tr><td>Base conversion rate</td><td>The card scheme's daily rate</td><td>Scheme rate tools where published</td></tr>
+<tr><td>Bank markup percentage</td><td>Your issuing bank</td><td>Schedule of Charges for your card variant</td></tr>
+<tr><td>Applicable taxes</td><td>Government rules in force</td><td>Statement breakdown; bank or FBR guidance</td></tr>
+<tr><td>Merchant-side conversion</td><td>The foreign terminal or website, if you choose rupees</td><td>Amount shown on screen before you confirm</td></tr>
+</tbody></table>
+<h2>A worked example with round illustrative numbers</h2>
+<p>Suppose, purely for illustration, you buy something priced at 100 units of a foreign currency, and the scheme rate that day converts it to Rs 28,000. Suppose your bank's markup were an illustrative three percent. The markup adds Rs 840, bringing the debit to about Rs 28,840 before any applicable tax. If a second card from another bank carried an illustrative one percent markup, the same purchase would debit about Rs 28,280 — a difference of Rs 560 on one modest purchase. Scale that to a holiday or a semester of foreign subscriptions and the markup line outweighs most annual-fee differences. None of these percentages is quoted from a real bank; they exist to show the arithmetic you should run with your own bank's published figure.</p>
+<h2>Pay in local currency or rupees?</h2>
+<p>Foreign terminals and some websites offer to bill you in rupees, a service that converts at a rate set by the merchant's provider. It feels transparent because you see the rupee figure before paying, but that rate usually includes a generous margin. Paying in the local currency and letting the scheme and your bank convert is generally cheaper, and you can still estimate the debit from the day's rate plus your known markup. When both amounts are displayed, compare them properly: the rupee option is final, while the local-currency option will convert at a rate close to, not exactly, today's.</p>
+<h2>Reducing the cost honestly</h2>
+<ul>
+<li>Know your markup percentage before you travel; it is printed in the Schedule of Charges, not a secret to discover afterwards.</li>
+<li>If you spend abroad often, weigh markup heavily when choosing a card, even against a higher annual fee.</li>
+<li>Avoid foreign ATM withdrawals where possible, since cash abroad can attract separate charges on top of conversion.</li>
+<li>For subscriptions billed abroad, check whether the service offers local-currency billing through a Pakistani payment route.</li>
+<li>Keep receipts showing the foreign amount, so statement entries can be matched and real errors disputed with evidence.</li>
+</ul>
+<h2>When the debit looks wrong</h2>
+<p>Reconstruct before complaining: take the foreign amount from the receipt, apply a plausible scheme rate for the transaction date — note the settlement date may differ from the purchase date, and the rate used is generally the settlement one — then add your bank's markup. If the result is close to the debit, the system worked as disclosed. If it is far off, or the same purchase appears twice, raise it with the bank with the receipt attached. Currency movements between purchase and settlement explain small differences; they do not explain duplicates.</p>
+<h2>More markup questions</h2>
+<h3>Does markup apply to refunds too?</h3>
+<p>A refund converts back at the rate on its own settlement date, so you may receive slightly more or less than the original debit, and markup treatment on refunds follows bank policy. Small differences are normal; missing refunds are not.</p>
+<h3>Is markup the same on debit and credit cards?</h3>
+<p>Not necessarily; each card variant has its own line in the Schedule of Charges. Compare the exact cards you hold, and see <a href="/guides/bank-charges-statement/">how charges appear on statements</a> to find the entries.</p>
+<h3>Can I avoid markup by holding a foreign currency account?</h3>
+<p>Some banks offer cards linked to foreign currency accounts, which change the conversion picture but bring their own rules and charges. Ask the bank for the full terms rather than assuming it is automatically cheaper.</p>
+    <figure class="guide-diagram"><img src="/guides/foreign-currency-markup-explained/diagram.svg" alt="Step-by-step diagram for Foreign currency markup on card payments" width="1200" height="340" loading="lazy"></figure>
+    <h2>Related guides</h2>
+    <ul><li><a href="/guides/bank-charges-statement/">Reading your bank statement</a></li><li><a href="/guides/send-money-abroad-rules/">Sending money abroad: the rules for ordinary people</a></li><li><a href="/guides/international-remittance-receive/">Receiving money from abroad</a></li></ul>
+  </article>
+
+  <footer>
+    <p>Syed Zaighum Abbas Shah &middot; Karachi, Pakistan &middot; <a href="mailto:me@zaighum.co">me@zaighum.co</a> &middot; <a href="/">zaighum.co</a></p>
+    <p>&copy; 2026 Syed Zaighum Abbas Shah</p>
+  </footer>
+</div>
+</body>
+</html>

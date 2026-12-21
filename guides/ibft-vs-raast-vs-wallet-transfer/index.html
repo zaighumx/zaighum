@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="A plain comparison of interbank transfer, Raast and wallet-to-wallet payments so you pick the right one for each job.">
+<link rel="canonical" href="https://zaighum.co/guides/ibft-vs-raast-vs-wallet-transfer/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="zaighum.co">
+<meta property="og:title" content="IBFT, Raast and wallet transfers: choosing the right rail — Syed Zaighum Abbas Shah">
+<meta property="og:description" content="A plain comparison of interbank transfer, Raast and wallet-to-wallet payments so you pick the right one for each job.">
+<meta property="og:url" content="https://zaighum.co/guides/ibft-vs-raast-vs-wallet-transfer/">
+<meta property="og:image" content="https://zaighum.co/logos/card-front.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="IBFT, Raast and wallet transfers: choosing the right rail — Syed Zaighum Abbas Shah">
+<meta name="twitter:description" content="A plain comparison of interbank transfer, Raast and wallet-to-wallet payments so you pick the right one for each job.">
+<link rel="icon" href="data:,">
+<title>IBFT, Raast and wallet transfers: choosing the right rail — Syed Zaighum Abbas Shah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f7f5; --surface:#ffffff; --surface-2:#eef1ee;
+  --ink:#0f2236; --ink-2:#334155; --muted:#64748b; --line:#dde3e0;
+  --accent:#0e6b5e; --accent-ink:#0a4f45; --accent-soft:#e6f2ef;
+  --gold:#b9975b; --navy:#0f2236; --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0a141f; --surface:#111e2e; --surface-2:#162638;
+    --ink:#e8eef4; --ink-2:#cbd5e1; --muted:#94a3b8; --line:#22344a;
+    --accent:#2dd4bf; --accent-ink:#5eead4; --accent-soft:#12312c;
+    --gold:#d4b78a; --navy:#0a141f;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:980px;margin:0 auto;padding:40px 20px 64px}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:16px}
+header .name{font-family:"IBM Plex Serif",Georgia,serif;font-size:20px;font-weight:700}
+header .name a{color:var(--ink)}
+h1{font-family:"IBM Plex Serif",Georgia,serif;font-size:32px;line-height:1.1;margin:28px 0 8px;letter-spacing:-.02em}
+.lead{font-size:16.5px;color:var(--ink-2);line-height:1.75;max-width:62ch;margin:0 0 8px}
+.back{margin:24px 0 0;font-size:14px;font-weight:600}
+.article h2{font-family:"IBM Plex Serif",Georgia,serif;font-size:21px;margin:28px 0 8px;letter-spacing:-.01em}
+.article p{font-size:16px;color:var(--ink-2);line-height:1.75;margin:0 0 14px;max-width:68ch}
+.article ul,.article ol{margin:0 0 14px;padding-left:22px;color:var(--ink-2);font-size:16px;line-height:1.75}
+.article li{margin-bottom:6px}
+.article strong{color:var(--ink)}
+.guide-cta{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin-top:28px}
+.guide-cta p{margin:0;font-size:15px;color:var(--ink-2);line-height:1.65}
+footer{padding:20px 0 0;color:var(--muted);font-size:13px;line-height:1.6;border-top:1px solid var(--line);margin-top:36px}
+footer p{margin:0 0 4px}
+footer a{color:var(--muted);text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+</style>
+<style>.guide-hero{margin:20px 0 8px}.guide-hero img,.guide-diagram img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line)}.guide-diagram{margin:24px 0}.article table{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:15px}.article th,.article td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}.article th{background:var(--surface-2);color:var(--ink)}.article td{color:var(--ink-2)}@media(max-width:640px){.article table{font-size:13.5px}.article th,.article td{padding:7px 8px}}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="name"><a href="/">Syed Zaighum Abbas Shah</a></div>
+  </header>
+
+  <p class="back"><a href="/guides/">&larr; All guides</a></p>
+  <h1>IBFT, Raast and wallet transfers: choosing the right rail</h1>
+  <p class="lead">Your app probably offers several ways to send the same money, with names that explain nothing. IBFT, Raast and wallet transfers differ in destination, speed, information needed and limits — and picking the right one prevents most failed-payment headaches.</p>
+  <figure class="guide-hero"><img src="/guides/ibft-vs-raast-vs-wallet-transfer/hero.svg" alt="IBFT, Raast and wallet transfers: choosing the right rail — illustrated guide header" width="1200" height="630"></figure>
+  <article class="article">
+<h2>What each one is for</h2><p>A wallet-to-wallet transfer moves money inside one provider's system, usually by mobile number, and suits small everyday payments between people on the same wallet. Raast moves money instantly between participating banks and wallets, typically using a mobile number linked as a Raast ID or account details, and suits person-to-person payments across providers. IBFT — interbank funds transfer — is the older bank-to-bank route using account number or IBAN, commonly used for larger or more formal payments where full account details are appropriate. Availability, limits and any charges for each vary by provider and account type and can change, so the confirmation screen in your official app is where you verify the actual terms before approving.</p><h2>Choosing in practice</h2><p>Ask three questions. Where is the money going — a wallet, a bank account, or either? How much — everyday small amounts or a sum that deserves full account details and a formal record? And how will you prove it later — a note and reference for rent or a deposit matters more than for splitting lunch. For a new receiver, whichever rail you choose, verify the account title on the confirmation screen and consider a small test payment before a large one. If a payment fails on one rail, understand why before trying another; a limit problem on one method may follow you to the next.</p><h2>Step by step</h2><ol><li>Identify the destination: same wallet, another wallet, or a bank account.</li><li>For wallet-to-wallet, confirm the receiver's number and title; for Raast, confirm the Raast ID title; for IBFT, enter the IBAN or account number carefully and check the fetched title.</li><li>Compare the amount with your account's limits for that method, shown in the app or official fee and limit information.</li><li>Read the confirmation screen fully — receiver, amount, any charge — before entering your PIN.</li><li>Add a clear payment note for anything you may need to prove later.</li><li>Save the receipt and reference, especially for larger or formal payments.</li></ol><h2>Common mistakes</h2><ul><li><strong>Using IBAN for every small payment.</strong> Long numbers invite typos when a Raast ID would do.</li><li><strong>Assuming all methods are instant always.</strong> Processing can vary by provider, timing and checks; read the app's messaging.</li><li><strong>Ignoring charges on the confirmation screen.</strong> Costs differ by method and provider and change over time.</li><li><strong>Skipping the title check on familiar names.</strong> Saved details can be outdated if someone changed accounts.</li></ul><h2>Questions people ask</h2><p><strong>Which is best for paying rent?</strong> The one that gives a clear record to the landlord's correct account with a note naming the month — often a bank transfer or Raast to their account, agreed with the landlord.</p><p><strong>Can I Raast money to a wallet?</strong> Where the wallet participates and the number is linked, generally yes; the title check confirms the destination before you send.</p><p><strong>Why did IBFT ask for more details?</strong> Bank-to-bank transfers rely on account identifiers, so accurate IBAN entry and title verification matter. See <a href="/guides/iban-explained/">IBAN explained</a>.</p>
+<h2>The three rails side by side</h2>
+<table><thead><tr><th>Feature</th><th>Wallet to wallet</th><th>Raast</th><th>IBFT</th></tr></thead><tbody>
+<tr><td>Typical identifier</td><td>Mobile number</td><td>Mobile number as Raast ID, or account details</td><td>Account number or IBAN</td></tr>
+<tr><td>Best for</td><td>Small payments, same provider</td><td>Instant person-to-person across banks and wallets</td><td>Larger, formal bank payments</td></tr>
+<tr><td>Speed</td><td>Usually immediate within the provider</td><td>Built for instant settlement</td><td>Depends on bank processing and timing</td></tr>
+<tr><td>Record quality</td><td>Note and reference in app</td><td>Note and reference in app</td><td>Full account details on statement</td></tr>
+<tr><td>Main caution</td><td>Receiver must use same wallet</td><td>Number must point to intended account</td><td>Long IBAN must be entered exactly</td></tr>
+</tbody></table>
+<p>Availability, limits and charges for each route are set by providers and account types, so the comparison that matters is the one on your confirmation screen at the moment of sending. A route that is free for one customer may carry a charge for another, and limits that suit daily spending may block a property deposit. Read the screen, including any fee line, before approving; that habit matters more than memorising which rail is supposedly cheapest this year.</p>
+<h2>Choosing for three common payments</h2>
+<p>For an illustrative lunch share of Rs 900 to a friend on the same wallet, wallet-to-wallet is fastest and the note settles the record. For an illustrative Rs 25,000 family transfer to a relative who banks elsewhere, Raast to their mobile number is convenient provided the title shown matches them. For an illustrative Rs 400,000 payment connected to a formal obligation, an IBAN-based transfer with a clear note creates the record both sides may need later, and a branch visit may be sensible if app limits intervene. Notice the pattern: as the amount and consequences grow, you trade a little convenience for stronger identification and documentation. Whichever rail you pick, a first payment to a new receiver deserves a small test amount and a title check.</p>
+<h2>When a payment fails on one rail</h2>
+<p>A failure is information. If the cause was a limit, switching rails may help or may hit a similar cap on the same account. If the cause was wrong details, switching rails with the same wrong details only fails differently. If money was debited without completion, follow the reversal process for that payment before sending a replacement, or you may pay twice. Understanding the identifier you used — number, Raast ID or IBAN — also tells you what to double-check next time. The background in <a href="/guides/raast/">Raast</a> and <a href="/guides/iban-explained/">IBAN explained</a> fills in how those identifiers work.</p>
+<h2>Notes and references make the rail matter less</h2>
+<p>Whichever method you choose, a clear payment note and a saved reference are what make the transfer provable later. Write notes that name the purpose and period — rent for a named month, repayment of a named loan, fee for a named term — rather than vague words that mean nothing in a year. Share the reference with the receiver for large payments so both records match. If a dispute ever arises, the side with the reference, the note and the confirmation screen wins the argument quickly. Choosing the right rail gets money there; documenting it properly keeps the matter closed.</p>
+<p>Also confirm the receiver's preferred method before sending a large amount. A receiver whose wallet cannot accept the sum, or who banks somewhere your method reaches slowly, would rather agree the route in advance than untangle it afterwards.</p>
+<p>Related reading: <a href="/guides/raast/">raast</a>, <a href="/guides/iban-explained/">iban explained</a>.</p>
+    <figure class="guide-diagram"><img src="/guides/ibft-vs-raast-vs-wallet-transfer/diagram.svg" alt="Step-by-step diagram for IBFT, Raast and wallet transfers: choosing the right rail" width="1200" height="340" loading="lazy"></figure>
+    <h2>Related guides</h2>
+    <ul><li><a href="/guides/raast/">Raast: send money with just a mobile number</a></li><li><a href="/guides/iban-explained/">What is an IBAN and where to find yours</a></li><li><a href="/guides/wallet-to-bank-transfer/">Moving money between your wallet and bank</a></li></ul>
+  </article>
+
+  <footer>
+    <p>Syed Zaighum Abbas Shah &middot; Karachi, Pakistan &middot; <a href="mailto:me@zaighum.co">me@zaighum.co</a> &middot; <a href="/">zaighum.co</a></p>
+    <p>&copy; 2026 Syed Zaighum Abbas Shah</p>
+  </footer>
+</div>
+</body>
+</html>

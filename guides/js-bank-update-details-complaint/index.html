@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Updating contact details at JS Bank and complaining in writing when something goes wrong.">
+<link rel="canonical" href="https://zaighum.co/guides/js-bank-update-details-complaint/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="zaighum.co">
+<meta property="og:title" content="JS Bank detail updates and complaints: keep records current — Syed Zaighum Abbas Shah">
+<meta property="og:description" content="Updating contact details at JS Bank and complaining in writing when something goes wrong.">
+<meta property="og:url" content="https://zaighum.co/guides/js-bank-update-details-complaint/">
+<meta property="og:image" content="https://zaighum.co/logos/card-front.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="JS Bank detail updates and complaints: keep records current — Syed Zaighum Abbas Shah">
+<meta name="twitter:description" content="Updating contact details at JS Bank and complaining in writing when something goes wrong.">
+<link rel="icon" href="data:,">
+<title>JS Bank detail updates and complaints: keep records current — Syed Zaighum Abbas Shah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f7f5; --surface:#ffffff; --surface-2:#eef1ee;
+  --ink:#0f2236; --ink-2:#334155; --muted:#64748b; --line:#dde3e0;
+  --accent:#0e6b5e; --accent-ink:#0a4f45; --accent-soft:#e6f2ef;
+  --gold:#b9975b; --navy:#0f2236; --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0a141f; --surface:#111e2e; --surface-2:#162638;
+    --ink:#e8eef4; --ink-2:#cbd5e1; --muted:#94a3b8; --line:#22344a;
+    --accent:#2dd4bf; --accent-ink:#5eead4; --accent-soft:#12312c;
+    --gold:#d4b78a; --navy:#0a141f;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:980px;margin:0 auto;padding:40px 20px 64px}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:16px}
+header .name{font-family:"IBM Plex Serif",Georgia,serif;font-size:20px;font-weight:700}
+header .name a{color:var(--ink)}
+h1{font-family:"IBM Plex Serif",Georgia,serif;font-size:32px;line-height:1.1;margin:28px 0 8px;letter-spacing:-.02em}
+.lead{font-size:16.5px;color:var(--ink-2);line-height:1.75;max-width:62ch;margin:0 0 8px}
+.back{margin:24px 0 0;font-size:14px;font-weight:600}
+.article h2{font-family:"IBM Plex Serif",Georgia,serif;font-size:21px;margin:28px 0 8px;letter-spacing:-.01em}
+.article p{font-size:16px;color:var(--ink-2);line-height:1.75;margin:0 0 14px;max-width:68ch}
+.article ul,.article ol{margin:0 0 14px;padding-left:22px;color:var(--ink-2);font-size:16px;line-height:1.75}
+.article li{margin-bottom:6px}
+.article strong{color:var(--ink)}
+.guide-cta{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin-top:28px}
+.guide-cta p{margin:0;font-size:15px;color:var(--ink-2);line-height:1.65}
+footer{padding:20px 0 0;color:var(--muted);font-size:13px;line-height:1.6;border-top:1px solid var(--line);margin-top:36px}
+footer p{margin:0 0 4px}
+footer a{color:var(--muted);text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+</style>
+<style>.guide-hero{margin:20px 0 8px}.guide-hero img,.guide-diagram img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line)}.guide-diagram{margin:24px 0}.article table{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:15px}.article th,.article td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}.article th{background:var(--surface-2);color:var(--ink)}.article td{color:var(--ink-2)}@media(max-width:640px){.article table{font-size:13.5px}.article th,.article td{padding:7px 8px}}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="name"><a href="/">Syed Zaighum Abbas Shah</a></div>
+  </header>
+
+  <p class="back"><a href="/guides/">&larr; All guides</a></p>
+  <h1>JS Bank detail updates and complaints: keep records current</h1>
+  <p class="lead">Outdated records and verbal complaints share a result: nothing moves. Keeping your mobile number, address and nominee current, and putting problems in writing with a reference number, makes the bank able to help you.</p>
+  <figure class="guide-hero"><img src="/guides/js-bank-update-details-complaint/hero.svg" alt="JS Bank detail updates and complaints: keep records current — illustrated guide header" width="1200" height="630"></figure>
+  <article class="article">
+<p>Your registered number receives codes and alerts, your address receives cards, and your nominee record guides the bank if something happens to you. Treat all three as part of account security, not office decoration. See <a href="/guides/change-mobile-number-bank/">changing your bank mobile number</a> and <a href="/guides/nominee-in-bank-account/">nominee guidance</a>.</p>
+<h2>Updating details</h2>
+<ol>
+<li>Carry original CNIC, account number, new SIM in your phone and address proof for a new address.</li>
+<li>Fill the update form carefully and complete identity and biometric verification at the branch.</li>
+<li>Ask whether app access, alerts or card delivery need fresh setup.</li>
+<li>Ask staff to read the new number back from the system and confirm when the change takes effect.</li>
+<li>Test with a small transaction and confirm the alert arrives; update Raast and wallet links tied to the old number.</li>
+</ol>
+<p>Some updates may be possible digitally, while number changes commonly need branch verification. Confirm the current route through official channels only.</p>
+<h2>Complaining in writing</h2>
+<ol>
+<li>Gather dates, amounts, references, alerts and receipts, and write a short timeline.</li>
+<li>Lodge the complaint through an official channel: branch, app option where available, official helpline, or published complaint form or email.</li>
+<li>State what correction you want and obtain the complaint reference number.</li>
+<li>Ask the expected timeline and follow up using the same reference.</li>
+</ol>
+<h2>If fraud is involved</h2>
+<ul>
+<li>Block the card and change app password first, then complain.</li>
+<li>Keep fraudster messages as evidence.</li>
+<li>Never pay a recovery agent; victims are targeted again. See <a href="/guides/report-fraud-where-how/">reporting fraud</a>.</li>
+<li>Never share PINs or codes with callers about your case.</li>
+</ul>
+<h2>Escalation</h2>
+<p>If the bank's final written response leaves you dissatisfied, escalate to the State Bank of Pakistan through the Sunwai portal and to the Banking Mohtasib Pakistan with your complaint number and the bank reply attached. A complete paper trail, showing fair chance given to the bank, makes escalation effective.</p>
+<p><strong>Small charge query?</strong> Still use a reference number. Small queries answered verbally have a habit of returning next month with no record of the promise made.</p>
+<h2>Keeping a home record</h2><p>Maintain one folder, paper or digital, for bank matters: account details, nominee record, update form copies, complaint references and replies. Date every entry. When a problem arises, this folder turns a stressful search into a five-minute assembly of evidence. Tell a trusted family member where it lives, without sharing PINs or passwords. Good records are quiet protection for the whole household, especially when the person who usually handles banking is ill or travelling.</p>
+<p>Review your bank records once a year, alongside CNIC and family documents, so small updates happen before they become urgent.</p>
+<h2>Current details are your first line of defence</h2>
+<p>Alerts, codes, cards and letters all travel to the details on bank record. When those details are current, fraud is spotted in minutes and documents reach your hands. When they are stale, warnings go to an old SIM and cards to a former address, and small problems grow quietly into lockouts and losses.</p>
+<table><thead><tr><th>Detail</th><th>Protects</th><th>Update when</th></tr></thead><tbody>
+<tr><td>Mobile number</td><td>Codes, alerts, app access</td><td>You change SIM or number</td></tr>
+<tr><td>Address</td><td>Card and cheque delivery</td><td>You move home</td></tr>
+<tr><td>Email</td><td>Statements and notices</td><td>You change or lose an inbox</td></tr>
+<tr><td>Nominee</td><td>Family clarity after an emergency</td><td>Marriage, children, bereavement</td></tr>
+</tbody></table>
+<h2>Proof, charges and honest timelines</h2>
+<p>Detail updates need proof suited to the change, and whether a charge applies follows bank policy and the current Schedule of Charges. Complaints, by contrast, should never require paying an intermediary. Ask for the complaint reference and expected timeframe in writing, and if a disputed charge is upheld, ask the bank to identify it in the schedule that applied at the time.</p>
+<h2>Illustrative example: a complaint that answers itself</h2>
+<p>Imagine, illustratively, writing: &quot;On the second of this month my account was debited Rs 18,250 for a card purchase I did not make; the alert reached me at the time shown in the attached screenshot; I blocked the card the same evening and now request investigation and reversal.&quot; Dates, amount, evidence and one clear request give the investigator a complete starting file. Compare that with a message saying only that money is missing, which guarantees a round of questions before work begins.</p>
+<h2>If fraud is involved, order matters</h2>
+<ul>
+<li>Block the card or app access first, through official channels.</li>
+<li>Change passwords and PINs that may have been exposed.</li>
+<li>Then complain in writing with timeline, references and copies of evidence.</li>
+<li>Report new suspicious entries under the same reference.</li>
+<li>Refuse paid recovery agents; they commonly target fraud victims a second time.</li>
+</ul>
+<h2>Questions about updates and complaints</h2>
+<p><strong>Can I update my number through the app?</strong> Some changes start digitally, while identity-linked changes may need branch verification. Ask through official channels and distrust chat links promising instant changes.</p>
+<p><strong>What if the bank's answer does not satisfy me?</strong> Request the final response in writing, then escalate with the full file to the State Bank's Sunwai route or Banking Mohtasib Pakistan.</p>
+<p><strong>How long should I keep complaint records?</strong> Keep references, replies and statements until the matter is closed and at least one later statement confirms any reversal, stored where only you control access.</p>
+<h2>Keeping a home record that settles arguments</h2>
+<p>Maintain one folder, paper or digital, for bank matters: account details, update acknowledgements, complaint references, important statements and closure confirmations. When a dispute arises months later, that folder is the difference between evidence and recollection. Note dates and names after every significant call or visit while memory is fresh.</p>
+<p>Review the folder once a year. Confirm nominee and contact details still reflect your life, remove cards and documents for closed accounts, and make sure a trusted family member knows the folder exists. Financial organisation is unglamorous, and it is also what protects a family when the person who handled everything is suddenly unavailable.</p>
+<p>Keep PINs and passwords out of this folder without exception; it should guide, never unlock.</p>
+    <figure class="guide-diagram"><img src="/guides/js-bank-update-details-complaint/diagram.svg" alt="Step-by-step diagram for JS Bank detail updates and complaints: keep records current" width="1200" height="340" loading="lazy"></figure>
+    <h2>Related guides</h2>
+    <ul><li><a href="/guides/change-mobile-number-bank/">Updating your mobile number and address at the bank</a></li><li><a href="/guides/report-fraud-where-how/">Where and how to report fraud in Pakistan</a></li><li><a href="/guides/nominee-in-bank-account/">Adding a nominee to your bank account</a></li><li><a href="/guides/avoid-bank-fraud/">How to spot a bank scam call</a></li></ul>
+  </article>
+
+  <footer>
+    <p>Syed Zaighum Abbas Shah &middot; Karachi, Pakistan &middot; <a href="mailto:me@zaighum.co">me@zaighum.co</a> &middot; <a href="/">zaighum.co</a></p>
+    <p>&copy; 2026 Syed Zaighum Abbas Shah</p>
+  </footer>
+</div>
+</body>
+</html>

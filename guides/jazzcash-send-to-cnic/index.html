@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="How JazzCash send-to-CNIC works, what the receiver needs and how to avoid wrong-person payments.">
+<link rel="canonical" href="https://zaighum.co/guides/jazzcash-send-to-cnic/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="zaighum.co">
+<meta property="og:title" content="Sending money to a CNIC through JazzCash — Syed Zaighum Abbas Shah">
+<meta property="og:description" content="How JazzCash send-to-CNIC works, what the receiver needs and how to avoid wrong-person payments.">
+<meta property="og:url" content="https://zaighum.co/guides/jazzcash-send-to-cnic/">
+<meta property="og:image" content="https://zaighum.co/logos/card-front.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sending money to a CNIC through JazzCash — Syed Zaighum Abbas Shah">
+<meta name="twitter:description" content="How JazzCash send-to-CNIC works, what the receiver needs and how to avoid wrong-person payments.">
+<link rel="icon" href="data:,">
+<title>Sending money to a CNIC through JazzCash — Syed Zaighum Abbas Shah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f7f5; --surface:#ffffff; --surface-2:#eef1ee;
+  --ink:#0f2236; --ink-2:#334155; --muted:#64748b; --line:#dde3e0;
+  --accent:#0e6b5e; --accent-ink:#0a4f45; --accent-soft:#e6f2ef;
+  --gold:#b9975b; --navy:#0f2236; --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0a141f; --surface:#111e2e; --surface-2:#162638;
+    --ink:#e8eef4; --ink-2:#cbd5e1; --muted:#94a3b8; --line:#22344a;
+    --accent:#2dd4bf; --accent-ink:#5eead4; --accent-soft:#12312c;
+    --gold:#d4b78a; --navy:#0a141f;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:980px;margin:0 auto;padding:40px 20px 64px}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:16px}
+header .name{font-family:"IBM Plex Serif",Georgia,serif;font-size:20px;font-weight:700}
+header .name a{color:var(--ink)}
+h1{font-family:"IBM Plex Serif",Georgia,serif;font-size:32px;line-height:1.1;margin:28px 0 8px;letter-spacing:-.02em}
+.lead{font-size:16.5px;color:var(--ink-2);line-height:1.75;max-width:62ch;margin:0 0 8px}
+.back{margin:24px 0 0;font-size:14px;font-weight:600}
+.article h2{font-family:"IBM Plex Serif",Georgia,serif;font-size:21px;margin:28px 0 8px;letter-spacing:-.01em}
+.article p{font-size:16px;color:var(--ink-2);line-height:1.75;margin:0 0 14px;max-width:68ch}
+.article ul,.article ol{margin:0 0 14px;padding-left:22px;color:var(--ink-2);font-size:16px;line-height:1.75}
+.article li{margin-bottom:6px}
+.article strong{color:var(--ink)}
+.guide-cta{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin-top:28px}
+.guide-cta p{margin:0;font-size:15px;color:var(--ink-2);line-height:1.65}
+footer{padding:20px 0 0;color:var(--muted);font-size:13px;line-height:1.6;border-top:1px solid var(--line);margin-top:36px}
+footer p{margin:0 0 4px}
+footer a{color:var(--muted);text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+</style>
+<style>.guide-hero{margin:20px 0 8px}.guide-hero img,.guide-diagram img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line)}.guide-diagram{margin:24px 0}.article table{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:15px}.article th,.article td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}.article th{background:var(--surface-2);color:var(--ink)}.article td{color:var(--ink-2)}@media(max-width:640px){.article table{font-size:13.5px}.article th,.article td{padding:7px 8px}}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="name"><a href="/">Syed Zaighum Abbas Shah</a></div>
+  </header>
+
+  <p class="back"><a href="/guides/">&larr; All guides</a></p>
+  <h1>Sending money to a CNIC through JazzCash</h1>
+  <p class="lead">Sending to a CNIC can help when the receiver does not have a wallet, but exact identity details and collection instructions matter.</p>
+  <figure class="guide-hero"><img src="/guides/jazzcash-send-to-cnic/hero.svg" alt="Sending money to a CNIC through JazzCash — illustrated guide header" width="1200" height="630"></figure>
+  <article class="article">
+<h2>When this option helps</h2><p>Send-to-CNIC is useful when the receiver cannot receive directly into a wallet or bank account and needs to collect cash through an authorised point. Check current availability, limits, charges and collection requirements in the official JazzCash app before sending. Confirm the receiver full name and CNIC details directly with them through a trusted conversation, not from a forwarded message that could be altered.</p><h2>Sending steps</h2><ol><li>Open the official JazzCash app and choose the send money option for CNIC collection if available.</li><li>Enter receiver details carefully and compare the name shown or entered with their CNIC spelling.</li><li>Check amount, charges and total debit before confirming with your PIN.</li><li>Save the transaction reference and tell the receiver the collection instructions through a private channel.</li><li>Ask the receiver to take original CNIC to an authorised point and complete biometric or identity checks required.</li><li>Confirm collection with the receiver and keep the record until both sides agree it is complete.</li></ol><h2>Safety checks</h2><p>Never send collection codes or references to a third person who claims to help. If the receiver name or CNIC digit is wrong, contact official JazzCash support immediately and ask about correction or reversal options. Do not send a second payment until the first is resolved. For large amounts, consider whether a bank transfer to an account in the receiver name gives a clearer record.</p><h2>Common mistakes</h2><ul><li>Typing one CNIC digit incorrectly and assuming collection will still work.</li><li>Sharing transaction details publicly or in a group chat.</li><li>Sending to a CNIC for a business payment that needs invoice records.</li><li>Not checking collection point timings before the receiver travels.</li></ul><h2>Questions people ask</h2><p><strong>What does the receiver need?</strong> Usually original CNIC and transaction details, but check current official instructions. <strong>Can I cancel?</strong> It depends on status and whether money has been collected, so contact official support quickly. Speed matters more than arguing with an agent.</p><h2>Preparing the receiver for collection</h2><p>Tell the receiver exactly where to go, what original document to carry, and what name the payment was sent under. Warn them not to pay anyone outside the authorised point who offers to collect on their behalf. If travel is long, confirm service point availability before they leave home. After collection, ask them to confirm the amount received and keep any receipt. This short preparation prevents a wasted journey and reduces pressure to accept help from strangers.</p><h2>When sending to a CNIC makes sense</h2>
+<p>Sending money to a CNIC lets a receiver without a wallet or bank account collect cash from an authorised agent by proving identity. It suits elderly relatives, workers without accounts, or urgent help to someone whose phone or wallet is unavailable. It is less suitable for large amounts, repeated payments or anyone who can receive a direct wallet or bank transfer, because collection adds travel, agent hours and identity checks at the other end.</p>
+<h2>Sending steps with checks built in</h2>
+<ol>
+<li>Obtain the receiver's full name and CNIC number directly from them, ideally read from the card.</li>
+<li>Enter the details in the official app and compare every digit before confirming.</li>
+<li>Check the amount, fee and total debit shown on the confirmation screen.</li>
+<li>Confirm only when the receiver name matches the person you intend to pay.</li>
+<li>Save the transaction reference and share collection details with the receiver privately.</li>
+<li>Ask the receiver to confirm collection, and keep the record until they do.</li>
+</ol>
+<p>A single wrong digit in a CNIC number can send money toward a stranger or a failed collection. Reading the number back to the receiver before sending is a thirty-second habit that prevents days of recovery effort.</p>
+<h2>Preparing the receiver for collection</h2>
+<ul>
+<li>They should carry their original CNIC, matching the number you sent to.</li>
+<li>They need the transaction details or code the system provides, shared only with them.</li>
+<li>They should use an authorised agent and count cash before leaving.</li>
+<li>They should not pay extra unofficial charges beyond the displayed fee structure.</li>
+<li>If collection fails, they should note the agent location, time and reason given.</li>
+</ul>
+<h2>Worked example: cost of the collection route</h2>
+<p>Suppose, illustratively, you send Rs 20,000 to a relative who then travels to an agent and collects cash. The true cost includes the sending fee shown in the app, any collection-related charge under current provider rules, travel cost and time. A direct wallet transfer to the same person, if they had a wallet, might cost less overall even before counting the trip. The figures must be checked live in the app; the comparison method is what matters.</p>
+<table><thead><tr><th>Route</th><th>Receiver needs</th><th>Main risk</th></tr></thead><tbody>
+<tr><td>Send to CNIC</td><td>Original CNIC and agent access</td><td>Wrong CNIC digit, collection delay</td></tr>
+<tr><td>Wallet transfer</td><td>Active wallet on own SIM</td><td>Wrong number, name check ignored</td></tr>
+<tr><td>Bank transfer</td><td>Bank account and IBAN</td><td>Wrong IBAN, slower correction</td></tr>
+<tr><td>Cash by hand</td><td>Physical meeting</td><td>Loss, theft, no record</td></tr>
+</tbody></table>
+<h2>If something goes wrong</h2>
+<p>For a wrong CNIC, uncollected amount or failed collection, contact official support promptly with the transaction reference, receiver details and amount. Recovery depends on whether the money has been collected, which is why speed matters. Never pay a third party who promises to reverse the transaction for a fee; reversal, where possible, runs through the provider.</p>
+<h2>Fraud warnings specific to CNIC transfers</h2>
+<p>Scammers ask victims to send money to a CNIC precisely because collection is quick and identity at the counter may be theirs. Treat any request from an unknown caller, prize message or impersonated relative with suspicion, and verify through a known number before sending. See <a href="/guides/payment-reversal-wrong-transfer/">wrong transfer recovery</a> and <a href="/guides/identity-theft-cnic-misuse/">CNIC misuse</a>.</p>
+<h2>Extra questions, answered</h2>
+<p><strong>How long does the receiver have to collect?</strong> Check the validity shown for your transaction in the app or official information. <strong>Can I cancel before collection?</strong> Ask official support immediately with the reference; possibilities depend on transaction state. <strong>What if the receiver's CNIC is expired?</strong> Collection may be refused, so confirm validity before sending.</p>
+<p>Related reading: <a href="/guides/jazzcash-easypaisa-basics/">jazzcash easypaisa basics</a>, <a href="/guides/payment-reversal-wrong-transfer/">payment reversal wrong transfer</a>.</p>
+    <figure class="guide-diagram"><img src="/guides/jazzcash-send-to-cnic/diagram.svg" alt="Step-by-step diagram for Sending money to a CNIC through JazzCash" width="1200" height="340" loading="lazy"></figure>
+    <h2>Related guides</h2>
+    <ul><li><a href="/guides/jazzcash-easypaisa-basics/">Mobile wallets: JazzCash and easypaisa basics</a></li><li><a href="/guides/payment-reversal-wrong-transfer/">Sent money to the wrong person: how to get it back</a></li><li><a href="/guides/identity-theft-cnic-misuse/">Someone misused your CNIC: what to do</a></li></ul>
+  </article>
+
+  <footer>
+    <p>Syed Zaighum Abbas Shah &middot; Karachi, Pakistan &middot; <a href="mailto:me@zaighum.co">me@zaighum.co</a> &middot; <a href="/">zaighum.co</a></p>
+    <p>&copy; 2026 Syed Zaighum Abbas Shah</p>
+  </footer>
+</div>
+</body>
+</html>
