@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="What the Central Depository Company does, sub-accounts versus investor accounts, and how to check your holdings.">
+<link rel="canonical" href="https://zaighum.co/guides/cdc-account-explained/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="zaighum.co">
+<meta property="og:title" content="CDC accounts explained in plain words — Syed Zaighum Abbas Shah">
+<meta property="og:description" content="What the Central Depository Company does, sub-accounts versus investor accounts, and how to check your holdings.">
+<meta property="og:url" content="https://zaighum.co/guides/cdc-account-explained/">
+<meta property="og:image" content="https://zaighum.co/logos/card-front.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CDC accounts explained in plain words — Syed Zaighum Abbas Shah">
+<meta name="twitter:description" content="What the Central Depository Company does, sub-accounts versus investor accounts, and how to check your holdings.">
+<link rel="icon" href="data:,">
+<title>CDC accounts explained in plain words — Syed Zaighum Abbas Shah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f7f5; --surface:#ffffff; --surface-2:#eef1ee;
+  --ink:#0f2236; --ink-2:#334155; --muted:#64748b; --line:#dde3e0;
+  --accent:#0e6b5e; --accent-ink:#0a4f45; --accent-soft:#e6f2ef;
+  --gold:#b9975b; --navy:#0f2236; --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0a141f; --surface:#111e2e; --surface-2:#162638;
+    --ink:#e8eef4; --ink-2:#cbd5e1; --muted:#94a3b8; --line:#22344a;
+    --accent:#2dd4bf; --accent-ink:#5eead4; --accent-soft:#12312c;
+    --gold:#d4b78a; --navy:#0a141f;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:980px;margin:0 auto;padding:40px 20px 64px}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:16px}
+header .name{font-family:"IBM Plex Serif",Georgia,serif;font-size:20px;font-weight:700}
+header .name a{color:var(--ink)}
+h1{font-family:"IBM Plex Serif",Georgia,serif;font-size:32px;line-height:1.1;margin:28px 0 8px;letter-spacing:-.02em}
+.lead{font-size:16.5px;color:var(--ink-2);line-height:1.75;max-width:62ch;margin:0 0 8px}
+.back{margin:24px 0 0;font-size:14px;font-weight:600}
+.article h2{font-family:"IBM Plex Serif",Georgia,serif;font-size:21px;margin:28px 0 8px;letter-spacing:-.01em}
+.article p{font-size:16px;color:var(--ink-2);line-height:1.75;margin:0 0 14px;max-width:68ch}
+.article ul,.article ol{margin:0 0 14px;padding-left:22px;color:var(--ink-2);font-size:16px;line-height:1.75}
+.article li{margin-bottom:6px}
+.article strong{color:var(--ink)}
+.guide-cta{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin-top:28px}
+.guide-cta p{margin:0;font-size:15px;color:var(--ink-2);line-height:1.65}
+footer{padding:20px 0 0;color:var(--muted);font-size:13px;line-height:1.6;border-top:1px solid var(--line);margin-top:36px}
+footer p{margin:0 0 4px}
+footer a{color:var(--muted);text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+</style>
+<style>.guide-hero{margin:20px 0 8px}.guide-hero img,.guide-diagram img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line)}.guide-diagram{margin:24px 0}.article table{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:15px}.article th,.article td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}.article th{background:var(--surface-2);color:var(--ink)}.article td{color:var(--ink-2)}@media(max-width:640px){.article table{font-size:13.5px}.article th,.article td{padding:7px 8px}}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="name"><a href="/">Syed Zaighum Abbas Shah</a></div>
+  </header>
+
+  <p class="back"><a href="/guides/">&larr; All guides</a></p>
+  <h1>CDC accounts explained in plain words</h1>
+  <p class="lead">When you buy shares in Pakistan, paper certificates are not the normal record. The CDC electronic record is what proves your holding.</p>
+  <figure class="guide-hero"><img src="/guides/cdc-account-explained/hero.svg" alt="CDC accounts explained in plain words — illustrated guide header" width="1200" height="630"></figure>
+  <article class="article">
+<h2>What it is and why it matters</h2><p>The Central Depository Company of Pakistan operates the central depository system where shares and some other securities are held electronically. Most individual investors have a sub-account through their broker, which is a participant in the system. Some investors open an investor account directly with CDC under its own process. Either way, holdings should be recorded under your identity.</p><h2>How it works in practice</h2><p>CDC statements and alerts help you verify that shares bought for you actually arrived and that nothing left your account without instruction. Corporate actions such as bonus shares or rights may also reflect through the depository, depending on the security. Dividends are usually paid through the company or registrar to your registered bank account, so bank details must stay current.</p><h2>Step by step</h2><ol><li>Confirm whether you have a sub-account or a direct investor account.</li><li>Register your own mobile and email for alerts where available.</li><li>Check holdings after every purchase and sale.</li><li>Keep bank and nominee details updated through the proper channel.</li><li>Save periodic statements outside the broker app as your own record.</li></ol><h2>What to check before you commit</h2><ul><li>Account title and identity details match your documents</li><li>Alerts are going to your number, not an agent's</li><li>How to get a statement directly from CDC channels</li><li>Nominee and succession information on record</li><li>Process for transferring shares if you change broker</li></ul><h2>Common mistakes</h2><p>People often rely only on a broker screenshot and never check the depository record. Others let a relative or tipster use their account, then cannot prove which trades they approved. Your CDC record is a safety tool only if contact details are yours and you actually review it.</p><h2>Questions people ask</h2><p><strong>What is a CDC sub-account?</strong> An electronic securities account maintained through a broker or participant, recorded under your identity.</p><p><strong>Can shares be stolen from CDC?</strong> Unauthorised transfers are a risk if credentials or signed forms are misused. Protect access and review alerts promptly.</p><p><strong>Does CDC pay my dividend?</strong> Dividends are generally paid by the company through its registrar to your bank account on record.</p><h2>Sub-account or investor account: the practical difference</h2>
+<p>Most small investors hold shares in a sub-account opened through their broker, who acts as the participant dealing with CDC. A direct investor account is opened with CDC itself under its own process and can suit investors who want holdings separated from any single broker. The right choice depends on how you trade, what services you need and what each route charges. In both cases the critical point is identical: the securities are recorded under your identity, and you should be able to obtain a statement that does not depend on your broker's goodwill.</p>
+<table><thead><tr><th>Feature</th><th>Broker sub-account</th><th>Direct investor account</th></tr></thead><tbody>
+<tr><td>Opened through</td><td>Your broker as participant</td><td>CDC under its own procedure</td></tr>
+<tr><td>Trading</td><td>Directly linked to broker trading</td><td>Shares may need transfer arrangements to trade</td></tr>
+<tr><td>Statements</td><td>Broker plus CDC records to cross-check</td><td>CDC records directly</td></tr>
+<tr><td>Changing broker</td><td>Transfer holdings through the proper process</td><td>Holdings already sit outside the broker</td></tr>
+<tr><td>Charges</td><td>Per broker and depository schedules</td><td>Per CDC published schedule</td></tr>
+</tbody></table>
+<h2>Reconciling your holdings like a bank statement</h2>
+<ol>
+<li>After each purchase, confirm the quantity credited matches the contract note.</li>
+<li>After each sale, confirm the quantity debited and the cash received.</li>
+<li>Check bonus shares or rights entitlements against company announcements.</li>
+<li>Match dividend credits to the shares held on the relevant record date.</li>
+<li>Query any movement you did not instruct immediately, in writing.</li>
+</ol>
+<p><strong>Illustrative example:</strong> if your contract note shows a purchase of 500 shares and your CDC statement later shows only 450 credited, the missing 50 shares are a discrepancy to raise at once, not a rounding detail. Small unexplained differences are how larger problems first become visible, and early queries are far easier to resolve while records and memories are fresh.</p>
+<h2>Costs, transfers and corporate actions</h2>
+<p>Depository and transfer charges follow published schedules from CDC and your broker; ask for the current figures before transferring holdings or pledging shares, and verify them on official channels rather than relying on old screenshots. If you change brokers, holdings move through a formal transfer process and should never require handing over your password. Rights issues may require payment by a deadline to subscribe, so alerts going to an old mobile number can cost you an entitlement. Keep bank details current as well, because dividend payment failures usually trace back to a closed or mismatched bank account.</p>
+<h2>Safety warnings that matter</h2>
+<p>Never sign blank transfer forms, never share login credentials or one-time codes, and be suspicious of anyone offering to manage your CDC account for a guaranteed return. Unauthorised movement is far easier to dispute when your contact details are registered to you and you can show prompt objection. If you suspect misuse, contact the broker and CDC through official channels immediately and preserve every message and statement; delay weakens both investigation and recovery.</p>
+<h2>More questions people ask</h2>
+<p><strong>What happens to my shares if my broker is suspended?</strong> Shares recorded in your name in the depository are not the broker's property. Follow official PSX, SECP and CDC guidance to transfer or access them.</p>
+<p><strong>Can I hold government securities in CDC?</strong> Certain securities are held through depository arrangements depending on type and channel. Ask your bank or broker which account structure applies before buying.</p>
+<h2>The bottom line</h2><p>Treat your CDC statement as the share equivalent of a bank statement. Check it, protect it, and raise any unexplained movement immediately through the broker, CDC and regulator channels.</p><p>Treat your CDC account as the title deed for your shares and guard its credentials accordingly. Check its statement after purchases or sales so holdings match what your broker reported, and update your address, mobile number and nominee whenever they change. If anything appears that you do not recognise, raise it with your broker and CDC promptly rather than waiting for the next statement. Related reading: <a href="/guides/investment-whatsapp-groups/">investment whatsapp groups</a> <a href="/guides/nominee-in-bank-account/">nominee in bank account</a>.</p>
+    <figure class="guide-diagram"><img src="/guides/cdc-account-explained/diagram.svg" alt="Step-by-step diagram for CDC accounts explained in plain words" width="1200" height="340" loading="lazy"></figure>
+    <h2>Related guides</h2>
+    <ul><li><a href="/guides/investment-whatsapp-groups/">WhatsApp investment groups promising huge returns</a></li><li><a href="/guides/nominee-in-bank-account/">Adding a nominee to your bank account</a></li><li><a href="/guides/identity-theft-cnic-misuse/">Someone misused your CNIC: what to do</a></li></ul>
+  </article>
+
+  <footer>
+    <p>Syed Zaighum Abbas Shah &middot; Karachi, Pakistan &middot; <a href="mailto:me@zaighum.co">me@zaighum.co</a> &middot; <a href="/">zaighum.co</a></p>
+    <p>&copy; 2026 Syed Zaighum Abbas Shah</p>
+  </footer>
+</div>
+</body>
+</html>

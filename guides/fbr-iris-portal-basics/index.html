@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="What the Iris portal is used for, keeping your login safe, and habits that prevent filing mistakes.">
+<link rel="canonical" href="https://zaighum.co/guides/fbr-iris-portal-basics/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="zaighum.co">
+<meta property="og:title" content="FBR Iris portal basics — Syed Zaighum Abbas Shah">
+<meta property="og:description" content="What the Iris portal is used for, keeping your login safe, and habits that prevent filing mistakes.">
+<meta property="og:url" content="https://zaighum.co/guides/fbr-iris-portal-basics/">
+<meta property="og:image" content="https://zaighum.co/logos/card-front.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FBR Iris portal basics — Syed Zaighum Abbas Shah">
+<meta name="twitter:description" content="What the Iris portal is used for, keeping your login safe, and habits that prevent filing mistakes.">
+<link rel="icon" href="data:,">
+<title>FBR Iris portal basics — Syed Zaighum Abbas Shah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f7f5; --surface:#ffffff; --surface-2:#eef1ee;
+  --ink:#0f2236; --ink-2:#334155; --muted:#64748b; --line:#dde3e0;
+  --accent:#0e6b5e; --accent-ink:#0a4f45; --accent-soft:#e6f2ef;
+  --gold:#b9975b; --navy:#0f2236; --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0a141f; --surface:#111e2e; --surface-2:#162638;
+    --ink:#e8eef4; --ink-2:#cbd5e1; --muted:#94a3b8; --line:#22344a;
+    --accent:#2dd4bf; --accent-ink:#5eead4; --accent-soft:#12312c;
+    --gold:#d4b78a; --navy:#0a141f;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:980px;margin:0 auto;padding:40px 20px 64px}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:16px}
+header .name{font-family:"IBM Plex Serif",Georgia,serif;font-size:20px;font-weight:700}
+header .name a{color:var(--ink)}
+h1{font-family:"IBM Plex Serif",Georgia,serif;font-size:32px;line-height:1.1;margin:28px 0 8px;letter-spacing:-.02em}
+.lead{font-size:16.5px;color:var(--ink-2);line-height:1.75;max-width:62ch;margin:0 0 8px}
+.back{margin:24px 0 0;font-size:14px;font-weight:600}
+.article h2{font-family:"IBM Plex Serif",Georgia,serif;font-size:21px;margin:28px 0 8px;letter-spacing:-.01em}
+.article p{font-size:16px;color:var(--ink-2);line-height:1.75;margin:0 0 14px;max-width:68ch}
+.article ul,.article ol{margin:0 0 14px;padding-left:22px;color:var(--ink-2);font-size:16px;line-height:1.75}
+.article li{margin-bottom:6px}
+.article strong{color:var(--ink)}
+.guide-cta{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin-top:28px}
+.guide-cta p{margin:0;font-size:15px;color:var(--ink-2);line-height:1.65}
+footer{padding:20px 0 0;color:var(--muted);font-size:13px;line-height:1.6;border-top:1px solid var(--line);margin-top:36px}
+footer p{margin:0 0 4px}
+footer a{color:var(--muted);text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+</style>
+<style>.guide-hero{margin:20px 0 8px}.guide-hero img,.guide-diagram img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line)}.guide-diagram{margin:24px 0}.article table{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:15px}.article th,.article td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}.article th{background:var(--surface-2);color:var(--ink)}.article td{color:var(--ink-2)}@media(max-width:640px){.article table{font-size:13.5px}.article th,.article td{padding:7px 8px}}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="name"><a href="/">Syed Zaighum Abbas Shah</a></div>
+  </header>
+
+  <p class="back"><a href="/guides/">&larr; All guides</a></p>
+  <h1>FBR Iris portal basics</h1>
+  <p class="lead">Iris is FBR&#x27;s online system for tax registration and return filing. Most problems on it are not technical mysteries; they are wrong details, rushed entries, or a login shared with the wrong person.</p>
+  <figure class="guide-hero"><img src="/guides/fbr-iris-portal-basics/hero.svg" alt="FBR Iris portal basics — illustrated guide header" width="1200" height="630"></figure>
+  <article class="article">
+<p>Through Iris, taxpayers register, update profile details, file returns and wealth statements, and generate payment challans. Access only through the official FBR website, never through links in messages promising refunds. Your password and PIN control your tax identity, so treat them like bank credentials.</p><h2>Why this matters</h2><p>Before filing, check that your profile details, bank account for refunds, and contact information are current. Save drafts, review the summary before submitting, and download acknowledgements immediately. If an adviser files for you, you should still receive the filed copy and know your own login.</p><h2>Steps that keep you safe</h2><ol><li>Reach Iris only through the official FBR website, typed or bookmarked by you.</li><li>Keep your password private and update contact details when they change.</li><li>Review profile and bank details before starting a return.</li><li>Save and re-check figures against certificates before submitting.</li><li>Download the acknowledgement and filed copy after every submission.</li></ol><p>Keep a private Iris record showing your registered email, mobile number, bank account for refunds and the dates of profile updates, without writing the password where others can find it. Download acknowledgements and filed copies after each submission and store them outside the portal as well. Before filing, compare profile details with your identity and bank records, then review the return summary against certificates. Screenshots of error messages, with the date and time, help official support understand a portal problem.</p><h2>Common mistakes</h2><ul><li>Sharing the Iris password with anyone who offers to file cheaply.</li><li>Clicking refund links in messages instead of using the official site.</li><li>Submitting without reading the summary page.</li><li>Leaving an old bank account on profile for any refund.</li></ul><p>Sharing an Iris password with a cheap filer gives another person control over returns, bank details and notices in your name. Refund links in messages exploit the same trust and can steal login details. Reach Iris through FBR's official website, keep credentials private, and update contact and bank information when they change. If someone assists you, remain present, review the summary yourself and retain the filed copy and acknowledgement before the session ends.</p><p>Before submitting, use the portal's summary or preview wherever available and compare totals with your own checklist. If figures change after an edit, trace which section caused the movement instead of adjusting another entry to force the expected result.</p><h2>What Iris holds about you</h2>
+<p>Iris is the working record of your tax life: registration profile, returns filed, wealth statements, payments made and notices issued. Treat it with the seriousness of a bank account. The profile details drive where notices go and how deductions are matched, so address, mobile, email and bank information must stay current. Old returns inside Iris are also your fastest source when a bank, employer or authority asks for filing proof, which is another reason to keep access working rather than rediscovering credentials every filing season. Log in periodically outside filing rush to confirm details, download filed copies and check for notices, so surprises surface when you have time to respond.</p>
+<p>Access discipline matters because whoever holds your Iris login can view income history and potentially file or amend on your behalf. If you use an adviser, agree how access is handled, review what was filed in your name, and change credentials when the engagement ends.</p>
+<h2>Safe portal habits</h2>
+<ul>
+<li>Reach Iris only through the official FBR website, typing the address yourself rather than following message links.</li>
+<li>Use a unique password, keep recovery email and mobile under your own control, and never share one-time codes.</li>
+<li>Download the acknowledgement and filed return copy after every submission, storing them outside the portal too.</li>
+<li>Verify challan details before paying, and keep the paid challan with the return it belongs to.</li>
+<li>Check the tax year and return type on screen before entering figures, especially when filing late for an earlier year.</li>
+<li>Log out fully on shared computers and never save credentials in a public browser.</li>
+</ul>
+<h2>Illustrative error and its cost in time</h2>
+<p>Imagine a filer entering illustrative salary income of Rs 1,500,000 but transposing digits to Rs 1,050,000, while the deduction credit entered matches the higher salary. The computed result looks oddly favourable, and the filer submits without comparing the portal summary against the salary certificate. Months later the mismatch triggers a query, and correcting the return takes adviser time, documents and correspondence that a two-minute review would have prevented. The lesson generalises: before submission, read the summary screen against your source file line by line, because Iris faithfully processes wrong numbers and the responsibility for them remains yours.</p>
+<table><thead><tr><th>Task on Iris</th><th>Verify before confirming</th></tr></thead><tbody>
+<tr><td>Profile update</td><td>New address, mobile and email entered exactly and saved</td></tr>
+<tr><td>Return filing</td><td>Tax year, income heads, deduction credits and wealth figures</td></tr>
+<tr><td>Payment challan</td><td>Tax year, amount, head of account and your tax number</td></tr>
+<tr><td>Notice response</td><td>Deadline, documents attached and submission acknowledgement</td></tr>
+</tbody></table>
+<h2>Fake portals and filing scams</h2>
+<p>Filing season brings imitation websites, messages promising refunds and agents offering to file with invented figures. A refund is claimed through your return and paid through official channels, never released by paying a fee to a personal account or sharing bank codes. Check any message claiming to be from FBR by logging into Iris through the official site and looking for the notice there. If an adviser offers to reduce tax by hiding income or fabricating deductions, walk away: the return carries your name and the consequences land on you, however confident the sales pitch sounds.</p>
+<p><strong>I forgot my Iris password near the deadline. What now?</strong> Use the official recovery route tied to your registered email and mobile. If those contacts are outdated, resolve recovery through FBR's official help channels early rather than paying a stranger who claims a shortcut.</p><h2>Questions people ask</h2><p><strong>What if I forget my Iris password?</strong> Use the official recovery process on the FBR website. Do not pay strangers who claim they can unlock it.</p><p><strong>Can I check whether my return was filed?</strong> Yes, your account should show submission status and acknowledgements. Keep your own copies as backup.</p><p>Portal screens and procedures change. Follow the guidance on FBR's official website and use official support channels rather than links or numbers sent in unsolicited messages.</p><p>Related reading: <a href="/guides/ntn-registration/">ntn registration</a>, <a href="/guides/filer-vs-nonfiler/">filer vs nonfiler</a>.</p>
+    <figure class="guide-diagram"><img src="/guides/fbr-iris-portal-basics/diagram.svg" alt="Step-by-step diagram for FBR Iris portal basics" width="1200" height="340" loading="lazy"></figure>
+    <h2>Related guides</h2>
+    <ul><li><a href="/guides/ntn-registration/">Getting an NTN and filing your first return</a></li><li><a href="/guides/filer-vs-nonfiler/">Filer vs non-filer: what it costs you</a></li><li><a href="/guides/strong-passwords-pin/">Strong passwords and PINs you can actually remember</a></li><li><a href="/guides/fake-bank-sms-whatsapp/">Fake bank SMS and WhatsApp messages</a></li></ul>
+  </article>
+
+  <footer>
+    <p>Syed Zaighum Abbas Shah &middot; Karachi, Pakistan &middot; <a href="mailto:me@zaighum.co">me@zaighum.co</a> &middot; <a href="/">zaighum.co</a></p>
+    <p>&copy; 2026 Syed Zaighum Abbas Shah</p>
+  </footer>
+</div>
+</body>
+</html>

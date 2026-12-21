@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="How to use Easypaisa CNIC collection, confirm receiver details and handle errors.">
+<link rel="canonical" href="https://zaighum.co/guides/easypaisa-send-to-cnic/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="zaighum.co">
+<meta property="og:title" content="Sending money to a CNIC through Easypaisa — Syed Zaighum Abbas Shah">
+<meta property="og:description" content="How to use Easypaisa CNIC collection, confirm receiver details and handle errors.">
+<meta property="og:url" content="https://zaighum.co/guides/easypaisa-send-to-cnic/">
+<meta property="og:image" content="https://zaighum.co/logos/card-front.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sending money to a CNIC through Easypaisa — Syed Zaighum Abbas Shah">
+<meta name="twitter:description" content="How to use Easypaisa CNIC collection, confirm receiver details and handle errors.">
+<link rel="icon" href="data:,">
+<title>Sending money to a CNIC through Easypaisa — Syed Zaighum Abbas Shah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f7f5; --surface:#ffffff; --surface-2:#eef1ee;
+  --ink:#0f2236; --ink-2:#334155; --muted:#64748b; --line:#dde3e0;
+  --accent:#0e6b5e; --accent-ink:#0a4f45; --accent-soft:#e6f2ef;
+  --gold:#b9975b; --navy:#0f2236; --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0a141f; --surface:#111e2e; --surface-2:#162638;
+    --ink:#e8eef4; --ink-2:#cbd5e1; --muted:#94a3b8; --line:#22344a;
+    --accent:#2dd4bf; --accent-ink:#5eead4; --accent-soft:#12312c;
+    --gold:#d4b78a; --navy:#0a141f;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:980px;margin:0 auto;padding:40px 20px 64px}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:16px}
+header .name{font-family:"IBM Plex Serif",Georgia,serif;font-size:20px;font-weight:700}
+header .name a{color:var(--ink)}
+h1{font-family:"IBM Plex Serif",Georgia,serif;font-size:32px;line-height:1.1;margin:28px 0 8px;letter-spacing:-.02em}
+.lead{font-size:16.5px;color:var(--ink-2);line-height:1.75;max-width:62ch;margin:0 0 8px}
+.back{margin:24px 0 0;font-size:14px;font-weight:600}
+.article h2{font-family:"IBM Plex Serif",Georgia,serif;font-size:21px;margin:28px 0 8px;letter-spacing:-.01em}
+.article p{font-size:16px;color:var(--ink-2);line-height:1.75;margin:0 0 14px;max-width:68ch}
+.article ul,.article ol{margin:0 0 14px;padding-left:22px;color:var(--ink-2);font-size:16px;line-height:1.75}
+.article li{margin-bottom:6px}
+.article strong{color:var(--ink)}
+.guide-cta{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin-top:28px}
+.guide-cta p{margin:0;font-size:15px;color:var(--ink-2);line-height:1.65}
+footer{padding:20px 0 0;color:var(--muted);font-size:13px;line-height:1.6;border-top:1px solid var(--line);margin-top:36px}
+footer p{margin:0 0 4px}
+footer a{color:var(--muted);text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+</style>
+<style>.guide-hero{margin:20px 0 8px}.guide-hero img,.guide-diagram img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line)}.guide-diagram{margin:24px 0}.article table{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:15px}.article th,.article td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}.article th{background:var(--surface-2);color:var(--ink)}.article td{color:var(--ink-2)}@media(max-width:640px){.article table{font-size:13.5px}.article th,.article td{padding:7px 8px}}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="name"><a href="/">Syed Zaighum Abbas Shah</a></div>
+  </header>
+
+  <p class="back"><a href="/guides/">&larr; All guides</a></p>
+  <h1>Sending money to a CNIC through Easypaisa</h1>
+  <p class="lead">Easypaisa send-to-CNIC can reach someone without a wallet, but a small typing error can delay collection or send help to the wrong place.</p>
+  <figure class="guide-hero"><img src="/guides/easypaisa-send-to-cnic/hero.svg" alt="Sending money to a CNIC through Easypaisa — illustrated guide header" width="1200" height="630"></figure>
+  <article class="article">
+<h2>Confirm before you send</h2><p>Ask the receiver for their full name as on CNIC and confirm the number privately. Check the official Easypaisa app for current send-to-CNIC availability, limits, charges and collection rules. If the receiver has an Easypaisa wallet or bank account, a direct transfer may be simpler and easier to trace. Use CNIC collection when it really fits the receiver situation.</p><h2>Sending steps</h2><ol><li>Open the official Easypaisa app and select the CNIC transfer or collection option if shown.</li><li>Enter receiver name and CNIC details slowly, then re-read every digit.</li><li>Review amount, fee and total debit before entering your PIN.</li><li>Save the transaction ID and share collection details only with the receiver.</li><li>Tell the receiver to carry original CNIC to an authorised Easypaisa point and follow identity checks.</li><li>Confirm cash collection and keep the record with the payment purpose.</li></ol><h2>If something goes wrong</h2><p>If details are wrong or the receiver cannot collect, contact official Easypaisa support with the transaction ID and ask about correction, cancellation or reversal. Do not pay an agent extra to fix a system issue without official guidance. If someone calls claiming a refund needs your PIN or code, end the call and use official channels. Fraudsters often target people waiting for reversals.</p><h2>Common mistakes</h2><ul><li>Copying CNIC details from an old photo that may belong to another family member.</li><li>Sending money for a stranger based on a social media appeal without verification.</li><li>Not warning the receiver about collection expiry or point requirements if any apply.</li><li>Deleting the confirmation before collection is confirmed.</li></ul><h2>Questions people ask</h2><p><strong>Can another person collect?</strong> Collection is tied to identity checks, so the named receiver should go personally unless official rules say otherwise. <strong>What proof should I keep?</strong> Transaction ID, date, amount, receiver name and collection confirmation. Those details help support trace the payment if there is a dispute.</p><h2>Choosing CNIC collection wisely</h2><p>CNIC collection is helpful for a one-time payment to someone without an account, but it is weaker for repeated business payments. Regular suppliers, landlords and employees should ideally be paid into an account or wallet in their own name so records are clear. For family support, discuss whether opening a wallet or bank account would make future transfers safer and cheaper. The best channel is the one the receiver can use reliably, not merely the fastest button in the app.</p><h2>Choosing CNIC collection deliberately</h2>
+<p>Easypaisa's send-to-CNIC option exists for receivers who cannot take a wallet or bank transfer: a parent without a smartphone, a worker between SIMs, or family in an area where agent collection is the practical route. Used deliberately, it is a useful bridge. Used by default for every payment, it adds collection trips and identity friction that direct transfers avoid. Decide per receiver, and help regular receivers open their own wallet or account where possible.</p>
+<h2>Confirming details before money moves</h2>
+<ol>
+<li>Get the receiver's name and CNIC number from the card itself, not from memory or an old message.</li>
+<li>Read the number back digit by digit with the receiver.</li>
+<li>Enter the amount and check the fee and total debit on screen.</li>
+<li>Verify the receiver name displayed matches before confirming.</li>
+<li>Save the reference and tell the receiver privately how collection works.</li>
+<li>Confirm collection with the receiver and file the record.</li>
+</ol>
+<h2>Collection day guidance for the receiver</h2>
+<ul>
+<li>Carry the original CNIC used for the transaction.</li>
+<li>Use an authorised agent, preferably one known locally.</li>
+<li>Count the cash at the counter and keep any receipt.</li>
+<li>Refuse unofficial extra charges and note the agent details if demanded.</li>
+<li>Do not share collection codes with anyone except the agent processing the transaction.</li>
+</ul>
+<p>Elderly receivers deserve extra care: a family member can accompany them, but the CNIC holder should be the one identified at the counter. Sending money to your own CNIC for someone else to collect defeats the identity check and creates confusion if anything fails.</p>
+<h2>Worked example: urgent help, calm process</h2>
+<p>Imagine, illustratively, that a cousin in another city needs Rs 15,000 for medicine and has no active wallet. You confirm his CNIC details by phone, send the money, share the reference, and he collects with his original CNIC the same day. The process works because identity details were verified before sending, not after a failed collection. Amounts and fees must be checked in the app at the time; the sequence is the lesson.</p>
+<table><thead><tr><th>Problem</th><th>First response</th></tr></thead><tbody>
+<tr><td>Wrong CNIC entered</td><td>Contact official support immediately with reference</td></tr>
+<tr><td>Receiver cannot collect</td><td>Note agent, time and reason; ask support</td></tr>
+<tr><td>Amount not collected in time</td><td>Ask about expiry and refund process officially</td></tr>
+<tr><td>Agent demands extra money</td><td>Refuse, record details, complain officially</td></tr>
+<tr><td>Stranger asks you to send to a CNIC</td><td>Treat as fraud until independently verified</td></tr>
+</tbody></table>
+<h2>Fees and limits to check live</h2>
+<p>Sending fees, collection conditions, amount limits and collection validity are set by the provider under current rules and shown in the app or official material. Check them for your amount before confirming, especially for larger sums where a bank transfer may be cheaper or safer. Keep screenshots of the confirmation screen with the reference visible.</p>
+<h2>Safety and recovery</h2>
+<p>Recovery is easiest before collection and hardest after cash has left the agent. That asymmetry is why verification happens before sending. If you were tricked into sending, report through official provider channels and consider a police complaint with the transaction reference, while understanding that recovery is not guaranteed. See <a href="/guides/payment-reversal-wrong-transfer/">wrong transfer recovery</a> and <a href="/guides/avoid-bank-fraud/">avoiding bank fraud</a>.</p>
+<h2>Extra questions, answered</h2>
+<p><strong>Can the receiver collect in another city?</strong> Authorised agents generally serve collection beyond the sending city; confirm current rules in official information. <strong>What identification is accepted?</strong> Expect the original CNIC matching the transaction. <strong>Should I split a large amount into several sends?</strong> Splitting multiplies fees and records; compare a bank transfer instead.</p>
+<p>Related reading: <a href="/guides/jazzcash-easypaisa-basics/">jazzcash easypaisa basics</a>, <a href="/guides/payment-reversal-wrong-transfer/">payment reversal wrong transfer</a>.</p>
+    <figure class="guide-diagram"><img src="/guides/easypaisa-send-to-cnic/diagram.svg" alt="Step-by-step diagram for Sending money to a CNIC through Easypaisa" width="1200" height="340" loading="lazy"></figure>
+    <h2>Related guides</h2>
+    <ul><li><a href="/guides/jazzcash-easypaisa-basics/">Mobile wallets: JazzCash and easypaisa basics</a></li><li><a href="/guides/payment-reversal-wrong-transfer/">Sent money to the wrong person: how to get it back</a></li><li><a href="/guides/avoid-bank-fraud/">How to spot a bank scam call</a></li></ul>
+  </article>
+
+  <footer>
+    <p>Syed Zaighum Abbas Shah &middot; Karachi, Pakistan &middot; <a href="mailto:me@zaighum.co">me@zaighum.co</a> &middot; <a href="/">zaighum.co</a></p>
+    <p>&copy; 2026 Syed Zaighum Abbas Shah</p>
+  </footer>
+</div>
+</body>
+</html>
