@@ -155,12 +155,13 @@ section{padding:64px 0 8px}
 .svc p{margin:0;color:var(--mint);font-size:13.5px;line-height:1.55}
 
 /* visiting card — plain rectangle, square corners, gold edges, smooth continuous spin; smaller 23 Dec 2026 */
-.vcard-wrap{position:relative;perspective:1500px;width:min(360px,88vw);max-width:360px;margin:20px auto;animation:vcard-bob 5s ease-in-out infinite;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vcard-wrap{position:relative;perspective:1400px;perspective-origin:50% 42%;width:min(360px,88vw);max-width:360px;margin:26px auto 34px;animation:vcard-bob 6s cubic-bezier(.45,0,.55,1) infinite;-webkit-tap-highlight-color:transparent}
+.vcard-wrap::after{content:"";position:absolute;left:8%;right:8%;bottom:-26px;height:22px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(8,30,22,.38),rgba(8,30,22,0) 68%);filter:blur(7px);animation:vcard-shadow 6s cubic-bezier(.45,0,.55,1) infinite;pointer-events:none}
 .vcard-wrap::before{content:"";position:absolute;inset:-24px -16px;z-index:-1;background:radial-gradient(ellipse at center,rgba(45,212,191,.30),rgba(45,212,191,.10) 45%,transparent 70%);filter:blur(12px);animation:vcard-halo 6s ease-in-out infinite alternate;pointer-events:none}
-.vcard-inner{position:relative;height:0;padding-top:63%;transform-style:preserve-3d;will-change:transform;animation:vcard-spin 11s ease-in-out infinite}
+.vcard-inner{position:relative;height:0;padding-top:63%;transform-style:preserve-3d;will-change:transform;animation:vcard-spin 12s cubic-bezier(.45,.05,.55,.95) infinite}
 .vcard-core{position:absolute;inset:0;border-radius:0;background:linear-gradient(90deg,#8a6d2f,#d4af37 25%,#f6e27a 50%,#d4af37 75%,#8a6d2f)}
 .vcard-face{position:absolute;inset:0;border-radius:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:2px solid #b9975b;box-shadow:0 14px 30px rgba(15,34,54,.16),0 0 14px rgba(185,151,91,.30);animation:vcard-glow 4s ease-in-out infinite}
-.vcard-face::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 26%,rgba(45,212,191,.20) 38%,rgba(255,255,255,.55) 50%,rgba(139,92,246,.20) 62%,transparent 74%);transform:translateX(-130%);animation:vcard-shine 4.5s ease-in-out infinite;pointer-events:none}
+.vcard-face::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 26%,rgba(45,212,191,.20) 38%,rgba(255,255,255,.55) 50%,rgba(139,92,246,.20) 62%,transparent 74%);transform:translateX(-130%);animation:vcard-shine 6s cubic-bezier(.4,0,.2,1) infinite;pointer-events:none}
 .vcard-front{background:#fff;padding:0;transform:translateZ(5px)}.vcard-front-img{width:100%;height:100%;object-fit:cover;display:block}
 .vcard-back{background:#ffffff;transform:rotateY(180deg) translateZ(5px);display:flex;align-items:center;justify-content:center;padding:20px}
 .vcard-logo{width:86%;max-width:360px;height:auto;display:block}
@@ -169,13 +170,14 @@ section{padding:64px 0 8px}
 .vcard-edge-b{bottom:0;left:0;width:100%;height:10px;transform:translateY(5px) rotateX(-90deg)}
 .vcard-edge-l{top:0;left:0;width:10px;height:100%;transform:translateX(-5px) rotateY(-90deg);background:repeating-linear-gradient(180deg,#8a6d2f 0,#d4af37 55px,#f6e27a 110px,#d4af37 165px,#8a6d2f 220px);animation:vcard-edgeflow-y 3s linear infinite}
 .vcard-edge-r{top:0;right:0;width:10px;height:100%;transform:translateX(5px) rotateY(90deg);background:repeating-linear-gradient(180deg,#8a6d2f 0,#d4af37 55px,#f6e27a 110px,#d4af37 165px,#8a6d2f 220px);animation:vcard-edgeflow-y 3s linear infinite}
-@keyframes vcard-spin{0%{transform:rotateY(0deg) rotateX(0deg)}12.5%{transform:rotateY(45deg) rotateX(3deg)}25%{transform:rotateY(90deg) rotateX(0deg)}37.5%{transform:rotateY(135deg) rotateX(-3deg)}50%{transform:rotateY(180deg) rotateX(0deg)}62.5%{transform:rotateY(225deg) rotateX(3deg)}75%{transform:rotateY(270deg) rotateX(0deg)}87.5%{transform:rotateY(315deg) rotateX(-3deg)}100%{transform:rotateY(360deg) rotateX(0deg)}}
-@keyframes vcard-shine{0%{transform:translateX(-130%)}55%,100%{transform:translateX(130%)}}
+@keyframes vcard-spin{0%{transform:rotateY(0deg) rotateX(1.5deg)}10%{transform:rotateY(24deg) rotateX(3deg)}25%{transform:rotateY(90deg) rotateX(0deg)}40%{transform:rotateY(156deg) rotateX(-3deg)}50%{transform:rotateY(180deg) rotateX(-1.5deg)}60%{transform:rotateY(204deg) rotateX(-3deg)}75%{transform:rotateY(270deg) rotateX(0deg)}90%{transform:rotateY(336deg) rotateX(3deg)}100%{transform:rotateY(360deg) rotateX(1.5deg)}}
+@keyframes vcard-shine{0%,18%{transform:translateX(-140%) skewX(-12deg);opacity:0}32%{opacity:1}55%,100%{transform:translateX(140%) skewX(-12deg);opacity:0}}
 @keyframes vcard-glow{0%,100%{box-shadow:0 14px 30px rgba(15,34,54,.16),0 0 14px rgba(185,151,91,.30)}50%{box-shadow:0 28px 55px rgba(15,34,54,.22),0 0 36px rgba(185,151,91,.60)}}
 @keyframes vcard-halo{from{opacity:.55;transform:scale(.96)}to{opacity:.95;transform:scale(1.05)}}
 @keyframes vcard-edgeflow-x{from{background-position-x:0}to{background-position-x:220px}}
 @keyframes vcard-edgeflow-y{from{background-position-y:0}to{background-position-y:220px}}
-@keyframes vcard-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes vcard-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes vcard-shadow{0%,100%{transform:scaleX(1);opacity:.85}50%{transform:scaleX(.86);opacity:.55}}
 
 /* contact + footer */
 .contact{background:var(--dark);color:var(--paper);border-radius:26px;padding:44px;margin:64px 0 0}
@@ -212,7 +214,7 @@ footer a:hover{color:var(--green)}
   section{padding-top:48px}
 }
 @media(prefers-reduced-motion:reduce){
-  .ticker-track,.avail i,.visit-dot,.vcard-wrap,.vcard-inner,.vcard-face,.vcard-face::after,.vcard-wrap::before,.vcard-edge{animation:none}
+  .ticker-track,.avail i,.visit-dot,.vcard-wrap,.vcard-wrap::after,.vcard-inner,.vcard-face,.vcard-face::after,.vcard-wrap::before,.vcard-edge{animation:none}
   .reveal{opacity:1;transform:none;transition:none}
   html{scroll-behavior:auto}
 }
