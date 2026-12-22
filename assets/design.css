@@ -1010,3 +1010,17 @@ footer a:hover{text-decoration:underline}
 
 /* header = logo + Menu only; nav links inside drawer (23 Dec 2026) */
 .z-nav,.z-clock{display:none !important}
+
+/* contrast fixes (23 Dec 2026): pills/badges/buttons readable light+dark */
+.path.feature .tag,.svc .tag,.hero-card .tag,.contact .tag{
+  background:#d9a441 !important;color:#10231c !important;border-color:#d9a441 !important;font-weight:700}
+.tag,.card .tag,.path .tag,.tool-card .tag{color:#083f30;background:rgba(217,164,65,.28);border-color:rgba(184,134,47,.65)}
+html[data-theme="dark"] .tag,html[data-theme="dark"] .card .tag,html[data-theme="dark"] .path .tag{
+  background:#d9a441;color:#10231c;border-color:#d9a441}
+html[data-theme="dark"] .path.feature .tag{background:#f2d492;color:#10231c;border-color:#f2d492}
+.btn-gold{color:#10231c !important}
+.path.feature .go,.svc .go{color:#f2d492 !important;font-weight:700}
+.z-menu-btn{color:#f7f4ec}
+html[data-theme="dark"] .z-menu-btn{background:#d9a441;color:#10231c;border-color:#d9a441}
+footer a{color:#0b5c46}
+html[data-theme="dark"] footer a{color:#f2d492}
