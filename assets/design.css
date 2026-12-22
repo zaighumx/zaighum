@@ -1024,3 +1024,12 @@ html[data-theme="dark"] .path.feature .tag{background:#f2d492;color:#10231c;bord
 html[data-theme="dark"] .z-menu-btn{background:#d9a441;color:#10231c;border-color:#d9a441}
 footer a{color:#0b5c46}
 html[data-theme="dark"] footer a{color:#f2d492}
+
+/* MUCH bigger logo (23 Dec 2026) */
+.z-logo-chip img{width:112px !important;height:104px !important;max-width:none}
+.z-brand{min-height:104px}
+.z-header{padding-top:6px;padding-bottom:6px}
+@media (max-width:640px){
+  .z-logo-chip img{width:86px !important;height:80px !important}
+  .z-brand{min-height:80px}
+}
