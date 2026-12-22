@@ -914,8 +914,8 @@ html.z-theme-anim body::before,html.z-theme-anim body::after{transition:opacity 
 
 
 /* ---------- 16. Uniform header + menu + logo (22 Dec 2026) ----------
-   Identical .z-header/.z-drawer component on every page: yellow .co logo
-   on a dark-green chip (readable on paper and in dark mode), same links,
+   Identical .z-header/.z-drawer component on every page: golden .co logo
+   free on transparent background (no chip/box/plate, 23 Dec 2026), same links,
    same sticky glass bar, same drawer. Day/night slider sits below the
    drawer nav links (injected by design.js), never loose in the bar. */
 .z-header{position:sticky;top:12px;z-index:50;display:flex;align-items:center;
@@ -929,11 +929,10 @@ html.z-theme-anim body::before,html.z-theme-anim body::after{transition:opacity 
 .wrap>.z-header{width:100%;margin-top:8px}
 .z-brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;
   color:var(--z-ink);background:none;flex:none;min-height:44px}
-.z-logo-chip{flex:none;display:grid;place-items:center;width:44px;height:44px;
-  border-radius:12px;background:linear-gradient(145deg,#0b5c46,#083f30);
-  border:1px solid rgba(217,164,65,.75);
-  box-shadow:0 6px 16px rgba(8,63,48,.28),inset 0 1px 0 rgba(255,255,255,.22)}
-.z-logo-chip img{width:36px;height:36px;object-fit:contain;display:block}
+.z-logo-chip{flex:none;display:grid;place-items:center;background:none;
+  border:none;border-radius:0;box-shadow:none;padding:0}
+.z-logo-chip img{width:54px;height:54px;object-fit:contain;display:block;
+  filter:drop-shadow(0 1px 1px rgba(16,35,28,.45)) drop-shadow(0 2px 6px rgba(184,134,47,.35))}
 .z-brand-text{font-family:var(--mono);font-weight:600;letter-spacing:.04em;font-size:15px}
 .z-brand-text b{color:var(--z-accent)}
 .z-nav{display:flex;align-items:center;gap:4px}
@@ -986,8 +985,7 @@ body.z-home footer::after{content:"" / "";position:absolute;right:6px;bottom:-40
   .z-header{top:8px;width:calc(100% - 32px);padding:8px 10px;border-radius:16px;gap:10px}
   .wrap>.z-header{width:100%}
   .z-clock{display:none}
-  .z-logo-chip{width:40px;height:40px;border-radius:11px}
-  .z-logo-chip img{width:33px;height:33px}
+  .z-logo-chip img{width:46px;height:46px}
   .z-brand-text{font-size:14px}
 }
 @media (prefers-reduced-motion:reduce){
