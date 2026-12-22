@@ -158,7 +158,6 @@ section{padding:64px 0 8px}
 .vcard-wrap{position:relative;perspective:1500px;width:min(360px,88vw);max-width:360px;margin:20px auto;animation:vcard-bob 5s ease-in-out infinite;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .vcard-wrap::before{content:"";position:absolute;inset:-24px -16px;z-index:-1;background:radial-gradient(ellipse at center,rgba(45,212,191,.30),rgba(45,212,191,.10) 45%,transparent 70%);filter:blur(12px);animation:vcard-halo 6s ease-in-out infinite alternate;pointer-events:none}
 .vcard-inner{position:relative;height:0;padding-top:63%;transform-style:preserve-3d;will-change:transform;animation:vcard-spin 11s ease-in-out infinite}
-.vcard-wrap:hover .vcard-inner,.vcard-wrap:focus .vcard-inner,.vcard-wrap:active .vcard-inner{animation-play-state:paused}
 .vcard-core{position:absolute;inset:0;border-radius:0;background:linear-gradient(90deg,#8a6d2f,#d4af37 25%,#f6e27a 50%,#d4af37 75%,#8a6d2f)}
 .vcard-face{position:absolute;inset:0;border-radius:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:2px solid #b9975b;box-shadow:0 14px 30px rgba(15,34,54,.16),0 0 14px rgba(185,151,91,.30);animation:vcard-glow 4s ease-in-out infinite}
 .vcard-face::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 26%,rgba(45,212,191,.20) 38%,rgba(255,255,255,.55) 50%,rgba(139,92,246,.20) 62%,transparent 74%);transform:translateX(-130%);animation:vcard-shine 4.5s ease-in-out infinite;pointer-events:none}
