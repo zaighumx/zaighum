@@ -21,7 +21,7 @@
                ground, warm paper text, mint/gold accents) so tools/guides
                stay readable for dark-mode readers. Exception: the homepage
                keeps its designed light editorial look in both schemes
-               (guarded by body:has(.drawer)); its drawer, clock and the
+               (guarded by body.z-home); its drawer, clock and the
                spinning visiting card (.vcard-*) are deliberately untouched.
                Play's old neon "Vice City" override is retired in favour of
                this identity — editorial paper in light mode, deep-green
@@ -86,7 +86,7 @@
     --green:#8fd8b8; --gold:#d9a441;
   }
   /* Homepage stays light editorial as designed (drawer/clock/vcard intact). */
-  body:has(.drawer){
+  body.z-home{
     color-scheme:light;
     --z-bg:#f7f4ec; --z-bg2:#efe9da; --z-surface:#fffdf6; --z-surface2:#f3eedd;
     --z-ink:#10231c; --z-ink2:#2c4238; --z-muted:#5c6f64; --z-line:#d9d2bd;
@@ -128,7 +128,7 @@ body::before{
   animation:z-drift 26s ease-in-out infinite alternate;
 }
 @media (prefers-color-scheme:dark){
-  body:not(:has(.drawer))::before{
+  body:not(.z-home)::before{
     background:
       radial-gradient(52rem 34rem at 12% -6%,rgba(23,61,46,.9),transparent 62%),
       radial-gradient(44rem 30rem at 88% 4%,rgba(217,164,65,.14),transparent 60%),
@@ -147,7 +147,7 @@ body::after{
           mask-image:linear-gradient(180deg,#000 0%,transparent 46%);
   animation:z-grain 40s linear infinite;
 }
-@media (prefers-color-scheme:dark){body:not(:has(.drawer))::after{background-image:radial-gradient(rgba(242,236,220,.12) 1px,transparent 1.4px)}}
+@media (prefers-color-scheme:dark){body:not(.z-home)::after{background-image:radial-gradient(rgba(242,236,220,.12) 1px,transparent 1.4px)}}
 @keyframes z-grain{from{background-position:0 0}to{background-position:220px 110px}}
 /* content rides above the ambient layers (drawer keeps its own z-index) */
 .wrap,main,.topbar{position:relative;z-index:1}
@@ -763,7 +763,7 @@ html[data-theme="dark"]{color-scheme:dark;
    dark surface" on the homepage (--paper/--mint) stay light, and --dark
    stays a dark surface, so drawer/hero-card/feature/contact keep contrast;
    page ground/text come from the --z-* tokens above. */
-html[data-theme="dark"] body:has(.drawer){
+html[data-theme="dark"] body.z-home{
   color-scheme:dark;
   --z-bg:#081a13; --z-bg2:#0a1f18; --z-surface:#10291f; --z-surface2:#17382b;
   --z-ink:#f2ecdc; --z-ink2:#d9e4d6; --z-muted:#a9bcae; --z-line:#27493a;
@@ -776,7 +776,7 @@ html[data-theme="dark"] body:has(.drawer){
   --green:#8fd8b8; --green2:#083f30; --gold:#d9a441; --gold2:#e8bc62;
   --dark:#0a1f18;
 }
-html[data-theme="light"] body:has(.drawer){
+html[data-theme="light"] body.z-home{
   color-scheme:light;
   --z-bg:#f7f4ec; --z-bg2:#efe9da; --z-surface:#fffdf6; --z-surface2:#f3eedd;
   --z-ink:#10231c; --z-ink2:#2c4238; --z-muted:#5c6f64; --z-line:#d9d2bd;
@@ -790,11 +790,11 @@ html[data-theme="light"] body:has(.drawer){
   --dark:#0a1f18;
 }
 /* homepage pieces whose inline colours assume the light ground */
-html[data-theme="dark"] body:has(.drawer) .menu-btn{background:#f2ecdc;color:#0a1f18}
-html[data-theme="dark"] body:has(.drawer) .menu-btn:hover{background:var(--z-gold2);color:#0a1f18}
-html[data-theme="dark"] body:has(.drawer) .btn-ghost:hover{background:#f2ecdc;color:#0a1f18}
-html[data-theme="dark"] body:has(.drawer) .cert-logo,
-html[data-theme="dark"] body:has(.drawer) .edu img{
+html[data-theme="dark"] body.z-home .z-menu-btn{background:#f2ecdc;color:#0a1f18}
+html[data-theme="dark"] body.z-home .z-menu-btn:hover{background:var(--z-gold2);color:#0a1f18}
+html[data-theme="dark"] body.z-home .btn-ghost:hover{background:#f2ecdc;color:#0a1f18}
+html[data-theme="dark"] body.z-home .cert-logo,
+html[data-theme="dark"] body.z-home .edu img{
   background:#f7f4ec;border-radius:12px;padding:5px;box-sizing:border-box}
 /* ambient layers follow the chosen theme, homepage included */
 html[data-theme="dark"] body::before{
@@ -899,7 +899,7 @@ html.z-theme-anim body::before,html.z-theme-anim body::after{transition:opacity 
   box-shadow:inset 0 2px 5px rgba(219,234,254,.55),inset 0 -6px 10px rgba(37,99,235,.50),
     0 4px 12px rgba(3,10,24,.55),0 0 16px rgba(80,160,255,.75)}
 .z-ts-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-/* placement: ONLY below homepage drawer nav menu (Zaighum, 22 Dec 2026) */
+/* placement: ONLY below the nav-menu links in the drawer, every page (Zaighum, 22 Dec 2026) */
 .z-ts-wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:20px;padding-top:18px;border-top:1px solid rgba(247,244,236,.14)}
 .z-ts-label{font-family:var(--mono,monospace);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mint,#9fd8c3)}
 @media (max-width:640px){
@@ -911,3 +911,86 @@ html.z-theme-anim body::before,html.z-theme-anim body::after{transition:opacity 
   html.z-theme-anim body,html.z-theme-anim header,html.z-theme-anim .card{transition:none !important}
 }
 @media print{.z-theme-switch{display:none !important}}
+
+
+/* ---------- 16. Uniform header + menu + logo (22 Dec 2026) ----------
+   Identical .z-header/.z-drawer component on every page: yellow .co logo
+   on a dark-green chip (readable on paper and in dark mode), same links,
+   same sticky glass bar, same drawer. Day/night slider sits below the
+   drawer nav links (injected by design.js), never loose in the bar. */
+.z-header{position:sticky;top:12px;z-index:50;display:flex;align-items:center;
+  justify-content:space-between;gap:16px;box-sizing:border-box;
+  width:calc(100% - 40px);max-width:1080px;margin:18px auto 0;
+  padding:10px 14px;border:1.5px solid var(--z-line);border-radius:18px;
+  background:var(--z-surface);
+  background:color-mix(in srgb,var(--z-surface) 88%,transparent);
+  -webkit-backdrop-filter:blur(14px) saturate(1.25);backdrop-filter:blur(14px) saturate(1.25);
+  box-shadow:var(--z-shadow-sm)}
+.wrap>.z-header{width:100%;margin-top:8px}
+.z-brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;
+  color:var(--z-ink);background:none;flex:none;min-height:44px}
+.z-logo-chip{flex:none;display:grid;place-items:center;width:44px;height:44px;
+  border-radius:12px;background:linear-gradient(145deg,#0b5c46,#083f30);
+  border:1px solid rgba(217,164,65,.75);
+  box-shadow:0 6px 16px rgba(8,63,48,.28),inset 0 1px 0 rgba(255,255,255,.22)}
+.z-logo-chip img{width:36px;height:36px;object-fit:contain;display:block}
+.z-brand-text{font-family:var(--mono);font-weight:600;letter-spacing:.04em;font-size:15px}
+.z-brand-text b{color:var(--z-accent)}
+.z-nav{display:flex;align-items:center;gap:4px}
+.z-nav a{color:var(--z-ink2);text-decoration:none;font-weight:600;font-size:.94rem;
+  padding:10px 12px;border-radius:999px;background:none;min-height:44px;
+  display:inline-flex;align-items:center;transition:background .2s,color .2s}
+.z-nav a:hover{background:var(--z-accent-soft);color:var(--z-accent-ink)}
+.z-nav a.z-current{background:var(--z-grad-primary);color:#f7f4ec}
+.z-header-actions{display:flex;align-items:center;gap:12px;flex:none}
+.z-clock{font-family:var(--mono);font-size:12.5px;color:var(--z-muted);white-space:nowrap}
+.z-clock strong{color:var(--z-ink)}
+.z-menu-btn{font-family:var(--mono);font-size:13px;font-weight:600;cursor:pointer;
+  min-height:44px;padding:9px 18px;border-radius:999px;border:1.5px solid var(--z-line);
+  background:var(--z-dark);color:#f7f4ec;transition:background .2s,transform .2s}
+.z-menu-btn:hover{background:var(--z-accent);transform:translateY(-1px)}
+.z-menu-btn:focus-visible,.z-drawer-close:focus-visible{outline:3px solid var(--z-gold2);outline-offset:3px}
+/* drawer (same everywhere) */
+.z-drawer{position:fixed;inset:0;z-index:80;visibility:hidden}
+.z-drawer.open{visibility:visible}
+.z-drawer-scrim{position:absolute;inset:0;background:rgba(10,31,24,.55);opacity:0;transition:opacity .25s}
+.z-drawer.open .z-drawer-scrim{opacity:1}
+.z-drawer nav{position:absolute;top:0;right:0;height:100%;width:min(340px,88vw);
+  box-sizing:border-box;background:#0a1f18;color:#f7f4ec;padding:24px 28px;
+  transform:translateX(102%);transition:transform .3s ease;overflow:auto}
+.z-drawer.open nav{transform:none}
+.z-drawer-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.z-brand--drawer{color:#f7f4ec}
+.z-brand--drawer .z-brand-text b{color:#d9a441}
+.z-drawer-close{background:none;border:1px solid rgba(247,244,236,.4);color:#f7f4ec;
+  border-radius:999px;padding:8px 16px;cursor:pointer;font-family:var(--mono);
+  font-size:13px;min-height:44px}
+.z-drawer nav>a{display:flex;gap:14px;align-items:baseline;color:#f7f4ec;
+  text-decoration:none;padding:11px 0;border-bottom:1px solid rgba(247,244,236,.14);
+  font-size:17px;font-weight:500;background:none}
+.z-drawer nav>a span{font-family:var(--mono);font-size:12px;color:#d9a441}
+.z-drawer nav>a:hover{color:#cfe8dc}
+.z-drawer .d-foot{margin-top:22px;font-family:var(--mono);font-size:13px;color:#cfe8dc}
+.z-drawer .d-foot a{color:#cfe8dc;text-decoration:none}
+body.z-menu-open{overflow:hidden}
+/* footer logo watermark (inner dark panel + homepage footer) */
+body:not(:has(.hero-grid)) footer::after{content:"" / "";position:absolute;
+  right:14px;bottom:-34px;width:190px;height:187px;pointer-events:none;opacity:.15;
+  background:url("/assets/zaighum-logo.svg") center/contain no-repeat}
+body.z-home footer{position:relative;overflow:hidden}
+body.z-home footer::after{content:"" / "";position:absolute;right:6px;bottom:-40px;
+  width:200px;height:197px;pointer-events:none;opacity:.10;
+  background:url("/assets/zaighum-logo.svg") center/contain no-repeat}
+@media (max-width:960px){.z-nav{display:none}}
+@media (max-width:640px){
+  .z-header{top:8px;width:calc(100% - 32px);padding:8px 10px;border-radius:16px;gap:10px}
+  .wrap>.z-header{width:100%}
+  .z-clock{display:none}
+  .z-logo-chip{width:40px;height:40px;border-radius:11px}
+  .z-logo-chip img{width:33px;height:33px}
+  .z-brand-text{font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  .z-drawer nav,.z-drawer-scrim,.z-menu-btn,.z-nav a{transition:none !important}
+}
+@media print{.z-header,.z-drawer{display:none !important}}

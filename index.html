@@ -11,15 +11,14 @@
 <meta property="og:title" content="Syed Zaighum Abbas Shah — Banking Graduate, Karachi">
 <meta property="og:description" content="Pakistan banking, explained simply. BSBA Banking graduate from Karachi — guides, free tools, services and daily explainers.">
 <meta property="og:url" content="https://zaighum.co/">
-<meta property="og:image" content="https://zaighum.co/logos/card-front.jpg">
-<meta property="og:image:width" content="1600">
-<meta property="og:image:height" content="1008">
-<meta property="og:image:alt" content="Syed Zaighum Abbas Shah — zaighum.co">
-<meta name="twitter:image" content="https://zaighum.co/logos/card-front.jpg">
+<meta property="og:image" content="https://zaighum.co/assets/og-zaighum-co.svg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="zaighum.co logo — Pakistan banking, explained simply">
+<meta name="twitter:image" content="https://zaighum.co/assets/og-zaighum-co.svg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Syed Zaighum Abbas Shah — Banking Graduate, Karachi">
 <meta name="twitter:description" content="Pakistan banking, explained simply. BSBA Banking graduate from Karachi — guides, free tools, services and daily explainers.">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <title>Syed Zaighum Abbas Shah</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -221,21 +220,34 @@ footer a:hover{color:var(--green)}
 <script type="application/ld+json">
 [{"@context":"https://schema.org","@type":"WebSite","name":"zaighum.co","url":"https://zaighum.co/","author":{"@type":"Person","name":"Syed Zaighum Abbas Shah","url":"https://zaighum.co/"},"inLanguage":"en-PK"},{"@context":"https://schema.org","@type":"Person","name":"Syed Zaighum Abbas Shah","url":"https://zaighum.co/","jobTitle":"BSBA Banking Graduate","address":{"@type":"PostalAddress","addressLocality":"Karachi","addressCountry":"PK"},"email":"me@zaighum.co","sameAs":["https://www.linkedin.com/in/zaighumx/"]}]
 </script>
-<link rel="stylesheet" href="/assets/design.css?v=20261222g">
+<link rel="stylesheet" href="/assets/design.css?v=20261222h">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/favicon.svg">
+<meta name="theme-color" content="#083f30">
 </head>
 <body class="z-home">
 <div class="wrap">
-  <header class="topbar">
-    <a class="brand" href="/">zaighum<b>.co</b></a>
-    <div class="clock">Karachi <strong id="clock">--:--:--</strong> &middot; PKT</div>
-    <button class="menu-btn" id="menuOpen" aria-haspopup="true" aria-expanded="false">Menu</button>
-  </header>
-</div>
-
-<div class="drawer" id="drawer" aria-hidden="true">
-  <div class="scrim" id="drawerScrim"></div>
+  <header class="z-header">
+  <a class="z-brand" href="/" aria-label="zaighum.co home"><span class="z-logo-chip"><img src="/assets/zaighum-logo.svg" alt="zaighum.co" width="40" height="40"></span><span class="z-brand-text">zaighum<b>.co</b></span></a>
+  <nav class="z-nav" aria-label="Primary">
+    <a href="/recruiters/">Recruiters</a>
+    <a href="/services/">Services</a>
+    <a href="/guides/">Guides</a>
+    <a href="/tools/">Tools</a>
+    <a href="/play/">Play</a>
+  </nav>
+  <div class="z-header-actions">
+    <span class="z-clock">Karachi <strong data-z-clock>--:--:--</strong> &middot; PKT</span>
+    <button class="z-menu-btn" type="button" data-z-menu-open aria-haspopup="true" aria-expanded="false">Menu</button>
+  </div>
+</header>
+<div class="z-drawer" data-z-drawer aria-hidden="true">
+  <div class="z-drawer-scrim" data-z-menu-close></div>
   <nav aria-label="Site">
-    <button class="close" id="menuClose">Close ✕</button>
+    <div class="z-drawer-top">
+      <a class="z-brand z-brand--drawer" href="/" aria-label="zaighum.co home"><span class="z-logo-chip"><img src="/assets/zaighum-logo.svg" alt="zaighum.co" width="40" height="40"></span><span class="z-brand-text">zaighum<b>.co</b></span></a>
+      <button class="z-drawer-close" type="button" data-z-menu-close>Close &#10005;</button>
+    </div>
     <a href="/#about"><span>01</span>About</a>
     <a href="/recruiters/"><span>02</span>For Recruiters</a>
     <a href="/services/"><span>03</span>Hire for Services</a>
@@ -247,6 +259,8 @@ footer a:hover{color:var(--green)}
     <div class="d-foot">Karachi, Pakistan<br><a href="mailto:me@zaighum.co">me@zaighum.co</a></div>
   </nav>
 </div>
+</div>
+
 
 <main class="wrap">
   <!-- HERO -->
@@ -381,25 +395,6 @@ footer a:hover{color:var(--green)}
 </main>
 
 <script>
-// Live Pakistan clock
-(function(){
-  var el=document.getElementById('clock');
-  function tick(){
-    try{
-      el.textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Karachi',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date());
-    }catch(e){ el.textContent=new Date().toLocaleTimeString(); }
-  }
-  tick(); setInterval(tick,1000);
-})();
-// Drawer
-(function(){
-  var d=document.getElementById('drawer'),o=document.getElementById('menuOpen'),c=document.getElementById('menuClose'),s=document.getElementById('drawerScrim');
-  function open(){d.classList.add('open');d.setAttribute('aria-hidden','false');o.setAttribute('aria-expanded','true');c.focus();}
-  function close(){d.classList.remove('open');d.setAttribute('aria-hidden','true');o.setAttribute('aria-expanded','false');o.focus();}
-  o.addEventListener('click',open); c.addEventListener('click',close); s.addEventListener('click',close);
-  d.querySelectorAll('nav a').forEach(function(a){a.addEventListener('click',function(){d.classList.remove('open');d.setAttribute('aria-hidden','true');o.setAttribute('aria-expanded','false');});});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.classList.contains('open'))close();});
-})();
 // Ticker
 (function(){
   var items=['Raast','Bank charges','Digital payments','Counter service','Fraud safety','Cards & wallets','Everyday money','Check before you tap'];
@@ -414,6 +409,6 @@ footer a:hover{color:var(--green)}
   els.forEach(function(e){io.observe(e)});
 })();
 </script>
-<script src="/assets/design.js?v=20261222g" defer></script>
+<script src="/assets/design.js?v=20261222h" defer></script>
 </body>
 </html>

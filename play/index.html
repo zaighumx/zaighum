@@ -11,12 +11,11 @@
 <meta property="og:title" content="Play — Zaighum">
 <meta property="og:description" content="Play — flagship games plus more arcade, puzzle, reflex, board, quiz and word games.">
 <meta property="og:url" content="https://zaighum.co/play/">
-<meta property="og:image" content="https://zaighum.co/logos/card-front.jpg">
-<meta property="og:image:width" content="1600">
-<meta property="og:image:height" content="1008">
-<meta property="og:image:alt" content="Syed Zaighum Abbas Shah — zaighum.co">
-<meta name="twitter:image" content="https://zaighum.co/logos/card-front.jpg">
-<link rel="icon" href="data:,">
+<meta property="og:image" content="https://zaighum.co/assets/og-zaighum-co.svg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="zaighum.co logo — Pakistan banking, explained simply">
+<meta name="twitter:image" content="https://zaighum.co/assets/og-zaighum-co.svg">
 <title>Play — Zaighum | zaighum.co</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -141,15 +140,47 @@ footer a{color:#e8eef4}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Play — Zaighum">
 <meta name="twitter:description" content="Play — games built properly: the flagship games first (Flappy Zaighum, Job Hunt Snake, Karachi Quiz, Penalty Shootout and Teller Rush), then more arcade, puzzle, reflex, board, quiz and word games.">
-<link rel="stylesheet" href="/assets/design.css?v=20261222f">
+<link rel="stylesheet" href="/assets/design.css?v=20261222h">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/favicon.svg">
+<meta name="theme-color" content="#083f30">
 </head>
 <body class="z-play">
-<header class="topbar">
-  <a class="back" href="/">zaighum.co</a>
-  <span class="badge" id="totalBadge">Games</span>
+<header class="z-header">
+  <a class="z-brand" href="/" aria-label="zaighum.co home"><span class="z-logo-chip"><img src="/assets/zaighum-logo.svg" alt="zaighum.co" width="40" height="40"></span><span class="z-brand-text">zaighum<b>.co</b></span></a>
+  <nav class="z-nav" aria-label="Primary">
+    <a href="/recruiters/">Recruiters</a>
+    <a href="/services/">Services</a>
+    <a href="/guides/">Guides</a>
+    <a href="/tools/">Tools</a>
+    <a href="/play/">Play</a>
+  </nav>
+  <div class="z-header-actions">
+    <span class="z-clock">Karachi <strong data-z-clock>--:--:--</strong> &middot; PKT</span>
+    <button class="z-menu-btn" type="button" data-z-menu-open aria-haspopup="true" aria-expanded="false">Menu</button>
+  </div>
 </header>
+<div class="z-drawer" data-z-drawer aria-hidden="true">
+  <div class="z-drawer-scrim" data-z-menu-close></div>
+  <nav aria-label="Site">
+    <div class="z-drawer-top">
+      <a class="z-brand z-brand--drawer" href="/" aria-label="zaighum.co home"><span class="z-logo-chip"><img src="/assets/zaighum-logo.svg" alt="zaighum.co" width="40" height="40"></span><span class="z-brand-text">zaighum<b>.co</b></span></a>
+      <button class="z-drawer-close" type="button" data-z-menu-close>Close &#10005;</button>
+    </div>
+    <a href="/#about"><span>01</span>About</a>
+    <a href="/recruiters/"><span>02</span>For Recruiters</a>
+    <a href="/services/"><span>03</span>Hire for Services</a>
+    <a href="/guides/"><span>04</span>Read Guides</a>
+    <a href="/tools/"><span>05</span>Use Free Tools</a>
+    <a href="/advertise/"><span>06</span>Sponsor / Advertise</a>
+    <a href="/play/"><span>07</span>Play</a>
+    <a href="/#contact"><span>08</span>Contact</a>
+    <div class="d-foot">Karachi, Pakistan<br><a href="mailto:me@zaighum.co">me@zaighum.co</a></div>
+  </nav>
+</div>
 
 <main>
+  <span class="badge" id="totalBadge">Games</span>
   <h1>Play</h1>
   <p class="lead"><b>Games</b> — the flagships first (Flappy Zaighum over Karachi's skyline, Job Hunt Snake, Karachi Quiz, Penalty Shootout and Teller Rush), then more arcade, puzzle, reflex, board, quiz and word games. Pick one and play, right here.</p>
 
@@ -502,6 +533,6 @@ footer a{color:#e8eef4}
   render();
 })();
 </script>
-<script src="/assets/design.js?v=20261222f" defer></script>
+<script src="/assets/design.js?v=20261222h" defer></script>
 </body>
 </html>

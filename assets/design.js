@@ -99,10 +99,10 @@
     knob.appendChild(canvas);
     btn.appendChild(knob);
 
-    /* Placement (Zaighum, 22 Dec 2026): ONLY below the homepage drawer
-       nav menu. No switch in inner-page/Play headers or anywhere else;
-       the stored theme still applies site-wide. */
-    var drawerNav = document.querySelector('.drawer nav');
+    /* Placement (Zaighum, 22 Dec 2026): ONLY below the nav-menu links
+       in the drawer (same menu on every page). Never loose in the
+       header bar; the stored theme applies site-wide. */
+    var drawerNav = document.querySelector('.z-drawer nav');
     if (!drawerNav) return;
     var wrap = document.createElement('div');
     wrap.className = 'z-ts-wrap';
@@ -397,7 +397,7 @@
 
     function armReveal(el) {
       if (!el || el.classList.contains('z-reveal') || el.classList.contains('z-done')) return;
-      if (el.closest('.drawer, .vcard-wrap, .ticker, .z-ticker')) return;
+      if (el.closest('.z-drawer, .vcard-wrap, .ticker, .z-ticker')) return;
       /* Above-the-fold content stays visible; CSS hero entrance covers it. */
       var rect = el.getBoundingClientRect();
       if (rect.top < window.innerHeight * 0.92) { el.classList.add('z-done'); return; }
@@ -472,7 +472,7 @@
 
       function eligible(el) {
         return el && !el.querySelector('input, textarea, select, canvas') &&
-          !el.closest('.drawer, .vcard-wrap, .player, .tool-panel');
+          !el.closest('.z-drawer, .vcard-wrap, .player, .tool-panel');
       }
       function reset() {
         if (current) {
@@ -575,3 +575,65 @@
   var svg='<svg class="z-band" viewBox="0 0 1200 74" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><circle class="z-sun" cx="1060" cy="26" r="13"/>'+arches+'<line x1="0" y1="73" x2="1200" y2="73" class="z-arch-gold"/></svg>';
   footer.insertAdjacentHTML('beforebegin',svg);
 }catch(e){}})();
+
+
+/* ==========================================================================
+   Uniform header: drawer menu, live PKT clock, current-page link.
+   Same component on every page (22 Dec 2026). The day/night slider is
+   injected above, below the drawer nav links only.
+   ========================================================================== */
+(function () {
+  'use strict';
+  function init() {
+    var drawer = document.querySelector('[data-z-drawer]');
+    var openBtn = document.querySelector('[data-z-menu-open]');
+    if (drawer && openBtn) {
+      var closeBtn = drawer.querySelector('.z-drawer-close');
+      function setOpen(open) {
+        drawer.classList.toggle('open', open);
+        drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+        openBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        document.body.classList.toggle('z-menu-open', open);
+        if (open && closeBtn) closeBtn.focus();
+        if (!open) openBtn.focus();
+      }
+      openBtn.addEventListener('click', function () { setOpen(true); });
+      drawer.querySelectorAll('[data-z-menu-close]').forEach(function (el) {
+        el.addEventListener('click', function () { setOpen(false); });
+      });
+      drawer.querySelectorAll('nav > a').forEach(function (a) {
+        a.addEventListener('click', function () { setOpen(false); });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && drawer.classList.contains('open')) setOpen(false);
+      });
+    }
+    /* live Pakistan clock in the uniform header */
+    var clocks = document.querySelectorAll('[data-z-clock]');
+    if (clocks.length) {
+      var tick = function () {
+        try {
+          var t = new Date().toLocaleTimeString('en-GB', {
+            timeZone: 'Asia/Karachi', hour12: false,
+            hour: '2-digit', minute: '2-digit', second: '2-digit'
+          });
+          clocks.forEach(function (c) { c.textContent = t; });
+        } catch (e) {}
+      };
+      tick();
+      window.setInterval(tick, 1000);
+    }
+    /* mark current section in the header nav */
+    var path = window.location.pathname;
+    document.querySelectorAll('.z-nav a').forEach(function (a) {
+      var href = a.getAttribute('href');
+      if (href && href !== '/' && path.indexOf(href) === 0) {
+        a.classList.add('z-current');
+        a.setAttribute('aria-current', 'page');
+      }
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else { init(); }
+})();
