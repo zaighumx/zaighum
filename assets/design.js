@@ -99,14 +99,21 @@
     knob.appendChild(canvas);
     btn.appendChild(knob);
 
-    var menuBtn = document.querySelector('.topbar .menu-btn');
-    var playBar = null;
-    try { playBar = document.querySelector('body:has(.player) header.topbar'); } catch (e) {}
-    var header = document.querySelector('header');
-    if (menuBtn && menuBtn.parentNode) menuBtn.parentNode.insertBefore(btn, menuBtn);
-    else if (playBar) playBar.appendChild(btn);
-    else if (header) header.appendChild(btn);
-    else { btn.className += ' z-theme-switch--fallback'; document.body.appendChild(btn); }
+    /* Placement (Zaighum, 22 Dec 2026): ONLY below the homepage drawer
+       nav menu. No switch in inner-page/Play headers or anywhere else;
+       the stored theme still applies site-wide. */
+    var drawerNav = document.querySelector('.drawer nav');
+    if (!drawerNav) return;
+    var wrap = document.createElement('div');
+    wrap.className = 'z-ts-wrap';
+    var label = document.createElement('span');
+    label.className = 'z-ts-label';
+    label.textContent = 'Day / Night';
+    wrap.appendChild(label);
+    wrap.appendChild(btn);
+    var foot = drawerNav.querySelector('.d-foot');
+    if (foot) drawerNav.insertBefore(wrap, foot);
+    else drawerNav.appendChild(wrap);
 
     var ctx = canvas.getContext('2d');
     var CELL = 36 / 16;

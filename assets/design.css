@@ -899,9 +899,9 @@ html.z-theme-anim body::before,html.z-theme-anim body::after{transition:opacity 
   box-shadow:inset 0 2px 5px rgba(219,234,254,.55),inset 0 -6px 10px rgba(37,99,235,.50),
     0 4px 12px rgba(3,10,24,.55),0 0 16px rgba(80,160,255,.75)}
 .z-ts-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-/* placement helpers */
-body:has(.hero-grid) .topbar{flex-wrap:wrap}
-.z-theme-switch--fallback{position:fixed;top:14px;right:14px;z-index:999}
+/* placement: ONLY below homepage drawer nav menu (Zaighum, 22 Dec 2026) */
+.z-ts-wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:20px;padding-top:18px;border-top:1px solid rgba(247,244,236,.14)}
+.z-ts-label{font-family:var(--mono,monospace);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mint,#9fd8c3)}
 @media (max-width:640px){
   .z-theme-switch{--z-ts-w:78px;--z-ts-knob:34px}
   .z-ts-rays{width:28px;height:28px;margin-top:-14px;right:4px}
