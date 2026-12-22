@@ -1033,3 +1033,32 @@ html[data-theme="dark"] footer a{color:#f2d492}
   .z-logo-chip img{width:86px !important;height:80px !important}
   .z-brand{min-height:80px}
 }
+
+/* ---------- 18. Drawer stacking fix (23 Dec 2026) ----------
+   Bug: drawer lived inside the first .wrap (z-index:1 stacking context)
+   while main.wrap (also z-index:1, later in DOM) painted ABOVE it, so
+   hero text/buttons showed through the open menu. Raise the wrap that
+   holds header+drawer above all page content; drawer fully opaque. */
+.wrap:has(>.z-drawer){position:relative;z-index:9000}
+.z-drawer{position:fixed !important;inset:0 !important;z-index:9990 !important;
+  isolation:isolate}
+.z-drawer.open{visibility:visible !important}
+.z-drawer-scrim{position:absolute !important;inset:0 !important;
+  background:rgba(4,18,13,.72) !important}
+.z-drawer nav{position:absolute !important;top:0 !important;right:0 !important;
+  height:100dvh !important;width:min(360px,92vw) !important;
+  background:#0a1f18 !important;background-color:#0a1f18 !important;
+  opacity:1 !important;color:#f7f4ec !important;z-index:2;
+  box-shadow:-24px 0 60px rgba(4,18,13,.55);overflow-y:auto !important;
+  -webkit-overflow-scrolling:touch}
+html[data-theme="dark"] .z-drawer nav{background:#07150f !important;
+  background-color:#07150f !important}
+.z-drawer nav>a{color:#f7f4ec !important;background:none !important}
+.z-drawer-close{background:rgba(247,244,236,.08) !important;color:#f7f4ec !important;
+  border:1.5px solid rgba(247,244,236,.55) !important;flex:none}
+body.z-menu-open{overflow:hidden !important}
+html:has(body.z-menu-open){overflow:hidden !important}
+.z-ts-wrap{position:relative;z-index:3;margin-top:20px;padding-bottom:8px}
+@media (max-width:640px){
+  .z-drawer nav{width:min(360px,94vw) !important;padding:20px 22px !important}
+}
