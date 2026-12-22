@@ -1007,3 +1007,6 @@ footer a:hover{text-decoration:underline}
 
 /* faltu decorative clutter removed (23 Dec 2026) */
 .ticker,.z-ticker,.z-orb,.z-arch,body::before,body::after{display:none !important}
+
+/* header = logo + Menu only; nav links inside drawer (23 Dec 2026) */
+.z-nav,.z-clock{display:none !important}
