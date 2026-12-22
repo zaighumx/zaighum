@@ -992,3 +992,15 @@ body.z-home footer::after{content:"" / "";position:absolute;right:6px;bottom:-40
   .z-drawer nav,.z-drawer-scrim,.z-menu-btn,.z-nav a{transition:none !important}
 }
 @media print{.z-header,.z-drawer{display:none !important}}
+
+/* ---------- 17. Short basic footer + unboxed logo (23 Dec 2026) ---------- */
+footer,body:not(:has(.hero-grid)) footer,body.z-home footer{
+  background:none !important;border:none !important;border-top:1px solid var(--z-line) !important;
+  border-radius:0 !important;box-shadow:none !important;max-width:1080px;
+  width:calc(100% - 40px);margin:40px auto 0;padding:20px 4px 28px;
+  text-align:center;font-size:14px;color:var(--z-muted);position:relative;overflow:visible}
+footer::after,body:not(:has(.hero-grid)) footer::after,body.z-home footer::after{display:none !important;content:none !important}
+footer p,body:not(:has(.hero-grid)) footer p{color:var(--z-muted) !important;margin:0 0 6px}
+footer a,body:not(:has(.hero-grid)) footer a{color:var(--z-accent-ink);font-weight:600;text-decoration:none}
+footer a:hover{text-decoration:underline}
+.foot-grid,.visit-pill{display:none !important}
