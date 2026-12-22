@@ -933,7 +933,7 @@ html.z-theme-anim body::before,html.z-theme-anim body::after{transition:opacity 
   border:none;border-radius:0;box-shadow:none;padding:0}
 .z-logo-chip img{width:54px;height:54px;object-fit:contain;display:block;
   filter:drop-shadow(0 1px 1px rgba(16,35,28,.45)) drop-shadow(0 2px 6px rgba(184,134,47,.35))}
-.z-brand-text{font-family:var(--mono);font-weight:600;letter-spacing:.04em;font-size:15px}
+.z-brand-text{display:none} /* logo alone, no zaighum.co text beside it (23 Dec 2026) */
 .z-brand-text b{color:var(--z-accent)}
 .z-nav{display:flex;align-items:center;gap:4px}
 .z-nav a{color:var(--z-ink2);text-decoration:none;font-weight:600;font-size:.94rem;
