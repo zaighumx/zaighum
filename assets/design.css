@@ -1004,3 +1004,6 @@ footer p,body:not(:has(.hero-grid)) footer p{color:var(--z-muted) !important;mar
 footer a,body:not(:has(.hero-grid)) footer a{color:var(--z-accent-ink);font-weight:600;text-decoration:none}
 footer a:hover{text-decoration:underline}
 .foot-grid,.visit-pill{display:none !important}
+
+/* faltu decorative clutter removed (23 Dec 2026) */
+.ticker,.z-ticker,.z-orb,.z-arch,body::before,body::after{display:none !important}

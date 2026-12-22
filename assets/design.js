@@ -637,3 +637,13 @@
     document.addEventListener('DOMContentLoaded', init);
   } else { init(); }
 })();
+
+/* z-clock-clean: clock shows PKT time only, no repeated city label */
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('.z-clock').forEach(function(el){
+    el.childNodes.forEach(function(n){if(n.nodeType===3)n.textContent=n.textContent.replace(/Karachi\s*/,'');});
+  });
+  document.querySelectorAll('.d-foot').forEach(function(el){
+    el.innerHTML=el.innerHTML.replace(/Karachi, Pakistan<br>/,'');
+  });
+});
