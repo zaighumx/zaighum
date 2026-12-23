@@ -1451,7 +1451,8 @@ html[data-theme="dark"] .btn-ghost:hover{background:#f7f4ec !important;color:#0a
   .ctas,.lead-cta,.cta-row,.tool-actions,.service-cta{gap:10px !important}
   .z-home section{padding-top:26px !important;padding-bottom:2px !important}
   .z-home #visiting-card{padding-top:4px !important}
-  .z-home .vcard-wrap{margin:8px auto 16px !important}
+  .z-home .about-grid{gap:0 !important}
+  .z-home .vcard-wrap{width:min(320px,86vw) !important;margin:40px auto 30px !important;clear:both}
   .z-home .contact{margin-top:34px !important}
   .sec-head{margin-bottom:16px !important}
 }
