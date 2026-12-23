@@ -1423,3 +1423,35 @@ body:not(:has(.hero-grid)) footer h3,body:not(:has(.hero-grid)) footer h4{
   background:#f7f4ec !important;color:#0a1f18 !important}
 .contact a:not(.btn),.hero-card a:not(.btn){color:#f2d492}
 pre code,.article pre code{color:#e9f2e4}
+
+/* ---------- 26. Button spacing / ghost visibility (23 Dec 2026) ----------
+   Zaighum screenshot: "Itna line space??" between See all services /
+   Email an enquiry / Sponsor-Advertise. Cause: .btn-ghost had NO
+   border/background in design.css (transparent border from .btn),
+   so stacked ghost buttons looked like floating text lines with
+   huge gaps. Ghost buttons now have a visible pill outline, and
+   mobile button/section spacing is tightened site-wide. */
+.btn-ghost{background:rgba(11,92,70,.06) !important;color:var(--z-ink) !important;
+  border:2px solid var(--z-accent) !important}
+.btn-ghost:hover{background:var(--z-accent) !important;color:#fff !important}
+html[data-theme="dark"] .btn-ghost{background:rgba(247,244,236,.07) !important;
+  color:#f7f4ec !important;border-color:rgba(247,244,236,.65) !important}
+html[data-theme="dark"] .btn-ghost:hover{background:#f7f4ec !important;color:#0a1f18 !important}
+/* dark surfaces keep cream ghost (section 25) — re-assert after above */
+.contact .btn-ghost,.hero-card .btn-ghost,.path.feature .btn-ghost,
+.svc .btn-ghost,.guide-cta .btn-ghost,.cta-box .btn-ghost,
+.contact-panel .btn-ghost{background:transparent !important;color:#f7f4ec !important;
+  border-color:rgba(247,244,236,.75) !important}
+.contact .btn-ghost:hover,.hero-card .btn-ghost:hover,
+.path.feature .btn-ghost:hover,.svc .btn-ghost:hover,
+.guide-cta .btn-ghost:hover,.cta-box .btn-ghost:hover,
+.contact-panel .btn-ghost:hover{background:#f7f4ec !important;color:#0a1f18 !important}
+@media (max-width:640px){
+  .btn{padding:13px 22px !important;font-size:1rem !important;min-height:50px}
+  .ctas,.lead-cta,.cta-row,.tool-actions,.service-cta{gap:10px !important}
+  .z-home section{padding-top:26px !important;padding-bottom:2px !important}
+  .z-home #visiting-card{padding-top:4px !important}
+  .z-home .vcard-wrap{margin:8px auto 16px !important}
+  .z-home .contact{margin-top:34px !important}
+  .sec-head{margin-bottom:16px !important}
+}
