@@ -1356,3 +1356,36 @@ footer p a{display:inline-block;padding:5px 1px}
 /* long words/links never push layout sideways */
 .article a,.lead a,main p a,footer a{overflow-wrap:anywhere}
 .btn{max-width:100%;text-align:center}
+
+/* ---------- 24. Text contrast audit (23 Dec 2026) ----------
+   Zaighum: "Text colors bhi check karo k bg k saath visible hain
+   ya nhi". Ratios checked day+night: body/ink/muted/accent pass;
+   gold TEXT on light paper was 2.0-2.9:1 (too faint) and muted
+   on paper2 4.43:1. Gold text token darkened in light theme,
+   brightened in dark; muted deepened. Decorative gold unchanged. */
+:root{--z-gold-text:#8a5f14}
+html[data-theme="dark"]{--z-gold-text:#e8bc62}
+html[data-theme="light"]{--z-gold-text:#8a5f14;--z-muted:#52665a;--muted:#52665a}
+@media (prefers-color-scheme:light){:root{--z-muted:#52665a;--muted:#52665a}}
+section>h2::before,h2.cat::before,.related-tools>h2::before,
+a.card h3::after,.tool-card h3::after,.article h2::before,
+.article li::marker,details.faq summary::after,.faq summary::after,
+.related-tools a::after,.path .no,.sec-head .no,
+body:has(.player) h1::after,body:has(.player) .back::before,
+.score-box.best b,body:has(.player) .overlay .big b{
+  color:var(--z-gold-text) !important}
+details.faq summary::after,.faq summary::after{border-color:var(--z-gold-text)}
+/* hero gradient surname: gold stops darkened in light theme so the
+   big letters stay readable on paper (was 2.05:1, now 3.7:1+) */
+.z-home .hero h1 em{
+  background:linear-gradient(100deg,#0b5c46 5%,#0e7a5c 32%,#a8741a 58%,#8a5f14 78%,#0b5c46 100%);
+  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent}
+html[data-theme="dark"] .z-home .hero h1 em{
+  background:linear-gradient(100deg,#7fe3c3 5%,#14c08c 32%,#d9a441 58%,#ffe9b0 78%,#7fe3c3 100%);
+  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent}
+/* drawer numbers bright on dark drawer in BOTH themes */
+.z-drawer nav>a span{color:#e8bc62 !important}
+/* footer + placeholder muted now 5.1:1+ on lightest grounds */
+::placeholder{color:var(--z-muted);opacity:1}
