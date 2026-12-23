@@ -206,7 +206,7 @@ footer{margin-top:44px}
 "use strict";
 /* AI endpoint: Cloudflare Worker (free tier) URL yahan ayega jab setup ho jaye.
    Khali hai to smart template explanation chalti hai — cost hamesha zero. */
-var AI_ENDPOINT = "";
+var AI_ENDPOINT = "https://hisab-ai.zaighumx.workers.dev/";
 var EOBI_EMPLOYEE = 407; /* EOBI Circular 01/2026-27: 1% of Rs 40,700 */
 var SLABS = [ /* Finance Act 2026, Tax Year 2027 salaried */
   {upTo:600000, base:0, rate:0, from:0},
@@ -359,6 +359,42 @@ function render(r){
     ? (ur?"Hisaab code se verified hai. Explanation AI se ati hai, numbers hamesha hisaab wale hi rehte hain.":"Numbers are calculated by code. The explanation comes from AI, but figures always come from the calculation.")
     : (ur?"Note: hisaab verified code se hai aur explanation abhi smart template se hai. AI explanation free tier setup ke baad ayegi — is tool ki cost hamesha zero rakhi gayi hai, is liye koi charge nahi.":"Note: figures come from verified code and the explanation currently uses a smart template. AI explanation will follow after free-tier setup — this tool is kept at zero cost, so there is no charge.");
   document.getElementById("result").scrollIntoView({behavior:"smooth",block:"start"});
+  if(AI_ENDPOINT) aiExplain(r,ur);
+}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function aiExplain(r,ur){
+  /* Sirf deterministic numbers bheje jate hain — naam, CNIC, account, phone kabhi nahi. */
+  var facts={grossMonthly:Math.round(r.gross),basicMonthly:Math.round(r.basic),medicalMonthly:Math.round(r.medical),
+    medicalExemptMonthly:Math.round(r.medExemptMonthly),bonusAnnual:Math.round(r.bonus),
+    taxableAnnual:Math.round(r.taxableAnnual),annualTax:Math.round(r.annualTax),
+    taxMonthly:Math.round(r.taxMonthly),topSlabPercent:Math.round(r.rate*100),
+    eobiMonthly:r.eobi,providentFundMonthly:Math.round(r.pf),otherDeductionsMonthly:Math.round(r.other),
+    netMonthly:Math.round(r.net),filer:r.filer,
+    payslipTaxMonthly:r.actualTax===null?null:Math.round(r.actualTax),
+    payslipEobiMonthly:r.actualEobi===null?null:Math.round(r.actualEobi),
+    payslipNetMonthly:r.actualNet===null?null:Math.round(r.actualNet)};
+  var note=document.getElementById("aiNote");
+  note.textContent=ur?"AI explanation likh raha hai… hisaab upar verified code se hai.":"AI is writing the explanation… the figures above come from verified code.";
+  var ctrl=("AbortController" in window)?new AbortController():null;
+  var timer=ctrl?setTimeout(function(){ctrl.abort();},60000):null;
+  fetch(AI_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({facts:facts,lang:ur?"ur":"en"}),signal:ctrl?ctrl.signal:undefined})
+  .then(function(res){if(!res.ok)throw new Error(res.status);return res.json();})
+  .then(function(data){
+    if(timer)clearTimeout(timer);
+    var text=(data&&data.explanation||"").trim();
+    if(!text)throw new Error("empty");
+    var lines=text.split(/\n+/).map(function(x){return x.replace(/^[-•*\d.)\s]+/,"").replace(/\*\*/g,"").trim();}).filter(function(x){return x && !/^here are/i.test(x);});
+    if(lines.length)document.getElementById("explain").innerHTML=lines.map(function(x){return "<li>"+esc(x)+"</li>";}).join("");
+    note.textContent=ur?"Hisaab code se verified hai. Upar wali explanation AI ne likhi hai, lekin numbers hamesha hisaab wale hi hain — AI ko sirf ye numbers diye gaye thay, naam/CNIC/account nahi bheja gaya."
+                       :"Figures are calculated by verified code. The explanation above was written by AI using only those figures — no name, CNIC or account details were sent.";
+  })
+  .catch(function(){
+    if(timer)clearTimeout(timer);
+    /* Free limit/error par smart template explanation hi rehti hai. */
+    note.textContent=ur?"Hisaab code se verified hai. AI is waqt available nahi (free limit ho sakti hai), is liye upar wali explanation smart template se hai."
+                       :"Figures are calculated by verified code. AI is unavailable right now (the free limit may be reached), so the explanation above uses the smart template.";
+  });
 }
 document.getElementById("calcBtn").onclick=function(){var r=compute(); if(r) render(r);};
 document.getElementById("waBtn").onclick=function(){
