@@ -1,0 +1,24 @@
+# zaighum.co — Syed Zaighum Abbas Shah
+
+> Personal site of Syed Zaighum Abbas Shah, a BSBA Banking graduate in Karachi, Pakistan. Pakistan banking and everyday money explained simply: in-depth guides, free tools, and daily explainers on payments, bank charges and digital banking. Also home to Kagaz Samajh, a free payslip checker, plus services for small businesses and a page for recruiters.
+
+## Main pages
+
+- [Home](https://zaighum.co/): Who Zaighum is, what he does, and links to guides, tools and services.
+- [Guides](https://zaighum.co/guides/): In-depth guides on Pakistani banking, payments, Raast, bank charges, accounts, cards and everyday money.
+- [Tools](https://zaighum.co/tools/): Free browser tools and calculators, including money and banking calculators. No sign-up.
+- [Kagaz Samajh](https://zaighum.co/kagaz-samajh/): Free payslip checker for Pakistan — verified salary tax and EOBI calculation with a plain-language explanation in Roman Urdu and English. Har mahine ke kagaz: tankhwah, bijli, bank charges.
+- [Services](https://zaighum.co/services/): Services for small businesses, finance brands and professionals — banking and fintech content, guides and SEO writing, CVs and LinkedIn, Excel dashboards, websites, calculators and AI setup.
+- [For Recruiters](https://zaighum.co/recruiters/): Education, certifications with verify links, target roles in banking operations, counter service, phone banking and administration, and how to request his CV.
+
+## More
+
+- [Advertise](https://zaighum.co/advertise/): Advertising and sponsorship enquiries.
+- [Privacy](https://zaighum.co/privacy/): Privacy policy.
+- [Disclosure](https://zaighum.co/disclosure/): Disclosure policy.
+- [Sitemap](https://zaighum.co/sitemap.xml): Full list of pages on the site.
+
+## Contact
+
+- Email: me@zaighum.co
+- LinkedIn: https://www.linkedin.com/in/zaighumx/
