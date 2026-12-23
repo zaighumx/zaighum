@@ -11,11 +11,11 @@
 <meta property="og:title" content="Syed Zaighum Abbas Shah — Banking Graduate, Karachi">
 <meta property="og:description" content="Pakistan banking, explained simply. BSBA Banking graduate from Karachi — guides, free tools, services and daily explainers.">
 <meta property="og:url" content="https://zaighum.co/">
-<meta property="og:image" content="https://zaighum.co/assets/og-zaighum-co-20261223e.svg">
+<meta property="og:image" content="https://zaighum.co/assets/og-zaighum-co-20261223f.svg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="zaighum.co logo — Pakistan banking, explained simply">
-<meta name="twitter:image" content="https://zaighum.co/assets/og-zaighum-co-20261223e.svg">
+<meta name="twitter:image" content="https://zaighum.co/assets/og-zaighum-co-20261223f.svg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Syed Zaighum Abbas Shah — Banking Graduate, Karachi">
 <meta name="twitter:description" content="Pakistan banking, explained simply. BSBA Banking graduate from Karachi — guides, free tools, services and daily explainers.">
@@ -156,6 +156,9 @@ section{padding:40px 0 4px}
 .svc p{margin:0;color:var(--mint);font-size:13.5px;line-height:1.55}
 
 /* visiting card — plain rectangle, square corners, gold edges, smooth continuous spin; smaller 23 Dec 2026 */
+.about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+.about-grid .vcard-wrap{margin:10px auto 34px}
+@media(max-width:860px){.about-grid{grid-template-columns:1fr;gap:8px}}
 .vcard-wrap{position:relative;perspective:1400px;perspective-origin:50% 42%;width:min(360px,88vw);max-width:360px;margin:14px auto 24px;animation:vcard-bob 6s cubic-bezier(.45,0,.55,1) infinite;-webkit-tap-highlight-color:transparent}
 .vcard-wrap::after{content:"";position:absolute;left:8%;right:8%;bottom:-26px;height:22px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(8,30,22,.38),rgba(8,30,22,0) 68%);filter:blur(7px);animation:vcard-shadow 6s cubic-bezier(.45,0,.55,1) infinite;pointer-events:none}
 .vcard-wrap::before{content:"";position:absolute;inset:-24px -16px;z-index:-1;background:radial-gradient(ellipse at center,rgba(45,212,191,.30),rgba(45,212,191,.10) 45%,transparent 70%);filter:blur(12px);animation:vcard-halo 6s ease-in-out infinite alternate;pointer-events:none}
@@ -225,14 +228,14 @@ footer a:hover{color:var(--green)}
 [{"@context":"https://schema.org","@type":"WebSite","name":"zaighum.co","url":"https://zaighum.co/","author":{"@type":"Person","name":"Syed Zaighum Abbas Shah","url":"https://zaighum.co/"},"inLanguage":"en-PK"},{"@context":"https://schema.org","@type":"Person","name":"Syed Zaighum Abbas Shah","url":"https://zaighum.co/","jobTitle":"BSBA Banking Graduate","address":{"@type":"PostalAddress","addressLocality":"Karachi","addressCountry":"PK"},"email":"me@zaighum.co","sameAs":["https://www.linkedin.com/in/zaighumx/"]}]
 </script>
 <link rel="stylesheet" href="/assets/design.css?v=20261223logo3">
-<link rel="icon" type="image/svg+xml" href="/favicon-20261223e.svg">
-<link rel="apple-touch-icon" href="/favicon-20261223e.svg">
+<link rel="icon" type="image/svg+xml" href="/favicon-20261223f.svg">
+<link rel="apple-touch-icon" href="/favicon-20261223f.svg">
 <meta name="theme-color" content="#083f30">
 </head>
 <body class="z-home">
 <div class="wrap">
   <header class="z-header">
-  <a class="z-brand" href="/" aria-label="zaighum.co home"><span class="z-logo-chip"><img src="/assets/zaighum-logo-20261223e.svg" alt="zaighum.co" width="40" height="40"></span><span class="z-brand-text">zaighum<b>.co</b></span></a>
+  <a class="z-brand" href="/" aria-label="zaighum.co home"><span class="z-logo-chip"><img src="/assets/zaighum-logo-20261223f.svg" alt="zaighum.co" width="40" height="40"></span><span class="z-brand-text">zaighum<b>.co</b></span></a>
   <nav class="z-nav" aria-label="Primary">
     <a href="/recruiters/">Recruiters</a>
     <a href="/services/">Services</a>
@@ -249,7 +252,7 @@ footer a:hover{color:var(--green)}
   <div class="z-drawer-scrim" data-z-menu-close></div>
   <nav aria-label="Site">
     <div class="z-drawer-top">
-      <a class="z-brand z-brand--drawer" href="/" aria-label="zaighum.co home"><span class="z-logo-chip"><img src="/assets/zaighum-logo-20261223e.svg" alt="zaighum.co" width="40" height="40"></span><span class="z-brand-text">zaighum<b>.co</b></span></a>
+      <a class="z-brand z-brand--drawer" href="/" aria-label="zaighum.co home"><span class="z-logo-chip"><img src="/assets/zaighum-logo-20261223f.svg" alt="zaighum.co" width="40" height="40"></span><span class="z-brand-text">zaighum<b>.co</b></span></a>
       <button class="z-drawer-close" type="button" data-z-menu-close>Close &#10005;</button>
     </div>
     <a href="/#about"><span>01</span>About</a>
@@ -329,11 +332,26 @@ footer a:hover{color:var(--green)}
   <!-- ABOUT -->
   <section id="about">
     <div class="sec-head"><span class="no">03</span><h2>About</h2><p>The short version, honestly told.</p></div>
+    <div class="about-grid">
+      <div>
     <p class="lead">I am based in Karachi and certified across finance, business intelligence, cybersecurity and AI, with programmes from Google, Yale, Duke, IBM and the University of Illinois.</p>
     <p class="lead">This site is my working proof: guides people actually read, tools people actually use, and daily explainers on payments and everyday money. Recruiters — education, certifications with verify links, target roles and my CV live on one page built for you.</p>
     <div class="cta-row" style="margin-top:22px">
       <a class="btn btn-primary" href="/recruiters/">For Recruiters →</a>
       <a class="btn btn-ghost" href="https://www.linkedin.com/in/zaighumx/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+      </div>
+    <div class="vcard-wrap" tabindex="0">
+      <div class="vcard-inner">
+        <div class="vcard-core"></div>
+        <div class="vcard-face vcard-front"><img loading="lazy" class="vcard-front-img" src="logos/card-front.jpg" alt="Syed Zaighum Abbas Shah"></div>
+        <div class="vcard-face vcard-back"><img loading="lazy" class="vcard-logo" src="/assets/zaighum-logo-20261223f.svg" alt="zaighum.co logo" style="width:92%;height:auto;max-width:92%;object-fit:contain"></div>
+        <div class="vcard-edge vcard-edge-t"></div>
+        <div class="vcard-edge vcard-edge-b"></div>
+        <div class="vcard-edge vcard-edge-l"></div>
+        <div class="vcard-edge vcard-edge-r"></div>
+      </div>
+    </div>
     </div>
   </section>
 
@@ -354,20 +372,6 @@ footer a:hover{color:var(--green)}
     </div>
   </section>
 
-  <!-- VISITING CARD -->
-  <section id="visiting-card">
-    <div class="vcard-wrap" tabindex="0">
-      <div class="vcard-inner">
-        <div class="vcard-core"></div>
-        <div class="vcard-face vcard-front"><img loading="lazy" class="vcard-front-img" src="logos/card-front.jpg" alt="Syed Zaighum Abbas Shah"></div>
-        <div class="vcard-face vcard-back"><img loading="lazy" class="vcard-logo" src="/assets/zaighum-logo-20261223e.svg" alt="zaighum.co logo" style="width:92%;height:auto;max-width:92%;object-fit:contain"></div>
-        <div class="vcard-edge vcard-edge-t"></div>
-        <div class="vcard-edge vcard-edge-b"></div>
-        <div class="vcard-edge vcard-edge-l"></div>
-        <div class="vcard-edge vcard-edge-r"></div>
-      </div>
-    </div>
-  </section>
 
   <!-- CONTACT -->
   <div class="contact" id="contact">
@@ -380,7 +384,7 @@ footer a:hover{color:var(--green)}
     </div>
   </div>
 
-  <footer><p class="z-foot-logo"><a href="/" aria-label="zaighum.co home"><img src="/assets/zaighum-logo-20261223e.svg" alt="zaighum.co" width="180"></a></p>
+  <footer><p class="z-foot-logo"><a href="/" aria-label="zaighum.co home"><img src="/assets/zaighum-logo-20261223f.svg" alt="zaighum.co" width="180"></a></p>
     <p><a href="/recruiters/">Recruiters</a> · <a href="/services/">Services</a> · <a href="/guides/">Guides</a> · <a href="/tools/">Tools</a> · <a href="/advertise/">Advertise</a> · <a href="/privacy/">Privacy</a> · <a href="/disclosure/">Disclosure</a> · <a href="mailto:me@zaighum.co">me@zaighum.co</a></p>
     <p>© 2026 Syed Zaighum Abbas Shah</p>
   </footer>
