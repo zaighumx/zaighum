@@ -647,3 +647,64 @@ document.addEventListener('DOMContentLoaded',function(){
     el.innerHTML=el.innerHTML.replace(/Karachi, Pakistan<br>/,'');
   });
 });
+
+/* ==========================================================================
+   BOLD pass (23 Dec 2026): cursor glow + magnetic buttons, desktop only.
+   Transform/opacity only; reduced-motion and touch devices untouched.
+   ========================================================================== */
+(function () {
+  'use strict';
+  try {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+    function start() {
+      var glow = document.createElement('div');
+      glow.className = 'z-cursor-glow';
+      glow.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(glow);
+      var gx = -9999, gy = -9999, tx = gx, ty = gy, raf = null;
+      function loop() {
+        gx += (tx - gx) * 0.08; gy += (ty - gy) * 0.08;
+        glow.style.transform = 'translate3d(' + gx + 'px,' + gy + 'px,0)';
+        if (Math.abs(tx - gx) > 0.5 || Math.abs(ty - gy) > 0.5) {
+          raf = window.requestAnimationFrame(loop);
+        } else { raf = null; }
+      }
+      document.addEventListener('pointermove', function (e) {
+        tx = e.clientX; ty = e.clientY;
+        glow.classList.add('on');
+        if (!raf) raf = window.requestAnimationFrame(loop);
+      }, { passive: true });
+      document.addEventListener('pointerleave', function () {
+        glow.classList.remove('on');
+      });
+
+      /* magnetic pull on primary buttons + menu button */
+      var magSelector = '.btn-primary, .btn-gold, .z-menu-btn';
+      var current = null, rect = null;
+      document.addEventListener('pointerover', function (e) {
+        var el = e.target.closest ? e.target.closest(magSelector) : null;
+        if (el === current) return;
+        if (current) current.style.removeProperty('translate');
+        current = el;
+        rect = el ? el.getBoundingClientRect() : null;
+      }, { passive: true });
+      document.addEventListener('pointermove', function (e) {
+        if (!current || !rect) return;
+        var dx = e.clientX - (rect.left + rect.width / 2);
+        var dy = e.clientY - (rect.top + rect.height / 2);
+        current.style.translate = (dx * 0.14).toFixed(1) + 'px ' + (dy * 0.22).toFixed(1) + 'px';
+      }, { passive: true });
+      document.addEventListener('pointerout', function (e) {
+        if (current && !current.contains(e.relatedTarget)) {
+          current.style.removeProperty('translate');
+          current = null; rect = null;
+        }
+      }, { passive: true });
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', start);
+    } else { start(); }
+  } catch (err) { /* never break the page */ }
+})();

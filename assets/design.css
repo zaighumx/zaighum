@@ -1105,3 +1105,175 @@ html{scroll-padding-top:calc(var(--z-fixed-header-h) + 16px)}
   filter:drop-shadow(0 0 10px rgba(217,164,65,.55)) !important}
 @media (max-width:640px){.z-drawer .z-logo-chip img{width:96px !important;height:88px !important}}
 @media print{body{padding-top:0 !important}}
+
+/* ---------- 20. BOLD design + animation pass (23 Dec 2026) ----------
+   Zaighum: "Maza nhi araha" (Website) -> "Design aur animations aur
+   bold karo". Premium bold, not clutter. All 23 Dec corrections kept:
+   fixed dark header, big free logo, menu-only header, opaque drawer,
+   short footer, tight spacing, readable contrast both themes. */
+:root{--z-gold:#d9a441;--z-gold-2:#f2d492;--z-green-2:#0e7a5c;--z-mint:#7fe3c3}
+
+/* animated mesh backdrop — moves slowly, sits behind everything */
+body::before{content:"";position:fixed;inset:-20%;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(38% 30% at 18% 22%,rgba(217,164,65,.20),transparent 70%),
+    radial-gradient(42% 34% at 84% 16%,rgba(14,122,92,.20),transparent 70%),
+    radial-gradient(46% 38% at 72% 86%,rgba(217,164,65,.14),transparent 70%),
+    radial-gradient(40% 32% at 12% 88%,rgba(14,122,92,.16),transparent 70%);
+  animation:z-mesh 26s ease-in-out infinite alternate;will-change:transform}
+html[data-theme="dark"] body::before{
+  background:
+    radial-gradient(38% 30% at 18% 22%,rgba(217,164,65,.16),transparent 70%),
+    radial-gradient(42% 34% at 84% 16%,rgba(20,160,120,.22),transparent 70%),
+    radial-gradient(46% 38% at 72% 86%,rgba(217,164,65,.12),transparent 70%),
+    radial-gradient(40% 32% at 12% 88%,rgba(20,160,120,.18),transparent 70%)}
+@keyframes z-mesh{0%{transform:translate3d(-2.5%,-1.5%,0) scale(1) rotate(0deg)}
+  50%{transform:translate3d(2%,2.5%,0) scale(1.08) rotate(2deg)}
+  100%{transform:translate3d(3.5%,-2%,0) scale(1.04) rotate(-2deg)}}
+
+/* cursor glow (desktop, JS-positioned) */
+.z-cursor-glow{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;
+  border-radius:50%;pointer-events:none;z-index:0;opacity:0;transition:opacity .5s;
+  background:radial-gradient(circle,rgba(217,164,65,.14),rgba(14,122,92,.08) 45%,transparent 68%)}
+.z-cursor-glow.on{opacity:1}
+
+/* ---- hero: dramatic scale ---- */
+.z-home .hero{padding-top:34px;padding-bottom:26px}
+.z-home .hero h1{font-size:clamp(3.4rem,10.5vw,7rem) !important;line-height:.94 !important;
+  letter-spacing:-.022em !important;font-weight:800 !important;margin:0 0 18px !important}
+.z-home .hero h1 em{font-style:italic;
+  background:linear-gradient(100deg,#0b5c46 5%,#14a078 32%,#d9a441 58%,#f2d492 78%,#0b5c46 100%);
+  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+  animation:z-grad-slide 7s ease-in-out infinite alternate}
+html[data-theme="dark"] .z-home .hero h1 em{
+  background:linear-gradient(100deg,#7fe3c3 5%,#14c08c 32%,#d9a441 58%,#ffe9b0 78%,#7fe3c3 100%);
+  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent}
+@keyframes z-grad-slide{from{background-position:0% 50%}to{background-position:100% 50%}}
+.z-home .promise{font-size:clamp(1.35rem,3.4vw,2rem) !important;line-height:1.22 !important;font-weight:650}
+.z-home .hero-sub{font-size:1.12rem !important;line-height:1.65 !important;max-width:56ch}
+.z-home .hero-card{transform:rotate(1.6deg);border:2px solid rgba(217,164,65,.55) !important;
+  box-shadow:0 34px 70px rgba(7,21,15,.38),0 0 0 6px rgba(217,164,65,.10) !important;
+  transition:transform .5s cubic-bezier(.2,.9,.25,1.2)}
+.z-home .hero-card:hover{transform:rotate(0deg) translateY(-6px) scale(1.015)}
+
+/* hero entrance — staggered rise */
+@keyframes z-rise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+.z-home .hero h1{animation:z-rise .8s cubic-bezier(.2,.8,.2,1) both}
+.z-home .promise{animation:z-rise .8s .12s cubic-bezier(.2,.8,.2,1) both}
+.z-home .hero-sub{animation:z-rise .8s .24s cubic-bezier(.2,.8,.2,1) both}
+.z-home .hero .cta-row{animation:z-rise .8s .36s cubic-bezier(.2,.8,.2,1) both}
+.z-home .hero-card{animation:z-rise .9s .2s cubic-bezier(.2,.8,.2,1) both}
+
+/* ---- buttons: bigger, sheen sweep, magnetic handled in JS ---- */
+.btn{position:relative;overflow:hidden;font-weight:750 !important;
+  padding:16px 30px !important;font-size:1.05rem !important;border-radius:999px !important;
+  transition:transform .25s cubic-bezier(.2,.9,.3,1.4),box-shadow .25s,background .25s !important;
+  will-change:transform}
+.btn::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);
+  transform:translateX(-130%) skewX(-14deg);transition:transform .65s ease}
+.btn:hover::after{transform:translateX(130%) skewX(-14deg)}
+.btn-primary{box-shadow:0 14px 34px rgba(11,92,70,.38) !important}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 20px 44px rgba(11,92,70,.45) !important}
+.btn-gold{box-shadow:0 14px 34px rgba(217,164,65,.42) !important}
+.btn-gold:hover{transform:translateY(-3px);box-shadow:0 20px 44px rgba(217,164,65,.52) !important}
+.btn:active{transform:translateY(0) scale(.98)}
+
+/* ---- section headlines: big + gold rule ---- */
+.sec-head h2,section>h2,.z-home section h2{
+  font-size:clamp(2.1rem,5.6vw,3.4rem) !important;line-height:1.04 !important;
+  letter-spacing:-.018em !important;font-weight:800 !important}
+.sec-head{position:relative;padding-top:18px}
+.sec-head::before{content:"";position:absolute;top:0;left:0;width:84px;height:6px;border-radius:99px;
+  background:linear-gradient(90deg,var(--z-gold),var(--z-green-2));
+  background-size:200% 100%;animation:z-grad-slide 5s ease-in-out infinite alternate}
+.sec-head .no,.sec-head .tag{font-weight:800 !important;letter-spacing:.14em}
+
+/* inner-page hero titles get the same scale */
+main h1{font-size:clamp(2.4rem,6.5vw,4.2rem) !important;line-height:1.02 !important;
+  letter-spacing:-.02em !important;font-weight:800 !important}
+.z-home main h1{font-size:clamp(3.4rem,10.5vw,7rem) !important}
+
+/* ---- cards: bold lift, gold sheen, spotlight follows pointer ---- */
+.card,.path,.proof,.svc,.service-card,.tool-card,.cert,.panel{
+  position:relative;transition:transform .35s cubic-bezier(.2,.9,.3,1.25),box-shadow .35s,border-color .35s !important}
+.card:hover,.path:hover,.proof:hover,.svc:hover,.service-card:hover,.tool-card:hover,.cert:hover{
+  transform:translateY(-8px) !important;
+  border-color:rgba(217,164,65,.75) !important;
+  box-shadow:0 28px 56px rgba(7,21,15,.24),0 0 0 1px rgba(217,164,65,.35) !important}
+.card::before,.path::before,.svc::before,.service-card::before,.tool-card::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;
+  transition:opacity .35s;
+  background:radial-gradient(420px circle at var(--z-mx,50%) var(--z-my,50%),rgba(217,164,65,.20),transparent 62%)}
+.card:hover::before,.path:hover::before,.svc:hover::before,
+.service-card:hover::before,.tool-card:hover::before{opacity:1}
+.path .go,.card .go{font-weight:800;transition:transform .3s}
+.path:hover .go,.card:hover .go{transform:translateX(6px)}
+.path .no{font-size:1.5rem !important;font-weight:800 !important;color:var(--z-gold)}
+
+/* tilt transform combines with lift */
+.z-tilting{transform:perspective(900px) rotateX(var(--z-rx,0deg)) rotateY(var(--z-ry,0deg)) translateY(-8px) !important}
+
+/* ---- scroll reveal: bigger travel + stagger (JS sets --z-delay) ---- */
+.z-reveal{opacity:0;transform:translateY(44px) scale(.985)}
+.z-reveal.z-in{opacity:1;transform:none;
+  transition:opacity .75s ease var(--z-delay,0ms),transform .75s cubic-bezier(.2,.85,.25,1) var(--z-delay,0ms)}
+
+/* guide/tool imagery: slow zoom on hover */
+.guide-hero img,.card img,.tool-card img{transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.card:hover img,.tool-card:hover img{transform:scale(1.05)}
+.guide-hero{overflow:hidden;border-radius:24px;
+  box-shadow:0 30px 64px rgba(7,21,15,.28);border:2px solid rgba(217,164,65,.4)}
+
+/* links inside content: animated gold underline */
+.article a,.lead a,main p a{background-image:linear-gradient(90deg,var(--z-gold),var(--z-green-2));
+  background-repeat:no-repeat;background-size:0% 2px;background-position:0 100%;
+  transition:background-size .35s ease}
+.article a:hover,.lead a:hover,main p a:hover{background-size:100% 2px}
+
+/* drawer links: slide-in stagger when opened (drawer stays opaque) */
+.z-drawer nav>a{transition:transform .45s cubic-bezier(.2,.9,.3,1.15),opacity .35s,color .2s,background .2s}
+.z-drawer:not(.open) nav>a{transform:translateX(38px);opacity:0}
+.z-drawer.open nav>a:nth-of-type(1){transition-delay:.04s}
+.z-drawer.open nav>a:nth-of-type(2){transition-delay:.09s}
+.z-drawer.open nav>a:nth-of-type(3){transition-delay:.14s}
+.z-drawer.open nav>a:nth-of-type(4){transition-delay:.19s}
+.z-drawer.open nav>a:nth-of-type(5){transition-delay:.24s}
+.z-drawer.open nav>a:nth-of-type(6){transition-delay:.29s}
+.z-drawer.open nav>a:nth-of-type(7){transition-delay:.34s}
+.z-drawer.open nav>a:nth-of-type(8){transition-delay:.39s}
+.z-drawer nav>a:hover{color:var(--z-gold-2) !important;transform:translateX(8px)}
+.z-drawer nav>a span{color:var(--z-gold) !important;font-weight:800}
+
+/* header: gold edge shimmer, menu button pulse on hover */
+.z-header{border-bottom:2px solid transparent !important;
+  border-image:linear-gradient(90deg,#0e7a5c,#d9a441,#f2d492,#d9a441,#0e7a5c) 1 !important}
+.z-menu-btn{transition:transform .25s cubic-bezier(.2,.9,.3,1.4),background .2s !important}
+.z-menu-btn:hover{transform:translateY(-2px) scale(1.04)}
+
+/* scroll progress: thicker gold-green */
+.z-progress{height:5px !important;
+  background:linear-gradient(90deg,#0e7a5c,#d9a441,#f2d492) !important}
+
+/* page-load fade for inner pages */
+@keyframes z-page-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+main{animation:z-page-in .55s ease both}
+
+/* big quote / proof numbers */
+.proof .big{font-size:clamp(1.6rem,4vw,2.3rem) !important;font-weight:800 !important;line-height:1.12}
+
+@media (max-width:640px){
+  .z-home .hero{padding-top:20px}
+  .btn{padding:15px 24px !important;width:auto}
+  .card:hover,.path:hover,.svc:hover{transform:translateY(-4px) !important}
+}
+@media (prefers-reduced-motion:reduce){
+  body::before,.z-home .hero h1 em,.sec-head::before{animation:none !important}
+  .z-home .hero h1,.z-home .promise,.z-home .hero-sub,.z-home .hero .cta-row,
+  .z-home .hero-card,main{animation:none !important}
+  .z-reveal{opacity:1 !important;transform:none !important}
+  .z-drawer:not(.open) nav>a{transform:none;opacity:1}
+  .btn::after{display:none}
+}
