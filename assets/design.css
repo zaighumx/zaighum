@@ -1389,3 +1389,37 @@ html[data-theme="dark"] .z-home .hero h1 em{
 .z-drawer nav>a span{color:#e8bc62 !important}
 /* footer + placeholder muted now 5.1:1+ on lightest grounds */
 ::placeholder{color:var(--z-muted);opacity:1}
+
+/* ---------- 25. Dark-surface text (23 Dec 2026) ----------
+   Zaighum screenshot: "Get in touch" heading dark-on-dark, almost
+   invisible. Cause: .contact is a dark card but its h2 kept the
+   global ink heading colour (only h3 was covered on dark cards).
+   Every dark surface now forces cream headings/text in BOTH
+   themes, incl. ghost buttons whose inline --paper flips dark
+   at night. */
+.contact h1,.contact h2,.contact h3,.contact h4,.contact h5,.contact h6,
+.hero-card h1,.hero-card h2,.hero-card h3,.hero-card h4,
+.path.feature h1,.path.feature h2,.path.feature h3,.path.feature h4,
+.svc h1,.svc h2,.svc h3,.svc h4,
+.guide-cta h1,.guide-cta h2,.guide-cta h3,.guide-cta h4,
+.cta-box h1,.cta-box h2,.cta-box h3,.cta-box h4,
+.contact-panel h1,.contact-panel h2,.contact-panel h3,.contact-panel h4,
+body:not(:has(.hero-grid)) footer h1,body:not(:has(.hero-grid)) footer h2,
+body:not(:has(.hero-grid)) footer h3,body:not(:has(.hero-grid)) footer h4{
+  color:#f7f4ec !important}
+.contact p,.contact li,.hero-card p,.hero-card li,
+.path.feature li,.svc li{color:#dcebe0}
+.contact strong,.hero-card strong,.path.feature strong,.svc strong,
+.guide-cta li,.cta-box li,.contact-panel li{color:#f7f4ec}
+.contact .btn-ghost,.hero-card .btn-ghost,.path.feature .btn-ghost,
+.svc .btn-ghost,.guide-cta .btn-ghost,.cta-box .btn-ghost,
+.contact-panel .btn-ghost{
+  color:#f7f4ec !important;border-color:rgba(247,244,236,.75) !important;
+  background:transparent}
+.contact .btn-ghost:hover,.hero-card .btn-ghost:hover,
+.path.feature .btn-ghost:hover,.svc .btn-ghost:hover,
+.guide-cta .btn-ghost:hover,.cta-box .btn-ghost:hover,
+.contact-panel .btn-ghost:hover{
+  background:#f7f4ec !important;color:#0a1f18 !important}
+.contact a:not(.btn),.hero-card a:not(.btn){color:#f2d492}
+pre code,.article pre code{color:#e9f2e4}
