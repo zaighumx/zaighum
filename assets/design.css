@@ -975,11 +975,11 @@ body.z-menu-open{overflow:hidden}
 /* footer logo watermark (inner dark panel + homepage footer) */
 body:not(:has(.hero-grid)) footer::after{content:"" / "";position:absolute;
   right:14px;bottom:-34px;width:190px;height:187px;pointer-events:none;opacity:.15;
-  background:url("/assets/zaighum-logo-20261223e.svg") center/contain no-repeat}
+  background:url("/assets/zaighum-logo-20261223f.svg") center/contain no-repeat}
 body.z-home footer{position:relative;overflow:hidden}
 body.z-home footer::after{content:"" / "";position:absolute;right:6px;bottom:-40px;
   width:200px;height:197px;pointer-events:none;opacity:.10;
-  background:url("/assets/zaighum-logo-20261223e.svg") center/contain no-repeat}
+  background:url("/assets/zaighum-logo-20261223f.svg") center/contain no-repeat}
 @media (max-width:960px){.z-nav{display:none}}
 @media (max-width:640px){
   .z-header{top:8px;width:calc(100% - 32px);padding:8px 10px;border-radius:16px;gap:10px}
