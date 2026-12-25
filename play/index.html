@@ -144,6 +144,38 @@ footer a{color:#e8eef4}
 <link rel="icon" type="image/svg+xml" href="/favicon-20261223f.svg">
 <link rel="apple-touch-icon" href="/favicon-20261223f.svg">
 <meta name="theme-color" content="#083f30">
+
+<style>
+/* Pillowfort-style game showcase */
+.showcase{position:relative;margin:26px calc(50% - 50vw) 34px;padding:34px 0 42px;background:#050505;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:72px 72px;overflow:hidden;color:#fff}
+.showcase h2{margin:0;text-align:center;font-family:"IBM Plex Sans",system-ui,sans-serif;font-weight:800;letter-spacing:.04em;font-size:clamp(28px,5vw,44px);color:#a6e22e;text-transform:uppercase}
+.showcase .sub{text-align:center;color:#d7d7d7;margin:6px 16px 22px;font-size:15px}
+.showcase .scribble{display:block;margin:-6px auto 4px;width:150px;height:54px}
+.showcase-track{display:flex;gap:22px;overflow-x:auto;padding:18px max(20px,calc(50vw - 540px)) 26px;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.showcase-track::-webkit-scrollbar{display:none}
+.show-card{flex:0 0 min(340px,82vw);scroll-snap-align:center;border:0;border-radius:28px;padding:18px 18px 22px;text-align:left;cursor:pointer;text-decoration:none;color:#111;font-family:inherit;box-shadow:0 18px 44px rgba(0,0,0,.55);transition:transform .25s ease,box-shadow .25s ease;animation:showFloat 5s ease-in-out infinite}
+.show-card:nth-child(even){animation-delay:-2.5s}
+.show-card:hover,.show-card:focus-visible{transform:translateY(-8px) rotate(-.6deg) scale(1.02);box-shadow:0 28px 60px rgba(0,0,0,.65);outline:3px solid #fff;outline-offset:3px}
+@keyframes showFloat{0%,100%{margin-top:0}50%{margin-top:-10px}}
+.show-art{height:190px;border-radius:20px;display:grid;place-items:center;overflow:hidden;position:relative}
+.show-art img{width:132px;height:132px;object-fit:contain;filter:drop-shadow(0 14px 18px rgba(0,0,0,.35));transition:transform .3s ease}
+.show-card:hover .show-art img{transform:scale(1.1) rotate(-3deg)}
+.show-card h3{margin:16px 2px 4px;font-size:28px;line-height:1.05;font-weight:800;letter-spacing:-.02em;color:#111}
+.show-card p{margin:0 2px;color:rgba(0,0,0,.72);font-size:14.5px;line-height:1.45}
+.show-play{display:inline-block;margin-top:14px;background:#111;color:#fff;border-radius:999px;padding:8px 18px;font-weight:700;font-size:14px}
+.show-red{background:#ff4b3e}.show-lav{background:#a5a8ff}.show-cream{background:#f7ead9}.show-lime{background:#a6e22e}.show-blue{background:#8ecbff}
+.art-teller{background:linear-gradient(145deg,#0b5c43,#17a673 55%,#f4c542)}
+.art-flappy{background:linear-gradient(160deg,#38bdf8,#2563eb 55%,#f97316)}
+.art-snake{background:linear-gradient(145deg,#052e16,#16a34a 60%,#a3e635)}
+.art-quiz{background:linear-gradient(145deg,#581c87,#db2777 60%,#f59e0b)}
+.art-penalty{background:linear-gradient(160deg,#14532d,#22c55e 55%,#eab308)}
+.show-shape{position:absolute;pointer-events:none;opacity:.95;animation:showFloat 6s ease-in-out infinite}
+.shape-coin{width:74px;height:74px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3b0,#f4c542 60%,#b45309);right:6%;top:52px;display:grid;place-items:center;font-weight:800;color:#7c2d12;font-size:26px;box-shadow:0 14px 28px rgba(0,0,0,.45)}
+.shape-star{left:5%;bottom:36px;width:64px;height:64px;background:#c084fc;clip-path:polygon(50% 0,62% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,38% 35%)}
+.shape-ring{right:12%;bottom:24px;width:56px;height:56px;border:14px solid #38bdf8;border-radius:50%}
+@media(max-width:640px){.showcase{padding-top:26px}.show-art{height:160px}.show-card h3{font-size:24px}.shape-coin{width:54px;height:54px;font-size:20px;top:70px}.shape-star{width:44px;height:44px}}
+@media(prefers-reduced-motion:reduce){.show-card,.show-shape{animation:none}}
+</style>
 </head>
 <body class="z-play">
 <header class="z-header">
@@ -184,7 +216,43 @@ footer a{color:#e8eef4}
   <h1>Play</h1>
   <p class="lead"><b>Games</b> — the flagships first (Flappy Zaighum over Karachi's skyline, Job Hunt Snake, Karachi Quiz, Penalty Shootout and Teller Rush), then more arcade, puzzle, reflex, board, quiz and word games. Pick one and play, right here.</p>
 
-  <p style="margin:18px 0"><a href="/play/bank-teller-rush/" target="_blank" rel="noopener" style="display:block;padding:18px;border-radius:14px;background:#064632;color:#fff;text-decoration:none"><b style="font-size:20px">Bank Teller Rush — new</b><br>Karachi bank counter: count exact cash, spot fake notes, beat the queue. Play on phone or desktop ↗</a></p>
+  
+<section class="showcase" aria-label="Flagship games showcase">
+  <span class="show-shape shape-coin" aria-hidden="true">Rs</span>
+  <span class="show-shape shape-star" aria-hidden="true"></span>
+  <span class="show-shape shape-ring" aria-hidden="true"></span>
+  <h2>Showcase</h2>
+  <svg class="scribble" viewBox="0 0 150 54" aria-hidden="true"><path d="M12 42 C40 4, 78 2, 72 26 C67 47, 34 48, 42 24 C50 2, 96 8, 138 38" fill="none" stroke="#ff4b3e" stroke-width="7" stroke-linecap="round"/></svg>
+  <p class="sub">Flagship games — swipe, pick one, play right here.</p>
+  <div class="showcase-track" id="showcaseTrack">
+    <a class="show-card show-lime" href="/play/bank-teller-rush/">
+      <span class="show-art art-teller"><img src="/logos/game-teller.svg" alt="Bank Teller Rush logo"></span>
+      <h3>Bank Teller Rush</h3><p>Karachi bank counter: count exact cash, spot fake notes, beat the queue.</p>
+      <span class="show-play">Play now →</span>
+    </a>
+    <button class="show-card show-red" type="button" data-showcase-id="flappy-zaighum">
+      <span class="show-art art-flappy"><img src="/logos/game-flappy.svg" alt="Flappy Zaighum logo"></span>
+      <h3>Flappy Zaighum</h3><p>Fly over Karachi's skyline and thread every gap.</p>
+      <span class="show-play">Play now →</span>
+    </button>
+    <button class="show-card show-lav" type="button" data-showcase-id="snake-classic">
+      <span class="show-art art-snake"><img src="/logos/game-snake.svg" alt="Job Hunt Snake logo"></span>
+      <h3>Job Hunt Snake</h3><p>Chase opportunities, grow longer, don't bite yourself.</p>
+      <span class="show-play">Play now →</span>
+    </button>
+    <button class="show-card show-cream" type="button" data-showcase-id="karachi-quiz">
+      <span class="show-art art-quiz"><img src="/logos/game-quiz.svg" alt="Karachi Quiz logo"></span>
+      <h3>Karachi Quiz</h3><p>How well do you really know the city of lights?</p>
+      <span class="show-play">Play now →</span>
+    </button>
+    <button class="show-card show-blue" type="button" data-showcase-id="penalty-shootout">
+      <span class="show-art art-penalty"><img src="/logos/game-shootout.svg" alt="Penalty Shootout logo"></span>
+      <h3>Penalty Shootout</h3><p>Pick your corner, beat the keeper, bury it.</p>
+      <span class="show-play">Play now →</span>
+    </button>
+  </div>
+</section>
+
 <div class="toolbar">
     <input class="search" id="search" type="search" placeholder="Search games…" aria-label="Search games">
     <div class="filters" id="filters" role="group" aria-label="Filter by type"></div>
@@ -326,6 +394,32 @@ footer a{color:#e8eef4}
     var g = games.filter(function(x){ return x.id === card.getAttribute('data-id'); })[0];
     if(g) openGame(g);
   });
+
+  var showcaseTrack = document.getElementById('showcaseTrack');
+  if(showcaseTrack){
+    showcaseTrack.addEventListener('click', function(e){
+      var card = e.target.closest ? e.target.closest('[data-showcase-id]') : null;
+      if(!card) return;
+      var g = games.filter(function(x){ return x.id === card.getAttribute('data-showcase-id'); })[0];
+      if(g) openGame(g);
+    });
+    /* Gentle auto-scroll, pausing for hover, focus and touch */
+    var showPaused = false, showLast = null;
+    ['pointerenter','focusin','touchstart'].forEach(function(ev){ showcaseTrack.addEventListener(ev,function(){showPaused=true;},{passive:true}); });
+    ['pointerleave','focusout','touchend'].forEach(function(ev){ showcaseTrack.addEventListener(ev,function(){showPaused=false;showLast=null;},{passive:true}); });
+    if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      var showStep = function(ts){
+        if(showLast != null && !showPaused){
+          showcaseTrack.scrollLeft += (ts - showLast) * 0.035;
+          var max = showcaseTrack.scrollWidth - showcaseTrack.clientWidth;
+          if(showcaseTrack.scrollLeft >= max - 2) showcaseTrack.scrollLeft = 0;
+        }
+        showLast = ts;
+        requestAnimationFrame(showStep);
+      };
+      requestAnimationFrame(showStep);
+    }
+  }
 
   /* ---------- Player ---------- */
   var player = document.getElementById('player');
