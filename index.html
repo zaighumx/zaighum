@@ -189,6 +189,7 @@ section{padding:40px 0 4px}
 .contact p{color:var(--mint);max-width:56ch;margin:0 0 26px}
 .contact .btn-ghost{border-color:var(--paper);color:var(--paper)}
 .contact .btn-ghost:hover{background:var(--paper);color:var(--dark)}
+.contact-ctas .btn{white-space:nowrap;text-align:center;justify-content:center}
 footer{padding:40px 0 48px;color:var(--muted);font-size:14px}
 .foot-grid{display:flex;flex-wrap:wrap;gap:14px 34px;justify-content:space-between;border-top:2px solid var(--ink);padding-top:22px}
 footer a{color:var(--ink2);text-decoration:none;font-weight:500}
@@ -214,6 +215,8 @@ footer a:hover{color:var(--green)}
   .cert-logo{width:44px;height:44px}
   .verify{grid-column:1/-1;width:100%;min-height:56px}
   .contact{padding:30px 24px}
+  .contact-ctas{display:grid;grid-template-columns:1fr;gap:12px}
+  .contact-ctas .btn{width:100%;box-sizing:border-box;padding:13px 14px;font-size:15px}
   .clock{display:none}
   section{padding-top:30px}
   #visiting-card{padding-top:6px}
@@ -377,7 +380,7 @@ footer a:hover{color:var(--green)}
   <div class="contact" id="contact">
     <h2>Get in touch</h2>
     <p>Email is the fastest way to reach me — for services, sponsorship or anything on this site.</p>
-    <div class="cta-row">
+    <div class="cta-row contact-ctas">
       <a class="btn btn-gold" href="mailto:me@zaighum.co?subject=Interview%20—%20Syed%20Zaighum%20Abbas%20Shah">Email me@zaighum.co</a>
       <a class="btn btn-ghost" href="/recruiters/">Recruiter page →</a>
       <a class="btn btn-ghost" href="https://www.linkedin.com/in/zaighumx/" target="_blank" rel="noopener">LinkedIn ↗</a>
