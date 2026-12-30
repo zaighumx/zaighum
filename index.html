@@ -236,132 +236,6 @@ footer a:hover{color:var(--green)}
 <link rel="icon" type="image/svg+xml" href="/favicon-20261223f.svg">
 <link rel="apple-touch-icon" href="/favicon-20261223f.svg">
 <meta name="theme-color" content="#083f30">
-
-<style id="premium-20261230">
-/* Premium homepage — Tesla-inspired minimal, 30 Dec 2026. Homepage only. */
-body.z-home{
-  --p-bg:#fbfbf9; --p-surface:#ffffff; --p-ink:#111312; --p-ink2:#3d4340;
-  --p-muted:#5f6662; --p-line:#e3e5e1; --p-dark:#0b0d0c; --p-green:#0b5c46;
-  --p-gold:#8a6414; --p-gold2:#d9a441; --p-mint:#cfe8dc;
-  background:var(--p-bg) !important; color:var(--p-ink) !important;
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif !important;
-}
-html[data-theme="dark"] body.z-home{
-  --p-bg:#080a09; --p-surface:#121614; --p-ink:#f4f5f2; --p-ink2:#d5d9d4;
-  --p-muted:#a7aea8; --p-line:#262c28; --p-dark:#000000; --p-green:#8fd8b8;
-  --p-gold:#e3b959; --p-mint:#17382b;
-  background:var(--p-bg) !important; color:var(--p-ink) !important;
-}
-body.z-home::before,body.z-home::after{display:none !important}
-body.z-home .wrap{max-width:1180px;padding-left:22px;padding-right:22px}
-body.z-home main.wrap{padding-bottom:0}
-/* Hero */
-body.z-home .hero{padding:54px 0 34px !important;position:relative}
-body.z-home .hero::before{content:"";position:absolute;inset:-40px -22px auto;height:560px;pointer-events:none;
-  background:radial-gradient(620px 340px at 82% 0%,rgba(217,164,65,.16),transparent 65%),radial-gradient(700px 420px at 8% 10%,rgba(11,92,70,.12),transparent 65%)}
-html[data-theme="dark"] body.z-home .hero::before{background:radial-gradient(620px 340px at 82% 0%,rgba(217,164,65,.14),transparent 65%),radial-gradient(700px 420px at 8% 10%,rgba(20,160,120,.16),transparent 65%)}
-body.z-home .hero-grid{position:relative;display:grid;grid-template-columns:1.35fr .75fr;gap:52px;align-items:center;margin-top:0}
-body.z-home .p-eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:12.5px;font-weight:650;letter-spacing:.14em;text-transform:uppercase;color:var(--p-ink2);
-  border:1px solid var(--p-line);background:var(--p-surface);border-radius:999px;padding:8px 14px;margin:0 0 24px}
-body.z-home .p-eyebrow i{width:8px;height:8px;border-radius:50%;background:#1a9e6b;box-shadow:0 0 0 0 rgba(26,158,107,.45);animation:pulse 2s infinite;flex:none}
-body.z-home h1{font-family:inherit !important;font-weight:750 !important;font-size:clamp(52px,7.6vw,96px) !important;line-height:.96 !important;letter-spacing:-.035em !important;margin:0 0 24px !important;color:var(--p-ink) !important}
-body.z-home h1 em{font-style:normal !important;font-weight:750 !important;color:transparent !important;
-  background:linear-gradient(92deg,var(--p-green),#15936a 55%,var(--p-gold2));-webkit-background-clip:text;background-clip:text}
-html[data-theme="dark"] body.z-home h1 em{background:linear-gradient(92deg,#8fd8b8,#d9a441);-webkit-background-clip:text;background-clip:text}
-body.z-home .promise{font-size:clamp(20px,2.5vw,27px) !important;line-height:1.35 !important;color:var(--p-ink) !important;max-width:26ch;margin:0 0 14px !important;font-weight:550}
-body.z-home .hero-sub{font-size:17px;line-height:1.65;color:var(--p-muted) !important;max-width:50ch;margin:0 0 30px !important}
-body.z-home .cta-row{display:flex;flex-wrap:wrap;gap:12px}
-body.z-home .btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:14px 28px !important;border-radius:999px !important;
-  font-weight:650 !important;font-size:16px !important;text-decoration:none !important;border:1.5px solid var(--p-ink) !important;
-  transition:transform .18s ease,background .18s ease,color .18s ease,box-shadow .18s ease !important;background-image:none !important}
-body.z-home .btn:hover{transform:translateY(-2px)}
-body.z-home .btn-primary{background:var(--p-ink) !important;color:var(--p-bg) !important;box-shadow:0 14px 30px rgba(0,0,0,.16)}
-body.z-home .btn-gold{background:var(--p-gold2) !important;border-color:var(--p-gold2) !important;color:#171207 !important}
-body.z-home .btn-ghost{background:transparent !important;color:var(--p-ink) !important;border-color:var(--p-line) !important}
-body.z-home .btn-ghost:hover{background:var(--p-ink) !important;color:var(--p-bg) !important}
-body.z-home .p-stats{display:flex;flex-wrap:wrap;gap:10px 34px;margin-top:38px;padding-top:24px;border-top:1px solid var(--p-line)}
-body.z-home .p-stat b{display:block;font-size:19px;font-weight:720;letter-spacing:-.01em;color:var(--p-ink)}
-body.z-home .p-stat span{font-size:13.5px;color:var(--p-muted)}
-body.z-home .hero-card{background:var(--p-dark) !important;color:#f4f5f2 !important;border:1px solid var(--p-line);border-radius:30px !important;padding:14px !important;
-  box-shadow:0 34px 70px rgba(0,0,0,.22) !important}
-body.z-home .hero-media{border-radius:20px !important;overflow:hidden;display:block}
-body.z-home .hero-media video.avatar{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;display:block}
-body.z-home .hero-card .hc-name{font-family:inherit !important;font-size:20px !important;font-weight:680;margin:18px 8px 2px !important;letter-spacing:-.01em}
-body.z-home .hero-card .hc-role{color:#a9cbbc !important;font-size:14.5px;margin:0 8px 10px !important}
-/* Sections */
-body.z-home section{padding:54px 0 6px !important}
-body.z-home .sec-head{display:block !important;border:0 !important;padding:0 !important;margin:0 0 26px !important}
-body.z-home .sec-head .no{display:block;font-family:inherit !important;font-size:12.5px;font-weight:700;letter-spacing:.16em;color:var(--p-gold) !important;margin-bottom:10px}
-body.z-home .sec-head h2{font-family:inherit !important;font-size:clamp(34px,4.8vw,54px) !important;font-weight:740 !important;letter-spacing:-.03em !important;line-height:1.05;margin:0 0 10px !important;color:var(--p-ink) !important}
-body.z-home .sec-head h2::after{display:none !important}
-body.z-home .sec-head p{margin:0 !important;color:var(--p-muted) !important;max-width:56ch;font-size:16.5px;text-align:left !important}
-body.z-home .lead{font-size:18px;line-height:1.7;color:var(--p-ink2) !important;border:0 !important;padding:0 !important;max-width:62ch}
-body.z-home .lead strong{color:var(--p-ink) !important}
-/* Bento cards */
-body.z-home .paths{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-body.z-home .path,body.z-home .proof,body.z-home .svc{
-  background:var(--p-surface) !important;color:var(--p-ink) !important;border:1px solid var(--p-line) !important;
-  border-radius:26px !important;padding:30px !important;box-shadow:none !important;overflow:hidden;position:relative;
-  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease !important;text-decoration:none}
-body.z-home .path::before,body.z-home .path::after,body.z-home .proof::after{display:none !important}
-body.z-home .path:hover,body.z-home .proof:hover,body.z-home .svc:hover{transform:translateY(-4px);box-shadow:0 22px 44px rgba(0,0,0,.10) !important}
-body.z-home .path.feature{background:var(--p-dark) !important;color:#f4f5f2 !important;border-color:var(--p-dark) !important}
-body.z-home .path .tag{display:inline-block;font-family:inherit !important;font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--p-gold) !important;background:transparent !important;padding:0 !important}
-body.z-home .path.feature .tag{color:var(--p-gold2) !important}
-body.z-home .path h3{font-family:inherit !important;font-size:28px !important;font-weight:720;letter-spacing:-.02em;margin:12px 0 10px !important;color:inherit !important}
-body.z-home .path p{color:var(--p-muted) !important;font-size:16px;line-height:1.6;margin:0 0 20px !important}
-body.z-home .path.feature p{color:#b9c4bc !important}
-body.z-home .path .go{font-weight:700;color:var(--p-green) !important}
-body.z-home .path.feature .go{color:var(--p-gold2) !important}
-body.z-home .proof-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-body.z-home .proof .big{font-family:inherit !important;font-size:32px !important;font-weight:760;letter-spacing:-.03em;color:var(--p-ink) !important;line-height:1.05}
-body.z-home .proof h3{font-size:17px;font-weight:680;margin:14px 0 8px !important;color:var(--p-ink) !important}
-body.z-home .proof p{color:var(--p-muted) !important;font-size:15px;line-height:1.6;margin:0 !important}
-body.z-home .proof a{color:var(--p-green) !important;font-weight:650}
-body.z-home .svc-cats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-body.z-home .svc h3{font-family:inherit !important;font-size:20px;font-weight:700;letter-spacing:-.015em;margin:0 0 10px !important;color:var(--p-ink) !important}
-body.z-home .svc p{color:var(--p-muted) !important;font-size:15.5px;line-height:1.6;margin:0 !important}
-/* About + card gap */
-body.z-home .about-grid{gap:48px;align-items:center}
-body.z-home .vcard-wrap{margin:8px auto}
-/* Contact */
-body.z-home .contact{background:var(--p-dark) !important;color:#f4f5f2 !important;border-radius:32px !important;padding:52px 44px !important;margin:64px 0 0 !important;border:1px solid var(--p-line)}
-body.z-home .contact h2{font-family:inherit !important;font-size:clamp(34px,4.6vw,52px) !important;font-weight:740;letter-spacing:-.03em;margin:0 0 14px !important;color:#fff !important}
-body.z-home .contact p{color:#b9c4bc !important;font-size:17px;max-width:52ch;margin:0 0 28px !important}
-body.z-home .contact .btn-ghost{color:#f4f5f2 !important;border-color:#3a423d !important}
-body.z-home .contact .btn-ghost:hover{background:#f4f5f2 !important;color:#0b0d0c !important}
-body.z-home .contact .btn-gold{background:var(--p-gold2) !important;color:#171207 !important}
-/* Footer */
-body.z-home footer{border-top:1px solid var(--p-line);margin-top:54px;padding:34px 0 44px;text-align:center;color:var(--p-muted)}
-body.z-home footer a{color:var(--p-ink2) !important}
-body.z-home footer a:hover{color:var(--p-ink) !important}
-/* Reveal */
-body.z-home .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
-body.z-home .reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){body.z-home .reveal{opacity:1;transform:none;transition:none}body.z-home .p-eyebrow i{animation:none}}
-/* Phone */
-@media (max-width:900px){
-  body.z-home .proof-grid{grid-template-columns:repeat(2,1fr)}
-  body.z-home .svc-cats{grid-template-columns:repeat(2,1fr)}
-}
-@media (max-width:760px){
-  body.z-home .wrap{padding-left:18px;padding-right:18px}
-  body.z-home .hero{padding:34px 0 26px !important}
-  body.z-home .hero-grid{grid-template-columns:1fr;gap:30px}
-  body.z-home h1{font-size:clamp(46px,13.5vw,62px) !important}
-  body.z-home .promise{max-width:none}
-  body.z-home .cta-row .btn{flex:1 1 100%}
-  body.z-home .contact .cta-row .btn{flex:1 1 100%}
-  body.z-home .p-stats{gap:16px 26px;margin-top:30px}
-  body.z-home section{padding:44px 0 4px !important}
-  body.z-home .paths,body.z-home .svc-cats{grid-template-columns:1fr}
-  body.z-home .path,body.z-home .proof,body.z-home .svc{padding:24px !important;border-radius:22px !important}
-  body.z-home .contact{padding:38px 24px !important;border-radius:26px !important;margin-top:52px !important}
-  body.z-home .about-grid{grid-template-columns:1fr;gap:34px}
-}
-@media (max-width:420px){body.z-home .proof-grid{grid-template-columns:1fr}}
-</style>
 </head>
 <body class="z-home">
 <div class="wrap">
@@ -405,18 +279,12 @@ body.z-home .reveal.in{opacity:1;transform:none}
   <div class="hero">
     <div class="hero-grid">
       <div>
-        <p class="p-eyebrow"><i></i> BSBA Banking &middot; Karachi</p>
         <h1>Syed Zaighum<br><em>Abbas Shah</em></h1>
         <p class="promise"><strong>Money in Pakistan, explained simply</strong> — and handled carefully.</p>
         <p class="hero-sub">I publish daily explainers, in-depth guides and free tools that help ordinary Pakistanis understand charges, payments and everyday money — and check before they tap.</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="/recruiters/">For Recruiters →</a>
           <a class="btn btn-gold" href="/services/">Work With Me</a>
-        </div>
-        <div class="p-stats">
-          <div class="p-stat"><b>Daily</b><span>Explainers, English &amp; Roman Urdu</span></div>
-          <div class="p-stat"><b>In-depth</b><span>Guides with checklists</span></div>
-          <div class="p-stat"><b>Free</b><span>Tools in your browser</span></div>
         </div>
       </div>
       <aside class="hero-card">
