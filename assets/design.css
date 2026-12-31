@@ -1456,3 +1456,6 @@ html[data-theme="dark"] .btn-ghost:hover{background:#f7f4ec !important;color:#0a
   .z-home .contact{margin-top:34px !important}
   .sec-head{margin-bottom:16px !important}
 }
+
+/* audit 2026-12-31: skip off-screen card rendering on long listing pages */
+.card{content-visibility:auto;contain-intrinsic-size:auto 220px}
