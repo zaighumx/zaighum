@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="App mein balance nazar aata hai magar ATM, transfer ya payment fail hai? Available vs ledger balance, uncleared cheque, hold, lien aur debit block check karein.">
+<link rel="canonical" href="https://zaighum.co/guides/balance-hai-lekin-paisay-nikal-nahi-rahe-pakistan/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="zaighum.co">
+<meta property="og:title" content="Balance hai lekin paisay nikal nahi rahe? Wajah check karein | zaighum.co">
+<meta property="og:description" content="App mein balance nazar aata hai magar ATM, transfer ya payment fail hai? Available vs ledger balance, uncleared cheque, hold, lien aur debit block check karein.">
+<meta property="og:url" content="https://zaighum.co/guides/balance-hai-lekin-paisay-nikal-nahi-rahe-pakistan/">
+<meta property="og:image" content="https://zaighum.co/assets/og-zaighum-co-20261223f.svg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="zaighum.co logo — Pakistan banking, explained simply">
+<meta name="twitter:image" content="https://zaighum.co/assets/og-zaighum-co-20261223f.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Balance hai lekin paisay nikal nahi rahe? Wajah check karein | zaighum.co">
+<meta name="twitter:description" content="App mein balance nazar aata hai magar ATM, transfer ya payment fail hai? Available vs ledger balance, uncleared cheque, hold, lien aur debit block check karein.">
+<title>Balance hai lekin paisay nikal nahi rahe? Wajah check karein | zaighum.co</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f7f5; --surface:#ffffff; --surface-2:#eef1ee;
+  --ink:#0f2236; --ink-2:#334155; --muted:#64748b; --line:#dde3e0;
+  --accent:#0e6b5e; --accent-ink:#0a4f45; --accent-soft:#e6f2ef;
+  --gold:#b9975b; --navy:#0f2236; --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0a141f; --surface:#111e2e; --surface-2:#162638;
+    --ink:#e8eef4; --ink-2:#cbd5e1; --muted:#94a3b8; --line:#22344a;
+    --accent:#2dd4bf; --accent-ink:#5eead4; --accent-soft:#12312c;
+    --gold:#d4b78a; --navy:#0a141f;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:980px;margin:0 auto;padding:40px 20px 64px}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:16px}
+header .name{font-family:"IBM Plex Serif",Georgia,serif;font-size:20px;font-weight:700}
+header .name a{color:var(--ink)}
+h1{font-family:"IBM Plex Serif",Georgia,serif;font-size:32px;line-height:1.1;margin:28px 0 8px;letter-spacing:-.02em}
+.lead{font-size:16.5px;color:var(--ink-2);line-height:1.75;max-width:62ch;margin:0 0 8px}
+.back{margin:24px 0 0;font-size:14px;font-weight:600}
+.article h2{font-family:"IBM Plex Serif",Georgia,serif;font-size:21px;margin:28px 0 8px;letter-spacing:-.01em}
+.article p{font-size:16px;color:var(--ink-2);line-height:1.75;margin:0 0 14px;max-width:68ch}
+.article ul,.article ol{margin:0 0 14px;padding-left:22px;color:var(--ink-2);font-size:16px;line-height:1.75}
+.article li{margin-bottom:6px}
+.article strong{color:var(--ink)}
+.guide-cta{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin-top:28px}
+.guide-cta p{margin:0;font-size:15px;color:var(--ink-2);line-height:1.65}
+footer{padding:20px 0 0;color:var(--muted);font-size:13px;line-height:1.6;border-top:1px solid var(--line);margin-top:36px}
+footer p{margin:0 0 4px}
+footer a{color:var(--muted);text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+</style>
+<style>.guide-hero{margin:20px 0 8px}.guide-hero img,.guide-diagram img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line)}.guide-diagram{margin:24px 0}.article table{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:15px}.article th,.article td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}.article th{background:var(--surface-2);color:var(--ink)}.article td{color:var(--ink-2)}@media(max-width:640px){.article table{font-size:13.5px}.article th,.article td{padding:7px 8px}}</style>
+<script type="application/ld+json">
+[{"@context": "https://schema.org", "@type": "Article", "headline": "Balance hai lekin paisay nikal nahi rahe? Wajah check karein", "description": "App mein balance nazar aata hai magar ATM, transfer ya payment fail hai? Available vs ledger balance, uncleared cheque, hold, lien aur debit block check karein.", "url": "https://zaighum.co/guides/balance-hai-lekin-paisay-nikal-nahi-rahe-pakistan/", "image": "https://zaighum.co/guides/balance-hai-lekin-paisay-nikal-nahi-rahe-pakistan/hero.svg", "author": {"@type": "Person", "name": "Syed Zaighum Abbas Shah", "url": "https://zaighum.co/"}, "publisher": {"@type": "Organization", "name": "zaighum.co", "url": "https://zaighum.co/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://zaighum.co/guides/balance-hai-lekin-paisay-nikal-nahi-rahe-pakistan/"}, "inLanguage": "ur-PK", "datePublished": "2027-01-02", "dateModified": "2027-01-02"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://zaighum.co/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://zaighum.co/guides/"}, {"@type": "ListItem", "position": 3, "name": "Balance hai lekin paisay nikal nahi rahe? Wajah check karein", "item": "https://zaighum.co/guides/balance-hai-lekin-paisay-nikal-nahi-rahe-pakistan/"}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Ledger balance aur available balance mein kya farq hai?", "acceptedAnswer": {"@type": "Answer", "text": "Ledger balance account ki kul recorded raqam hoti hai. Available balance wo raqam hai jo aap is waqt asal mein nikal ya transfer kar sakte hain. Uncleared cheque, pending hold, lien ya debit block available balance ko ledger balance se kam kar sakta hai."}}, {"@type": "Question", "name": "Cheque deposit ho gaya lekin paisay withdraw kyun nahi ho rahe?", "acceptedAnswer": {"@type": "Answer", "text": "Cheque deposit hona aur clear hona do alag marhalay hain. Jab tak doosra bank cheque ki payment confirm na kare, raqam uncleared reh sakti hai aur available balance mein shamil nahi hoti. Apne bank se clearing status aur expected value date poochhein."}}, {"@type": "Question", "name": "Lien mark ka matlab kya hai, kya paisay khatam ho gaye?", "acceptedAnswer": {"@type": "Answer", "text": "Lien mark ka matlab aam tor par ye hai ke bank ne balance ya us ke ek hissay par kisi dues, facility ya demand ki wajah se claim/restriction laga di hai. Is ka matlab lazmi nahi ke paisay khatam ho gaye. Bank se lien ki raqam, wajah, reference aur release ki shart writing mein lein."}}, {"@type": "Question", "name": "Bank ne account debit block kar diya aur bataya bhi nahi, kya karein?", "acceptedAnswer": {"@type": "Answer", "text": "State Bank of Pakistan ke Business Conduct and Fair Treatment of Consumers framework ke mutabiq bank ko debit block, block ya lien mark ki wazeh ittila deni hai aur account regularise karne ka tareeqa batana hai. Bank se wajah aur hal writing mein mangein, complaint number lein, aur jawab na mile to Sunwai aur Banking Mohtasib ka rasta istemal karein."}}]}]
+</script>
+<link rel="stylesheet" href="/assets/design.css?v=20261223logo3">
+<link rel="icon" type="image/svg+xml" href="/favicon-20261223f.svg">
+<link rel="apple-touch-icon" href="/favicon-20261223f.svg">
+<meta name="theme-color" content="#083f30">
+</head>
+<body class="z-guide">
+<div class="wrap">
+  <header class="z-header">
+  <a class="z-brand" href="/" aria-label="zaighum.co home"><span class="z-logo-chip"><img src="/assets/zaighum-logo-20261223f.svg" alt="zaighum.co" width="40" height="40"></span><span class="z-brand-text">zaighum<b>.co</b></span></a>
+  <nav class="z-nav" aria-label="Primary">
+    <a href="/recruiters/">Recruiters</a>
+    <a href="/services/">Services</a>
+    <a href="/guides/">Guides</a>
+    <a href="/tools/">Tools</a>
+    <a href="/play/">Play</a>
+  </nav>
+  <div class="z-header-actions">
+    <span class="z-clock">Karachi <strong data-z-clock>--:--:--</strong> &middot; PKT</span>
+    <button class="z-menu-btn" type="button" data-z-menu-open aria-haspopup="true" aria-expanded="false">Menu</button>
+  </div>
+</header>
+<div class="z-drawer" data-z-drawer aria-hidden="true">
+  <div class="z-drawer-scrim" data-z-menu-close></div>
+  <nav aria-label="Site">
+    <div class="z-drawer-top">
+      <a class="z-brand z-brand--drawer" href="/" aria-label="zaighum.co home"><span class="z-logo-chip"><img src="/assets/zaighum-logo-20261223f.svg" alt="zaighum.co" width="40" height="40"></span><span class="z-brand-text">zaighum<b>.co</b></span></a>
+      <button class="z-drawer-close" type="button" data-z-menu-close>Close &#10005;</button>
+    </div>
+    <a href="/#about"><span>01</span>About</a>
+    <a href="/recruiters/"><span>02</span>For Recruiters</a>
+    <a href="/services/"><span>03</span>Hire for Services</a>
+    <a href="/guides/"><span>04</span>Read Guides</a>
+    <a href="/tools/"><span>05</span>Use Free Tools</a>
+    <a href="/advertise/"><span>06</span>Sponsor / Advertise</a>
+    <a href="/play/"><span>07</span>Play</a>
+    <a href="/#contact"><span>08</span>Contact</a>
+    <div class="d-foot">Karachi, Pakistan<br><a href="mailto:me@zaighum.co">me@zaighum.co</a></div>
+  </nav>
+</div>
+
+  <p class="back"><a href="/guides/">&larr; All guides</a></p>
+<h1>Balance hai lekin paisay nikal nahi rahe? Wajah check karein</h1>
+<p class="guide-updated" style="opacity:.75;font-size:.9em">Last updated 2 Jan 2027</p>
+<p class="lead">App khola to balance <strong>Rs 100,000</strong> nazar aa raha hai. ATM par Rs 20,000 nikalne gaye to screen par jawab aaya: <strong>insufficient funds</strong>. Transfer karne lage to wahi error. Pehla khayal aata hai ke bank ne paisay kha liye ya account freeze ho gaya. Aksar asal kahani itni sangin nahi hoti — aur kabhi kabhi waqai restriction lagi hoti hai. Farq samajhne ki chaabi ek jumlay mein hai: <strong>jo balance nazar aata hai, zaroori nahi ke wohi raqam is waqt nikal bhi sakay.</strong> Account mein <strong>ledger balance</strong> aur <strong>available balance</strong> do alag cheezein ho sakti hain. Uncleared cheque, pending card hold, lien, debit block, card limit ya aanay wali katauti — in mein se koi ek bhi available raqam kam kar sakti hai. Ye guide aap ko wohi tartib deti hai jo ek branch officer ko follow karni chahiye: pehle farq naapein, phir wajah ki qism pehchanein, phir bank se woh sawal poochhein jin ka jawab &ldquo;system mein masla hai&rdquo; se aage jata hai.</p>
+<figure class="guide-hero"><img src="/guides/balance-hai-lekin-paisay-nikal-nahi-rahe-pakistan/hero.svg" alt="Balance hai lekin paisay nikal nahi rahe Pakistan guide" width="1200" height="630"></figure>
+<article class="article">
+<h2>Short jawab: pehle ye 4 cheezein check karein</h2>
+<ol>
+<li><strong>Available balance dekhein, sirf total balance nahi.</strong> App ya ATM receipt par aksar dono alag likhe hote hain. Agar available kam hai to farq hi aap ka pehla suraag hai.</li>
+<li><strong>Pending / uncleared entries dekhein.</strong> Haal hi mein cheque deposit, card payment, hotel/fuel hold ya pending transfer to nahi?</li>
+<li><strong>Doosra channel try kar ke qism alag karein.</strong> ATM fail hai lekin app transfer chal raha hai? Masla card/limit ka hai, account ka nahi. Dono fail hain to account-level restriction ka imkaan zyada hai.</li>
+<li><strong>Bank se wajah ka naam lein.</strong> &ldquo;Hold hai&rdquo; kaafi nahi. Poochhein: hold, lien, debit block ya uncleared — konsa hai, kitni raqam par hai, kab lagega/kab hatega, aur reference number kya hai?</li>
+</ol>
+<h2>Ledger balance vs available balance — ek misaal se</h2>
+<p><strong>Ledger balance</strong> account ki recorded kul raqam hai. <strong>Available balance</strong> wo hai jo bank is lamhay aap ko istemal karne de raha hai. Dono ka farq aksar is formula se samajh aata hai:</p>
+<p><strong>Available = Ledger &minus; uncleared credits &minus; pending holds &minus; lien/restricted raqam</strong></p>
+<table>
+<tr><th>Cheez</th><th>Raqam</th></tr>
+<tr><td>Ledger balance (app mein nazar aanay wala)</td><td>Rs 100,000</td></tr>
+<tr><td>Kal deposit kiya gaya cheque, abhi uncleared</td><td>&minus; Rs 30,000</td></tr>
+<tr><td>Card ki pending payment / authorization hold</td><td>&minus; Rs 10,000</td></tr>
+<tr><td>Loan dues par lien mark</td><td>&minus; Rs 20,000</td></tr>
+<tr><td><strong>Available balance (asal mein nikal sakne wala)</strong></td><td><strong>Rs 40,000</strong></td></tr>
+</table>
+<p>Is misaal mein koi paisa ghayab nahi hua. Rs 30,000 clearing ke intezar mein hai, Rs 10,000 ek pending payment ke liye roka gaya hai, aur Rs 20,000 par bank ka claim hai. Har hissay ka hal alag hai — is liye &ldquo;balance hai, paisay do&rdquo; kehne se pehle ye jaanna zaroori hai ke <strong>konsa hissa, kis wajah se ruka hai</strong>.</p>
+<h2>Wajah pehchanein: 7 aam suratein</h2>
+<table>
+<tr><th>Nishani</th><th>Mumkina wajah</th><th>Pehla qadam</th></tr>
+<tr><td>Cheque deposit ke baad balance barha, withdraw nahi</td><td>Cheque uncleared hai</td><td>Bank se clearing status aur value date poochhein</td></tr>
+<tr><td>Available, ledger se thora kam hai; haal hi mein card use hua</td><td>Pending POS/online authorization hold</td><td>Pending transactions ki list aur release date lein</td></tr>
+<tr><td>Ek muqarrar raqam har roz ruki rehti hai</td><td>Lien mark — dues, facility ya demand</td><td>Lien ki wajah, raqam aur release shart writing mein lein</td></tr>
+<tr><td>Paisay aa rahe hain, ja bilkul nahi rahe</td><td>Debit block — CNIC, KYC, dormancy ya hidayat</td><td>Block ki wajah aur regularise karne ka tareeqa mangein</td></tr>
+<tr><td>ATM fail, app transfer theek hai</td><td>Card limit, channel off, ya card status</td><td>App mein card limits aur ATM channel check karein</td></tr>
+<tr><td>Salary aayi, kuch ghanton baad available kam ho gaya</td><td>Loan/card instalment ya direct debit ki katauti</td><td>Statement narration parhein; payslip se milan karein</td></tr>
+<tr><td>App mein ek account theek, doosra khaali lagta hai</td><td>Galat account select ho gaya</td><td>IBAN ke aakhri digits aur account title dobara check karein</td></tr>
+</table>
+<h2>1. Uncleared cheque: deposit hona, clear hona nahi</h2>
+<p>Cheque jama karte hi aksar raqam balance mein dikhai dene lagti hai, lekin bank tab tak use available nahi karta jab tak cheque dene wale bank se payment confirm na ho jaye. Weekend, chhutti, doosre shehar ka cheque ya deposit slip par galti — ye sab clearing ko aage kar sakte hain. Agar cheque wapas (return) ho jaye to wo raqam balance se nikal bhi sakti hai aur return charges bhi lag sakte hain, is liye <strong>uncleared raqam ko kharch shuda samajh kar aage payment ka waada na karein</strong>. Cheque ki bunyadi baatein <a href="/guides/cheque-book-basics/">cheque book guide</a> mein hain, aur cheque bounce ho jaye to qanuni pehlu <a href="/guides/cheque-bounce-pakistan-489f/">cheque bounce 489-F guide</a> mein parhein.</p>
+<p>Bank se poochhne wale sawal: cheque clearing mein gaya hai ya return ho gaya? Expected value date kya hai? Agar return hua to reason memo kab milega?</p>
+<h2>2. Pending hold: card payment jo abhi final nahi hui</h2>
+<p>Online shopping, fuel station, hotel ya restaurant par card use karne se pehle ek <strong>authorization hold</strong> lag sakta hai — kabhi asal bill se zyada raqam ka, khaas tor par fuel aur hotel deposit par. Jab final payment settle ho jati hai to hold khatam ho kar asal raqam kat-ti hai. Agar merchant payment claim hi na kare to hold kuch dinon mein khud release ho sakta hai, lekin muddat bank aur merchant par munhasir hai; koi ek universal deadline farz na karein.</p>
+<p>Do dafa katauti nazar aaye to ghabrayein nahi: ek entry hold aur doosri final settlement ho sakti hai. Statement mein dono ki date, raqam aur narration mila kar dekhein. Agar dono final debit ban jayein to ye double charge hai — us ka rasta <a href="/guides/double-charge-refund/">double charge refund guide</a> mein hai.</p>
+<h2>3. Lien mark: bank ka claim, paisay ghayab nahi</h2>
+<p>Lien ka saada matlab hai ke bank ne balance ya us ke ek hissay par apna claim/restriction record kar diya hai — masalan loan ya credit card dues, kisi facility ki security, ya kisi demand ki wajah se. Lien wali raqam aap nikal nahi sakte, lekin lien se upar wala available balance aam tor par istemal ho sakta hai. <strong>Lien lagna aur paisay kat jana do alag baatein hain:</strong> katauti statement mein debit entry ban kar aati hai, lien sirf istemal rokta hai.</p>
+<p>Yahan sab se ahem kaam writing mein wazahat lena hai: lien kitni raqam par hai? Kis dues/facility ke against hai? Release ki shart kya hai — poori adaigi, instalment regular karna, ya koi document? Agar aap guarantor hain to kisi aur ke loan ki wajah se bhi aap ke account par asar par sakta hai; guarantor banne ke khatraat <a href="/guides/guarantor-loan-risks/">guarantor loan risks guide</a> mein hain.</p>
+<h2>4. Debit block: paisay aa sakte hain, ja nahi sakte</h2>
+<p>Debit block mein account band nahi hota — credit aa sakta hai, lekin withdrawal, transfer aur payment ruk jati hai. Aam wajoohat mein expired ya missing CNIC/KYC update, lambi dormancy, account opening ke baad verification pending, ya kisi regulator/law-enforcement hidayat ka hona shamil ho sakta hai. CNIC wali surat ki tafseel <a href="/guides/cnic-expire-bank-account-block-pakistan/">CNIC expire aur bank account block guide</a> mein hai, aur purana ghair-faal account ho to <a href="/guides/dormant-account/">dormant account guide</a> parhein.</p>
+<p>Yahan aap ka ek wazeh haq hai. State Bank of Pakistan ke <strong>Business Conduct and Fair Treatment of Consumers Regulatory Framework</strong> ki dafa 3.2.1(4) ke mutabiq bank ko <strong>wazeh tor par ittila deni hai</strong> jab account debit blocked, blocked ya lien marked ho — wajah jo bhi ho, regulatory ya law-enforcement action samait — aur <strong>account regularise karne ka tareeqa bhi batana hai</strong>. Bank ko is communication ki delivery ka record bhi rakhna hai. Yani &ldquo;hamein nahi maloom, head office se hai&rdquo; aakhri jawab nahi hai; aap wajah aur hal ka rasta mang sakte hain.</p>
+<h2>5. Card ka masla, account ka nahi</h2>
+<p>Agar app se transfer ho raha hai lekin ATM ya POS par payment fail hai, to account ke bajaye card ko dekhein: daily ATM/POS limit khatam, app mein ATM ya e-commerce channel band, card inactive/expired, ya galat PIN ki wajah se card temporary block. Card decline ki har wajah ka hal <a href="/guides/card-declined-pakistan/">card declined guide</a> mein hai. Ek asaan test ye hai: chhoti raqam app transfer se bhejein — chal jaye to paisay account mein available hain, rukawat card ki taraf hai.</p>
+<h2>6. Salary aate hi available kam: katauti pehle pohanch gayi</h2>
+<p>Salary credit hotay hi loan instalment, credit card minimum payment, insurance premium ya koi standing instruction kat sakti hai. Statement ki narration parhein — aksar wahan facility ka naam ya reference likha hota hai. Agar katauti ki raqam samajh na aaye to payslip se net salary mila kar dekhein; <a href="/kagaz-samajh/">Kagaz Samajh</a> par salary tax aur EOBI katauti check kar sakte hain. Aur agar account mein aisi raqam aayi hai jo aap ki lagti hi nahi, to use kharch karne ke bajaye <a href="/guides/account-mein-galat-credit-aa-jaye-pakistan/">galat credit wali guide</a> ka rasta apnayein — galat credit reversal ke waqt available balance achanak kam ho sakta hai.</p>
+<h2>Bank se baat: ye script istemal karein</h2>
+<p>Branch ya helpline par ye sawal isi tartib mein poochhein aur jawab note kar lein:</p>
+<ol>
+<li>Mera ledger balance aur available balance is waqt kitna hai?</li>
+<li>Farq kitna hai aur kis qism ki restriction hai — uncleared, hold, lien ya debit block?</li>
+<li>Restriction kis date ko lagi, kis reference/authority ke tehat lagi?</li>
+<li>Release ki shart aur expected date kya hai? Mujhe kya document ya adaigi karni hai?</li>
+<li>Ye wazahat mujhe writing mein — email, app message ya stamped letter — dein, aur complaint/reference number bhi dein.</li>
+</ol>
+<p>Call par officer ka naam aur waqt likh lein. Agar jawab gol-mol ho to darkhwast writing mein de kar receiving le lein. Likha hua record hi baad mein har marhale par kaam aata hai.</p>
+<h2>Jawab na mile to: complaint ke marhalay aur muddatein</h2>
+<p>SBP framework ke mutabiq bank ko complaint ki <strong>acknowledgement 48 ghanton ke andar</strong> deni hai, complaint tracking number ke saath. Minor complaints 3 ya 7 working days mein, aur major complaints — jin mein zyada scrutiny chahiye — <strong>15 din ke andar</strong> dispose honi chahiyein; fraud se mutalliq cases mein final reply <strong>30 din</strong> ke andar aana chahiye. Agar bank jawab na de ya jawab tasalli-bakhsh na ho to <strong>SBP Sunwai</strong> portal aur phir <strong>Banking Mohtasib</strong> ka rasta hai. Tareeqa <a href="/guides/bank-complaint-pakistan/">bank complaint guide</a> aur <a href="/guides/banking-mohtasib-complaint-pakistan/">Banking Mohtasib guide</a> mein tafseel se hai.</p>
+<h2>Aam galtiyan jo masla barha deti hain</h2>
+<ul>
+<li><strong>Uncleared cheque ki raqam aage waada kar dena</strong> — cheque return ho to aap ki apni payment bhi bounce ho sakti hai.</li>
+<li><strong>Baar baar ATM try karna</strong> — galat PIN ki koshishon se card block ho sakta hai; pehle wajah jaanein.</li>
+<li><strong>Helpline ke naam par aayi call ko OTP de dena</strong> — restriction hatane ke liye koi bank OTP ya PIN nahi mangta. Ye mangna hi dhokay ki nishani hai.</li>
+<li><strong>Sirf call par baat kar ke bhool jana</strong> — complaint number aur likhi wazahat ke baghair follow-up kamzor par jata hai.</li>
+<li><strong>Lien ko katauti samajh kar doosra loan le lena</strong> — pehle lien ki wajah aur release shart jaanein; aksar chhoti adaigi se raqam khul jati hai.</li>
+</ul>
+<figure class="guide-diagram"><img src="/guides/balance-hai-lekin-paisay-nikal-nahi-rahe-pakistan/diagram.svg" alt="Ledger balance se available balance tak: uncleared, hold aur lien ka farq" width="1200" height="340" loading="lazy"></figure>
+<h2>Sources</h2>
+<ul>
+<li>State Bank of Pakistan, Business Conduct and Fair Treatment of Consumers (FTC) Regulatory Framework — dafa 3.2.1(4): debit block/block/lien mark par wazeh ittila aur regularise karne ka tareeqa; dafa 5.1.1.5: complaint acknowledgement 48 ghante, minor/major aur fraud timelines. Matan: <a href="https://www.sbp.org.pk/assets/documents/laws_regulations/C4-BC_FRF.pdf" rel="noopener">sbp.org.pk (PDF)</a>.</li>
+<li>Ledger/available balance, uncleared cheque, authorization hold aur lien ki wazahat aam banking amal ki saada tashreeh hai; har bank ke terms aur release muddatein mukhtalif ho sakti hain — apne bank ki writing mein di gayi wazahat hi hatmi hai.</li>
+</ul>
+<p><em>Ye guide general maloomat ke liye hai, qanuni mashwara nahi. Court, tax ya law-enforcement restriction ki surat mein bank se writing mein reference lein aur wakeel se mashwara karein.</em></p>
+<h2>Related guides</h2>
+<ul><li><a href="/guides/cnic-expire-bank-account-block-pakistan/">CNIC expire ho to bank account block</a></li><li><a href="/guides/card-declined-pakistan/">Card decline ho jaye to kya karein</a></li><li><a href="/guides/dormant-account/">Dormant account dobara faal karna</a></li><li><a href="/guides/bank-complaint-pakistan/">Bank complaint ka tareeqa</a></li></ul>
+</article>
+<div class="guide-cta"><p>Want banking topics explained simply for your customers or team? See briefings on the <a href="/services/">Services</a> page.</p></div>
+<div class="guide-cta" style="margin-top:16px"><p><strong>Need a hand with this?</strong> See <a href="/services/">Services</a> for one-to-one help, or try the free <a href="/tools/">tools</a>.</p><p style="margin-top:8px">Banking tips by email — <a href="https://zaighum-pakistani-banking-tips.kit.com/profile" target="_blank" rel="noopener">join the free newsletter</a> and get practical money tips in your inbox.</p></div>
+
+<footer><p class="z-foot-logo"><a href="/" aria-label="zaighum.co home"><img src="/assets/zaighum-logo-20261223f.svg" alt="zaighum.co" width="180"></a></p>
+    <p>Syed Zaighum Abbas Shah &middot; Karachi, Pakistan &middot; <a href="mailto:me@zaighum.co">me@zaighum.co</a> &middot; <a href="/">zaighum.co</a></p>
+    <p><a href="/advertise/">Advertise</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/disclosure/">Disclosure</a></p>
+    <p>&copy; 2026 Syed Zaighum Abbas Shah</p>
+  </footer>
+</div>
+<script src="/assets/design.js?v=20261223bold" defer></script>
+</body>
+</html>
