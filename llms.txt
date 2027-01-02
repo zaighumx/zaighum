@@ -13,7 +13,7 @@
 
 ## More
 
-- [Advertise](https://zaighum.co/advertise/): Advertising and sponsorship enquiries.
+- [Products](https://zaighum.co/products/): Digital products and checklists.
 - [Privacy](https://zaighum.co/privacy/): Privacy policy.
 - [Disclosure](https://zaighum.co/disclosure/): Disclosure policy.
 - [Sitemap](https://zaighum.co/sitemap.xml): Full list of pages on the site.
