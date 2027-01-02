@@ -1459,3 +1459,52 @@ html[data-theme="dark"] .btn-ghost:hover{background:#f7f4ec !important;color:#0a
 
 /* audit 2026-12-31: skip off-screen card rendering on long listing pages */
 .card{content-visibility:auto;contain-intrinsic-size:auto 220px}
+
+/* ---------- 27. Layout alignment pass (2 Jan 2027) ----------
+   Zaighum: "website pe layout sahi nhi hai". Causes found:
+   hero grid had collapsed to one 760px column (video card under
+   the text, right half of desktop empty); homepage wrap 1120px
+   vs header/footer/inner pages 1080px (edges never lined up);
+   section side-notes vanished on tablet; contact buttons wrapped
+   ragged; phone buttons auto-width and uneven; 5th service card
+   stranded half-width; card rows unequal height. One shared
+   1080px column, hero text left + video card right on desktop,
+   centred stack on phone, equal-height cards, even buttons. */
+.wrap{max-width:1080px}
+.z-home .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;
+  gap:48px;align-items:center;margin-top:18px}
+.z-home .hero h1{font-size:clamp(3.2rem,7.2vw,5.6rem) !important}
+.z-home .hero-card.hero-card--video{width:340px;max-width:100%;
+  justify-self:end;margin:0}
+.z-home .hero{padding-top:30px;padding-bottom:34px}
+.sec-head{align-items:baseline;flex-wrap:wrap}
+.paths,.proof-grid,.svc-cats{grid-auto-rows:1fr}
+.path,.proof,.svc{height:100%;box-sizing:border-box}
+.cta-row .btn{justify-content:center;text-align:center}
+.contact-ctas{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));
+  gap:12px}
+.contact-ctas .btn{width:100%;box-sizing:border-box}
+footer{width:calc(100% - 40px);max-width:1040px;padding-left:0;padding-right:0}
+@media (max-width:900px){
+  .z-home .hero-grid{grid-template-columns:1fr;gap:30px}
+  .z-home .hero-card.hero-card--video{width:min(330px,88vw);
+    justify-self:center;margin:0 auto}
+  .sec-head p{display:block;flex-basis:100%;margin:2px 0 0;
+    text-align:left;max-width:none}
+  .svc-cats{grid-template-columns:repeat(2,1fr)}
+  .svc-cats .svc:last-child{grid-column:span 2}
+}
+@media (max-width:640px){
+  .wrap{padding-left:16px;padding-right:16px}
+  .z-home .hero{padding-top:18px;padding-bottom:26px}
+  .cta-row{gap:10px}
+  .cta-row .btn{flex:1 1 100%;width:100%;box-sizing:border-box}
+  .contact-ctas{grid-template-columns:1fr}
+  .proof-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .proof{padding:18px 16px}
+  .svc-cats{gap:12px}
+  .svc{padding:18px}
+  footer{width:calc(100% - 32px)}
+}
+.grid,.cards{grid-auto-rows:1fr}
+.grid>.card,.cards>.card{height:100%;box-sizing:border-box}
