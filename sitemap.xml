@@ -2646,4 +2646,8 @@
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://zaighum.co/products/</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
 </urlset>
